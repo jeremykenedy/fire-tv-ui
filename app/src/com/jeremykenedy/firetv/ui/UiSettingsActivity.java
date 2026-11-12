@@ -28,8 +28,21 @@ public final class UiSettingsActivity extends CardActivity {
         context.startActivity(new Intent(context, UiSettingsActivity.class));
     }
 
+    public static void openAppFocus(Context context) {
+        context.startActivity(new Intent(context, UiSettingsActivity.class).putExtra("app_focus", true));
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (getIntent().getBooleanExtra("app_focus", false)) {
+            title("App hover growth and shadow");
+            LinearLayout body = scrollBody();
+            body.addView(text("Applies to all apps on Home and in folders. Choose how much apps grow when focused and the size of their shadow.", 18, MUTED));
+            addFocusSizes(body);
+            refreshFocusSizes();
+            focusGrowth.requestFocus();
+            return;
+        }
         title("Layout and focus");
         LinearLayout body = scrollBody();
         body.addView(text("Arrange the apps on Home. Horizontal scrolls sideways; the visible app count controls tile size. Your app order and All apps button choice are preserved.", 18, MUTED));
@@ -75,6 +88,12 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, focusStyle);
         addButton(body, focusBackground);
         addButton(body, focusBorder);
+        addFocusSizes(body);
+        refreshFocus();
+        columns.requestFocus();
+    }
+
+    private void addFocusSizes(LinearLayout body) {
         focusGrowth = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseFocusSize(false); }
         });
@@ -83,8 +102,6 @@ public final class UiSettingsActivity extends CardActivity {
         });
         addButton(body, focusGrowth);
         addButton(body, focusShadow);
-        refreshFocus();
-        columns.requestFocus();
     }
 
     private void refreshColumns() {
@@ -209,15 +226,19 @@ public final class UiSettingsActivity extends CardActivity {
             if (IconFocus.STYLES[i].equals(selected)) label = IconFocus.LABELS[i];
         }
         focusStyle.setText("Focus style: " + label);
+        refreshFocusSizes();
+        focusBackground.setText("Fill color (Color and border): " + hex(IconFocus.color(
+                this, IconFocus.BACKGROUND, IconFocus.DEFAULT_BACKGROUND)));
+        focusBorder.setText("Border color (custom styles): " + hex(IconFocus.color(
+                this, IconFocus.BORDER, IconFocus.DEFAULT_BORDER)));
+    }
+
+    private void refreshFocusSizes() {
         int growth = IconFocus.growth(this), shadow = IconFocus.shadow(this);
         focusGrowth.setText("App focus growth: " + (growth == 0 ? "Off" : growth + "%")
                 + (DeviceSettings.prefs(this).contains(IconFocus.GROWTH) ? "" : " (Default)"));
         focusShadow.setText("App focus shadow: " + (shadow == 0 ? "Off" : shadow == 18
                 ? "Default" : shadow == 28 ? "Large" : shadow == 38 ? "Extra large" : shadow + " dp"));
-        focusBackground.setText("Fill color (Color and border): " + hex(IconFocus.color(
-                this, IconFocus.BACKGROUND, IconFocus.DEFAULT_BACKGROUND)));
-        focusBorder.setText("Border color (custom styles): " + hex(IconFocus.color(
-                this, IconFocus.BORDER, IconFocus.DEFAULT_BORDER)));
     }
 
     private void chooseFocusSize(final boolean shadow) {
@@ -234,7 +255,7 @@ public final class UiSettingsActivity extends CardActivity {
                             if (shadow) IconFocus.setShadow(UiSettingsActivity.this, values[which]);
                             else IconFocus.setGrowth(UiSettingsActivity.this, which == 0 ? null : values[which]);
                             dialog.dismiss();
-                            refreshFocus();
+                            refreshFocusSizes();
                             (shadow ? focusShadow : focusGrowth).requestFocus();
                         } catch (IllegalStateException failed) { error(failed); }
                     }

@@ -10,6 +10,20 @@ def replace_once(text, old, new):
 
 
 def patch_icon_focus(class_paths):
+    menu = class_paths['LQ3/M7;']
+    text = menu.read_text()
+    start = text.index('    const-string v4, "Enable icon focus shadow"')
+    end = text.index('    const-string v4, "Icons_BlurOnScroll"', start)
+    row = text[start:end]
+    row = replace_once(row,
+        '    invoke-static/range {v4 .. v16}, LA3/a;->A(Ljava/lang/String;ZZZLe0/p;Ln4/a;Ln4/a;Ln4/a;Ln4/a;Ln4/c;LN/p;II)V',
+        '    invoke-static {v1, v14, v10, v11, v12}, Lcom/jeremykenedy/firetv/ui/AppFocusRow;->draw(Ljava/util/Map;LN/p;Ln4/a;Ln4/a;Ln4/a;)V')
+    menu.write_text(text[:start] + row + text[end:])
+    destination = menu.parents[1] / 'com/jeremykenedy/firetv/ui'
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in ('AppFocusRow.smali', 'AppFocusAction.smali'):
+        (destination / name).write_text((Path(__file__).resolve().parents[1] / 'app/smali' / name).read_text())
+
     renderer = class_paths['LA3/a;']
     text = renderer.read_text()
     start = text.index('.method public static final g(LQ3/q;')
