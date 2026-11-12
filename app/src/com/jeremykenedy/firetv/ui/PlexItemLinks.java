@@ -16,6 +16,14 @@ final class PlexItemLinks {
                 + encode("/library/metadata/" + item.id);
     }
 
+    static String hideLabel(PlexLibrary.Item item) {
+        if (item == null) return "Hide this item";
+        if ("movie".equals(item.type)) return "Hide this movie";
+        if ("show".equals(item.type)) return "Hide this show";
+        if ("episode".equals(item.type)) return "Hide this episode";
+        return "Hide this item";
+    }
+
     static String savedProgress(PlexLibrary.Item item) {
         if (item == null
                 || !("movie".equals(item.type) || "episode".equals(item.type))

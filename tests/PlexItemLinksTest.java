@@ -5,6 +5,12 @@ import org.json.JSONObject;
 public final class PlexItemLinksTest {
     public static void main(String[] args) throws Exception {
         PlexLibrary.Item movie = item("movie", "/library/metadata/42", 123456, 600000, true);
+        check("Hide this movie".equals(PlexItemLinks.hideLabel(movie)), "Movie dismissal names the selected movie.");
+        check("Hide this show".equals(PlexItemLinks.hideLabel(item("show", "/library/metadata/42", 0, 0, false))),
+                "A show dismissal targets the selected show item.");
+        check("Hide this episode".equals(PlexItemLinks.hideLabel(item("episode", "/library/metadata/42", 0, 0, true))),
+                "An episode is not presented as a whole-series dismissal.");
+        check("Hide this item".equals(PlexItemLinks.hideLabel(null)), "Unread metadata keeps a truthful generic item action.");
         String details = PlexItemLinks.details("server_A-12", movie);
         check(
                 details.equals("plex://libraries/server_A-12/unmatched/%2Flibrary%2Fmetadata%2F42"),

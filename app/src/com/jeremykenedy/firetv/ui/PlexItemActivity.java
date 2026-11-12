@@ -13,6 +13,8 @@ import java.util.List;
 public final class PlexItemActivity extends CardActivity {
     private TextView details;
     private TextView open;
+    private TextView hide;
+    private String hiddenKey;
     private String source;
     private String id;
     private long request;
@@ -36,6 +38,18 @@ public final class PlexItemActivity extends CardActivity {
                         });
         addButton(body, open);
         open.setVisibility(View.GONE);
+        hide = button("Hide this item", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                try {
+                    HiddenCards.hide(PlexItemActivity.this, hiddenKey);
+                    returnHome();
+                } catch (IllegalArgumentException | IllegalStateException failure) {
+                    error(failure);
+                }
+            }
+        });
+        addButton(body, hide);
+        hide.setVisibility(View.GONE);
         Uri uri = getIntent().getData();
         if (uri == null
                 || !"firetvui".equals(uri.getScheme())
@@ -48,6 +62,25 @@ public final class PlexItemActivity extends CardActivity {
         }
         source = uri.getPathSegments().get(1);
         id = uri.getPathSegments().get(2);
+        hiddenKey = FeaturedCardRules.key(getPackageName(), false,
+                PlexValues.providerItemId(source, id), "");
+        hide.setVisibility(View.VISIBLE);
+        addButton(body, button("Hide all cards from " + FeedOrder.appName(this, getPackageName()),
+                new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        try {
+                            FeaturedCardMenu.hideSource(PlexItemActivity.this, getPackageName());
+                            returnHome();
+                        } catch (IllegalStateException failure) {
+                            error(failure);
+                        }
+                    }
+                }));
+        addButton(body, button("Plex feed settings", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(PlexItemActivity.this, PlexFeedSettingsActivity.class));
+            }
+        }));
         request = PlexSession.begin();
         readItem(false);
     }
@@ -109,6 +142,7 @@ public final class PlexItemActivity extends CardActivity {
                                                                     + item.summary
                                                                     + PlexItemLinks.savedProgress(
                                                                             item));
+                                                    hide.setText(PlexItemLinks.hideLabel(item));
                                                     open.setVisibility(
                                                             detailsLink == null
                                                                     ? View.GONE
@@ -133,6 +167,11 @@ public final class PlexItemActivity extends CardActivity {
                         },
                         "read-plex-card-item")
                 .start();
+    }
+
+    private void returnHome() {
+        FeaturedCardMenu.reload(this);
+        finish();
     }
 
     private void openItem(String link) {
