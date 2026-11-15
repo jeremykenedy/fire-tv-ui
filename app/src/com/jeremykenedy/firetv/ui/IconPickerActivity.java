@@ -50,7 +50,10 @@ public final class IconPickerActivity extends CardActivity {
     private volatile boolean closed;
     private boolean saving, choosing;
     private GridView grid;
-    private TextView category, status;
+    private TextView category, status, newer, older;
+    private LinearLayout paging;
+    private int personalPage;
+    private boolean hasOlder;
     private String tile;
     private String source = "All built-in icons";
     private String selected = "";
@@ -74,7 +77,7 @@ public final class IconPickerActivity extends CardActivity {
         super.onCreate(state);
         tile = getIntent().getStringExtra("tile");
         if (tile == null || tile.isEmpty()) { finish(); return; }
-        if (state != null) { source = state.getString("source", source); selected = state.getString("selected", ""); }
+        if (state != null) { source = state.getString("source", source); selected = state.getString("selected", ""); personalPage = Math.max(0, state.getInt("page", 0)); }
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff232323));
         title("Choose icon");
         category = button("", new View.OnClickListener() { @Override public void onClick(View view) { chooseCategory(); } });
@@ -87,6 +90,20 @@ public final class IconPickerActivity extends CardActivity {
         card.addView(actions);
         status = text("", 16, MUTED);
         card.addView(status);
+        paging = new LinearLayout(this);
+        newer = button("Newer images", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (!saving && personalPage > 0) { personalPage--; selected = ""; load(); }
+            }
+        });
+        older = button("Older images", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (!saving && hasOlder) { personalPage++; selected = ""; load(); }
+            }
+        });
+        paging.addView(newer, new LinearLayout.LayoutParams(0, -2, 1));
+        paging.addView(older, new LinearLayout.LayoutParams(0, -2, 1));
+        card.addView(paging);
         grid = new GridView(this);
         grid.setNumColumns(3);
         grid.setVerticalSpacing(dp(8));
@@ -109,7 +126,7 @@ public final class IconPickerActivity extends CardActivity {
 
     @Override public void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        state.putString("source", source); state.putString("selected", selected);
+        state.putString("source", source); state.putString("selected", selected); state.putInt("page", personalPage);
     }
 
     @Override protected void onDestroy() {
@@ -162,7 +179,7 @@ public final class IconPickerActivity extends CardActivity {
                     new AlertDialog.Builder(IconPickerActivity.this).setTitle("Icon categories")
                             .setItems(choices.values().toArray(new String[0]), new android.content.DialogInterface.OnClickListener() {
                                 @Override public void onClick(android.content.DialogInterface dialog, int index) {
-                                    source = keys[index]; selected = ""; load(); category.requestFocus();
+                                    source = keys[index]; selected = ""; personalPage = 0; load(); category.requestFocus();
                                 }
                             }).setNegativeButton("Cancel", null)
                             .setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
@@ -190,6 +207,9 @@ public final class IconPickerActivity extends CardActivity {
     private void load() {
         final int request = ++generation;
         final String chosen = source;
+        final int page = personalPage;
+        hasOlder = false;
+        paging.setVisibility(chosen.equals("personal") ? View.VISIBLE : View.GONE);
         entries.clear(); unavailable.clear(); thumbnails.evictAll();
         category.setText("Category: " + (chosen.startsWith("pack:") ? "Installed icon pack" : chosen.equals("personal") ? "Personal images" : chosen));
         status.setText("Loading icons...");
@@ -198,8 +218,9 @@ public final class IconPickerActivity extends CardActivity {
         worker.execute(new Runnable() { @Override public void run() {
             final List<Entry> result = new ArrayList<>();
             String message;
+            boolean next = false;
             try {
-                if (chosen.equals("personal")) loadPersonal(result);
+                if (chosen.equals("personal")) next = loadPersonal(result, page);
                 else if (chosen.startsWith("pack:")) loadPack(chosen.substring(5), result);
                 else {
                     JSONArray catalog = catalog();
@@ -211,26 +232,34 @@ public final class IconPickerActivity extends CardActivity {
                         }
                     }
                 }
-                message = result.isEmpty() ? "No readable images. Choose another category."
-                        : result.size() + " icons. Select to apply; Back to cancel";
+                message = result.isEmpty() ? "No readable images. Choose another category or page."
+                        : result.size() + (chosen.equals("personal") ? " images on page " + (page + 1) : " icons")
+                                + ". Select to apply; Back to cancel";
             } catch (Exception failure) { message = "Images unavailable. Choose another category or grant image access in device settings."; }
             final String text = message;
+            final boolean more = next;
             runOnUiThread(new Runnable() { @Override public void run() {
                 if (closed || generation != request) return;
-                entries.addAll(result); status.setText(text); grid.setAdapter(new ArtworkAdapter());
+                entries.addAll(result); status.setText(text); hasOlder = more;
+                newer.setText(page > 0 ? "Newer images" : "Newer images (first page)");
+                older.setText(more ? "Older images" : "Older images (last page)");
+                grid.setAdapter(new ArtworkAdapter());
                 for (int i = 0; i < entries.size(); i++) if (entries.get(i).location.equals(selected)) grid.setSelection(i);
             } });
         } });
     }
 
-    private void loadPersonal(List<Entry> result) throws Exception {
+    private boolean loadPersonal(List<Entry> result, int page) throws Exception {
         try (Cursor cursor = getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                new String[]{"_id", "_display_name"}, "width > 0 AND height > 0", null, "date_added DESC")) {
-            if (cursor == null) return;
-            while (result.size() < 256 && !Thread.currentThread().isInterrupted() && cursor.moveToNext()) {
+                new String[]{"_id", "_display_name"}, "width > 0 AND height > 0", null, "date_added DESC, _id DESC")) {
+            if (cursor == null || !cursor.moveToPosition(page * 256)) return false;
+            do {
+                if (Thread.currentThread().isInterrupted()) return false;
+                if (result.size() == 256) return true;
                 Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cursor.getLong(0));
                 result.add(new Entry(cursor.getString(1), uri.toString()));
-            }
+            } while (cursor.moveToNext());
+            return false;
         }
     }
 
@@ -380,7 +409,7 @@ public final class IconPickerActivity extends CardActivity {
                             notifyDataSetChanged();
                             if (retained >= 0) grid.setSelection(retained);
                             status.setText(entries.isEmpty() ? "No readable images. Choose another category."
-                                    : entries.size() + " icons. Select to apply; Back to cancel");
+                                    : entries.size() + (source.equals("personal") ? " images on page " + (personalPage + 1) : " icons") + ". Select to apply; Back to cancel");
                         }
                     } });
                 }
