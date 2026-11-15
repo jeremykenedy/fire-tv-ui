@@ -2,6 +2,8 @@ package com.jeremykenedy.firetv.ui;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -23,6 +25,7 @@ public final class PlexItemActivity extends CardActivity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(35, 35, 35)));
         title("Your Plex library item");
         LinearLayout body = scrollBody();
         details = text("Reading this item from your Plex server...", 18, INK);
