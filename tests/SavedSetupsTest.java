@@ -21,6 +21,8 @@ public class SavedSetupsTest {
         c.prefs.values.put("icon_focus_growth", 30);
         c.prefs.values.put("icon_focus_shadow_size", 38);
         c.prefs.values.put("icon_shadow", false);
+        c.prefs.values.put("icon_focus_duration_ms", 300);
+        c.prefs.values.put("icon_focus_border_opacity", 0);
         c.prefs.values.put("apps_per_row", 7);
         c.prefs.values.put("input_names", "{\"tvinput_name:HDMI 1\":\"Sony Receiver\"}");
         c.prefs.values.put("factory_icon_packages", new LinkedHashSet<>(Arrays.asList("app.one")));
@@ -44,6 +46,16 @@ public class SavedSetupsTest {
                 JSONObject malformed = new JSONObject(capture.toString());
                 malformed.getJSONObject("values").put(key, invalid);
                 rejects(() -> SavedSetupSettings.validate(malformed), "invalid focus size rejected");
+            }
+        }
+        check(saved.get("icon_focus_duration_ms").equals(300) && saved.get("icon_focus_border_opacity").equals(0), "focus speed and border Off round trip");
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
+            Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : new Object[]{-1, 101, "50", 50.5, false};
+            for (Object invalid : invalids) {
+                JSONObject malformed = new JSONObject(capture.toString());
+                malformed.getJSONObject("values").put(key, invalid);
+                rejects(() -> SavedSetupSettings.validate(malformed), "invalid focus motion setting rejected");
             }
         }
         check(((String)saved.get("input_names")).contains("Sony Receiver"), "input names saved");

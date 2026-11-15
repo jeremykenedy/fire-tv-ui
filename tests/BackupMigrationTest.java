@@ -186,6 +186,24 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context, true); throw new AssertionError("Invalid rotation accepted"); }
             catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         }
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
+            int[] choices = key.endsWith("_ms") ? new int[]{120, 180, 300} : new int[]{0, 25, 50, 75, 90, 100};
+            for (int value : choices) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, value).toString());
+                BackupStore.restore(context, true);
+                check(context.prefs.values.get(key).equals(value));
+                BackupStore.save(context);
+                check(new JSONObject(Files.readString(BackupStore.file(false).toPath())).getInt(key) == value);
+            }
+            Map<String,Object> focusBefore = new HashMap<>(context.prefs.values);
+            Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : new Object[]{-1, 101, "50", 50.5, false};
+            for (Object invalid : invalids) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, invalid).toString());
+                try { BackupStore.restore(context, true); throw new AssertionError("Invalid focus setting accepted"); }
+                catch (org.json.JSONException expected) { check(context.prefs.values.equals(focusBefore)); }
+            }
+        }
         for (String key : new String[]{"icon_focus_growth", "icon_focus_shadow_size"}) {
             for (int value : key.equals("icon_focus_growth") ? new int[]{0,18,30} : new int[]{1,18,28,38}) {
                 Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key,value).put("icon_shadow",false).toString());

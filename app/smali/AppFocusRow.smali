@@ -17,7 +17,7 @@
     check-cast v0, Landroid/content/Context;
     new-instance v5, Lcom/jeremykenedy/firetv/ui/AppFocusAction;
     invoke-direct {v5, v0}, Lcom/jeremykenedy/firetv/ui/AppFocusAction;-><init>(Landroid/content/Context;)V
-    const-string v0, "App hover growth and shadow"
+    const-string v0, "App hover and focus"
     const/4 v1, 0x0
     const/4 v2, 0x0
     const/4 v3, 0x0

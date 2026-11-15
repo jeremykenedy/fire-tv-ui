@@ -122,7 +122,36 @@ public class IconFocusTest {
  before=new java.util.HashMap<>(DeviceSettings.values);
  try{IconFocus.setGrowth(context,30);throw new AssertionError("Malformed original overwritten");}catch(IllegalStateException expected){}
  check(before.equals(DeviceSettings.values),"Malformed saved value preserved");
- System.out.println("Icon focus colors, growth, shadow, defaults and failed saves passed");
+ check(IconFocus.duration(context)==120&&IconFocus.duration()==120,"Fast is the absent-key default");
+ check(!DeviceSettings.values.containsKey(IconFocus.DURATION),"Reading Fast does not persist a default");
+ for(int duration:new int[]{120,180,300}){
+  IconFocus.setDuration(context,duration);
+  check(IconFocus.duration()==duration,"Selected focus duration reaches rendering");
+ }
+ IconFocus.setDuration(context,120);
+ check(!DeviceSettings.values.containsKey(IconFocus.DURATION),"Fast removes its override");
+ check(IconFocus.borderAlpha(0.9f)==0.9f,"Default preserves existing90percent focused border");
+ for(int opacity:new int[]{0,25,50,75,100}){
+  IconFocus.setBorderOpacity(context,opacity);
+  check(Math.abs(IconFocus.borderAlpha(0.9f)-opacity/100f)<0.00001f,"Border opacity reaches drawing");
+  check(IconFocus.borderAlpha(0f)==0f,"Resting border remains clear");
+  check(IconFocus.borderEnabled(true)==(opacity!=0),"Off suppresses original border toggle");
+ }
+ IconFocus.setStyle(context,"border");IconFocus.setBorderOpacity(context,0);
+ check(!IconFocus.borderEnabled(false),"Off suppresses custom focus styles too");
+ IconFocus.setBorderOpacity(context,null);
+ check(!DeviceSettings.values.containsKey(IconFocus.BORDER_OPACITY)&&IconFocus.borderAlpha(0.9f)==0.9f,"Default removes opacity override");
+ IconFocus.setStyle(context,"default");
+ before=new java.util.HashMap<>(DeviceSettings.values);DeviceSettings.commit=false;
+ try{IconFocus.setDuration(context,300);throw new AssertionError("Failed speed save accepted");}catch(IllegalStateException expected){}
+ check(before.equals(DeviceSettings.values),"Failed speed save rolls back");
+ try{IconFocus.setBorderOpacity(context,0);throw new AssertionError("Failed opacity save accepted");}catch(IllegalStateException expected){}
+ check(before.equals(DeviceSettings.values),"Failed opacity save rolls back");DeviceSettings.commit=true;
+ for(int invalid:new int[]{-1,0,119,121,301})try{IconFocus.setDuration(context,invalid);throw new AssertionError("Invalid speed saved");}catch(IllegalArgumentException expected){}
+ for(int invalid:new int[]{-1,101})try{IconFocus.setBorderOpacity(context,invalid);throw new AssertionError("Invalid opacity saved");}catch(IllegalArgumentException expected){}
+ DeviceSettings.values.put(IconFocus.DURATION,999);check(IconFocus.duration()==120,"Invalid stored duration falls back to Fast");DeviceSettings.values.remove(IconFocus.DURATION);
+ check(DeviceSettings.values.get("icon_focus_growth")==before.get("icon_focus_growth")&&DeviceSettings.values.get("icon_focus_shadow_size")==before.get("icon_focus_shadow_size"),"Speed and opacity preserve growth and shadow");
+ System.out.println("Icon focus colors, speed, opacity, growth, shadow, defaults and failed saves passed");
  }
 }''',
         }

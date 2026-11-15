@@ -1,4 +1,4 @@
-"""Apply app focus choices without changing the pinned artwork or animation."""
+"""Apply app focus choices while retaining pinned artwork and focus easing."""
 
 from pathlib import Path
 
@@ -72,13 +72,41 @@ def patch_icon_focus(class_paths):
         '    const/high16 v6, 0x3f800000    # 1.0f\n'
         '    invoke-static {v6}, Lcom/jeremykenedy/firetv/ui/IconFocus;->scale(F)F\n'
         '    move-result v6')
-    folder.write_text(replace_once(folder_text,
+    folder_text = replace_once(folder_text,
         '    int-to-float v11, v8\n\n'
         '    invoke-static {v14, v11, v2}, Lcom/overdevs/at4k/a;->a(LZ/o;FLC/d;)LZ/o;',
         '    int-to-float v11, v8\n'
         '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/IconFocus;->shadowSize(F)F\n'
         '    move-result v11\n\n'
-        '    invoke-static {v14, v11, v2}, Lcom/overdevs/at4k/a;->a(LZ/o;FLC/d;)LZ/o;'))
+        '    invoke-static {v14, v11, v2}, Lcom/overdevs/at4k/a;->a(LZ/o;FLC/d;)LZ/o;')
+
+    folder_text = replace_once(folder_text, '    const/16 v6, 0xb4',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I\n'
+        '    move-result v6')
+    for label in ('BorderWidth', 'BorderAlpha'):
+        anchor = '    const-string v8, "' + label + '"'
+        folder_text = replace_once(folder_text, anchor,
+            '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I\n'
+            '    move-result v7\n'
+            '    const/4 v10, 0x2\n'
+            '    invoke-static {v7, v10, v12}, Lr/d;->m(IILr/z;)Lr/l0;\n'
+            '    move-result-object v7\n'
+            '    const/16 v10, 0xc00\n'
+            '    const/16 v11, 0x14\n\n' + anchor)
+    folder_text = replace_once(folder_text,
+        '    iget-wide v6, v0, LQ3/C1;->t:J\n\n'
+        '    invoke-static {v6, v7, v11}, Lg0/v;->c(JF)J',
+        '    iget-wide v6, v0, LQ3/C1;->t:J\n'
+        '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderAlpha(F)F\n'
+        '    move-result v11\n\n'
+        '    invoke-static {v6, v7, v11}, Lg0/v;->c(JF)J')
+    folder.write_text(folder_text)
+
+    focus_motion = class_paths['LQ3/i1;']
+    focus_motion.write_text(replace_once(focus_motion.read_text(),
+        '    const/16 v3, 0xb4',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I\n'
+        '    move-result v3'))
 
     revision = renderer.parents[1] / 'com/jeremykenedy/firetv/ui/IconFocusRevision.smali'
     revision.parent.mkdir(parents=True, exist_ok=True)
@@ -142,6 +170,10 @@ def patch_icon_focus(class_paths):
         '    iget-wide v4, v0, LQ3/I0;->k:J\n'
         '    invoke-static {v4, v5}, Lcom/jeremykenedy/firetv/ui/IconFocus;->border(J)J\n'
         '    move-result-wide v4\n\n    :goto_0')
+    text = replace_once(text, '    mul-float/2addr v2, v4',
+        '    mul-float/2addr v2, v4\n'
+        '    invoke-static {v2}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderAlpha(F)F\n'
+        '    move-result v2')
     border.write_text(text)
 
 

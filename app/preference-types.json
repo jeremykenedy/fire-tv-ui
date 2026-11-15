@@ -89,6 +89,8 @@
   "icon_focus_border": "Int",
   "icon_focus_growth": "Int",
   "icon_focus_shadow_size": "Int",
+  "icon_focus_duration_ms": "Int",
+  "icon_focus_border_opacity": "Int",
   "featured_feed_rotation_seconds": "StringSet",
   "menu_animation_frozen": "Boolean",
   "menu_background_palette": "String",

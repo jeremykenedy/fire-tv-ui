@@ -10,6 +10,12 @@ import java.util.WeakHashMap;
 /** Focus colors sit behind artwork; transparent pack glyphs keep their contrast. */
 public final class IconFocus {
     public static final String GROWTH = "icon_focus_growth";
+    public static final String DURATION = "icon_focus_duration_ms";
+    public static final String BORDER_OPACITY = "icon_focus_border_opacity";
+    public static final int FAST_MS = 120;
+    public static final int NORMAL_MS = 180;
+    public static final int SLOW_MS = 300;
+    public static final int DEFAULT_BORDER_OPACITY = 90;
     public static final String SHADOW_SIZE = "icon_focus_shadow_size";
     public static final int DEFAULT_GROWTH = 18;
     public static final int DEFAULT_SHADOW = 18;
@@ -67,6 +73,41 @@ public final class IconFocus {
         saveSize(context, SHADOW_SIZE, selected, size != 0);
     }
 
+    public static int duration(Context context) {
+        return duration(DeviceSettings.prefs(context));
+    }
+
+    public static int duration() {
+        return duration(preferences);
+    }
+
+    private static int duration(SharedPreferences prefs) {
+        int selected = number(prefs, DURATION, FAST_MS, FAST_MS, SLOW_MS);
+        return selected == NORMAL_MS || selected == SLOW_MS ? selected : FAST_MS;
+    }
+
+    public static void setDuration(Context context, int milliseconds) {
+        if (milliseconds != FAST_MS && milliseconds != NORMAL_MS && milliseconds != SLOW_MS)
+            throw new IllegalArgumentException("Choose a supported app focus speed.");
+        saveSize(context, DURATION, milliseconds == FAST_MS ? null : milliseconds, null);
+    }
+
+    public static int borderOpacity(Context context) {
+        return number(DeviceSettings.prefs(context), BORDER_OPACITY, DEFAULT_BORDER_OPACITY, 0, 100);
+    }
+
+    public static void setBorderOpacity(Context context, Integer percent) {
+        if (percent != null && (percent < 0 || percent > 100))
+            throw new IllegalArgumentException("Choose border opacity from 0 through 100 percent.");
+        saveSize(context, BORDER_OPACITY, percent, null);
+    }
+
+    public static float borderAlpha(float original) {
+        int opacity = number(preferences, BORDER_OPACITY, DEFAULT_BORDER_OPACITY, 0, 100);
+        return opacity == DEFAULT_BORDER_OPACITY ? original
+                : Math.max(0f, Math.min(1f, original / 0.9f * opacity / 100f));
+    }
+
     private static synchronized void saveSize(Context context, String key, Integer value, Boolean shadow) {
         SharedPreferences prefs = DeviceSettings.prefs(context);
         Integer previous = optionalNumber(prefs, key);
@@ -90,7 +131,7 @@ public final class IconFocus {
             else rollback.putBoolean("icon_shadow", (Boolean) enabled);
         }
         rollback.commit();
-        throw new IllegalStateException("The focus size could not be saved. Please try again.");
+        throw new IllegalStateException("The focus setting could not be saved. Please try again.");
     }
 
     public static synchronized boolean consumeSizeRefresh() {
@@ -102,7 +143,7 @@ public final class IconFocus {
     private static Integer optionalNumber(SharedPreferences prefs, String key) {
         Object value = prefs.getAll().get(key);
         if (value != null && !(value instanceof Integer))
-            throw new IllegalStateException("The saved focus size is unavailable.");
+            throw new IllegalStateException("The saved focus setting is unavailable.");
         return (Integer) value;
     }
 
@@ -176,7 +217,8 @@ public final class IconFocus {
     }
 
     public static boolean borderEnabled(boolean original) {
-        return !"default".equals(style(preferences)) || original;
+        return number(preferences, BORDER_OPACITY, DEFAULT_BORDER_OPACITY, 0, 100) != 0
+                && (!"default".equals(style(preferences)) || original);
     }
 
     public static long border(long original) {

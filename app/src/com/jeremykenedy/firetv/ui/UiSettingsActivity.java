@@ -17,7 +17,7 @@ import android.widget.TextView;
 import java.util.Locale;
 
 public final class UiSettingsActivity extends CardActivity {
-    private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow;
+    private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow, focusSpeed, borderOpacity;
     private static final int[] FOCUS_COLORS = {
             0xffffffff, 0xff9ebcfa, 0xffbcacff, 0xffffcd78, 0xffffa9a2, 0xff263a5c
     };
@@ -37,9 +37,9 @@ public final class UiSettingsActivity extends CardActivity {
         super.onCreate(state);
         if (getIntent().getBooleanExtra("app_focus", false)) {
             getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(35, 35, 35)));
-            title("App hover growth and shadow");
+            title("App hover and focus");
             LinearLayout body = scrollBody();
-            body.addView(text("Applies to all apps on Home and in folders. Choose how much apps grow when focused and the size of their shadow.", 18, MUTED));
+            body.addView(text("Choose how app focus moves on Home and in folders, with separate growth, shadow and border opacity.", 18, MUTED));
             addFocusSizes(body);
             refreshFocusSizes();
             focusGrowth.requestFocus();
@@ -104,6 +104,14 @@ public final class UiSettingsActivity extends CardActivity {
         });
         addButton(body, focusGrowth);
         addButton(body, focusShadow);
+        focusSpeed = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseFocusSpeed(); }
+        });
+        borderOpacity = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseBorderOpacity(); }
+        });
+        addButton(body, focusSpeed);
+        addButton(body, borderOpacity);
     }
 
     private void refreshColumns() {
@@ -241,6 +249,11 @@ public final class UiSettingsActivity extends CardActivity {
                 + (DeviceSettings.prefs(this).contains(IconFocus.GROWTH) ? "" : " (Default)"));
         focusShadow.setText("App focus shadow: " + (shadow == 0 ? "Off" : shadow == 18
                 ? "Default" : shadow == 28 ? "Large" : shadow == 38 ? "Extra large" : shadow + " dp"));
+        int duration = IconFocus.duration(this), opacity = IconFocus.borderOpacity(this);
+        focusSpeed.setText("App focus speed: " + (duration == IconFocus.FAST_MS ? "Fast (Default)"
+                : duration == IconFocus.NORMAL_MS ? "Normal" : "Slow"));
+        borderOpacity.setText("Focused border opacity: " + (opacity == 0 ? "Off" : opacity + "%")
+                + (DeviceSettings.prefs(this).contains(IconFocus.BORDER_OPACITY) ? "" : " (Default)"));
     }
 
     private void chooseFocusSize(final boolean shadow) {
@@ -259,6 +272,39 @@ public final class UiSettingsActivity extends CardActivity {
                             dialog.dismiss();
                             refreshFocusSizes();
                             (shadow ? focusShadow : focusGrowth).requestFocus();
+                        } catch (IllegalStateException failed) { error(failed); }
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void chooseFocusSpeed() {
+        final int[] values = {IconFocus.FAST_MS, IconFocus.NORMAL_MS, IconFocus.SLOW_MS};
+        int current = IconFocus.duration(this), selected = current == values[1] ? 1 : current == values[2] ? 2 : 0;
+        new AlertDialog.Builder(this).setTitle("App focus speed")
+                .setSingleChoiceItems(new String[]{"Fast (Default)", "Normal", "Slow"}, selected, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            IconFocus.setDuration(UiSettingsActivity.this, values[which]);
+                            dialog.dismiss();
+                            refreshFocusSizes();
+                            focusSpeed.requestFocus();
+                        } catch (IllegalStateException failed) { error(failed); }
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void chooseBorderOpacity() {
+        final int[] values = {90, 0, 25, 50, 75, 100};
+        int selected = -1, current = IconFocus.borderOpacity(this);
+        for (int i = 0; i < values.length; i++) if (values[i] == current) selected = i;
+        new AlertDialog.Builder(this).setTitle("Focused border opacity")
+                .setSingleChoiceItems(new String[]{"Default (90%)", "Off", "25%", "50%", "75%", "100%"}, selected, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            IconFocus.setBorderOpacity(UiSettingsActivity.this, which == 0 ? null : values[which]);
+                            dialog.dismiss();
+                            refreshFocusSizes();
+                            borderOpacity.requestFocus();
                         } catch (IllegalStateException failed) { error(failed); }
                     }
                 }).setNegativeButton("Cancel", null).show();
