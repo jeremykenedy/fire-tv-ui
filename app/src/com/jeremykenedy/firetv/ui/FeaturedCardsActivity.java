@@ -198,7 +198,8 @@ public final class FeaturedCardsActivity extends CardActivity {
                                                                 "title",
                                                                 "internal_provider_id",
                                                                 "content_id",
-                                                                "intent_uri"
+                                                                "intent_uri",
+                                                                "internal_provider_data"
                                                             },
                                                             null,
                                                             null,

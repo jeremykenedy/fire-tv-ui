@@ -180,7 +180,8 @@ public final class BackupStore {
                     || ((JSONArray) value).length() > CardOrderRules.LIMIT)) {
                 throw new JSONException("Invalid featured card order.");
             }
-            if (("hidden_featured_cards".equals(key) || FeaturedCardTiming.OVERRIDES.equals(key)) && !(value instanceof JSONArray)) {
+            if (("hidden_featured_cards".equals(key) || "hidden_featured_series_labels".equals(key)
+                    || FeaturedCardTiming.OVERRIDES.equals(key)) && !(value instanceof JSONArray)) {
                 throw new JSONException("Wrong value type in setting: " + key);
             }
             if (FeaturedCardTiming.SETTING.equals(key)
@@ -275,7 +276,8 @@ public final class BackupStore {
                 editor.putString(key, (String) value);
             } else if (value instanceof JSONArray) {
                 JSONArray array = (JSONArray) value;
-                if ("hidden_featured_cards".equals(key) && array.length() > 2048) {
+                if (("hidden_featured_cards".equals(key) || "hidden_featured_series_labels".equals(key))
+                        && array.length() > 2048) {
                     throw new JSONException("Too many hidden featured cards.");
                 }
                 Set<String> strings = new HashSet<>();
@@ -287,6 +289,9 @@ public final class BackupStore {
                             && !array.getString(i).matches("[a-f0-9]{64}")) {
                         throw new JSONException("Invalid hidden featured card identity.");
                     }
+                    if ("hidden_featured_series_labels".equals(key)
+                            && !FeaturedCardRules.validSeriesLabel(array.getString(i)))
+                        throw new JSONException("Invalid hidden show label.");
                     if ((CardOrderRules.SETTING.equals(key) || FeedOrder.SETTING.equals(key))
                             && !CardOrderRules.valid(array.getString(i)))
                         throw new JSONException("Invalid featured card position.");

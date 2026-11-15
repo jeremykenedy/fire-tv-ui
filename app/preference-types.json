@@ -42,6 +42,7 @@
   "folders": "String",
   "game_over": "Boolean",
   "hidden_featured_cards": "StringSet",
+  "hidden_featured_series_labels": "StringSet",
   "hide_favorites_background": "Boolean",
   "hide_status_bar_unless_focused": "Boolean",
   "hide_watch_next": "Boolean",

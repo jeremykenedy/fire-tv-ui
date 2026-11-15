@@ -51,12 +51,18 @@ public final class PlexLibraryTest {
         check(!identity.equals(PlexValues.providerItemId(serverB, "42")),
                 "The same rating key on a different server must not inherit a hidden-item choice.");
         String metadata =
-                "{\"MediaContainer\":{\"Metadata\":[{\"ratingKey\":\"42\",\"type\":\"episode\",\"title\":\"Episode\",\"grandparentTitle\":\"Series\",\"art\":\"/library/metadata/42/art/1\",\"viewOffset\":123,\"duration\":500},{\"ratingKey\":\"42\",\"type\":\"episode\",\"title\":\"Episode\"},{\"ratingKey\":\"bad/id\",\"type\":\"movie\",\"title\":\"Invalid\"}]}}";
+                "{\"MediaContainer\":{\"Metadata\":[{\"ratingKey\":\"42\",\"type\":\"episode\",\"title\":\"Episode\",\"grandparentTitle\":\"Series\",\"grandparentRatingKey\":\"100\",\"art\":\"/library/metadata/42/art/1\",\"viewOffset\":123,\"duration\":500},{\"ratingKey\":\"42\",\"type\":\"episode\",\"title\":\"Episode\"},{\"ratingKey\":\"bad/id\",\"type\":\"movie\",\"title\":\"Invalid\"}]}}";
         List<PlexLibrary.Item> items = PlexLibrary.items(new JSONObject(metadata));
         check(
                 items.size() == 1 && items.get(0).id.equals("42"),
                 "Invalid IDs must be rejected and duplicate media deduplicated.");
         check(items.get(0).title.contains("Series"), "Episodes need a useful series title.");
+        check(items.get(0).seriesId.equals("100") && items.get(0).seriesTitle.equals("Series"),
+                "Series identity must come from the explicit grandparent rating key.");
+        List<PlexLibrary.Item> missingSeries = PlexLibrary.items(new JSONObject(
+                "{\"MediaContainer\":{\"Metadata\":[{\"ratingKey\":\"43\",\"type\":\"episode\",\"title\":\"Episode\",\"grandparentTitle\":\"Series\"},{\"ratingKey\":\"44\",\"type\":\"show\",\"title\":\"Series\"}]}}"));
+        check(missingSeries.get(0).seriesId.isEmpty() && missingSeries.get(1).seriesId.equals("44"),
+                "Titles cannot infer a missing series ID; show metadata uses its own verified ID.");
         List<PlexLibrary.Item> hubs =
                 PlexLibrary.items(
                         new JSONObject(

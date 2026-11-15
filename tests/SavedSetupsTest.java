@@ -28,6 +28,8 @@ public class SavedSetupsTest {
         c.prefs.values.put("menu_overlay_frozen", false);
         c.prefs.values.put("color_widget_bg_color_argb", 123);
         c.prefs.values.put("featured_feed_rotation_seconds", new LinkedHashSet<>(Arrays.asList(repeat('a',64)+":0",repeat('b',64)+":300")));
+        String showLabel = repeat('a', 64) + "\nEntire show: Verified series";
+        c.prefs.values.put("hidden_featured_series_labels", new LinkedHashSet<>(Arrays.asList(showLabel)));
         c.prefs.values.put("fire_tv_ui_sleep", 1200000);
         c.prefs.values.put("fire_tv_ui_equipment_remote", "device-local");
         c.prefs.values.put("access_token", "local-secret");
@@ -48,6 +50,10 @@ public class SavedSetupsTest {
         check(((Set<?>)saved.get("factory_icon_packages")).contains("app.one"), "factory icon choice saved");
         check(saved.get("menu_overlay_frozen").equals(false), "typed boolean");
         check(saved.get("featured_feed_rotation_seconds") instanceof Set, "typed set");
+        check(((Set<?>) saved.get("hidden_featured_series_labels")).contains(showLabel), "hidden show label round trip");
+        JSONObject badShow = new JSONObject(capture.toString());
+        badShow.getJSONObject("values").put("hidden_featured_series_labels", new JSONArray().put("bad\nShow"));
+        rejects(() -> SavedSetupSettings.validate(badShow), "invalid show label rejected");
         check(saved.containsKey("menu_animation") && saved.get("menu_animation")==null, "absent settings recorded");
         check(!saved.containsKey("fire_tv_ui_sleep") && !saved.containsKey("access_token") && !saved.containsKey("folder_lock_pin"), "operational and secret exclusions");
         c.prefs.values.put("menu_animation", "aurora");

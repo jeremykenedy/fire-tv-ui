@@ -35,7 +35,7 @@ final class SavedSetupSettings {
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
                 "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
-        add(result, "StringSet", "featured_card_order", "featured_feed_order", "hidden_featured_cards",
+        add(result, "StringSet", "featured_card_order", "featured_feed_order", "hidden_featured_cards", "hidden_featured_series_labels",
                 "featured_feed_rotation_seconds", "factory_icon_packages");
         return result;
     }
@@ -101,6 +101,10 @@ final class SavedSetupSettings {
                 if (!(item instanceof String) || ((String) item).length() > 4096 || !strings.add((String) item)) throw invalid();
             }
             value = strings;
+        }
+        if ("hidden_featured_series_labels".equals(key)) {
+            for (String label : (Set<String>) value)
+                if (!FeaturedCardRules.validSeriesLabel(label)) throw invalid();
         }
         if ("featured_rotation_seconds".equals(key) && ((Integer) value < 0 || (Integer) value > 86400)) throw invalid();
         if ("icon_focus_growth".equals(key) && ((Integer) value < 0 || (Integer) value > 30)) throw invalid();

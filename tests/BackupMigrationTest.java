@@ -103,6 +103,14 @@ public final class BackupMigrationTest {
         BackupStore.save(context);
         check(new JSONObject(Files.readString(BackupStore.file(false).toPath()))
                 .getJSONArray("hidden_featured_cards").getString(0).equals(hidden));
+        String showLabel = hidden + "\nEntire show: Verified series";
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("hidden_featured_series_labels", new org.json.JSONArray().put(showLabel)).toString());
+        BackupStore.restore(context, true);
+        check(((java.util.Set<?>) context.prefs.values.get("hidden_featured_series_labels")).contains(showLabel));
+        BackupStore.save(context);
+        check(new JSONObject(Files.readString(BackupStore.file(false).toPath()))
+                .getJSONArray("hidden_featured_series_labels").getString(0).equals(showLabel));
         Map<String,Object> hiddenBefore = new HashMap<>(context.prefs.values);
         for (Object bad : new Object[] {"raw-intent", new org.json.JSONArray().put("raw-intent")}) {
             Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
@@ -110,6 +118,10 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context, true); throw new AssertionError("Invalid hidden identity accepted"); }
             catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         }
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("hidden_featured_series_labels", new org.json.JSONArray().put("raw-identity\nShow")).toString());
+        try { BackupStore.restore(context, true); throw new AssertionError("Invalid show label accepted"); }
+        catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         for (String key : new String[]{"menu_animation", "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness"}) {
             Object invalid = key.equals("menu_animation") ? "unknown-style" : 6;
             Files.writeString(BackupStore.file(true).toPath(), new JSONObject().put(key, invalid).toString());

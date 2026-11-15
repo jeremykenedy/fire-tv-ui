@@ -84,6 +84,7 @@ public final class HiddenCardsTest {
                 HiddenCards.visible(
                         context, new Cursor("source.two", "Other publisher", "42", routeA), false),
                 "Other publishers must not inherit Plex identity normalization.");
+        seriesHiding(context, serverA, serverB);
         sharedRoutesAndRowFallback(context);
         channelManagement(context);
         context.prefs.fail = true;
@@ -95,6 +96,53 @@ public final class HiddenCardsTest {
                     !HiddenCards.keys(context).contains(b),
                     "A failed save must not mutate the active hidden set.");
         }
+    }
+
+    private static void seriesHiding(Context context, String source, String otherSource) {
+        HiddenCards.restoreAll(context);
+        PlexLibrary.Item episode = new PlexLibrary.Item("701", "Same title", "", "episode", null,
+                false, 0, 0, "/library/metadata/701", false, "70", "Verified show");
+        Cursor first = seriesRow(source, "701", "70", "Verified show");
+        Cursor nextEpisode = seriesRow(source, "702", "70", "Renamed show");
+        Cursor otherShow = seriesRow(source, "703", "80", "Verified show");
+        Cursor otherServer = seriesRow(otherSource, "701", "70", "Verified show");
+        HiddenCards.hideShow(context, source, episode);
+        String seriesKey = HiddenCards.seriesKey("ui.test", source, "70");
+        check(!HiddenCards.visible(context, first, false)
+                        && !HiddenCards.visible(context, nextEpisode, false),
+                "A hidden verified show must suppress newly published episode IDs, regardless of titles.");
+        check(HiddenCards.visible(context, otherShow, false)
+                        && HiddenCards.visible(context, otherServer, false),
+                "A matching title or rating key in another show/source must remain visible.");
+        check(HiddenCards.visible(context,
+                        new Cursor("ui.test", "Verified show", source + ":704", plexRoute(source, "704")), false),
+                "Rows without verified series metadata must retain item-only semantics.");
+        Cursor wrongPublisher = new Cursor("other.publisher", "Other", source + ":701", plexRoute(source, "701"))
+                .data(metadata(source, "70", "Verified show"));
+        check(HiddenCards.visible(context, wrongPublisher, false), "Other publishers cannot claim Plex show metadata.");
+        Cursor wrongSource = new Cursor("ui.test", "Other", otherSource + ":701", plexRoute(otherSource, "701"))
+                .data(metadata(source, "70", "Verified show"));
+        check(HiddenCards.visible(context, wrongSource, false), "Provider metadata must match the verified source route.");
+        String individual = HiddenCards.key(context, first, false);
+        HiddenCards.hide(context, individual);
+        check(HiddenCards.label(context, seriesKey).equals("Entire show: Verified show"),
+                "An explicit show label must be stored independently of provider rows.");
+        HiddenCards.restore(context, seriesKey);
+        check(!HiddenCards.visible(context, first, false) && HiddenCards.visible(context, nextEpisode, false),
+                "Restoring a whole show must preserve individual hidden episodes.");
+        check(context.prefs.getStringSet(HiddenCards.SERIES_LABELS, java.util.Collections.<String>emptySet()).isEmpty(),
+                "Restoring a show must remove its saved label.");
+        HiddenCards.restoreAll(context);
+    }
+
+    private static Cursor seriesRow(String source, String id, String series, String title) {
+        return new Cursor("ui.test", "Same episode title", source + ":" + id, plexRoute(source, id))
+                .data(metadata(source, series, title));
+    }
+
+    private static String metadata(String source, String id, String title) {
+        return "{\"fire_tv_ui_plex_series\":{\"source\":\"" + source
+                + "\",\"ratingKey\":\"" + id + "\",\"title\":\"" + title + "\"}}";
     }
 
     private static void sharedRoutesAndRowFallback(Context context) {

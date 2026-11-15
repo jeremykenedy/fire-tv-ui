@@ -39,6 +39,10 @@ final class FeaturedCardRules {
         }
     }
 
+    static boolean validSeriesLabel(String value) {
+        return value != null && value.matches("[a-f0-9]{64}\n[\\s\\S]{1,512}");
+    }
+
     static boolean validKey(String value) {
         return value != null && value.matches("[a-f0-9]{64}");
     }
