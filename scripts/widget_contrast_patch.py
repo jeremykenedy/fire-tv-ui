@@ -1,0 +1,39 @@
+"""Choose missing widget text colors against the existing widget surface."""
+from pathlib import Path
+
+
+def once(text, before, after):
+    if text.count(before) != 1:
+        raise ValueError('Expected one widget contrast anchor: ' + before[:100])
+    return text.replace(before, after, 1)
+
+
+def patch_widget_contrast(paths):
+    colors = paths['LQ3/M7;']
+    text = colors.read_text()
+    text = once(text,
+        '    const-string v3, "widget_text_color"\n\n'
+        '    invoke-static {v1, v3, v7, v8, v6}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;',
+        '    const-string v3, "widget_text_color"\n'
+        '    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(LQ3/T3;)J\n'
+        '    move-result-wide v7\n\n'
+        '    invoke-static {v1, v3, v7, v8, v6}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;')
+    text = once(text,
+        '    invoke-static {}, Lg0/M;->t()J\n\n'
+        '    move-result-wide v1\n\n'
+        '    const-string v5, "widget_text_color"',
+        '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(Landroid/content/SharedPreferences;)J\n\n'
+        '    move-result-wide v1\n\n'
+        '    const-string v5, "widget_text_color"')
+    colors.write_text(text)
+    model = paths['LQ3/T3;']
+    text = model.read_text()
+    start = text.index('.method public constructor <init>(')
+    end = text.index('.end method', start)
+    method = once(text[start:end], '    return-void',
+        '    invoke-static/range {p0 .. p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->initialize(LQ3/T3;)V\n'
+        '    return-void')
+    model.write_text(text[:start] + method + text[end:])
+    destination = model.parents[1] / 'com/jeremykenedy/firetv/ui/WidgetTextDefaults.smali'
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text((Path(__file__).resolve().parents[1] / 'app/smali/WidgetTextDefaults.smali').read_text())
