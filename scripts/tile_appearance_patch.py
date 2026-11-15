@@ -31,6 +31,17 @@ def patch_tile_appearance(class_paths):
     anchor = ('    move-object/from16 v12, p11\n\n'
               '    invoke-direct/range {v10 .. v15}, LQ3/d1;-><init>(Ljava/lang/String;Ln4/a;ZZI)V\n\n'
               '    invoke-virtual {v1, v10}, Ld4/b;->add(Ljava/lang/Object;)Z\n')
+    picker_action = (
+        '    sget-object v2, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->b:LN/S0;\n'
+        '    invoke-virtual {v5, v2}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v2\n    check-cast v2, Landroid/content/Context;\n'
+        '    move-object/from16 v3, p0\n    const/4 v12, 0x4\n'
+        '    new-instance v13, Lcom/jeremykenedy/firetv/ui/TileAppearanceAction;\n'
+        '    invoke-direct {v13, v2, v3, v12}, Lcom/jeremykenedy/firetv/ui/TileAppearanceAction;-><init>(Landroid/content/Context;LQ3/q;I)V\n'
+        '    move-object v12, v13\n    const/4 v13, 0x0\n    const/4 v14, 0x0')
+    updated_anchor = anchor.replace('    move-object/from16 v12, p11', picker_action)
+    text = replace_once(text, anchor, updated_anchor)
+    anchor = updated_anchor
     actions = ('\n    sget-object v2, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->b:LN/S0;\n'
                '    invoke-virtual {v5, v2}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
                '    move-result-object v2\n    check-cast v2, Landroid/content/Context;\n')
@@ -123,11 +134,16 @@ ACTION = '''.class public final Lcom/jeremykenedy/firetv/ui/TileAppearanceAction
 .end method
 
 .method public final a()Ljava/lang/Object;
-    .locals 4
+    .locals 5
     iget-object v0, p0, Lcom/jeremykenedy/firetv/ui/TileAppearanceAction;->context:Landroid/content/Context;
     iget-object v1, p0, Lcom/jeremykenedy/firetv/ui/TileAppearanceAction;->tile:LQ3/q;
     iget-object v2, v1, LQ3/q;->b:Ljava/lang/String;
     iget v3, p0, Lcom/jeremykenedy/firetv/ui/TileAppearanceAction;->action:I
+    const/4 v4, 0x4
+    if-ne v3, v4, :existing_action
+    invoke-static {v0, v2}, Lcom/jeremykenedy/firetv/ui/IconPickerActivity;->open(Landroid/content/Context;Ljava/lang/String;)V
+    goto :done
+    :existing_action
     packed-switch v3, :actions
     invoke-static {v0, v2}, Lcom/jeremykenedy/firetv/ui/InputNames;->reset(Landroid/content/Context;Ljava/lang/String;)V
     goto :done

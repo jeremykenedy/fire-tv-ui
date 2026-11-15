@@ -46,6 +46,7 @@ interface Editor { Editor putString(String k,String v); Editor putStringSet(Stri
                 paths.append(str(path))
             subprocess.run(['javac', '-cp', str(jar), '-d', temp, *paths,
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/IconOverrides.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/IconPickerSettings.java'),
                             str(ROOT / 'tests/IconOverridesTest.java')], check=True)
             subprocess.run(['java', '-cp', temp + os.pathsep + str(jar),
                             'com.jeremykenedy.firetv.ui.IconOverridesTest'], check=True)
