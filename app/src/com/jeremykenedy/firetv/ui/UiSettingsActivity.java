@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
@@ -35,6 +36,7 @@ public final class UiSettingsActivity extends CardActivity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (getIntent().getBooleanExtra("app_focus", false)) {
+            getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(35, 35, 35)));
             title("App hover growth and shadow");
             LinearLayout body = scrollBody();
             body.addView(text("Applies to all apps on Home and in folders. Choose how much apps grow when focused and the size of their shadow.", 18, MUTED));
