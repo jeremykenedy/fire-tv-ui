@@ -267,6 +267,20 @@ public final class BackupMigrationTest {
                 check(hiddenBefore.equals(context.prefs.values));
             }
         }
+        for (int[] pair : new int[][]{{240,135},{320,168},{400,210},{480,252},{600,300}}) {
+            Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore)
+                    .put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]).toString());
+            BackupStore.restore(context,true); BackupStore.save(context);
+            JSONObject saved = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
+            check(saved.getInt(FeaturedCardSize.WIDTH)==pair[0] && saved.getInt(FeaturedCardSize.HEIGHT)==pair[1]);
+        }
+        for (Object[] pair : new Object[][]{{240,null},{null,135},{239,135},{600,301},{"400",210},{400,210.5}}) {
+            Map<String,Object> beforeSize=new HashMap<>(context.prefs.values);
+            Files.writeString(BackupStore.file(true).toPath(), new JSONObject().put("theme","must-not-apply")
+                    .put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]).toString());
+            try { BackupStore.restore(context,true);throw new AssertionError("Invalid card size accepted"); }
+            catch(org.json.JSONException expected){check(beforeSize.equals(context.prefs.values));}
+        }
         System.out.println("Device-local backup migration checks passed.");
     }
 }

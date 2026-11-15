@@ -155,7 +155,13 @@ public final class BackupStore {
         if (data.length() == 0) {
             throw new JSONException("This backup contains no settings.");
         }
+        Object cardWidth = data.has(FeaturedCardSize.WIDTH) ? data.get(FeaturedCardSize.WIDTH) : null;
+        Object cardHeight = data.has(FeaturedCardSize.HEIGHT) ? data.get(FeaturedCardSize.HEIGHT) : null;
+        if (!FeaturedCardSize.valid(cardWidth, cardHeight)) throw new JSONException("Invalid channel card size.");
         SharedPreferences prefs = preferences(context);
+        if (!replace && (cardWidth != null || cardHeight != null)
+                && prefs.getAll().containsKey(FeaturedCardSize.WIDTH) != prefs.getAll().containsKey(FeaturedCardSize.HEIGHT))
+            throw new JSONException("The existing channel card size is incomplete.");
         String localRemote = prefs.getString(EquipmentControl.REMOTE, null);
         SharedPreferences.Editor editor = prefs.edit();
         if (replace) editor.clear();

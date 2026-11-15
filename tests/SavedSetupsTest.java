@@ -155,6 +155,26 @@ public class SavedSetupsTest {
         Files.write(registry.toPath(),"{broken".getBytes("UTF-8"));
         rejects(()->store.apply(next,true),"corrupt registry fails before apply");
         check(c.prefs.values.equals(unchanged),"invalid snapshot leaves all preferences unchanged");
+        Context sizes = new Context(new File(args[0], "card-size-data"));
+        sizes.prefs.values.put("widgets_config", "independent");
+        sizes.prefs.values.put(FeaturedCardSize.WIDTH, 600);
+        sizes.prefs.values.put(FeaturedCardSize.HEIGHT, 300);
+        SavedSetupStore sizeStore = new SavedSetupStore(sizes);
+        String large = sizeStore.save("Large cards", null);
+        sizes.prefs.values.remove(FeaturedCardSize.WIDTH);sizes.prefs.values.remove(FeaturedCardSize.HEIGHT);
+        String defaultCards = sizeStore.save("Default cards", null);
+        sizeStore.apply(large, true);
+        check(sizes.prefs.values.get(FeaturedCardSize.WIDTH).equals(600) && sizes.prefs.values.get(FeaturedCardSize.HEIGHT).equals(300), "setup restores paired custom size");
+        sizeStore.apply(defaultCards, true);
+        check(!sizes.prefs.values.containsKey(FeaturedCardSize.WIDTH) && !sizes.prefs.values.containsKey(FeaturedCardSize.HEIGHT), "default setup removes both dimensions");
+        check(sizes.prefs.values.get("widgets_config").equals("independent"), "card sizing does not alter widgets");
+        for (Object[] pair : new Object[][]{{240,null},{null,135},{239,135},{600,301},{"400",210}}) {
+            JSONObject badSize = new JSONObject().put("keys", new org.json.JSONArray().put("mode").put(FeaturedCardSize.WIDTH).put(FeaturedCardSize.HEIGHT))
+                    .put("values", new JSONObject().put("mode","custom").put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]));
+            Map<String,Object> beforeSize = new LinkedHashMap<>(sizes.prefs.values);
+            rejects(() -> SavedSetupSettings.apply(sizes.prefs, SavedSetupSettings.toApply(badSize, sizes.prefs.values, true)), "malformed card size pair");
+            check(beforeSize.equals(sizes.prefs.values), "malformed setup cannot partially apply");
+        }
         videoReferences(new File(args[0], "video-data"));
         System.out.println("Saved setups: "+checks+" checks passed");
     }

@@ -1,6 +1,10 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.text.InputType;
+import android.widget.EditText;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +20,7 @@ public final class FeaturedCardsActivity extends CardActivity {
     private LinearLayout sources;
     private TextView enabled;
     private TextView artwork;
+    private TextView size;
     private TextView rotation;
     private TextView status;
     private int generation;
@@ -69,6 +74,10 @@ public final class FeaturedCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, artwork);
+        size = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseSize(); }
+        });
+        addButton(body, size);
         rotation =
                 button(
                         "",
@@ -170,10 +179,63 @@ public final class FeaturedCardsActivity extends CardActivity {
                                 ? "Off"
                                 : "On"));
         artwork.setText("Artwork: " + (fit(this) ? "Fit entire image" : "Fill card (crop edges)"));
+        size.setText("Channel card size: " + FeaturedCardSize.label(this));
         rotation.setText(
                 "Card timers: "
                         + FeaturedCardTiming.label(
                                 DeviceSettings.prefs(this).getInt(FeaturedCardTiming.SETTING, 8)));
+    }
+
+    private void chooseSize() {
+        new AlertDialog.Builder(this).setTitle("Channel card size")
+                .setSingleChoiceItems(FeaturedCardSize.LABELS, FeaturedCardSize.selected(this), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (which == 4) { dialog.dismiss(); customSize(); return; }
+                        try {
+                            FeaturedCardSize.preset(FeaturedCardsActivity.this, which);
+                            labels(); dialog.dismiss(); size.requestFocus();
+                        } catch (RuntimeException failure) { error(failure); }
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void customSize() {
+        LinearLayout fields = new LinearLayout(this);
+        fields.setOrientation(LinearLayout.VERTICAL);
+        final EditText width = sizeInput("Width (240 to 600 dp)", FeaturedCardSize.WIDTH, 400);
+        final EditText height = sizeInput("Height (135 to 300 dp)", FeaturedCardSize.HEIGHT, 210);
+        fields.addView(width); fields.addView(height);
+        final AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Custom channel card size")
+                .setMessage("Width: 240 to 600 dp. Height: 135 to 300 dp. Widgets keep their own size.")
+                .setView(fields).setPositiveButton("Save", null).setNegativeButton("Cancel", null).create();
+        dialog.setOnShowListener(new DialogInterface.OnShowListener() {
+            @Override public void onShow(DialogInterface ignored) {
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new android.view.View.OnClickListener() {
+                    @Override public void onClick(android.view.View view) {
+                        try {
+                            int w = Integer.parseInt(width.getText().toString().trim());
+                            int h = Integer.parseInt(height.getText().toString().trim());
+                            if (!FeaturedCardSize.valid(w, h)) throw new NumberFormatException();
+                            FeaturedCardSize.save(FeaturedCardsActivity.this, w, h);
+                            labels(); dialog.dismiss(); size.requestFocus();
+                        } catch (NumberFormatException invalid) {
+                            width.setError("Width: 240 to 600 dp. Height: 135 to 300 dp."); width.requestFocus();
+                        } catch (RuntimeException failure) { error(failure); }
+                    }
+                });
+            }
+        });
+        dialog.show();
+    }
+
+    private EditText sizeInput(String hint, String key, int fallback) {
+        EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setSingleLine(true); input.setHint(hint);
+        Object value = DeviceSettings.prefs(this).getAll().get(key);
+        input.setText(String.valueOf(value instanceof Integer ? value : fallback));
+        input.selectAll();
+        return input;
     }
 
     private void readSources() {

@@ -10,6 +10,7 @@ import shutil
 import xml.etree.ElementTree as ET
 
 from icon_focus_patch import patch_icon_focus
+from featured_card_size_patch import patch_featured_card_size
 from icon_pack_patch import patch_builtin_icon_packs
 from launcher_grid_patch import patch_launcher_grid
 from menu_motion_patch import patch_menu_motion
@@ -100,6 +101,7 @@ def replace_method(text, signature, replacement):
 def patch(decoded):
     class_paths = classes(decoded)
     patch_icon_focus(class_paths)
+    patch_featured_card_size(class_paths)
     patch_builtin_icon_packs(class_paths)
     patch_launcher_grid(class_paths)
     patch_tile_appearance(class_paths)

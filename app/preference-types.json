@@ -22,6 +22,8 @@
   "enable_widgets": "Boolean",
   "favorites_bg_mode": "String",
   "featured_artwork_fit": "Boolean",
+  "featured_card_width_dp": "Int",
+  "featured_card_height_dp": "Int",
   "featured_card_order": "StringSet",
   "featured_feed_order": "StringSet",
   "featured_rotation_seconds": "Int",
