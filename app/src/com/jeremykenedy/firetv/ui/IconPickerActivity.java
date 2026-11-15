@@ -94,11 +94,11 @@ public final class IconPickerActivity extends CardActivity {
         grid.setSelector(background(0xffb8b0ff, 8));
         grid.setDrawSelectorOnTop(false);
         grid.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
-            @Override public void onItemClick(android.widget.AdapterView<?> parent, View view, int position, long id) { save(entries.get(position)); }
+            @Override public void onItemClick(android.widget.AdapterView<?> parent, View view, int position, long id) { Entry entry = (Entry) view.getTag(); if (entries.contains(entry)) save(entry); }
         });
         grid.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
-                if (position < entries.size()) selected = entries.get(position).location;
+                if (view != null && view.getTag() instanceof Entry && entries.contains(view.getTag())) selected = ((Entry) view.getTag()).location;
             }
             @Override public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
@@ -349,6 +349,7 @@ public final class IconPickerActivity extends CardActivity {
         @Override public View getView(int position, View recycled, ViewGroup parent) {
             Entry entry = entries.get(position);
             LinearLayout cell = new LinearLayout(IconPickerActivity.this);
+            cell.setTag(entry);
             cell.setOrientation(LinearLayout.VERTICAL); cell.setGravity(Gravity.CENTER); cell.setPadding(dp(8), dp(8), dp(8), dp(8));
             ImageView image = new ImageView(IconPickerActivity.this);
             image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -357,7 +358,6 @@ public final class IconPickerActivity extends CardActivity {
             label.setMinHeight(dp(44));
             cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
             final ImageView target = image;
-            final TextView caption = label;
             final int request = generation;
             Bitmap cached = thumbnails.get(entry.location);
             if (cached != null) image.setImageBitmap(cached);
@@ -371,7 +371,16 @@ public final class IconPickerActivity extends CardActivity {
                 } catch (Exception failure) {
                     runOnUiThread(new Runnable() { @Override public void run() {
                         if (!closed && request == generation) {
-                            unavailable.add(entry.location); caption.setText(entry.label + " (unavailable)");
+                            unavailable.add(entry.location);
+                            int position = grid.getSelectedItemPosition();
+                            Entry focused = position >= 0 && position < entries.size() ? entries.get(position) : null;
+                            if (!entries.remove(entry)) return;
+                            int retained = focused == null ? -1 : entries.indexOf(focused);
+                            if (retained < 0 && position >= 0 && !entries.isEmpty()) retained = Math.min(position, entries.size() - 1);
+                            notifyDataSetChanged();
+                            if (retained >= 0) grid.setSelection(retained);
+                            status.setText(entries.isEmpty() ? "No readable images. Choose another category."
+                                    : entries.size() + " icons. Select to apply; Back to cancel");
                         }
                     } });
                 }
