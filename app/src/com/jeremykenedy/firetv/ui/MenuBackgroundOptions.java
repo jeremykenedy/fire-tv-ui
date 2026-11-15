@@ -17,13 +17,13 @@ public final class MenuBackgroundOptions {
     static final String[] STYLES = {"off", "particles", "aurora", "constellation", "prism",
             "silk", "bokeh", "stars", "embers", "waves", "rain", "orbits", "rays",
             "still_midnight", "still_graphite", "still_forest", "still_plum",
-            "snow", "snowflakes", "leaves", "hearts_falling", "hearts_floating", "petals", "lanterns"};
+            "snow", "snowflakes", "leaves", "hearts_falling", "hearts_floating", "petals", "lanterns", "contours", "fireflies"};
     static final String[] LABELS = {"Off: use my wallpaper", "Quiet particles", "Aurora ribbons",
             "Connected lights", "Prism light", "Flowing silk", "Soft bokeh", "Drifting stars",
             "Warm embers", "Ocean ribbons", "Gentle rain", "Orbital arcs", "Light rays",
             "Still: Midnight blue", "Still: Warm graphite", "Still: Forest dusk", "Still: Plum velvet",
             "Falling snow", "Drifting snowflakes", "Falling leaves", "Falling hearts", "Floating hearts",
-            "Drifting petals", "Floating lights"};
+            "Drifting petals", "Floating lights", "Contour field", "Firefly drift"};
     static final int[] SPEEDS = {25, 50, 100};
     static final int[] LEVELS = {25, 50, 75, 100};
 

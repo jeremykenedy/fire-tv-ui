@@ -30,6 +30,7 @@ public final class MenuBackgroundView extends View {
     private int snowflakeColor;
     private final float[] x = new float[80], y = new float[80];
     private Shader base, ribbon, water, coolGlow, warmGlow;
+    private Shader contourInk, contourLight, fireflyBase, fireflyLight, fireflyGlow;
     private final Shader[] stillBase = new Shader[4], stillLight = new Shader[4];
     private final MenuBackgroundClock clock = new MenuBackgroundClock();
     private double phase;
@@ -191,6 +192,17 @@ public final class MenuBackgroundView extends View {
                 new float[]{0, .35f, 1}, Shader.TileMode.CLAMP);
         warmGlow = new RadialGradient(0, 0, 1, new int[]{0xffffd6a0, 0x88c37443, 0x005e3542},
                 new float[]{0, .25f, 1}, Shader.TileMode.CLAMP);
+        contourInk = new LinearGradient(0, 0, w, h,
+                new int[]{0xff699d9b, 0xff8298b4, 0xffb79a77}, null, Shader.TileMode.CLAMP);
+        contourLight = new RadialGradient(w * .7f, h * .45f, Math.max(w, h) * .6f,
+                new int[]{0xff405e71, 0x00405e71}, null, Shader.TileMode.CLAMP);
+        fireflyBase = new LinearGradient(0, 0, w, h,
+                new int[]{0xff081616, 0xff10302c, 0xff13242b}, null, Shader.TileMode.CLAMP);
+        fireflyLight = new RadialGradient(w * .72f, h * .62f, Math.max(w, h) * .65f,
+                new int[]{0xff719879, 0x00719879}, null, Shader.TileMode.CLAMP);
+        fireflyGlow = new RadialGradient(0, 0, 1,
+                new int[]{0xffe8d9a1, 0x447a9b78, 0x007a9b78},
+                new float[]{0, .2f, 1}, Shader.TileMode.CLAMP);
         int[][] palettes = {
             {0xff0b1421, 0xff203951, 0xff101a29, 0xff7498ad},
             {0xff171719, 0xff35302e, 0xff17181c, 0xffae9382},
@@ -229,7 +241,7 @@ public final class MenuBackgroundView extends View {
             return;
         }
         if (!overlay) {
-            paint.setShader(holidayBase == null ? base : holidayBase);
+            paint.setShader(holidayBase == null ? (style == 25 ? fireflyBase : base) : holidayBase);
             canvas.drawRect(0, 0, w, h, paint);
             if (holidayGlow != null) {
                 paint.setShader(holidayGlow);
@@ -248,6 +260,8 @@ public final class MenuBackgroundView extends View {
         else if (style == 10) drawRain(canvas, w, h);
         else if (style == 11) drawOrbits(canvas, w, h);
         else if (style == 12) drawRays(canvas, w, h);
+        else if (style == 24) drawContours(canvas, w, h);
+        else if (style == 25) drawFireflies(canvas, w, h);
         else if (style >= 17) drawSeasonal(canvas, w, h);
         else drawParticles(canvas, w, h);
         if (!overlay) shade(canvas, w, h);
@@ -461,6 +475,60 @@ public final class MenuBackgroundView extends View {
             canvas.restore();
         }
     }
+    private void drawContours(Canvas canvas, float w, float h) {
+        paint.setShader(holidayGlow == null ? contourLight : holidayGlow);
+        alpha(18 + intensity / 5);
+        canvas.drawRect(0, 0, w, h, paint);
+        paint.setShader(palette == null ? contourInk : holidayRibbon);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(Math.max(1, w / 1600));
+        float centerX = w * (.68f + (float) Math.sin(phase * .23) * .035f);
+        float centerY = h * (.48f + (float) Math.cos(phase * .19) * .04f);
+        for (int ring = 0; ring < 5 + intensity / 20; ring++) {
+            float rx = w * (.12f + ring * .035f), ry = h * (.16f + ring * .05f);
+            float previousX = 0, previousY = 0;
+            path.reset();
+            for (int step = 0; step <= 33; step++) {
+                double angle = step * Math.PI / 16;
+                float radius = 1 + (float) Math.sin(angle * 3 + phase * .7 + ring * .18) * .12f
+                        + (float) Math.cos(angle * 5 - phase * .35) * .06f;
+                float px = centerX + (float) Math.cos(angle) * rx * radius;
+                float py = centerY + (float) Math.sin(angle) * ry * radius;
+                if (step == 1) path.moveTo((previousX + px) * .5f, (previousY + py) * .5f);
+                else if (step > 1) path.quadTo(previousX, previousY, (previousX + px) * .5f, (previousY + py) * .5f);
+                previousX = px; previousY = py;
+            }
+            path.close();
+            alpha(20 + brightness / 3 + ring % 3 * 5);
+            canvas.drawPath(path, paint);
+        }
+        paint.setStyle(Paint.Style.FILL);
+        paint.setShader(null);
+    }
+
+    private void drawFireflies(Canvas canvas, float w, float h) {
+        paint.setShader(holidayGlow == null ? fireflyLight : holidayGlow);
+        alpha(10 + intensity / 5);
+        canvas.drawRect(0, 0, w, h, paint);
+        paint.setShader(null);
+        for (int i = 0; i < 6 + intensity / 8; i++) {
+            float depth = MenuBackgroundMotion.seed(i, 50);
+            double time = phase * (.8 + depth * .6);
+            float px = w * (.1f + MenuBackgroundMotion.seed(i, 51) * .8f
+                    + (float) Math.sin(time + i * 2.3) * .045f
+                    + (float) Math.sin(time * .47 + i) * .012f);
+            float py = h * (.12f + MenuBackgroundMotion.seed(i, 52) * .76f
+                    + (float) Math.cos(time * .73 + i * 1.7) * .065f);
+            float pulse = .5f + (float) Math.sin(phase * (2 + depth * 1.2) + i * 2.41) * .5f;
+            float light = .15f + pulse * pulse * pulse * .85f;
+            float radius = h * (.012f + depth * .012f);
+            glow(canvas, px, py, radius, radius, fireflyGlow, Math.round((36 + brightness) * light));
+            paint.setColor(light(0xffe8d9a1));
+            alpha(Math.round((55 + brightness) * light));
+            canvas.drawCircle(px, py, Math.max(1, w / 1920 * (1.1f + depth * 1.2f)), paint);
+        }
+    }
+
     private void alpha(int value) {
         paint.setAlpha(Math.max(0, Math.min(255, overlay ? value * opacity / 100 : value)));
     }

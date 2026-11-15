@@ -72,6 +72,10 @@ public final class MenuBackgroundMotionTest {
                 "silk", "bokeh", "stars", "embers", "waves", "rain", "orbits", "rays"}) {
             check(MenuBackgroundOptions.animated(MenuBackgroundOptions.style(value)));
         }
+        check(MenuBackgroundOptions.style("contours") == 24);
+        check(MenuBackgroundOptions.style("fireflies") == 25);
+        check(MenuBackgroundOptions.animated(MenuBackgroundOptions.style("contours")));
+        check(MenuBackgroundOptions.animated(MenuBackgroundOptions.style("fireflies")));
         for (int i = 0; i < MenuBackgroundOptions.STYLES.length; i++) {
             check(MenuBackgroundOptions.style(MenuBackgroundOptions.STYLES[i]) == i);
             check(!MenuBackgroundOptions.LABELS[i].isEmpty());
