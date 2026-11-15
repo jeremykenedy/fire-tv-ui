@@ -16,6 +16,7 @@ from launcher_grid_patch import patch_launcher_grid
 from menu_motion_patch import patch_menu_motion
 from tile_appearance_patch import patch_tile_appearance
 from card_controls_patch import patch_card_controls
+from settings_focus_patch import patch_settings_focus
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "build.json").read_text())
@@ -100,6 +101,7 @@ def replace_method(text, signature, replacement):
 
 def patch(decoded):
     class_paths = classes(decoded)
+    patch_settings_focus(class_paths)
     patch_icon_focus(class_paths)
     patch_featured_card_size(class_paths)
     patch_builtin_icon_packs(class_paths)
@@ -164,13 +166,19 @@ def patch(decoded):
         '    iget-object v2, v0, LQ3/T3;->m0:LN/g0;\n'
         '    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n'
         '    invoke-virtual {v2, v1}, LN/g0;->setValue(Ljava/lang/Object;)V\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusTarget;->restore()Z\n'
         '    :settings_submenu_close\n'
         '    const/4 v1, 0x0\n'
         '    invoke-virtual {v0, v1}, LQ3/T3;->T(Ljava/lang/String;)V\n'
         '    :settings_key_consumed\n'
         '    const/4 v1, 0x1\n'
         '    return v1\n'
-        '    :settings_key_done')
+        '    :settings_key_done\n'
+        '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I\n'
+        '    move-result v1\n'
+        '    if-nez v1, :settings_navigation_done\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->navigation()V\n'
+        '    :settings_navigation_done')
     text = replace_once(text,
         '    const-string v5, "is_premium"\n\n'
         '    invoke-interface {p1, v5, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z\n\n'
@@ -194,6 +202,10 @@ def patch(decoded):
     text += '\n.method public startActivity(Landroid/content/Intent;)V\n    .locals 0\n'
     text += '    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/FactoryHome;->beforeLaunch(Landroid/content/Context;Landroid/content/Intent;)V\n'
     text += '    invoke-super {p0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V\n    return-void\n.end method\n'
+    text = replace_once(text,
+        '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->reset()V\n'
+        '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V')
     resume_signature = '.method public final onResume()V'
     resume = re.search(r'^' + re.escape(resume_signature) + r'\n.*?^\.end method', text, re.M | re.S).group(0)
     resume = replace_once(resume, '    .locals 2', '    .locals 3')
@@ -994,6 +1006,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/SavedSetupsRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/FeaturedCardSetupRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/CardTimersAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/SettingsFocusTarget.smali', destination)
     shutil.copy(ROOT / 'app/smali/ChannelCardsFocus.smali', destination)
     shutil.copy(ROOT / 'app/smali/ChannelCardsAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/ChannelManageRow.smali', destination)

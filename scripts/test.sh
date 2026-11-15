@@ -12,12 +12,15 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/StorageValues.java \
   app/src/com/jeremykenedy/firetv/ui/IdleDispatch.java \
   app/src/com/jeremykenedy/firetv/ui/GuardReport.java \
+  app/src/com/jeremykenedy/firetv/ui/SettingsFocusReturn.java \
+  tests/SettingsFocusReturnTest.java \
   tests/GuardReportTest.java \
   tests/IdleDispatchTest.java \
   tests/StorageValuesTest.java \
   tests/DiagnosticValuesTest.java \
   tests/InputValuesTest.java \
   tests/ScreensaversTest.java
+java -cp .build/tests com.jeremykenedy.firetv.ui.SettingsFocusReturnTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.ScreensaversTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.StorageValuesTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.DiagnosticValuesTest
