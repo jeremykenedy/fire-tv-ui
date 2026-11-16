@@ -105,6 +105,13 @@ def replace_method(text, signature, replacement):
 
 def patch(decoded):
     class_paths = classes(decoded)
+    menu_rows = class_paths['LA3/a;']
+    menu_rows.write_text(replace_once(menu_rows.read_text(),
+        '    const/16 v8, 0x2c\n\n    int-to-float v8, v8\n\n'
+        '    invoke-static {v0, v8}, Landroidx/compose/foundation/layout/d;->g(LZ/o;F)LZ/o;',
+        '    const/16 v8, 0x2c\n\n    int-to-float v8, v8\n\n'
+        '    const/high16 v11, 0x7fc00000\n\n'
+        '    invoke-static {v0, v8, v11}, Landroidx/compose/foundation/layout/d;->h(LZ/o;FF)LZ/o;'))
     patch_settings_focus(class_paths)
     patch_icon_focus(class_paths)
     patch_featured_card_size(class_paths)
