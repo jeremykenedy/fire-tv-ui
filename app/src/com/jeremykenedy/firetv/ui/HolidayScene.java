@@ -242,7 +242,7 @@ final class HolidayScene {
     }
 
     private void trickOrTreaters(Canvas c) {
-        c.save(); c.translate(-5, -163);
+        c.save(); c.translate(-5, -275);
         // Friendly costumes, drawn as complete figures rather than drifting symbols.
         line(c, 1092, 674, 1090, 697, 8, 0xff191d2a);
         line(c, 1110, 674, 1114, 697, 8, 0xff191d2a);
@@ -270,14 +270,14 @@ final class HolidayScene {
         ground(c, 0xff302936, 0xff25232e);
         if (!overlay) for (int side = 0; side < 2; side++) {
             c.save(); if (side == 1) { c.translate(1280, 0); c.scale(-1, 1); }
-            path.reset(); path.moveTo(0, 540); path.cubicTo(85, 521, 164, 550, 225, 590);
-            path.cubicTo(270, 626, 302, 651, 388, 673); path.lineTo(0, 720); path.close();
+            path.reset(); path.moveTo(0, 426); path.cubicTo(55, 411, 165, 416, 205, 430);
+            path.cubicTo(245, 530, 302, 651, 388, 673); path.lineTo(0, 720); path.close();
             color(side == 0 ? 0xff3a2e3c : 0xff352d3b); c.drawPath(path, paint); c.restore();
         }
         autumnTree(c, 20, false); autumnTree(c, 1266, true);
-        softLight(c, 83, 507, 92, 0x18e9a95e);
-        pumpkin(c, 77, 512, 1.25f); pumpkin(c, 163, 544, .72f);
-        pumpkin(c, 1217, 529, .6f); trickOrTreaters(c);
+        softLight(c, 83, 378, 92, 0x18e9a95e);
+        pumpkin(c, 77, 380, 1.25f); pumpkin(c, 163, 402, .72f);
+        pumpkin(c, 1217, 404, .6f); trickOrTreaters(c);
         for (int i = 0; i < 12; i++)
             oval(c, 40 + i * 17, 710 - i % 3 * 7, 8, 3, i % 2 == 0 ? 0xffa17241 : 0xff704637);
     }
@@ -292,7 +292,7 @@ final class HolidayScene {
     }
 
     private void hanukkah(Canvas c) {
-        c.save(); c.translate(0, -142);
+        c.save(); c.translate(0, -255);
         // Eight equal lights and a raised, separate shamash.
         float center = 1110, floor = 679;
         line(c, center, floor, center, 467, 8, 0xffc1a778);
@@ -314,7 +314,7 @@ final class HolidayScene {
         line(c, 161, 662, 161, 704, 5, 0xffc5c6b2);
         line(c, 44, 659, 127, 659, 4, 0xffb8c9d7);
         line(c, 134, 675, 187, 675, 4, 0xffc5c6b2);
-        oval(c, 1110, 700, 126, 6, 0x32b6bfd0);
+        oval(c, 1110, 681, 126, 3, 0x32b6bfd0);
         c.restore();
     }
 
@@ -337,15 +337,15 @@ final class HolidayScene {
         // Floral rangoli and diyas frame the floor; no religious figure is implied.
         for (int i = 0; i < 16; i++) {
             double angle = i * Math.PI / 8;
-            float x = 118 + (float) Math.cos(angle) * 72, y = 679 + (float) Math.sin(angle) * 34;
+            float x = 118 + (float) Math.cos(angle) * 72, y = 385 + (float) Math.sin(angle) * 34;
             c.save(); c.translate(x, y); c.rotate(i * 22.5f);
             oval(c, 0, 0, 15, 5, i % 2 == 0 ? 0xffb77370 : 0xffd09e59); c.restore();
         }
-        oval(c, 118, 679, 34, 17, 0xff825069);
-        diya(c, 118, 674, .85f);
-        diya(c, 80, 505, 1.15f); diya(c, 160, 541, .8f);
+        oval(c, 118, 385, 34, 17, 0xff825069);
+        diya(c, 118, 380, .85f);
+        diya(c, 80, 315, 1.15f); diya(c, 160, 337, .8f);
         for (int i = 0; i < 4; i++) diya(c, 1126 + (i % 2) * 70,
-                479 + (i / 2) * 58, .85f + (i % 2) * .15f);
+                330 + (i / 2) * 58, .85f + (i % 2) * .15f);
         for (int side = 0; side < 2; side++) {
             c.save(); if (side == 1) { c.translate(1280, 0); c.scale(-1, 1); }
             path.reset(); path.moveTo(0, 35); path.quadTo(98, 143, 224, 40);

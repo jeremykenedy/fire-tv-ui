@@ -143,7 +143,8 @@ public final class MenuBackgroundView extends View {
             }
         }
         if (seasonalStyle == 17 || seasonalStyle == 23) {
-            int color = accent(seasonalStyle == 23 ? 0xffc37443 : 0xff9bc5df);
+            int color = style == 27 || style == 28 ? 0xffb9dff4
+                    : accent(seasonalStyle == 23 ? 0xffc37443 : 0xff9bc5df);
             if (seasonalGlow == null || seasonalGlowColor != color) {
                 seasonalGlowColor = color;
                 seasonalGlow = android.graphics.Bitmap.createBitmap(64, 64, android.graphics.Bitmap.Config.ARGB_8888);
@@ -647,18 +648,20 @@ public final class MenuBackgroundView extends View {
     }
 
     private void drawSeasonal(Canvas canvas, float w, float h, int motif) {
+        boolean sceneSnow = style == 27 || style == 28;
         int count = motif == 17 ? 24 + intensity : 8 + intensity / 3;
         if (MenuBackgroundOptions.holidayScene(style) != null)
             count = motif == 17 ? 18 + intensity / 2 : 6 + intensity / 8;
         for (int i = 0; i < count; i++) {
             float depth = MenuBackgroundMotion.seed(i, 30);
             float age = MenuBackgroundMotion.wrap(MenuBackgroundMotion.seed(i, 31)
-                    + phase * (.018 + depth * .04));
+                    + phase * (sceneSnow ? .04 + depth * .05 : .018 + depth * .04));
             boolean rises = motif == 21 || motif == 23;
             float py = (rises ? 1 - age : age) * (h + h * .1f) - h * .05f;
             float px = w * MenuBackgroundMotion.seed(i, 32)
                     + (float) Math.sin(phase * (.35 + depth * .25) + i * 2.41) * w * (.008f + depth * .02f);
-            float scale = h * (motif == 17 ? .0015f + depth * .003f : .007f + depth * .012f);
+            float scale = h * (sceneSnow ? .002f + depth * .0035f
+                    : motif == 17 ? .0015f + depth * .003f : .007f + depth * .012f);
             float fade = Math.min(1, Math.min(age, 1 - age) * 12);
             int opacity = Math.round((65 + depth * 145) * fade);
             if (motif == 17 || motif == 23) {
@@ -668,9 +671,9 @@ public final class MenuBackgroundView extends View {
                 paint.setColor(Color.WHITE);
                 alpha(opacity / 2);
                 canvas.drawBitmap(seasonalGlow, null, glowBounds, paint);
-                paint.setColor(light(motif == 23 ? 0xfff3d1a0 : 0xffe5eef4));
+                paint.setColor(sceneSnow ? 0xfff4faff : light(motif == 23 ? 0xfff3d1a0 : 0xffe5eef4));
                 alpha(opacity);
-                canvas.drawCircle(px, py, scale * (motif == 23 ? .65f : .45f), paint);
+                canvas.drawCircle(px, py, scale * (sceneSnow ? .6f : motif == 23 ? .65f : .45f), paint);
                 continue;
             }
             canvas.save();
