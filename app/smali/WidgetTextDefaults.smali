@@ -76,7 +76,8 @@
     const-string v1, "widget_text_color"
     invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(LQ3/T3;)J
     move-result-wide v2
-    const/16 v4, 0x64
+    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/WidgetTextContrast;->opacity(Landroid/content/SharedPreferences;)I
+    move-result v4
     invoke-static {v0, v1, v2, v3, v4}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;
     move-result-object v0
     iget-object v1, v0, Lb4/g;->g:Ljava/lang/Object;

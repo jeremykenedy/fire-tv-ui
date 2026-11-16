@@ -16,8 +16,10 @@ def patch_widget_contrast(paths):
         '    invoke-static {v1, v3, v7, v8, v6}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;',
         '    const-string v3, "widget_text_color"\n'
         '    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(LQ3/T3;)J\n'
-        '    move-result-wide v7\n\n'
-        '    invoke-static {v1, v3, v7, v8, v6}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;')
+        '    move-result-wide v7\n'
+        '    invoke-static {v1}, Lcom/jeremykenedy/firetv/ui/WidgetTextContrast;->opacity(Landroid/content/SharedPreferences;)I\n'
+        '    move-result v4\n\n'
+        '    invoke-static {v1, v3, v7, v8, v4}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;')
     text = once(text,
         '    invoke-static {}, Lg0/M;->t()J\n\n'
         '    move-result-wide v1\n\n'
@@ -25,6 +27,17 @@ def patch_widget_contrast(paths):
         '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(Landroid/content/SharedPreferences;)J\n\n'
         '    move-result-wide v1\n\n'
         '    const-string v5, "widget_text_color"')
+    text = once(text,
+        '    const-string v5, "widget_text_color"\n\n'
+        '    const/16 v7, 0x64\n\n'
+        '    invoke-static {v11, v5, v1, v2, v7}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;\n\n'
+        '    move-result-object v1',
+        '    const-string v5, "widget_text_color"\n'
+        '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/WidgetTextContrast;->opacity(Landroid/content/SharedPreferences;)I\n'
+        '    move-result v7\n\n'
+        '    invoke-static {v11, v5, v1, v2, v7}, LQ3/P;->h(Landroid/content/SharedPreferences;Ljava/lang/String;JI)Lb4/g;\n\n'
+        '    move-result-object v1\n'
+        '    const/16 v7, 0x64')
     colors.write_text(text)
     model = paths['LQ3/T3;']
     text = model.read_text()

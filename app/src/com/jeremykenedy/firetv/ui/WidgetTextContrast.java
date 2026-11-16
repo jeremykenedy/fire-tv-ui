@@ -5,6 +5,10 @@ import android.content.SharedPreferences;
 public final class WidgetTextContrast {
     private WidgetTextContrast() {}
 
+    public static int opacity(SharedPreferences prefs) {
+        return Math.max(0, Math.min(100, prefs.getInt("color_widget_text_color_opacity", 100)));
+    }
+
     public static int color(SharedPreferences prefs, float red, float green, float blue) {
         if (MenuBackgroundOptions.style(prefs.getString(MenuBackgroundOptions.STYLE, "off")) != 0) {
             HolidayThemes.Theme theme = HolidayThemes.find(prefs.getString(MenuBackgroundOptions.PALETTE, ""));

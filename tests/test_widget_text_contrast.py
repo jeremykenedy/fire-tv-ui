@@ -24,7 +24,12 @@ public class WidgetContrastTest {
  check(WidgetTextContrast.color(.12f,.06f,.28f,0xffffffff,100)==0xff000000,"Opaque white surface gets dark text");
  check(WidgetTextContrast.color(.1f,.1f,.1f,0x00ffffff,100)==0xff000000,"Opacity control matches native replacement of color alpha");
  check(WidgetTextContrast.color(.9f,.9f,.9f,0xff000000,-1)==0xff000000,"Invalid negative opacity safely uses wallpaper");
- Prefs prefs=new Prefs();prefs.values.put("color_widget_bg_color_argb",0xff000000);prefs.values.put("color_widget_bg_color_opacity",0);
+ Prefs prefs=new Prefs();
+ check(WidgetTextContrast.opacity(prefs)==100,"Absent widget opacity retains its original default");
+ for(int opacity:new int[]{0,50,100}){prefs.values.put("color_widget_text_color_opacity",opacity);check(WidgetTextContrast.opacity(prefs)==opacity,"Stored default-color opacity is retained");}
+ prefs.values.put("color_widget_text_color_opacity",-1);check(WidgetTextContrast.opacity(prefs)==0,"Default-color opacity has a safe lower bound");
+ prefs.values.put("color_widget_text_color_opacity",101);check(WidgetTextContrast.opacity(prefs)==100,"Default-color opacity has a safe upper bound");
+ prefs.values.put("color_widget_bg_color_argb",0xff000000);prefs.values.put("color_widget_bg_color_opacity",0);
  check(WidgetTextContrast.color(prefs,.9f,.9f,.9f)==0xff000000,"Transparent widgets follow light wallpaper");
  prefs.values.put("menu_overlay","particles");
  check(WidgetTextContrast.color(prefs,.9f,.9f,.9f)==0xff000000,"Overlay only does not replace wallpaper base");
