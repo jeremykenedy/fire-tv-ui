@@ -20,7 +20,7 @@ def patch_mixed_home(paths):
     destination = paths['LQ3/T3;'].parents[1] / 'com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).resolve().parents[1] / 'app/smali'
-    for name in ('MixedHomeBridge', 'MixedSlotIdentity', 'MixedRowItem'):
+    for name in ('MixedHomeBridge', 'MixedRowItem'):
         (destination / (name + '.smali')).write_text((source / (name + '.smali')).read_text())
 
     widget_path = paths['LQ3/ya;']
@@ -171,8 +171,9 @@ def patch_mixed_home(paths):
     iget-object v8, v8, LQ3/D2;->g:Ljava/util/List;
     invoke-static {v8}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->slots(Ljava/util/List;)Ljava/util/List;
     move-result-object v10
-    new-instance v11, Lcom/jeremykenedy/firetv/ui/MixedSlotIdentity;
-    invoke-direct {v11}, Lcom/jeremykenedy/firetv/ui/MixedSlotIdentity;-><init>()V
+    new-instance v11, LB4/t;
+    const/4 v8, 0x4
+    invoke-direct {v11, v8}, LB4/t;-><init>(I)V
     new-instance v0, LA/Z;
     const/16 v8, 0x10
     invoke-direct {v0, v8, v11, v10}, LA/Z;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
@@ -192,6 +193,18 @@ def patch_mixed_home(paths):
     new-instance v5, LV/a;
 
     const v6, -0x410876af''')
+    path.write_text(text)
+
+    path = paths['LB4/t;']
+    text = path.read_text()
+    anchor = '.method public final h(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\n    .locals 3\n'
+    text = once(text, anchor, anchor + '\n'
+        '    instance-of v0, p2, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;\n'
+        '    if-eqz v0, :original_card_key\n'
+        '    check-cast p2, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;\n'
+        '    iget-object p2, p2, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;->key:Ljava/lang/String;\n'
+        '    return-object p2\n'
+        '    :original_card_key\n')
     path.write_text(text)
 
     path = paths['LQ3/r3;']
