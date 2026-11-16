@@ -17,7 +17,10 @@ def patch_featured_artwork(paths, decoded):
     method = text[start:end]
     method = once(method, '    .locals 63', '    .locals 67')
     anchor = '    invoke-static {v6, v5}, LA/p;->d(ILN/p;)Ljava/lang/Object;\n\n    move-result-object v6'
-    method = once(method, anchor, '''    invoke-virtual {v5, v6}, LN/p;->V(I)V
+    # LA/p.d closes the preceding group before starting this remember group.
+    method = once(method, anchor, '''    const/4 v10, 0x0
+    invoke-virtual {v5, v10}, LN/p;->p(Z)V
+    invoke-virtual {v5, v6}, LN/p;->V(I)V
     iget-object v6, v0, LQ3/S8;->d:Landroid/net/Uri;
     invoke-virtual {v5, v6}, LN/p;->f(Ljava/lang/Object;)Z
     move-result v6

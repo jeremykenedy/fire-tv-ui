@@ -1,5 +1,6 @@
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -47,3 +48,17 @@ public class FeaturedArtworkTest {
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedArtwork.java')], check=True)
             subprocess.run(['java', '-cp', temp,
                             'com.jeremykenedy.firetv.ui.FeaturedArtworkTest'], check=True)
+
+    def test_built_keyed_remember_preserves_compose_group_boundaries(self):
+        decoded = ROOT / '.build/decoded'
+        if not decoded.exists():
+            self.skipTest('Build the launcher to check the native remember group.')
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from patch_launcher import classes
+        paths = classes(decoded)
+        native = paths['LA/p;'].read_text().split('.method public static d(', 1)[1].split('.end method', 1)[0]
+        self.assertLess(native.index('->p(Z)V'), native.index('->V(I)V'))
+        renderer = paths['La/a;'].read_text()
+        group = renderer.split('    const v6, 0x56dd6152', 1)[1].split('    :cond_1e', 1)[0]
+        self.assertLess(group.index('->p(Z)V'), group.index('->V(I)V'))
+        self.assertLess(group.index('->f(Ljava/lang/Object;)Z'), group.index('->K()Ljava/lang/Object;'))
