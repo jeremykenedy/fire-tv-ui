@@ -21,8 +21,9 @@ final class HolidayScene {
     private boolean overlay;
     private int width, height;
 
-    void prepare(String id, HolidayThemes.Theme colors, boolean transparent, int w, int h) {
+    void prepare(String id, HolidayThemes.Theme colors, boolean transparent, int w, int h, boolean resumed) {
         if (id == null || w <= 0 || h <= 0) { release(); return; }
+        if (!resumed) return;
         if (bitmap != null && scene.equals(id) && palette == colors && overlay == transparent
                 && width == w && height == h) return;
         release();

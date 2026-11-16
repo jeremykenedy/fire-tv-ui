@@ -70,24 +70,31 @@ public class HolidaySceneTest {
  public static void main(String[] args)throws Exception{
   HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>();
   for(String id:new String[]{"halloween","christmas","winter","hanukkah","diwali"}){
-   HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080);Bitmap b=cache(scene);
+   HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080,true);Bitmap b=cache(scene);
    check(b.getAllocationByteCount()<=2073600,"Cache exceeds 960x540 ARGB bound");
    int[] pixels=b.image.getRGB(0,0,b.getWidth(),b.getHeight(),null,0,b.getWidth());
    for(int pixel:pixels)check((pixel>>>24)==255,"Full scene must be opaque");
    check(fingerprints.add(Arrays.hashCode(pixels)),"Scenes have identical rendering");
    if(args.length>0)javax.imageio.ImageIO.write(b.image,"png",new File(args[0],id+"-host-only.png"));
-   scene.prepare(id,colors,false,1920,1080);check(cache(scene)==b,"Unchanged frame rebuilt cache");
-   scene.prepare(id,colors,true,1920,1080);check(b.recycled,"Layer change did not release previous cache");
+   scene.prepare(id,colors,false,1920,1080,true);check(cache(scene)==b,"Unchanged frame rebuilt cache");
+   scene.prepare(id,HolidayThemes.find("new_year"),false,1920,1080,false);
+   check(cache(scene)==b && !b.recycled,"Visible paused transition lost or rebuilt its static scene");
+
+   scene.prepare(id,colors,true,1920,1080,true);check(b.recycled,"Layer change did not release previous cache");
    Bitmap overlay=cache(scene);check((overlay.image.getRGB(480,200)>>>24)==0,"Overlay covered central wallpaper");
    check(overlay.image.getRGB(0,0)==0,"Overlay painted full sky");
    Bitmap target=Bitmap.createBitmap(960,540,Bitmap.Config.ARGB_8888);scene.draw(new Canvas(target),960,540,64);
    int maximum=0;for(int pixel:target.image.getRGB(0,0,960,540,null,0,960))maximum=Math.max(maximum,pixel>>>24);
    check(maximum>0 && maximum<=64,"Overlay opacity ignored");
-   scene.prepare(id,HolidayThemes.find("new_year"),true,1920,1080);check(overlay.recycled,"Palette invalidation retained old cache");
-   Bitmap previous=cache(scene);scene.prepare(id,colors,true,320,180);check(previous.recycled,"Resize retained old cache");
+   scene.prepare(id,HolidayThemes.find("new_year"),true,1920,1080,true);check(overlay.recycled,"Palette invalidation retained old cache");
+   Bitmap previous=cache(scene);scene.prepare(id,colors,true,320,180,true);check(previous.recycled,"Resize retained old cache");
    check(cache(scene).getWidth()==320,"Small preview unnecessarily upscaled");
-   previous=cache(scene);scene.prepare(null,null,false,1920,1080);check(previous.recycled && cache(scene)==null,"Off retained scene cache");
-   scene.prepare(id,colors,false,1920,1080);previous=cache(scene);scene.release();check(previous.recycled && cache(scene)==null,"Detach retained scene cache");
+   previous=cache(scene);scene.prepare(null,null,false,1920,1080,false);check(previous.recycled && cache(scene)==null,"Off retained scene cache");
+   scene.prepare(id,colors,false,1920,1080,true);previous=cache(scene);scene.release();check(previous.recycled && cache(scene)==null,"Detach retained scene cache");
+   scene.prepare(id,colors,false,1920,1080,false);check(cache(scene)==null,"Paused hidden window prepared a new scene");
+   scene.prepare(id,colors,false,1920,1080,true);check(cache(scene)!=null,"Resumed visible window failed to rebuild its scene");
+   scene.release();
+
   }
   scene.release();System.out.println("Five distinct scenes, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
  }

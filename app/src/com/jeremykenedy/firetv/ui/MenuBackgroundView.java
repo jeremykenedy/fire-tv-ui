@@ -238,8 +238,7 @@ public final class MenuBackgroundView extends View {
     }
 
     private boolean holidaySceneVisible() {
-        return (mainLayer ? mainResumed : settingsResumed) && isAttachedToWindow()
-                && getWindowVisibility() == VISIBLE && isShown();
+        return isAttachedToWindow() && getWindowVisibility() == VISIBLE && isShown();
     }
 
     private void prepareHolidayScene() {
@@ -249,7 +248,8 @@ public final class MenuBackgroundView extends View {
         }
         String id = MenuBackgroundOptions.holidayScene(style);
         HolidayThemes.Theme colors = palette == null ? HolidayThemes.find(id) : palette;
-        holidayScene.prepare(id, colors, overlay, getWidth(), getHeight());
+        holidayScene.prepare(id, colors, overlay, getWidth(), getHeight(),
+                mainLayer ? mainResumed : settingsResumed);
     }
 
     @Override protected void onDraw(Canvas canvas) {
