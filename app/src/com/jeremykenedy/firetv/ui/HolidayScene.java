@@ -347,7 +347,8 @@ final class HolidayScene {
         for (int i = 0; i < 4; i++) diya(c, 1126 + (i % 2) * 70,
                 330 + (i / 2) * 58, .85f + (i % 2) * .15f);
         for (int side = 0; side < 2; side++) {
-            c.save(); if (side == 1) { c.translate(1280, 0); c.scale(-1, 1); }
+            c.save(); c.translate(0, 90);
+            if (side == 1) { c.translate(1280, 0); c.scale(-1, 1); }
             path.reset(); path.moveTo(0, 35); path.quadTo(98, 143, 224, 40);
             color(0xff7d7250); paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(2);
             c.drawPath(path, paint); paint.setStyle(Paint.Style.FILL);
