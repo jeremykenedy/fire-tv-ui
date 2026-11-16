@@ -31,6 +31,10 @@ public final class MenuBackgroundView extends View {
     private final float[] x = new float[80], y = new float[80];
     private Shader base, ribbon, water, coolGlow, warmGlow;
     private Shader contourInk, contourLight, fireflyBase, fireflyLight, fireflyGlow;
+    private android.graphics.Bitmap ambientScene;
+    private final android.graphics.RectF ambientBounds = new android.graphics.RectF();
+    private int sceneStyle = -1, sceneIntensity, sceneBrightness, sceneWidth, sceneHeight;
+    private String scenePalette = "";
     private final Shader[] stillBase = new Shader[4], stillLight = new Shader[4];
     private final MenuBackgroundClock clock = new MenuBackgroundClock();
     private double phase;
@@ -148,6 +152,7 @@ public final class MenuBackgroundView extends View {
                 new Canvas(seasonalGlow).drawCircle(32, 32, 32, spritePaint);
             }
         }
+        prepareAmbientScene();
         invalidate();
     }
 
@@ -160,8 +165,8 @@ public final class MenuBackgroundView extends View {
         if (running) Choreographer.getInstance().postFrameCallback(frame);
     }
 
-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); updateRunning(); }
-    @Override protected void onDetachedFromWindow() { Choreographer.getInstance().removeFrameCallback(frame); clock.resumed(false); super.onDetachedFromWindow(); }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); prepareAmbientScene(); updateRunning(); }
+    @Override protected void onDetachedFromWindow() { Choreographer.getInstance().removeFrameCallback(frame); clock.resumed(false); releaseAmbientScene(); super.onDetachedFromWindow(); }
     @Override protected void onWindowVisibilityChanged(int visibility) { super.onWindowVisibilityChanged(visibility); updateRunning(); }
     @Override public void onWindowFocusChanged(boolean focused) { super.onWindowFocusChanged(focused); updateRunning(); }
     @Override protected void onVisibilityChanged(View changed, int visibility) {
@@ -184,6 +189,7 @@ public final class MenuBackgroundView extends View {
     }
 
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        releaseAmbientScene();
         updatePalette(w, h);
         base = new LinearGradient(0, 0, w, h, new int[]{0xff090e22, 0xff14213d, 0xff100d27}, null, Shader.TileMode.CLAMP);
         ribbon = new LinearGradient(0, 0, w, h, new int[]{0xff44c7d2, 0xff7b61ff, 0xffb7c8e4}, null, Shader.TileMode.CLAMP);
@@ -220,6 +226,7 @@ public final class MenuBackgroundView extends View {
                     new int[]{palette[3], palette[3] & 0x00ffffff}, null,
                     Shader.TileMode.CLAMP);
         }
+        prepareAmbientScene();
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -240,8 +247,13 @@ public final class MenuBackgroundView extends View {
             if (!overlay) shade(canvas, w, h);
             return;
         }
+        if (style == 24 || style == 25) {
+            drawAmbientScene(canvas, w, h);
+            if (!overlay) shade(canvas, w, h);
+            return;
+        }
         if (!overlay) {
-            paint.setShader(holidayBase == null ? (style == 25 ? fireflyBase : base) : holidayBase);
+            paint.setShader(holidayBase == null ? base : holidayBase);
             canvas.drawRect(0, 0, w, h, paint);
             if (holidayGlow != null) {
                 paint.setShader(holidayGlow);
@@ -260,8 +272,6 @@ public final class MenuBackgroundView extends View {
         else if (style == 10) drawRain(canvas, w, h);
         else if (style == 11) drawOrbits(canvas, w, h);
         else if (style == 12) drawRays(canvas, w, h);
-        else if (style == 24) drawContours(canvas, w, h);
-        else if (style == 25) drawFireflies(canvas, w, h);
         else if (style >= 17) drawSeasonal(canvas, w, h);
         else drawParticles(canvas, w, h);
         if (!overlay) shade(canvas, w, h);
@@ -475,42 +485,89 @@ public final class MenuBackgroundView extends View {
             canvas.restore();
         }
     }
-    private void drawContours(Canvas canvas, float w, float h) {
-        paint.setShader(holidayGlow == null ? contourLight : holidayGlow);
-        alpha(18 + intensity / 5);
-        canvas.drawRect(0, 0, w, h, paint);
+    private void releaseAmbientScene() {
+        if (ambientScene != null) { ambientScene.recycle(); ambientScene = null; }
+    }
+
+    private void prepareAmbientScene() {
+        int w = getWidth(), h = getHeight();
+        if ((style != 24 && style != 25) || w <= 0 || h <= 0) return;
+        if (ambientScene != null && sceneStyle == style && sceneIntensity == intensity
+                && sceneBrightness == brightness && sceneWidth == w && sceneHeight == h
+                && scenePalette.equals(paletteId)) return;
+        float scale = Math.min(1f, Math.min(640f / w, 360f / h));
+        int width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        if (ambientScene == null) {
+            ambientScene = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
+        }
+        ambientScene.eraseColor(Color.TRANSPARENT);
+        android.graphics.Bitmap scene = ambientScene;
+        Canvas cached = new Canvas(scene);
+        cached.scale(scene.getWidth() / (w * 1.24f), scene.getHeight() / (h * 1.24f));
+        cached.translate(w * .12f, h * .12f);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setAlpha(255);
+        if (!overlay) {
+            paint.setShader(holidayBase == null ? (style == 25 ? fireflyBase : base) : holidayBase);
+            cached.drawRect(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f, paint);
+        }
+        paint.setShader(holidayGlow == null ? (style == 24 ? contourLight : fireflyLight) : holidayGlow);
+        paint.setAlpha((style == 24 ? 18 : 10) + intensity / 5);
+        cached.drawRect(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f, paint);
+        if (style == 24) cacheContours(cached, w, h, scale);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setShader(null);
+        ambientScene = scene;
+        sceneStyle = style; sceneIntensity = intensity; sceneBrightness = brightness;
+        sceneWidth = w; sceneHeight = h; scenePalette = paletteId;
+    }
+
+    private void cacheContours(Canvas canvas, float w, float h, float scale) {
         paint.setShader(palette == null ? contourInk : holidayRibbon);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(Math.max(1, w / 1600));
-        float centerX = w * (.68f + (float) Math.sin(phase * .23) * .035f);
-        float centerY = h * (.48f + (float) Math.cos(phase * .19) * .04f);
+        paint.setStrokeWidth(.7f / scale);
         for (int ring = 0; ring < 5 + intensity / 20; ring++) {
             float rx = w * (.12f + ring * .035f), ry = h * (.16f + ring * .05f);
             float previousX = 0, previousY = 0;
             path.reset();
             for (int step = 0; step <= 33; step++) {
                 double angle = step * Math.PI / 16;
-                float radius = 1 + (float) Math.sin(angle * 3 + phase * .7 + ring * .18) * .12f
-                        + (float) Math.cos(angle * 5 - phase * .35) * .06f;
-                float px = centerX + (float) Math.cos(angle) * rx * radius;
-                float py = centerY + (float) Math.sin(angle) * ry * radius;
+                float radius = 1 + (float) Math.sin(angle * 3 + ring * .18) * .12f
+                        + (float) Math.cos(angle * 5) * .06f;
+                float px = w * .68f + (float) Math.cos(angle) * rx * radius;
+                float py = h * .52f + (float) Math.sin(angle) * ry * radius;
                 if (step == 1) path.moveTo((previousX + px) * .5f, (previousY + py) * .5f);
                 else if (step > 1) path.quadTo(previousX, previousY, (previousX + px) * .5f, (previousY + py) * .5f);
                 previousX = px; previousY = py;
             }
             path.close();
-            alpha(20 + brightness / 3 + ring % 3 * 5);
+            paint.setAlpha(20 + brightness / 3 + ring % 3 * 5);
             canvas.drawPath(path, paint);
         }
-        paint.setStyle(Paint.Style.FILL);
+    }
+
+    private void drawAmbientScene(Canvas canvas, float w, float h) {
+        if (ambientScene == null) return;
         paint.setShader(null);
+        alpha(255);
+        boolean filtered = paint.isFilterBitmap();
+        paint.setFilterBitmap(true);
+        ambientBounds.set(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f);
+        canvas.save();
+        if (style == 24) {
+            canvas.translate((float) Math.sin(phase * .7) * w * .025f,
+                    (float) Math.cos(phase * .5) * h * .018f);
+            canvas.rotate((float) Math.sin(phase * .6) * 3, w * .5f, h * .5f);
+            float scale = 1 + (float) Math.sin(phase * .4) * .015f;
+            canvas.scale(scale, scale, w * .5f, h * .5f);
+        }
+        canvas.drawBitmap(ambientScene, null, ambientBounds, paint);
+        canvas.restore();
+        paint.setFilterBitmap(filtered);
+        if (style == 25) drawFireflies(canvas, w, h);
     }
 
     private void drawFireflies(Canvas canvas, float w, float h) {
-        paint.setShader(holidayGlow == null ? fireflyLight : holidayGlow);
-        alpha(10 + intensity / 5);
-        canvas.drawRect(0, 0, w, h, paint);
-        paint.setShader(null);
         for (int i = 0; i < 6 + intensity / 8; i++) {
             float depth = MenuBackgroundMotion.seed(i, 50);
             double time = phase * (.8 + depth * .6);
