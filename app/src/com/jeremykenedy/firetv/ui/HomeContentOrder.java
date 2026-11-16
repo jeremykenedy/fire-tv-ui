@@ -20,7 +20,7 @@ public final class HomeContentOrder {
     public static void initialize(Context value) { context = value.getApplicationContext(); }
     public static boolean enabled() { return context != null && enabled(context); }
     static boolean enabled(Context value) { return DeviceSettings.prefs(value).getBoolean(MIXED, false); }
-    public static int columnWidth() { return Math.max(120, (context.getResources().getConfiguration().screenWidthDp - 92) / 4); }
+    public static int columnWidth() { return Math.max(120, (context.getResources().getConfiguration().screenWidthDp - 112) / 4); }
     public static String columnKey(int index) { return HomeContentOrderRules.column(index); }
     public static String feedKey(String source, long channel) { return FeaturedGroups.feedKey(source, channel); }
     static Set<String> saved(Context value) {
