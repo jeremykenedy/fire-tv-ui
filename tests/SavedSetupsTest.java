@@ -86,6 +86,7 @@ public class SavedSetupsTest {
         rejects(()->SavedSetupSettings.apply(c.prefs,Collections.singletonMap("apps_per_row",3)),"failed preference commit");
         check(c.prefs.values.equals(before),"failed preference commit rolls back memory");
         File source = new File(args[0],"wallpaper.png"); Files.write(source.toPath(),new byte[]{1,2,3,4});
+        c.prefs.values.put("mode","customi");
         c.prefs.values.put("custom_wallpaper_uri",Uri.fromFile(source).toString());
         c.prefs.values.put("icon_pack_package","builtin:holiday:winter");
         c.prefs.values.put("app_visibility",new JSONObject().put("app.one",new JSONObject().put("hidden",true).put("customIconUri",Uri.fromFile(source).toString())).toString());
@@ -175,9 +176,60 @@ public class SavedSetupsTest {
             rejects(() -> SavedSetupSettings.apply(sizes.prefs, SavedSetupSettings.toApply(badSize, sizes.prefs.values, true)), "malformed card size pair");
             check(beforeSize.equals(sizes.prefs.values), "malformed setup cannot partially apply");
         }
+        inactiveWallpapers(new File(args[0], "inactive-wallpaper-data"));
         videoReferences(new File(args[0], "video-data"));
         System.out.println("Saved setups: "+checks+" checks passed");
     }
+    private static void inactiveWallpapers(File directory) throws Exception {
+        Context c = new Context(directory);
+        SavedSetupStore store = new SavedSetupStore(c);
+        String missing = Uri.fromFile(new File(directory, "missing.png")).toString();
+        for (String mode : new String[]{"light", "dark", "custom"}) {
+            c.prefs.values.put("mode", mode);
+            c.prefs.values.put("custom_wallpaper_uri", missing);
+            c.prefs.values.put("apps_per_row", 7);
+            Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+            String id = store.save(mode + " with inactive image", null);
+            check(c.prefs.values.equals(before), "saving inactive image history does not change current settings");
+            JSONObject values = store.list().get(store.list().size()-1).getJSONObject("settings").getJSONObject("values");
+            check(values.getString("custom_wallpaper_uri").equals(missing), "inactive stale URI is kept exactly");
+            c.prefs.values.put("apps_per_row", 3);
+            store.apply(id, true);
+            check(c.prefs.values.get("apps_per_row").equals(7) && c.prefs.values.get("mode").equals(mode)
+                    && c.prefs.values.get("custom_wallpaper_uri").equals(missing), "inactive missing image does not block setup apply");
+        }
+        for (String mode : new String[]{"customi", "customu", "custom_multi", "subreddit"}) {
+            c.prefs.values.put("mode", mode);
+            Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+            int count = store.list().size();
+            rejects(() -> store.save("Missing active " + mode, null), "active missing image remains rejected");
+            check(c.prefs.values.equals(before) && store.list().size()==count, "failed active image save is atomic");
+        }
+        File source = new File(directory, "active.png");
+        Files.write(source.toPath(), new byte[]{1,2,3});
+        c.prefs.values.put("mode", "customi");
+        c.prefs.values.put("custom_wallpaper_uri", Uri.fromFile(source).toString());
+        String active = store.save("Active image", null);
+        JSONObject activeValues = store.list().get(store.list().size()-1).getJSONObject("settings").getJSONObject("values");
+        File copy = new File(Uri.parse(activeValues.getString("custom_wallpaper_uri")).getPath());
+        Files.delete(copy.toPath());
+        c.prefs.values.put("mode", "light");
+        c.prefs.values.put("apps_per_row", 3);
+        File blur = new File(directory, "wallpaper_blur.jpg");Files.write(blur.toPath(),new byte[]{8,9});
+        Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+        rejects(() -> store.apply(active, true), "active saved image missing rejects apply");
+        check(c.prefs.values.equals(before) && Arrays.equals(Files.readAllBytes(blur.toPath()), new byte[]{8,9}), "failed active image apply preserves settings and cache");
+        File dormant = new File(directory, "saved-setups/dormant.image");Files.write(dormant.toPath(),new byte[]{4,5});
+        c.prefs.values.put("custom_wallpaper_uri", Uri.fromFile(dormant).toString());
+        String old = store.save("Dormant saved image", null);
+        c.prefs.values.remove("custom_wallpaper_uri");store.save("Different layout", null);
+        check(dormant.exists(), "pruning preserves an inactive saved asset referenced by an older setup");
+        Files.delete(dormant.toPath());store.apply(old, true);
+        check(c.prefs.values.get("custom_wallpaper_uri").equals(Uri.fromFile(dormant).toString()), "older inactive missing asset remains restorable without rewriting its URI");
+        c.prefs.values.put("app_visibility", new JSONObject().put("app.one",new JSONObject().put("customIconUri",missing)).toString());
+        rejects(() -> store.save("Missing icon",null), "inactive wallpaper does not bypass custom icon validation");
+    }
+
     private static void videoReferences(File directory) throws Exception {
         Context c = new Context(directory);
         SavedSetupStore store = new SavedSetupStore(c);
