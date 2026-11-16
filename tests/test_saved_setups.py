@@ -68,6 +68,8 @@ final class DeviceSettings {static android.content.SharedPreferences prefs(andro
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardTiming.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardSize.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardRules.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/CardOrderRules.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HomeContentOrderRules.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/InputNameValues.java'),
                             str(ROOT / 'tests/SavedSetupsTest.java'),
                             str(ROOT / 'tests/AppearancePresetsTest.java')], check=True)

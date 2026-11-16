@@ -315,6 +315,9 @@ public final class BackupStore {
                         && (strings.size() != array.length() || !FeaturedCardTiming.validOverrides(strings))) {
                     throw new JSONException("Invalid channel card timers.");
                 }
+                if (HomeContentOrderRules.SETTING.equals(key)
+                        && (strings.size() != array.length() || !HomeContentOrderRules.valid(strings)))
+                    throw new JSONException("Invalid widgets and cards order.");
                 editor.putStringSet(key, strings);
             } else {
                 throw new JSONException("Invalid value in setting: " + key);

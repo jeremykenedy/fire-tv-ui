@@ -281,6 +281,20 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context,true);throw new AssertionError("Invalid card size accepted"); }
             catch(org.json.JSONException expected){check(beforeSize.equals(context.prefs.values));}
         }
+        java.util.Set<String> shared = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                java.util.Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        JSONObject mixed = new JSONObject().put("mix_widgets_and_cards",true)
+                .put(HomeContentOrderRules.SETTING,new org.json.JSONArray(shared));
+        Files.writeString(BackupStore.file(true).toPath(),mixed.toString());
+        BackupStore.restore(context,true);
+        check(Boolean.TRUE.equals(context.prefs.values.get("mix_widgets_and_cards")));
+        check(shared.equals(context.prefs.values.get(HomeContentOrderRules.SETTING)));
+        Map<String,Object> mixedBefore = new HashMap<>(context.prefs.values);
+        mixed.put(HomeContentOrderRules.SETTING,new org.json.JSONArray().put("bad"));
+        Files.writeString(BackupStore.file(true).toPath(),mixed.toString());
+        try { BackupStore.restore(context,true); throw new AssertionError("Invalid shared order accepted"); }
+        catch(org.json.JSONException expected) { check(mixedBefore.equals(context.prefs.values)); }
         System.out.println("Device-local backup migration checks passed.");
     }
 }

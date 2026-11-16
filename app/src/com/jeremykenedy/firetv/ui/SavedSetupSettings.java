@@ -25,7 +25,7 @@ final class SavedSetupSettings {
                 "status_bar_weather_unit", "subreddit_wallpaper_name", "widgets_config",
                 "menu_animation", "menu_transition_style", "app_scroll_direction", "icon_focus_style",
                 "menu_background_palette", "menu_overlay", "menu_overlay_palette", "input_names");
-        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets",
+        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets", "mix_widgets_and_cards",
                 "featured_artwork_fit", "hide_favorites_background", "hide_status_bar_unless_focused",
                 "hide_watch_next", "hide_watch_next_titles", "icon_shadow", "keep_dock_bottom",
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
@@ -35,7 +35,7 @@ final class SavedSetupSettings {
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
                 "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
-        add(result, "StringSet", "featured_card_order", "featured_feed_order", "hidden_featured_cards", "hidden_featured_series_labels",
+        add(result, "StringSet", "home_content_order", "featured_card_order", "featured_feed_order", "hidden_featured_cards", "hidden_featured_series_labels",
                 "featured_feed_rotation_seconds", "factory_icon_packages");
         return result;
     }
@@ -104,6 +104,8 @@ final class SavedSetupSettings {
             }
             value = strings;
         }
+        if (HomeContentOrderRules.SETTING.equals(key)
+                && !HomeContentOrderRules.valid((Set<String>) value)) throw invalid();
         if ("hidden_featured_series_labels".equals(key)) {
             for (String label : (Set<String>) value)
                 if (!FeaturedCardRules.validSeriesLabel(label)) throw invalid();

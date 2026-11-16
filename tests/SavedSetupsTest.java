@@ -24,6 +24,11 @@ public class SavedSetupsTest {
         c.prefs.values.put("icon_focus_duration_ms", 300);
         c.prefs.values.put("icon_focus_border_opacity", 0);
         c.prefs.values.put("apps_per_row", 7);
+        c.prefs.values.put("mix_widgets_and_cards", true);
+        Set<String> sharedOrder = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        c.prefs.values.put(HomeContentOrderRules.SETTING, sharedOrder);
         c.prefs.values.put("input_names", "{\"tvinput_name:HDMI 1\":\"Sony Receiver\"}");
         c.prefs.values.put("factory_icon_packages", new LinkedHashSet<>(Arrays.asList("app.one")));
         c.prefs.values.put("menu_overlay", "snow");
@@ -39,6 +44,10 @@ public class SavedSetupsTest {
         JSONObject capture = SavedSetupSettings.capture(c.prefs.getAll());
         Map<String,Object> saved = SavedSetupSettings.validate(capture);
         check(saved.get("apps_per_row").equals(7), "typed integer");
+        check(Boolean.TRUE.equals(saved.get("mix_widgets_and_cards")) && sharedOrder.equals(saved.get(HomeContentOrderRules.SETTING)), "shared mode and typed order round trip");
+        JSONObject malformedShared = new JSONObject(capture.toString());
+        malformedShared.getJSONObject("values").put(HomeContentOrderRules.SETTING, new JSONArray().put("invalid"));
+        rejects(() -> SavedSetupSettings.validate(malformedShared), "invalid shared order rejected");
         check(saved.get("icon_focus_growth").equals(30) && saved.get("icon_focus_shadow_size").equals(38)
                 && saved.get("icon_shadow").equals(false), "focus size and explicit shadow Off round trip");
         for (String key : new String[]{"icon_focus_growth", "icon_focus_shadow_size"}) {
@@ -239,6 +248,11 @@ public class SavedSetupsTest {
         c.prefs.values.put("mode", "customv");
         c.prefs.values.put("custom_video_uri", uri);
         c.prefs.values.put("apps_per_row", 7);
+        c.prefs.values.put("mix_widgets_and_cards", true);
+        Set<String> sharedOrder = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        c.prefs.values.put(HomeContentOrderRules.SETTING, sharedOrder);
         String id = store.save("Video wallpaper", null);
         JSONObject values = store.list().get(0).getJSONObject("settings").getJSONObject("values");
         check(values.getString("custom_video_uri").equals(uri), "video source saved without replacement");

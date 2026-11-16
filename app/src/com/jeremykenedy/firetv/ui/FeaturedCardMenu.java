@@ -43,7 +43,7 @@ public final class FeaturedCardMenu {
             if (feed >= 0) choices.add("Manage this feed and card order");
         }
         choices.add("Choose feeds and card settings");
-        choices.add("Arrange top-level cards");
+        choices.add("Arrange widgets and cards");
         choices.add("Cancel");
         final String[] options = choices.toArray(new String[0]);
         FeaturedCardClock.pause();
@@ -89,7 +89,7 @@ public final class FeaturedCardMenu {
                                     context.startActivity(new Intent(context, FeaturedCardsActivity.class));
                                     return;
                                 }
-                                if (action.equals("Arrange top-level cards")) {
+                                if (action.equals("Arrange widgets and cards")) {
                                     context.startActivity(new Intent(context, FeedOrderActivity.class));
                                     return;
                                 }

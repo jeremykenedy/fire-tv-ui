@@ -19,6 +19,7 @@ from tile_appearance_patch import patch_tile_appearance
 from card_controls_patch import patch_card_controls
 from featured_artwork_patch import patch_featured_artwork
 from settings_focus_patch import patch_settings_focus
+from mixed_home_patch import patch_mixed_home
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "build.json").read_text())
@@ -190,6 +191,7 @@ def patch(decoded):
         '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V',
         '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V\n\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/DeviceSettings;->initialize(Landroid/content/Context;)V\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeContentOrder;->initialize(Landroid/content/Context;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->created(Landroid/app/Activity;)V')
     home_signature = '.method public final onNewIntent(Landroid/content/Intent;)V'
     home_pattern = re.compile(r'^' + re.escape(home_signature) + r'\n.*?^\.end method', re.M | re.S)
@@ -208,6 +210,7 @@ def patch(decoded):
     text = replace_once(text,
         '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V',
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->reset()V\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->destroyed()V\n'
         '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V')
     resume_signature = '.method public final onResume()V'
     resume = re.search(r'^' + re.escape(resume_signature) + r'\n.*?^\.end method', text, re.M | re.S).group(0)
@@ -216,6 +219,7 @@ def patch(decoded):
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V',
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->resumed(Landroid/app/Activity;)V\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->refresh()V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->resumed(Landroid/app/Activity;)V\n'
         '    iget-object v0, p0, Lcom/overdevs/at4k/MainActivity;->A:LQ3/T3;\n'
         '    if-eqz v0, :resume_idle_reset_done\n'
@@ -608,6 +612,7 @@ def patch(decoded):
     featured_image.write_text(replace_method(renderer, renderer_signature, card_render))
     patch_card_controls(class_paths, decoded)
     patch_featured_artwork(class_paths, decoded)
+    patch_mixed_home(class_paths)
 
     rotation = class_paths["LQ3/h8;"]
     rotation.write_text(replace_method(rotation.read_text(),

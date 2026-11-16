@@ -127,6 +127,7 @@ final class EquipmentControl { static final String REMOTE="fire_tv_ui_equipment_
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HolidayThemes.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/MenuMotionOptions.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardRules.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HomeContentOrderRules.java'),
                             str(ROOT / 'tests/BackupMigrationTest.java')], check=True)
             subprocess.run(['java', '-cp', temp + os.pathsep + str(jar),
                             'com.jeremykenedy.firetv.ui.BackupMigrationTest', temp], check=True)

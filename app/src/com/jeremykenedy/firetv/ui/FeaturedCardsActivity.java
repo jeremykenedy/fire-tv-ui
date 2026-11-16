@@ -54,7 +54,7 @@ public final class FeaturedCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, enabled);
-        addButton(body, button("Arrange top-level cards", new android.view.View.OnClickListener() {
+        addButton(body, button("Arrange widgets and cards", new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View view) {
                 startActivity(new Intent(FeaturedCardsActivity.this, FeedOrderActivity.class));
             }

@@ -96,6 +96,10 @@ public final class FeedOrder {
 
     static final class Feed {
         final String key, label;
-        Feed(String key, String label) { this.key = key; this.label = label; }
+        final boolean available;
+        Feed(String key, String label) { this(key, label, true); }
+        Feed(String key, String label, boolean available) {
+            this.key = key; this.label = label; this.available = available;
+        }
     }
 }
