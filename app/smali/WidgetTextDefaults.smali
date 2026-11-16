@@ -98,6 +98,10 @@
     if-ne v0, v2, :explicit_color
     invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(LQ3/T3;)J
     move-result-wide v0
+    invoke-static {p1, p2}, Lg0/v;->e(J)F
+    move-result v2
+    invoke-static {v0, v1, v2}, Lg0/v;->c(JF)J
+    move-result-wide v0
     return-wide v0
     :explicit_color
     return-wide p1
