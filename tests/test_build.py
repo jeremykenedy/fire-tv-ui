@@ -176,6 +176,7 @@ class BuildChecks(unittest.TestCase):
         self.assertIn('CardTimersActivity', (decoded / 'AndroidManifest.xml').read_text())
         main = built['Lcom/jeremykenedy/firetv/ui/MainActivity;'].read_text()
         dispatch = main.split('.method public final dispatchKeyEvent(', 1)[1].split('.end method', 1)[0]
+        dispatch = dispatch.split('    :remote_buttons_pass', 1)[-1]
         modal = dispatch.index('LQ3/T3;->K0:LN/g0;')
         settings = dispatch.index('LQ3/T3;->m0:LN/g0;')
         self.assertLess(modal, settings,
