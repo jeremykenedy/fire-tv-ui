@@ -11,4 +11,8 @@ public final class FeaturedArtwork {
         if (channel != null && !channel.trim().isEmpty() && !channel.equals(source)) return channel;
         return FeedOrder.appName(context, source);
     }
+
+    public static String subtitle(String title, String subtitle, boolean hidden, boolean focused) {
+        return hidden && !focused && title.equals(subtitle) ? "" : subtitle;
+    }
 }

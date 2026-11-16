@@ -59,6 +59,11 @@ def patch_featured_artwork(paths, decoded):
     if tail.count(title_call) != 2:
         raise ValueError('Expected the current inside title and its remember key.')
     tail = tail.replace(title_call, '    move-object/from16 v1, v63')
+    tail = once(tail, '    iget-object v1, v0, LQ3/S8;->b:Ljava/lang/String;',
+                '    iget-object v1, v0, LQ3/S8;->b:Ljava/lang/String;\n'
+                '    move-object/from16 v64, v1\n'
+                '    invoke-static/range {v63 .. v66}, Lcom/jeremykenedy/firetv/ui/FeaturedArtwork;->subtitle(Ljava/lang/String;Ljava/lang/String;ZZ)Ljava/lang/String;\n'
+                '    move-result-object v1')
     method = method[:start_title] + tail
     text = text[:start] + method + text[end:]
     start = text.index('.method public static final n(LQ3/S8;')

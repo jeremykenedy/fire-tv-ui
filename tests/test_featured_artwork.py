@@ -34,6 +34,10 @@ public class FeaturedArtworkTest {
  }
  equal("Current title B",FeaturedArtwork.title(c,"Current title B","Feed",source,false,false));
  equal("Current title C",FeaturedArtwork.title(c,"Current title C","Feed",source,false,false));
+ equal("",FeaturedArtwork.subtitle("Feed","Feed",true,false));
+ equal("Source",FeaturedArtwork.subtitle("Feed","Source",true,false));
+ equal("Feed",FeaturedArtwork.subtitle("Feed","Feed",true,true));
+ equal("Feed",FeaturedArtwork.subtitle("Feed","Feed",false,false));
  System.out.println("Artwork fallback keeps feed identity and current focused titles");
  }}'''
         }
