@@ -40,6 +40,12 @@ final class HolidayScene {
         else if ("winter".equals(id)) winter(canvas);
         else if ("hanukkah".equals(id)) hanukkah(canvas);
         else if ("diwali".equals(id)) diwali(canvas);
+        else if ("new_year".equals(id)) newYear(canvas);
+        else if ("lunar_new_year".equals(id)) lunarNewYear(canvas);
+        else if ("ramadan".equals(id)) ramadan(canvas);
+        else if ("eid_fitr".equals(id)) eidFitr(canvas);
+        else if ("spring".equals(id)) spring(canvas);
+        else if ("autumn".equals(id)) autumn(canvas);
         paint.setShader(null);
     }
 
@@ -332,6 +338,209 @@ final class HolidayScene {
         path.close(); color(0xffa76043); c.drawPath(path, paint);
         oval(c, 0, 0, 23, 5, 0xffd59b58);
         flame(c, 0, -12, 9); c.restore();
+    }
+
+    private void firework(Canvas c, float x, float y, float radius, int ink) {
+        for (int i = 0; i < 12; i++) {
+            double angle = i * Math.PI / 6;
+            float dx = (float) Math.cos(angle), dy = (float) Math.sin(angle);
+            line(c, x + dx * radius * .4f, y + dy * radius * .4f,
+                    x + dx * radius, y + dy * radius, 2, ink);
+            oval(c, x + dx * radius * 1.12f, y + dy * radius * 1.12f, 2, 2, ink);
+        }
+        star(c, x, y, 6, ink);
+    }
+
+    private void newYear(Canvas c) {
+        oval(c, 132, 252, 77, 77, 0xffa99465);
+        oval(c, 132, 252, 70, 70, 0xff252c40);
+        for (int i = 0; i < 12; i++) {
+            double angle = i * Math.PI / 6;
+            line(c, 132 + (float) Math.sin(angle) * 57, 252 - (float) Math.cos(angle) * 57,
+                    132 + (float) Math.sin(angle) * 63, 252 - (float) Math.cos(angle) * 63, 2, 0xffcfbd91);
+        }
+        line(c, 132, 252, 132, 210, 4, 0xffe1cc98);
+        line(c, 132, 252, 132, 222, 6, 0xffd3b87c);
+        oval(c, 132, 252, 5, 5, 0xffead9b5);
+        line(c, 103, 324, 97, 345, 6, 0xffa99465);
+        line(c, 161, 324, 167, 345, 6, 0xffa99465);
+        color(0xff5b5265); c.drawRoundRect(65, 344, 200, 355, 4, 4, paint);
+        firework(c, 1135, 213, 65, 0xffbda374);
+        firework(c, 1200, 365, 42, 0xff7d96ac);
+        for (int i = 0; i < 7; i++) {
+            float x = 44 + i * 25, y = 133 + i % 3 * 19;
+            line(c, x, y, x + 6, y + 8, 3, i % 2 == 0 ? 0xffa89978 : 0xff8b819f);
+        }
+        triangle(c, 81, 360, 24, 50, 0xff77708d);
+        oval(c, 81, 357, 6, 6, 0xffd4b878);
+        line(c, 57, 410, 105, 410, 4, 0xffbda374);
+        star(c, 181, 393, 12, 0xffbda374);
+    }
+
+    private void redLantern(Canvas c, float x, float y, float size) {
+        line(c, x, 112, x, y - 34 * size, 2, 0xff8f7753);
+        oval(c, x, y, 28 * size, 32 * size, 0xffa14d49);
+        oval(c, x, y, 17 * size, 31 * size, 0xffb96550);
+        line(c, x - 14 * size, y - 30 * size, x + 14 * size, y - 30 * size, 5 * size, 0xffd0ac68);
+        line(c, x - 14 * size, y + 30 * size, x + 14 * size, y + 30 * size, 5 * size, 0xffd0ac68);
+        line(c, x, y + 34 * size, x, y + 55 * size, 3 * size, 0xffc4a268);
+    }
+
+    private void lunarNewYear(Canvas c) {
+        redLantern(c, 62, 188, 1.05f); redLantern(c, 198, 220, .7f);
+        redLantern(c, 1095, 175, .8f); redLantern(c, 1233, 232, 1);
+        color(0xff743e3d); c.drawRoundRect(40, 279, 225, 423, 5, 5, paint);
+        color(0xff30242d); c.drawRect(60, 301, 205, 423, paint);
+        color(0xff62413c); c.drawRect(65, 306, 130, 421, paint);
+        c.drawRect(136, 306, 201, 421, paint);
+        color(0xffab6850); c.drawRoundRect(31, 270, 235, 289, 3, 3, paint);
+        line(c, 49, 300, 49, 412, 5, 0xffb88c56);
+        line(c, 216, 300, 216, 412, 5, 0xffb88c56);
+        for (int x : new int[]{98, 169}) {
+            path.reset(); path.moveTo(x, 330); path.lineTo(x + 13, 344);
+            path.lineTo(x, 358); path.lineTo(x - 13, 344); path.close();
+            color(0xffa74e43); c.drawPath(path, paint);
+            oval(c, x, 344, 3, 3, 0xffd4b575);
+        }
+        oval(c, 124, 381, 3, 5, 0xffbea16d); oval(c, 142, 381, 3, 5, 0xffbea16d);
+        c.save(); c.translate(320, 80); c.scale(.75f, .75f);
+        seasonTree(c, 1210, true); c.restore();
+    }
+
+    private void crescent(Canvas c, float x, float y, float radius) {
+        path.reset(); path.moveTo(x + radius * .45f, y - radius);
+        path.cubicTo(x - radius * 1.5f, y - radius, x - radius * 1.5f, y + radius, x + radius * .45f, y + radius);
+        path.cubicTo(x - radius * .65f, y + radius * .6f, x - radius * .65f, y - radius * .6f, x + radius * .45f, y - radius);
+        path.close(); color(0xffd4c091); c.drawPath(path, paint);
+    }
+
+    private void fanous(Canvas c, float x, float y, float size) {
+        c.save(); c.translate(x, y); c.scale(size, size);
+        triangle(c, 0, -51, 22, 22, 0xffac9161);
+        path.reset(); path.moveTo(-22, -29); path.lineTo(22, -29); path.lineTo(28, 13);
+        path.lineTo(15, 34); path.lineTo(-15, 34); path.lineTo(-28, 13); path.close();
+        color(0xffc49b62); c.drawPath(path, paint);
+        path.reset(); path.moveTo(-15, -22); path.lineTo(15, -22); path.lineTo(19, 10);
+        path.lineTo(9, 25); path.lineTo(-9, 25); path.lineTo(-19, 10); path.close();
+        color(0xff735b3c); c.drawPath(path, paint);
+        oval(c, 0, 1, 8, 17, 0xffe4bf7e);
+        line(c, 0, -23, 0, 28, 2, 0xffbea16c);
+        line(c, -17, 35, 17, 35, 4, 0xffb79761); c.restore();
+    }
+
+    private void ramadan(Canvas c) {
+        path.reset(); path.moveTo(42, 425); path.lineTo(42, 307);
+        path.quadTo(42, 269, 133, 231); path.quadTo(224, 269, 224, 307);
+        path.lineTo(224, 425); path.lineTo(204, 425); path.lineTo(204, 311);
+        path.quadTo(204, 287, 133, 252); path.quadTo(62, 287, 62, 311);
+        path.lineTo(62, 425); path.close(); color(0xff657c79); c.drawPath(path, paint);
+        line(c, 133, 261, 133, 310, 2, 0xffa89164);
+        fanous(c, 133, 349, .72f);
+        crescent(c, 1134, 184, 43);
+        star(c, 1208, 208, 8, 0xffb8a67f);
+        line(c, 1144, 258, 1144, 304, 2, 0xffa89164);
+        fanous(c, 1144, 355, 1);
+        fanous(c, 1241, 393, .63f);
+    }
+
+    private void eidFitr(Canvas c) {
+        crescent(c, 133, 197, 33);
+        star(c, 193, 216, 8, 0xffc8b88a);
+        color(0xff736447); c.drawRoundRect(40, 373, 232, 387, 5, 5, paint);
+        line(c, 61, 387, 61, 423, 8, 0xff5c5745);
+        line(c, 212, 387, 212, 423, 8, 0xff5c5745);
+        oval(c, 154, 366, 53, 7, 0xffb6a67a);
+        for (int i = 0; i < 6; i++) {
+            float x = 116 + i % 3 * 32, y = 348 + i / 3 * 12;
+            color(i % 2 == 0 ? 0xffc6a476 : 0xff9d7d58); c.drawRoundRect(x, y, x + 21, y + 12, 3, 3, paint);
+            line(c, x + 9, y + 3, x + 13, y + 9, 1, 0xffe2cda3);
+        }
+        oval(c, 73, 354, 23, 17, 0xff9baf9b);
+        oval(c, 73, 334, 15, 3, 0xffc1c6a0);
+        triangle(c, 50, 341, 12, 19, 0xff9baf9b);
+        path.reset(); path.moveTo(92, 340); path.cubicTo(119, 334, 115, 372, 92, 364);
+        color(0xff9baf9b); paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(5); c.drawPath(path, paint);
+        paint.setStyle(Paint.Style.FILL);
+        for (int i = 0; i < 6; i++) {
+            float x = 1045 + i * 39, y = 135 + (float) Math.sin(i * Math.PI / 5) * 28;
+            line(c, x, y, x + 39, 135 + (float) Math.sin((i + 1) * Math.PI / 5) * 28, 2, 0xffa2aa7b);
+            triangle(c, x + 19, y + 6, 12, 23, i % 2 == 0 ? 0xff7c9e86 : 0xffc2ae73);
+        }
+        fanous(c, 1215, 279, .7f);
+        color(0xff426e60); c.drawRoundRect(1068, 360, 1158, 423, 4, 4, paint);
+        color(0xff819976); c.drawRoundRect(1167, 383, 1235, 425, 4, 4, paint);
+        line(c, 1113, 360, 1113, 423, 6, 0xffc8ba86);
+        line(c, 1201, 383, 1201, 425, 5, 0xffd4c49b);
+        line(c, 1068, 378, 1158, 378, 4, 0xffc8ba86);
+    }
+
+    private void seasonTree(Canvas c, float x, boolean blossoms) {
+        line(c, x, 420, x - 6, 162, 11, 0xff554a42);
+        for (int i = 0; i < 5; i++) for (int side = -1; side <= 1; side += 2) {
+            float y = 365 - i * 45, tip = x + side * (55 + i * 9);
+            line(c, x - 4, y, tip, y - 48, 5 - i * .6f, 0xff665545);
+            for (int j = 0; j < 5; j++) {
+                float xx = tip + (j - 2) * 10, yy = y - 48 + j % 2 * 8;
+                if (blossoms) {
+                    for (int petal = 0; petal < 5; petal++) {
+                        double angle = petal * Math.PI * .4;
+                        oval(c, xx + (float) Math.cos(angle) * 5, yy + (float) Math.sin(angle) * 5,
+                                4, 3, j % 2 == 0 ? 0xffcfb6bb : 0xffa9889b);
+                    }
+                    oval(c, xx, yy, 2, 2, 0xffc7bd85);
+                } else oval(c, xx, yy, 14, 7, (i + j) % 2 == 0 ? 0xffb3834d : 0xff8f663f);
+            }
+        }
+    }
+
+    private void spring(Canvas c) {
+        ground(c, 0xff294237, 0xff344c3f);
+        seasonBanks(c, 0xff294237);
+        seasonTree(c, 68, true); seasonTree(c, 1213, true);
+        for (int side = 0; side < 2; side++) for (int i = 0; i < 5; i++) {
+            float x = (side == 0 ? 80 : 1090) + i * 27, y = 400 + i % 2 * 14;
+            line(c, x, 424, x, y - 35, 3, 0xff5c7960);
+            oval(c, x - 7, y - 12, 10, 3, 0xff6d8769);
+            path.reset(); path.moveTo(x - 10, y - 42); path.lineTo(x - 3, y - 36);
+            path.lineTo(x, y - 46); path.lineTo(x + 4, y - 36); path.lineTo(x + 11, y - 42);
+            path.quadTo(x + 11, y - 20, x, y - 24); path.quadTo(x - 11, y - 22, x - 10, y - 42);
+            path.close(); color(i % 2 == 0 ? 0xffc191a1 : 0xffd3b685); c.drawPath(path, paint);
+        }
+    }
+
+    private void autumn(Canvas c) {
+        ground(c, 0xff3b3029, 0xff4a3c30);
+        seasonBanks(c, 0xff3b3029);
+        seasonTree(c, 68, false); seasonTree(c, 1213, false);
+        path.reset(); path.moveTo(72, 370); path.cubicTo(72, 300, 213, 300, 213, 370);
+        color(0xff94784e); paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(6); c.drawPath(path, paint);
+        paint.setStyle(Paint.Style.FILL);
+        for (int i = 0; i < 4; i++) {
+            float x = 94 + i * 32, y = 359 + i % 2 * 7;
+            oval(c, x, y, 19, 20, i % 2 == 0 ? 0xffad7054 : 0xffb89d61);
+            line(c, x, y - 18, x + 2, y - 26, 3, 0xff6f6e47);
+        }
+        path.reset(); path.moveTo(58, 368); path.lineTo(228, 368); path.lineTo(206, 424);
+        path.lineTo(81, 424); path.close(); color(0xff8c6944); c.drawPath(path, paint);
+        for (int i = 0; i < 5; i++) line(c, 81 + i * 26, 375, 87 + i * 25, 419, 2, 0xffb3925f);
+        line(c, 67, 382, 219, 382, 3, 0xffbc9b68);
+        for (int i = 0; i < 3; i++) {
+            float x = 1080 + i * 40;
+            oval(c, x, 394 + i % 2 * 15, 12, 18, 0xffa48253);
+            oval(c, x, 383 + i % 2 * 15, 16, 7, 0xff6b5a42);
+            line(c, x, 377 + i % 2 * 15, x + 4, 369 + i % 2 * 15, 3, 0xff7c7048);
+        }
+    }
+
+    private void seasonBanks(Canvas c, int ink) {
+        if (overlay) return;
+        for (int side = 0; side < 2; side++) {
+            c.save();
+            if (side == 1) { c.translate(1280, 0); c.scale(-1, 1); }
+            path.reset(); path.moveTo(0, 426); path.cubicTo(64, 413, 170, 416, 232, 426);
+            path.cubicTo(251, 548, 313, 670, 425, 720); path.lineTo(0, 720); path.close();
+            color(ink); c.drawPath(path, paint); c.restore();
+        }
     }
 
     private void diwali(Canvas c) {

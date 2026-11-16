@@ -69,7 +69,7 @@ public class HolidaySceneTest {
  static Bitmap cache(HolidayScene scene)throws Exception{Field field=HolidayScene.class.getDeclaredField("bitmap");field.setAccessible(true);return (Bitmap)field.get(scene);}
  public static void main(String[] args)throws Exception{
   HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>();
-  for(String id:new String[]{"halloween","christmas","winter","hanukkah","diwali"}){
+  for(String id:new String[]{"halloween","christmas","winter","hanukkah","diwali","new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn"}){
    HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080,true);Bitmap b=cache(scene);
    check(b.getAllocationByteCount()<=2073600,"Cache exceeds 960x540 ARGB bound");
    int[] pixels=b.image.getRGB(0,0,b.getWidth(),b.getHeight(),null,0,b.getWidth());
@@ -83,10 +83,20 @@ public class HolidaySceneTest {
    scene.prepare(id,colors,true,1920,1080,true);check(b.recycled,"Layer change did not release previous cache");
    Bitmap overlay=cache(scene);check((overlay.image.getRGB(480,200)>>>24)==0,"Overlay covered central wallpaper");
    check(overlay.image.getRGB(0,0)==0,"Overlay painted full sky");
+   if(Arrays.asList("new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn").contains(id)) {
+    int painted=0;
+    for(int y=0;y<540;y++)for(int x=0;x<960;x++) {
+     if((overlay.image.getRGB(x,y)>>>24)==0)continue;
+     painted++;
+     check(y>=82 && y<323,"Scene decor entered status or app-tray region: "+id+" at "+x+","+y);
+     check(x<210 || x>=750,"Scene decor covered central foreground: "+id);
+    }
+    check(painted>1000,"Recognizable scene illustration missing: "+id);
+   }
    Bitmap target=Bitmap.createBitmap(960,540,Bitmap.Config.ARGB_8888);scene.draw(new Canvas(target),960,540,64);
    int maximum=0;for(int pixel:target.image.getRGB(0,0,960,540,null,0,960))maximum=Math.max(maximum,pixel>>>24);
    check(maximum>0 && maximum<=64,"Overlay opacity ignored");
-   scene.prepare(id,HolidayThemes.find("new_year"),true,1920,1080,true);check(overlay.recycled,"Palette invalidation retained old cache");
+   scene.prepare(id,HolidayThemes.find("new_year".equals(id)?"christmas":"new_year"),true,1920,1080,true);check(overlay.recycled,"Palette invalidation retained old cache");
    Bitmap previous=cache(scene);scene.prepare(id,colors,true,320,180,true);check(previous.recycled,"Resize retained old cache");
    check(cache(scene).getWidth()==320,"Small preview unnecessarily upscaled");
    previous=cache(scene);scene.prepare(null,null,false,1920,1080,false);check(previous.recycled && cache(scene)==null,"Off retained scene cache");
@@ -96,7 +106,7 @@ public class HolidaySceneTest {
    scene.release();
 
   }
-  scene.release();System.out.println("Five distinct scenes, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
+  scene.release();System.out.println("Eleven distinct scenes, six new scenes outside status/content/app tray, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
  }
 }'''
         with tempfile.TemporaryDirectory(prefix='holiday-scene-test-') as folder:

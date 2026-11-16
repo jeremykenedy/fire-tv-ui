@@ -61,7 +61,14 @@ public class HolidayTest {
     check(MenuBackgroundOptions.animated(selected),"Scene cannot animate");
    } else check(HolidayThemes.appearance(t).equals(t.motif),"Existing palette choice changed");
   }
-  check(scenes==5 && HolidayThemes.ALL.length==41,"Scene completion scope changed");
+  check(scenes==11 && HolidayThemes.ALL.length==41,"Scene completion scope changed");
+  String[] legacy={"off","particles","aurora","constellation","prism","silk","bokeh","stars","embers","waves","rain","orbits","rays",
+   "still_midnight","still_graphite","still_forest","still_plum","snow","snowflakes","leaves","hearts_falling","hearts_floating","petals","lanterns",
+   "contours","fireflies","scene_halloween","scene_christmas","scene_winter","scene_hanukkah","scene_diwali"};
+  for(int i=0;i<legacy.length;i++)check(MenuBackgroundOptions.style(legacy[i])==i,"Existing persisted style ID moved");
+  String[] additions={"new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn"};
+  for(int i=0;i<additions.length;i++)check(MenuBackgroundOptions.holidayScene(31+i).equals(additions[i]),"New scene did not append in order");
+  check(MenuBackgroundOptions.STYLES.length==MenuBackgroundOptions.LABELS.length,"Missing scene control label");
   for(String id:new String[]{"christmas","hanukkah","ramadan","diwali","vaisakhi","vesak","paryushan","naw_ruz","nowruz"})
    check(ids.contains(id),"Missing community preset");
   for(String value:new String[]{"snow","snowflakes","leaves","hearts_falling","hearts_floating"})

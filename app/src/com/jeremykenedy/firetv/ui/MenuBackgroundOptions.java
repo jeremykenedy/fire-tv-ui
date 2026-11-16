@@ -18,14 +18,16 @@ public final class MenuBackgroundOptions {
             "silk", "bokeh", "stars", "embers", "waves", "rain", "orbits", "rays",
             "still_midnight", "still_graphite", "still_forest", "still_plum",
             "snow", "snowflakes", "leaves", "hearts_falling", "hearts_floating", "petals", "lanterns", "contours", "fireflies",
-            "scene_halloween", "scene_christmas", "scene_winter", "scene_hanukkah", "scene_diwali"};
+            "scene_halloween", "scene_christmas", "scene_winter", "scene_hanukkah", "scene_diwali",
+            "scene_new_year", "scene_lunar_new_year", "scene_ramadan", "scene_eid_fitr", "scene_spring", "scene_autumn"};
     static final String[] LABELS = {"Off: use my wallpaper", "Quiet particles", "Aurora ribbons",
             "Connected lights", "Prism light", "Flowing silk", "Soft bokeh", "Drifting stars",
             "Warm embers", "Ocean ribbons", "Gentle rain", "Orbital arcs", "Light rays",
             "Still: Midnight blue", "Still: Warm graphite", "Still: Forest dusk", "Still: Plum velvet",
             "Falling snow", "Drifting snowflakes", "Falling leaves", "Falling hearts", "Floating hearts",
             "Drifting petals", "Floating lights", "Contour field", "Firefly drift", "Halloween scene", "Christmas scene",
-            "Winter solstice scene", "Hanukkah scene", "Diwali scene"};
+            "Winter solstice scene", "Hanukkah scene", "Diwali scene", "New Year scene", "Lunar New Year scene",
+            "Ramadan scene", "Eid al-Fitr scene", "Spring equinox scene", "Autumn equinox scene"};
     static final int[] SPEEDS = {25, 50, 100};
     static final int[] LEVELS = {25, 50, 75, 100};
 
@@ -47,6 +49,12 @@ public final class MenuBackgroundOptions {
             case 28: return "winter";
             case 29: return "hanukkah";
             case 30: return "diwali";
+            case 31: return "new_year";
+            case 32: return "lunar_new_year";
+            case 33: return "ramadan";
+            case 34: return "eid_fitr";
+            case 35: return "spring";
+            case 36: return "autumn";
             default: return null;
         }
     }
@@ -54,7 +62,9 @@ public final class MenuBackgroundOptions {
     static int seasonalStyle(int style) {
         if (style == 26) return 19;
         if (style == 27 || style == 28) return 17;
-        if (style == 29 || style == 30) return 23;
+        if (style == 29 || style == 30 || style >= 31 && style <= 34) return 23;
+        if (style == 35) return 22;
+        if (style == 36) return 19;
         return style;
     }
 
