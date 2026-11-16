@@ -34,6 +34,22 @@ def patch_widget_contrast(paths):
         '    invoke-static/range {p0 .. p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->initialize(LQ3/T3;)V\n'
         '    return-void')
     model.write_text(text[:start] + method + text[end:])
+    getter = paths['LQ3/b6;']
+    text = getter.read_text()
+    start = text.index('    :pswitch_0\n')
+    end = text.index('    :pswitch_1\n', start)
+    branch = once(text[start:end],
+        '    move-result-wide v0\n\n    new-instance v2, Lg0/v;',
+        '    move-result-wide v0\n'
+        '    iget-object v2, p0, LQ3/b6;->h:Ljava/lang/Object;\n'
+        '    check-cast v2, LQ3/T3;\n'
+        '    invoke-static {v2, v0, v1}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->text(LQ3/T3;J)J\n'
+        '    move-result-wide v0\n\n    new-instance v2, Lg0/v;')
+    getter.write_text(text[:start] + branch + text[end:])
+    main = paths['Lcom/overdevs/at4k/MainActivity;']
+    anchor = '    invoke-super {p0}, Landroid/app/Activity;->onResume()V'
+    main.write_text(once(main.read_text(), anchor, anchor +
+        '\n    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->resumed(Lcom/overdevs/at4k/MainActivity;)V'))
     destination = model.parents[1] / 'com/jeremykenedy/firetv/ui/WidgetTextDefaults.smali'
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text((Path(__file__).resolve().parents[1] / 'app/smali/WidgetTextDefaults.smali').read_text())

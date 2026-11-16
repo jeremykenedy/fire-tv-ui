@@ -7,6 +7,10 @@
 
 .method public static color(LQ3/T3;)J
     .locals 2
+    iget-object v0, p0, LQ3/T3;->f1:LN/g0;
+    invoke-virtual {v0}, LN/g0;->getValue()Ljava/lang/Object;
+    iget-object v0, p0, LQ3/T3;->g1:LN/g0;
+    invoke-virtual {v0}, LN/g0;->getValue()Ljava/lang/Object;
     iget-object v0, p0, LQ3/T3;->a:Landroid/content/SharedPreferences;
     invoke-virtual {p0}, LQ3/T3;->E()LN/t;
     move-result-object v1
@@ -59,19 +63,7 @@
     move-result v3
     invoke-static {v0, v1}, Lg0/v;->f(J)F
     move-result v4
-    const-string v5, "color_widget_bg_color_argb"
-    const/4 v6, -0x1
-    invoke-interface {v7, v5, v6}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-    move-result v5
-    const/high16 v0, -0x80000000
-    if-ne v5, v0, :background_ready
-    const/4 v5, -0x1
-    :background_ready
-    const-string v6, "color_widget_bg_color_opacity"
-    const/16 v0, 0x35
-    invoke-interface {v7, v6, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-    move-result v6
-    invoke-static {v2, v3, v4, v5, v6}, Lcom/jeremykenedy/firetv/ui/WidgetTextContrast;->color(FFFII)I
+    invoke-static {v7, v2, v3, v4}, Lcom/jeremykenedy/firetv/ui/WidgetTextContrast;->color(Landroid/content/SharedPreferences;FFF)I
     move-result v0
     invoke-static {v0}, Lg0/M;->c(I)J
     move-result-wide v0
@@ -93,5 +85,29 @@
     iget-object v1, v0, Lb4/g;->h:Ljava/lang/Object;
     iget-object v2, p0, LQ3/T3;->i1:LN/g0;
     invoke-virtual {v2, v1}, LN/g0;->setValue(Ljava/lang/Object;)V
+    return-void
+.end method
+
+.method public static text(LQ3/T3;J)J
+    .locals 3
+    iget-object v0, p0, LQ3/T3;->a:Landroid/content/SharedPreferences;
+    const-string v1, "color_widget_text_color_argb"
+    const/high16 v2, -0x80000000
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    move-result v0
+    if-ne v0, v2, :explicit_color
+    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->color(LQ3/T3;)J
+    move-result-wide v0
+    return-wide v0
+    :explicit_color
+    return-wide p1
+.end method
+
+.method public static resumed(Lcom/overdevs/at4k/MainActivity;)V
+    .locals 1
+    iget-object v0, p0, Lcom/overdevs/at4k/MainActivity;->A:LQ3/T3;
+    if-eqz v0, :done
+    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/WidgetTextDefaults;->initialize(LQ3/T3;)V
+    :done
     return-void
 .end method
