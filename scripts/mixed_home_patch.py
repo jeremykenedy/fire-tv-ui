@@ -127,15 +127,16 @@ def patch_mixed_home(paths):
     invoke-static {}, Lcom/jeremykenedy/firetv/ui/HomeContentOrder;->enabled()Z
     move-result v0
     if-eqz v0, :widget_row_complete
-    move-object/from16 v1, v42
-    move-object/from16 v5, v23
-    move-object/from16 v6, v40
-    move-object/from16 v14, v50
-    move-object/from16 v41, v48
-    move-object/from16 v42, v51
-    move-object/from16 v43, v52
     move-wide/from16 v18, v49
-    goto :cond_2e
+    move-object/from16 v29, v42
+    move-object/from16 v43, v52
+    move-object/from16 v50, v1
+    move-object/from16 v49, v51
+    move-object/from16 v4, p0
+    iget-object v13, v4, LQ3/T5;->u:Le0/p;
+    iget-object v4, v4, LQ3/T5;->t:Le0/p;
+    move-object/from16 v16, v4
+    goto/16 :cond_31
     :widget_row_complete
     goto/16 :goto_17
 
