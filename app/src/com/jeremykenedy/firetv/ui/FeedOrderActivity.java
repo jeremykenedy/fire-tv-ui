@@ -1,8 +1,6 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.os.Bundle;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.List;
@@ -16,7 +14,6 @@ public final class FeedOrderActivity extends CardActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(35, 35, 35)));
         title("Arrange widgets and cards");
         body = scrollBody();
         load();
