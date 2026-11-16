@@ -35,6 +35,9 @@ public final class MenuBackgroundActivity extends CardActivity {
         LinearLayout.LayoutParams previewSize = new LinearLayout.LayoutParams(dp(320), dp(180));
         previewSize.topMargin = dp(10); previewSize.bottomMargin = dp(10);
         body.addView(sample, previewSize);
+        addButton(body, button("Appearance presets", new View.OnClickListener() {
+            @Override public void onClick(final View view) { choosePreset(view); }
+        }));
         addButton(body, button("Holiday themes", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseHoliday(); }
         }));
@@ -153,6 +156,32 @@ public final class MenuBackgroundActivity extends CardActivity {
                         .setPositiveButton("Choose appearance", null).show();
             }
         }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void choosePreset(final View control) {
+        new AlertDialog.Builder(this).setTitle("Appearance presets")
+                .setItems(AppearancePresets.NAMES, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, final int choice) {
+                        new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(AppearancePresets.NAMES[choice])
+                                .setMessage(AppearancePresets.DETAILS[choice]
+                                        + (choice == 0 ? " This selects native defaults, not your previous custom appearance." : " Background colors use Original. Focus border opacity is 90%.")
+                                        + "\n\nWallpaper files and mode, icons, app and card order, widgets, focus growth, shadow, speed and menu transitions stay as they are. Both layers keep their motion choices."
+                                        + "\n\nSave your current setup first to return to its appearance. Existing named setups stay available and are never overwritten here. Use Backgrounds and overlays to adjust motion afterward.")
+                                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) { control.requestFocus(); }
+                                }).setNeutralButton("Save current setup first", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) { SavedSetupsActivity.open(MenuBackgroundActivity.this); }
+                                }).setPositiveButton("Apply", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) {
+                                        try {
+                                            SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this), AppearancePresets.values(choice));
+                                            refresh();
+                                            control.requestFocus();
+                                        } catch (java.io.IOException failed) { error(failed); }
+                                    }
+                                }).show();
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     private void configureHoliday(final HolidayThemes.Theme theme) {
