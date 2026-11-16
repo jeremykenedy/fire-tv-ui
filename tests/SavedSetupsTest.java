@@ -41,6 +41,21 @@ public class SavedSetupsTest {
         c.prefs.values.put("fire_tv_ui_equipment_remote", "device-local");
         c.prefs.values.put("access_token", "local-secret");
         c.prefs.values.put("folder_lock_pin", "local-pin");
+        Map<String, Object> original = new HashMap<>(c.prefs.values);
+        for (String id : new String[]{"halloween", "christmas", "winter", "hanukkah", "diwali"}) {
+            c.prefs.values.put("menu_animation", "scene_" + id);
+            c.prefs.values.put("menu_overlay", "scene_" + id);
+            c.prefs.values.put("menu_background_palette", id);
+            c.prefs.values.put("menu_overlay_palette", id);
+            c.prefs.values.put("menu_overlay_frozen", true);
+            Map<String, Object> scene = SavedSetupSettings.validate(SavedSetupSettings.capture(c.prefs.getAll()));
+            check(scene.get("menu_animation").equals("scene_" + id)
+                    && scene.get("menu_overlay").equals("scene_" + id)
+                    && scene.get("menu_overlay_frozen").equals(true), "Scene layers and Still preserved");
+            check(scene.get("factory_icon_packages").equals(original.get("factory_icon_packages"))
+                    && scene.get("apps_per_row").equals(7), "Scene capture keeps owner icons and layout");
+        }
+        c.prefs.values.clear(); c.prefs.values.putAll(original);
         JSONObject capture = SavedSetupSettings.capture(c.prefs.getAll());
         Map<String,Object> saved = SavedSetupSettings.validate(capture);
         check(saved.get("apps_per_row").equals(7), "typed integer");

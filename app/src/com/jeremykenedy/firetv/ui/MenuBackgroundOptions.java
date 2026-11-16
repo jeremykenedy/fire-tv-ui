@@ -17,13 +17,15 @@ public final class MenuBackgroundOptions {
     static final String[] STYLES = {"off", "particles", "aurora", "constellation", "prism",
             "silk", "bokeh", "stars", "embers", "waves", "rain", "orbits", "rays",
             "still_midnight", "still_graphite", "still_forest", "still_plum",
-            "snow", "snowflakes", "leaves", "hearts_falling", "hearts_floating", "petals", "lanterns", "contours", "fireflies"};
+            "snow", "snowflakes", "leaves", "hearts_falling", "hearts_floating", "petals", "lanterns", "contours", "fireflies",
+            "scene_halloween", "scene_christmas", "scene_winter", "scene_hanukkah", "scene_diwali"};
     static final String[] LABELS = {"Off: use my wallpaper", "Quiet particles", "Aurora ribbons",
             "Connected lights", "Prism light", "Flowing silk", "Soft bokeh", "Drifting stars",
             "Warm embers", "Ocean ribbons", "Gentle rain", "Orbital arcs", "Light rays",
             "Still: Midnight blue", "Still: Warm graphite", "Still: Forest dusk", "Still: Plum velvet",
             "Falling snow", "Drifting snowflakes", "Falling leaves", "Falling hearts", "Floating hearts",
-            "Drifting petals", "Floating lights", "Contour field", "Firefly drift"};
+            "Drifting petals", "Floating lights", "Contour field", "Firefly drift", "Halloween scene", "Christmas scene",
+            "Winter solstice scene", "Hanukkah scene", "Diwali scene"};
     static final int[] SPEEDS = {25, 50, 100};
     static final int[] LEVELS = {25, 50, 75, 100};
 
@@ -36,6 +38,24 @@ public final class MenuBackgroundOptions {
 
     static boolean animated(int style) {
         return style > 0 && style < STYLES.length && (style < 13 || style >= 17);
+    }
+
+    static String holidayScene(int style) {
+        switch (style) {
+            case 26: return "halloween";
+            case 27: return "christmas";
+            case 28: return "winter";
+            case 29: return "hanukkah";
+            case 30: return "diwali";
+            default: return null;
+        }
+    }
+
+    static int seasonalStyle(int style) {
+        if (style == 26) return 19;
+        if (style == 27 || style == 28) return 17;
+        if (style == 29 || style == 30) return 23;
+        return style;
     }
 
     static int level(int value) {

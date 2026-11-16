@@ -48,10 +48,20 @@ public class HolidayTest {
     String style=overlay?MenuBackgroundOptions.OVERLAY:MenuBackgroundOptions.STYLE;
     String palette=overlay?MenuBackgroundOptions.OVERLAY_PALETTE:MenuBackgroundOptions.PALETTE;
     String frozen=overlay?MenuBackgroundOptions.OVERLAY_FROZEN:MenuBackgroundOptions.FROZEN;
-    before.put(style,t.motif);before.put(palette,t.id);before.put(frozen,!animated);
+    before.put(style,HolidayThemes.appearance(t));before.put(palette,t.id);before.put(frozen,!animated);
     check(before.equals(DeviceSettings.values),"Preset altered unselected settings: "+t.id);
    }
   }
+  int scenes=0;
+  for(HolidayThemes.Theme t:HolidayThemes.ALL) {
+   if(HolidayThemes.hasScene(t.id)) {
+    scenes++;
+    int selected=MenuBackgroundOptions.style(HolidayThemes.appearance(t));
+    check(t.id.equals(MenuBackgroundOptions.holidayScene(selected)),"Scene selection lost");
+    check(MenuBackgroundOptions.animated(selected),"Scene cannot animate");
+   } else check(HolidayThemes.appearance(t).equals(t.motif),"Existing palette choice changed");
+  }
+  check(scenes==5 && HolidayThemes.ALL.length==41,"Scene completion scope changed");
   for(String id:new String[]{"christmas","hanukkah","ramadan","diwali","vaisakhi","vesak","paryushan","naw_ruz","nowruz"})
    check(ids.contains(id),"Missing community preset");
   for(String value:new String[]{"snow","snowflakes","leaves","hearts_falling","hearts_floating"})

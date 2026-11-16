@@ -1,6 +1,6 @@
 package com.jeremykenedy.firetv.ui;
 
-/** Optional decorative palettes, not religious symbols or an automatic calendar. */
+/** Optional holiday scenes and palettes, applied only by an explicit choice. */
 public final class HolidayThemes {
     public static final class Theme {
         public final String id, name, family, motif;
@@ -62,6 +62,15 @@ public final class HolidayThemes {
         theme("autumn", "Autumn equinox", "Seasonal and cultural", "leaves", 0xff271c17, 0xff624432, 0xffeed9b6, 0xffd1a97b)
     };
 
+    public static boolean hasScene(String id) {
+        return "halloween".equals(id) || "christmas".equals(id) || "winter".equals(id)
+                || "hanukkah".equals(id) || "diwali".equals(id);
+    }
+
+    static String appearance(Theme theme) {
+        return hasScene(theme.id) ? "scene_" + theme.id : theme.motif;
+    }
+
     private HolidayThemes() {}
 
     public static Theme find(String id) {
@@ -71,7 +80,8 @@ public final class HolidayThemes {
 
     public static String[] names() {
         String[] names = new String[ALL.length];
-        for (int i = 0; i < names.length; i++) names[i] = ALL[i].name + " (" + ALL[i].family + ")";
+        for (int i = 0; i < names.length; i++) names[i] = ALL[i].name + " (" + ALL[i].family + ")"
+                + (hasScene(ALL[i].id) ? ": Illustrated scene" : ": Palette");
         return names;
     }
 }

@@ -145,6 +145,16 @@ public final class BackupMigrationTest {
         BackupStore.restore(context, true); BackupStore.save(context);
         JSONObject restoredLayers = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
         for (String key : layers.keySet()) check(layers.get(key).equals(restoredLayers.get(key)));
+        for (String id : new String[]{"halloween", "christmas", "winter", "hanukkah", "diwali"}) {
+            JSONObject scene = new JSONObject().put("menu_animation", "scene_" + id)
+                    .put("menu_overlay", "scene_" + id).put("menu_background_palette", id)
+                    .put("menu_overlay_palette", id).put("menu_animation_frozen", true)
+                    .put("menu_overlay_frozen", false);
+            Files.writeString(BackupStore.file(true).toPath(), scene.toString());
+            BackupStore.restore(context, true); BackupStore.save(context);
+            JSONObject exportedScene = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
+            for (String key : scene.keySet()) check(scene.get(key).equals(exportedScene.get(key)));
+        }
         JSONObject animation = new JSONObject().put("menu_animation", "aurora")
                 .put("menu_animation_speed", 25).put("menu_animation_intensity", 75)
                 .put("menu_animation_brightness", 50);

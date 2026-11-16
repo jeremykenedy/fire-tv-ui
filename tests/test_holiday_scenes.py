@@ -1,0 +1,114 @@
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class HolidaySceneChecks(unittest.TestCase):
+    def test_cache_bounds_transparency_invalidation_and_release(self):
+        # Desktop raster stand-ins exercise the same illustration commands, not Android rendering.
+        sources = {
+            'Color': 'public static final int TRANSPARENT=0;',
+            'Shader': 'java.awt.Paint ink; public enum TileMode {CLAMP}',
+            'LinearGradient': '''extends Shader {
+ public LinearGradient(float x,float y,float xx,float yy,int[] colors,float[] stops,TileMode mode){
+  java.awt.Color[] inks=new java.awt.Color[colors.length];for(int i=0;i<colors.length;i++)inks[i]=new java.awt.Color(colors[i],true);
+  ink=new java.awt.LinearGradientPaint(x,y,xx,yy,stops,inks);
+ }''',
+            'RadialGradient': """extends Shader {
+ public RadialGradient(float x,float y,float radius,int[] colors,float[] stops,TileMode mode){
+  java.awt.Color[] inks=new java.awt.Color[colors.length];for(int i=0;i<colors.length;i++)inks[i]=new java.awt.Color(colors[i],true);
+  ink=new java.awt.RadialGradientPaint(x,y,radius,new float[]{0,1},inks);
+ }""",
+            'Paint': '''public static final int ANTI_ALIAS_FLAG=1,DITHER_FLAG=2,FILTER_BITMAP_FLAG=4;
+ public enum Style{FILL,STROKE} public enum Cap{ROUND,BUTT}
+ int color=0xff000000,alpha=255; float stroke=1; Style style=Style.FILL; Cap cap=Cap.BUTT; Shader shader;
+ public Paint(int flags){} public void setShader(Shader s){shader=s;} public void setColor(int v){color=v;alpha=v>>>24;}
+ public void setAlpha(int v){alpha=v;} public void setStyle(Style v){style=v;} public void setStrokeWidth(float v){stroke=v;}
+ public void setStrokeCap(Cap v){cap=v;}''',
+            'RectF': 'float x,y,xx,yy; public void set(float a,float b,float c,float d){x=a;y=b;xx=c;yy=d;}',
+            'Path': '''final java.awt.geom.Path2D.Float shape=new java.awt.geom.Path2D.Float();
+ public void reset(){shape.reset();} public void moveTo(float x,float y){shape.moveTo(x,y);}
+ public void lineTo(float x,float y){shape.lineTo(x,y);} public void close(){shape.closePath();}
+ public void quadTo(float a,float b,float c,float d){shape.quadTo(a,b,c,d);}
+ public void cubicTo(float a,float b,float c,float d,float e,float f){shape.curveTo(a,b,c,d,e,f);}''',
+            'Bitmap': '''public enum Config{ARGB_8888} public final java.awt.image.BufferedImage image; public boolean recycled;
+ private Bitmap(int w,int h){image=new java.awt.image.BufferedImage(w,h,java.awt.image.BufferedImage.TYPE_INT_ARGB);}
+ public static Bitmap createBitmap(int w,int h,Config c){return new Bitmap(w,h);}
+ public int getWidth(){return image.getWidth();} public int getHeight(){return image.getHeight();}
+ public int getAllocationByteCount(){return getWidth()*getHeight()*4;} public void recycle(){recycled=true;}''',
+            'Canvas': '''final java.awt.Graphics2D graphics; final java.util.Stack<java.awt.geom.AffineTransform> transforms=new java.util.Stack<>();
+ public Canvas(Bitmap b){graphics=b.image.createGraphics();graphics.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);}
+ public void scale(float x,float y){graphics.scale(x,y);} public void translate(float x,float y){graphics.translate(x,y);}
+ public void rotate(float angle){graphics.rotate(Math.toRadians(angle));}
+ public void save(){transforms.push(graphics.getTransform());} public void restore(){graphics.setTransform(transforms.pop());}
+ private void shape(java.awt.Shape s,Paint p){
+  graphics.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER,p.alpha/255f));
+  graphics.setPaint(p.shader==null?new java.awt.Color(p.color & 0xffffff):p.shader.ink);
+  if(p.style==Paint.Style.STROKE){graphics.setStroke(new java.awt.BasicStroke(p.stroke,p.cap==Paint.Cap.ROUND?1:0,1));graphics.draw(s);}else graphics.fill(s);
+ }
+ public void drawRect(float x,float y,float xx,float yy,Paint p){shape(new java.awt.geom.Rectangle2D.Float(x,y,xx-x,yy-y),p);}
+ public void drawOval(float x,float y,float xx,float yy,Paint p){shape(new java.awt.geom.Ellipse2D.Float(x,y,xx-x,yy-y),p);}
+ public void drawRoundRect(float x,float y,float xx,float yy,float rx,float ry,Paint p){shape(new java.awt.geom.RoundRectangle2D.Float(x,y,xx-x,yy-y,rx*2,ry*2),p);}
+ public void drawLine(float x,float y,float xx,float yy,Paint p){
+  Paint.Style old=p.style;p.style=Paint.Style.STROKE;shape(new java.awt.geom.Line2D.Float(x,y,xx,yy),p);p.style=old;
+ }
+ public void drawPath(Path path,Paint p){shape(path.shape,p);}
+ public void drawBitmap(Bitmap b,Object unused,RectF r,Paint p){
+  graphics.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER,p.alpha/255f));
+  graphics.drawImage(b.image,(int)r.x,(int)r.y,(int)r.xx,(int)r.yy,0,0,b.getWidth(),b.getHeight(),null);
+ }''',
+        }
+        main = '''package com.jeremykenedy.firetv.ui;
+import android.graphics.*; import java.lang.reflect.*; import java.util.*; import java.io.*;
+public class HolidaySceneTest {
+ static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
+ static Bitmap cache(HolidayScene scene)throws Exception{Field field=HolidayScene.class.getDeclaredField("bitmap");field.setAccessible(true);return (Bitmap)field.get(scene);}
+ public static void main(String[] args)throws Exception{
+  HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>();
+  for(String id:new String[]{"halloween","christmas","winter","hanukkah","diwali"}){
+   HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080);Bitmap b=cache(scene);
+   check(b.getAllocationByteCount()<=2073600,"Cache exceeds 960x540 ARGB bound");
+   int[] pixels=b.image.getRGB(0,0,b.getWidth(),b.getHeight(),null,0,b.getWidth());
+   for(int pixel:pixels)check((pixel>>>24)==255,"Full scene must be opaque");
+   check(fingerprints.add(Arrays.hashCode(pixels)),"Scenes have identical rendering");
+   if(args.length>0)javax.imageio.ImageIO.write(b.image,"png",new File(args[0],id+"-host-only.png"));
+   scene.prepare(id,colors,false,1920,1080);check(cache(scene)==b,"Unchanged frame rebuilt cache");
+   scene.prepare(id,colors,true,1920,1080);check(b.recycled,"Layer change did not release previous cache");
+   Bitmap overlay=cache(scene);check((overlay.image.getRGB(480,200)>>>24)==0,"Overlay covered central wallpaper");
+   check(overlay.image.getRGB(0,0)==0,"Overlay painted full sky");
+   Bitmap target=Bitmap.createBitmap(960,540,Bitmap.Config.ARGB_8888);scene.draw(new Canvas(target),960,540,64);
+   int maximum=0;for(int pixel:target.image.getRGB(0,0,960,540,null,0,960))maximum=Math.max(maximum,pixel>>>24);
+   check(maximum>0 && maximum<=64,"Overlay opacity ignored");
+   scene.prepare(id,HolidayThemes.find("new_year"),true,1920,1080);check(overlay.recycled,"Palette invalidation retained old cache");
+   Bitmap previous=cache(scene);scene.prepare(id,colors,true,320,180);check(previous.recycled,"Resize retained old cache");
+   check(cache(scene).getWidth()==320,"Small preview unnecessarily upscaled");
+   previous=cache(scene);scene.prepare(null,null,false,1920,1080);check(previous.recycled && cache(scene)==null,"Off retained scene cache");
+   scene.prepare(id,colors,false,1920,1080);previous=cache(scene);scene.release();check(previous.recycled && cache(scene)==null,"Detach retained scene cache");
+  }
+  scene.release();System.out.println("Five distinct scenes, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
+ }
+}'''
+        with tempfile.TemporaryDirectory(prefix='holiday-scene-test-') as folder:
+            files = []
+            for name, body in sources.items():
+                base = ''
+                if body.startswith('extends Shader {'):
+                    base, body = ' extends Shader', body[len('extends Shader {'):]
+                path = Path(folder) / 'android/graphics' / (name + '.java')
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('package android.graphics; public class ' + name + base + ' {' + body + '\n}')
+                files.append(str(path))
+            path = Path(folder) / 'HolidaySceneTest.java'
+            path.write_text(main)
+            source = ROOT / 'app/src/com/jeremykenedy/firetv/ui'
+            subprocess.run(['javac', '-d', folder, *files, str(path),
+                            str(source / 'HolidayThemes.java'), str(source / 'HolidayScene.java')], check=True)
+            output = os.environ.get('HOLIDAY_SCENE_OUTPUT')
+            if output:
+                Path(output).mkdir(parents=True, exist_ok=True)
+            subprocess.run(['java', '-Djava.awt.headless=true', '-cp', folder,
+                            'com.jeremykenedy.firetv.ui.HolidaySceneTest', *([output] if output else [])], check=True)
