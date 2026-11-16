@@ -17,6 +17,7 @@ from launcher_grid_patch import patch_launcher_grid
 from menu_motion_patch import patch_menu_motion
 from tile_appearance_patch import patch_tile_appearance
 from card_controls_patch import patch_card_controls
+from featured_artwork_patch import patch_featured_artwork
 from settings_focus_patch import patch_settings_focus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -606,6 +607,7 @@ def patch(decoded):
         '    invoke-static {v13, v4}, Landroidx/compose/ui/input/key/a;->a(LZ/o;Ln4/c;)LZ/o;')
     featured_image.write_text(replace_method(renderer, renderer_signature, card_render))
     patch_card_controls(class_paths, decoded)
+    patch_featured_artwork(class_paths, decoded)
 
     rotation = class_paths["LQ3/h8;"]
     rotation.write_text(replace_method(rotation.read_text(),
