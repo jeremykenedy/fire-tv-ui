@@ -6,10 +6,10 @@ import java.util.Map;
 final class AppearancePresets {
     static final String[] NAMES = {"Default", "Restrained dark", "Cinematic", "Soft ambient"};
     static final String[] DETAILS = {
-        "Use your wallpaper with no overlay and the original app focus style. Reset background speed, density, brightness, colors and focus border opacity to their defaults.",
-        "Still warm graphite background, no overlay and a white app focus border. Background brightness is 50% and density is 25%.",
-        "Still midnight blue background, no overlay and a warm white app focus border. Background brightness is 50% and density is 25%.",
-        "Flowing silk background at 25% speed and density, 50% brightness, no overlay and a pale blue app focus border. Your current Animated or Still choice is kept."
+        "Reset background and app focus style to defaults: show your wallpaper, no overlay and original app focus. This does not restore a previous custom appearance.",
+        "Still warm graphite background and a white app focus border. No overlay. Soft background light and 90% border opacity.",
+        "Still midnight blue background and a warm white app focus border. No overlay. Soft background light and 90% border opacity.",
+        "Flowing silk background and a pale blue app focus border. Slow, sparse motion with soft light, no overlay and 90% border opacity. Your Animated or Still choice is kept."
     };
 
     private AppearancePresets() {}

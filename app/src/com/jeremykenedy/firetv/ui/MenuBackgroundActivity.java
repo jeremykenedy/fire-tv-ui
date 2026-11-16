@@ -164,9 +164,8 @@ public final class MenuBackgroundActivity extends CardActivity {
                     @Override public void onClick(DialogInterface dialog, final int choice) {
                         new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(AppearancePresets.NAMES[choice])
                                 .setMessage(AppearancePresets.DETAILS[choice]
-                                        + (choice == 0 ? " This selects native defaults, not your previous custom appearance." : " Background colors use Original. Focus border opacity is 90%.")
-                                        + "\n\nWallpaper files and mode, icons, app and card order, widgets, focus growth, shadow, speed and menu transitions stay as they are. Both layers keep their motion choices."
-                                        + "\n\nSave your current setup first to return to its appearance. Existing named setups stay available and are never overwritten here. Use Backgrounds and overlays to adjust motion afterward.")
+                                        + "\n\nYour wallpaper, icons, layout and other settings stay saved. Motion choices are kept."
+                                        + "\n\nSave your current setup to restore this appearance later. Existing saved setups stay available.")
                                 .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) { control.requestFocus(); }
                                 }).setNeutralButton("Save current setup first", new DialogInterface.OnClickListener() {
