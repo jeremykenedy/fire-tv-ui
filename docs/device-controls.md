@@ -4,6 +4,16 @@
 
 Back and Menu dismiss the launcher's Settings panel without moving the app grid behind it. Home routing returns to Fire TV UI with its menus closed. Amazon Settings remains reachable from the gear icon, and Back returns from that screen to Fire TV UI.
 
+## Remote buttons
+
+Open **Settings > Remote controls > Remote buttons** to choose an app for a supported physical app shortcut. Mappings apply while Fire TV UI Home has focus and its menus are closed. They do not remap buttons inside other apps or provide system-wide interception. Some TVs handle branded buttons before the launcher can receive them.
+
+Choose **Test a button**, then press it within 15 seconds. If the original app opens or no supported button is detected, no mapping was captured. Try another button or remote. **Learn a button** asks for the printed button name and a launchable app after a supported press is detected. Confirm with the physical remote that the selected app opens once and the original app does not also launch. Back cancels learning or testing.
+
+Select a saved button to choose another app or **Restore factory**. **Restore all** removes only the launcher's button mappings. Both leave original apps and other settings in place; verify the original button action afterward. Mappings are local to that remote/device and are outside portable backups and named appearance setups. Power, volume, voice, Home and navigation buttons are not repurposed.
+
+Native menu, cancellation, app selection and scoped-reset checks passed with synthetic button fixtures. Physical capture, factory-action cancellation and restored hardware behavior still require device-specific testing. Android TV emulator input is not proof that a branded Fire TV remote is supported.
+
 ## Screensavers
 
 Settings > Screensavers opens the picker directly. The current name appears at the top and its row is labeled Active. Each installed saver offers **Configure**, **Preview** and **Set active**. Configure opens that saver's options without changing the active saver. Preview opens a reviewed, accessible full-screen preview provided by the app. **Preview controls** opens the app's own settings or launcher instead; choose its Preview or Show aquarium control there. Back returns to the picker. These app routes leave the system selection, enabled state and timers unchanged. A callable system preview starter is used only when an app preview is unavailable; that temporary system selection is restored after the preview or a failed launch.
