@@ -64,3 +64,7 @@ Open **Theme and wallpaper > Saved setups** to save the current presentation and
 Use the dedicated Screensavers section. Configure and Preview belong to each installed saver and do not select it as active. Set active is a separate action; the active saver is labeled. Returning from a saver restores the list position and remote focus. The TV's selected screensaver, enabled state and configured delay remain authoritative. There is no second launcher mode or fixed 90-second option.
 
 See [device controls](device-controls.md) for timers, protection, backups and platform-specific behavior, [featured cards](featured-cards.md) for card intervals, and [animated backgrounds](animated-backgrounds.md) for motion settings.
+
+## Enlarged menu text
+
+Native launcher menu rows retain their normal height and grow when larger system text needs a second line. App Icons labels remain readable when focused, and the existing scrolling and Back behavior are retained.

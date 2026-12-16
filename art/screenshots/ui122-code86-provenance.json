@@ -1,0 +1,94 @@
+{
+  "apk_sha256": "0cae2086a83cdfdb950a265732feee6384d362cbf9b9e924757ad3317449f89e",
+  "source": "045a64cb11bf7e2da71f71d435d01d3d6bb61ce0",
+  "version": "1.22.0/code86",
+  "package": "com.jeremykenedy.firetv.ui",
+  "api": 34,
+  "density": 320,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "method": "Raw adb exec-out screencap -p; no edits, crops or mockups",
+  "sample_configuration": "Sample apps with retained original HD PS5 artwork on a PlayStore tile. Home has widgets/cards disabled; Settings shows a separate optional widget sample. Holiday scenes optional; enlarged menu uses system font scale1.5. Other captures use original system scale.",
+  "files": {
+    "home-ui122-code86-api34.png": {
+      "sha256": "2fbaadad67fb184e02436bf88071248acb0d19879618d49dead6b51f64970e15",
+      "description": "Home with cards disabled and retained HD logo",
+      "captured_at": "2026-12-15T18:08:52.346753+00:00",
+      "font_scale": "null"
+    },
+    "settings-ui122-code86-api34.png": {
+      "sha256": "ccf33eee7f9eb353f6bcf8a27b7310b184184c053ce8521f51d134883f352c94",
+      "description": "Settings with sample widget configuration",
+      "captured_at": "2026-11-16T03:44:15.793283+00:00",
+      "font_scale": "null"
+    },
+    "app-icons-ui122-code86-api34.png": {
+      "sha256": "641f67b0bd9dae671473ffdd113fb6e3a9b89dad7d23f7c2a35efdbbd977e47c",
+      "description": "App icon and focus controls",
+      "captured_at": "2026-12-15T23:23:09.506783+00:00",
+      "font_scale": "null"
+    },
+    "icon-picker-ui122-code86-api34.png": {
+      "sha256": "28a415f9c8d09225fd10b2ac8c676b05e60b2403769daf930e5d4d89a09c9351",
+      "description": "Original 48 HD logos",
+      "captured_at": "2026-12-15T23:24:27.493821+00:00",
+      "font_scale": "1.0"
+    },
+    "remote-buttons-ui122-code86-api34.png": {
+      "sha256": "907a92af62158ac72ae0a2f361aabb9535aac8ad3234c8a64430c232ea1edf15",
+      "description": "Home app-button controls",
+      "captured_at": "2026-11-16T03:44:24.416071+00:00",
+      "font_scale": "null"
+    },
+    "enlarged-menu-ui122-code86-api34.png": {
+      "sha256": "41f324df515dec6c7db0828c0103b6ea174b847fe0188a48d7e3d5de9c9e5d04",
+      "description": "Focused wrapped label at system font scale1.5",
+      "captured_at": "2026-12-15T23:23:55.296070+00:00",
+      "font_scale": "1.5"
+    },
+    "halloween-ui122-code86-api34.png": {
+      "sha256": "696bd83d40f0c14ba29419d0c25f0e5bf776004339082032480e720f4db399d0",
+      "description": "Halloween scene",
+      "captured_at": "2026-11-16T03:50:41.422468+00:00",
+      "font_scale": "null"
+    },
+    "christmas-ui122-code86-api34.png": {
+      "sha256": "aa5ff522f3fa4d0291dbba0c742a6984daa0a8d271ed047c9e8cfd24a051f865",
+      "description": "Christmas scene",
+      "captured_at": "2026-11-16T03:46:52.844351+00:00",
+      "font_scale": "null"
+    },
+    "winter-solstice-ui122-code86-api34.png": {
+      "sha256": "bce1d2042da1c9f6f8ac2cec6807e4d3fef196b68310097804f66d059ed90531",
+      "description": "Winter solstice scene",
+      "captured_at": "2026-11-16T03:48:14.045595+00:00",
+      "font_scale": "null"
+    },
+    "hanukkah-ui122-code86-api34.png": {
+      "sha256": "1a6dd79c94d89e62f517a4ca707eccfa8004eaae311fc29d66ed5db1d22fba63",
+      "description": "Hanukkah scene",
+      "captured_at": "2026-11-16T03:49:19.410863+00:00",
+      "font_scale": "null"
+    },
+    "diwali-ui122-code86-api34.png": {
+      "sha256": "b170470867c92bf2d8508185c053cd7720bbf0ab93f602e73a47aba2e75ae2ec",
+      "description": "Diwali scene",
+      "captured_at": "2026-11-16T03:42:10.314812+00:00",
+      "font_scale": "null"
+    },
+    "holiday-chooser-ui122-code86-api34.png": {
+      "sha256": "bf81c98b3c282c345cc059d44ac62cb7642610b1814ae0dd2f275c3f89b202d5",
+      "description": "Illustrated scenes and palette choices",
+      "captured_at": "2026-11-16T03:50:26.658950+00:00",
+      "font_scale": "null"
+    },
+    "background-editor-ui122-code86-api34.png": {
+      "sha256": "d65f9a734b31495045c023150d245ab8e1343ce5269f4e1cbc51e4ca9fd06586",
+      "description": "Independent background and overlay controls",
+      "captured_at": "2026-11-16T03:42:06.024326+00:00",
+      "font_scale": "null"
+    }
+  }
+}

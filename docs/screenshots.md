@@ -2,6 +2,38 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.22.0/code 86 on Android TV API 34 at 1920x1080. Examples use sample apps and retained original HD logos. The PS5 artwork is a selected custom image on a sample app, not a detected console input. Holiday scenes and button mappings are optional; your apps, inputs, widgets and saved choices determine your Home.
+
+<table>
+  <tr>
+    <td><a href="../art/screenshots/home-ui122-code86-api34.png"><img src="../art/screenshots/home-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Original Home with a retained HD logo"></a><br>Original Home with a retained HD logo</td>
+    <td><a href="../art/screenshots/settings-ui122-code86-api34.png"><img src="../art/screenshots/settings-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Settings"></a><br>Settings</td>
+    <td><a href="../art/screenshots/app-icons-ui122-code86-api34.png"><img src="../art/screenshots/app-icons-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 App focus and icon controls"></a><br>App focus and icon controls</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/icon-picker-ui122-code86-api34.png"><img src="../art/screenshots/icon-picker-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Original 48 HD logos"></a><br>Original 48 HD logos</td>
+    <td><a href="../art/screenshots/remote-buttons-ui122-code86-api34.png"><img src="../art/screenshots/remote-buttons-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Home app-button controls"></a><br>Home app-button controls</td>
+    <td><a href="../art/screenshots/enlarged-menu-ui122-code86-api34.png"><img src="../art/screenshots/enlarged-menu-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Readable enlarged menu text"></a><br>Readable enlarged menu text</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/halloween-ui122-code86-api34.png"><img src="../art/screenshots/halloween-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Halloween scene"></a><br>Halloween scene</td>
+    <td><a href="../art/screenshots/christmas-ui122-code86-api34.png"><img src="../art/screenshots/christmas-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Christmas scene"></a><br>Christmas scene</td>
+    <td><a href="../art/screenshots/winter-solstice-ui122-code86-api34.png"><img src="../art/screenshots/winter-solstice-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Winter solstice scene"></a><br>Winter solstice scene</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/hanukkah-ui122-code86-api34.png"><img src="../art/screenshots/hanukkah-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Hanukkah scene"></a><br>Hanukkah scene</td>
+    <td><a href="../art/screenshots/diwali-ui122-code86-api34.png"><img src="../art/screenshots/diwali-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Diwali scene"></a><br>Diwali scene</td>
+    <td><a href="../art/screenshots/holiday-chooser-ui122-code86-api34.png"><img src="../art/screenshots/holiday-chooser-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Illustrated scenes and palette choices"></a><br>Illustrated scenes and palette choices</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/background-editor-ui122-code86-api34.png"><img src="../art/screenshots/background-editor-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Background editor"></a><br>Background editor</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui122-code86-provenance.json) records the exact signed APK and raw image hashes. Earlier releases remain labeled below.
+
+## Fire TV UI 1.21.0, code 85
+
 Unmodified native captures from production-signed Fire TV UI 1.21.0/code 85 on Android TV API 34 at 1920x1080. Examples use local sample apps, the original widgets and HD icons, and synthetic card feeds. Circles printed in the sample artwork are part of those images. The existing Home layout remains the default; the shared row is optional. Your apps, inputs, widgets and saved settings determine your Home layout.
 
 <table>

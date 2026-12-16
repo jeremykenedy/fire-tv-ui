@@ -40,9 +40,9 @@ Theme and wallpaper > Icon pack also offers Clean line and Muted solid. These us
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/icon-picker-ui121-code85-api34.png" alt="Fire TV UI 1.21.0 Original 48 HD logos"><br>Original 48 HD logos</td>
-    <td><img src="../art/screenshots/app-icons-ui121-code85-api34.png" alt="Fire TV UI 1.21.0 App Icons controls"><br>App Icons controls</td>
-    <td><img src="../art/screenshots/home-ui121-code85-api34.png" alt="Fire TV UI 1.21.0 Existing Home artwork"><br>Existing Home artwork</td>
+    <td><img src="../art/screenshots/icon-picker-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Original 48 HD logos"><br>Original 48 HD logos</td>
+    <td><img src="../art/screenshots/app-icons-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 App Icons controls"><br>App Icons controls</td>
+    <td><img src="../art/screenshots/home-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Existing Home artwork"><br>Existing Home artwork</td>
   </tr>
 </table>
 
