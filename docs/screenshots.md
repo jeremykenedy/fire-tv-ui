@@ -2,6 +2,28 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.23.0/code 87 on Android TV API 34 at 1920x1080. This isolated lab uses synthetic recommendations and a sample Plex row to show the actual interface safely. These images do not demonstrate real vendor feeds or personal account availability. Your installed apps, shared content and saved choices determine your Home. The original layout and HD artwork remain available.
+
+<table>
+  <tr>
+    <td><a href="../art/screenshots/home-ui123-code87-api34.png"><img src="../art/screenshots/home-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Existing Home with sample content cards"></a><br>Existing Home with sample content cards</td>
+    <td><a href="../art/screenshots/card-menu-ui123-code87-api34.png"><img src="../art/screenshots/card-menu-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Card title and service hiding controls"></a><br>Card title and service hiding controls</td>
+    <td><a href="../art/screenshots/featured-cards-ui123-code87-api34.png"><img src="../art/screenshots/featured-cards-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Featured cards settings"></a><br>Featured cards settings</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/card-sources-ui123-code87-api34.png"><img src="../art/screenshots/card-sources-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Independent service visibility"></a><br>Independent service visibility</td>
+    <td><a href="../art/screenshots/recommendations-ui123-code87-api34.png"><img src="../art/screenshots/recommendations-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Optional app recommendation access"></a><br>Optional app recommendation access</td>
+    <td><a href="../art/screenshots/source-status-ui123-code87-api34.png"><img src="../art/screenshots/source-status-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Per-service shared content status"></a><br>Per-service shared content status</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/source-status-down-ui123-code87-api34.png"><img src="../art/screenshots/source-status-down-ui123-code87-api34.png" alt="Fire TV UI 1.23.0 Remaining sources and feed details"></a><br>Remaining sources and feed details</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui123-code87-provenance.json) records the exact signed APK and raw image hashes. Earlier release galleries below are historical.
+
+## Fire TV UI 1.22.0, code 86
+
 Unmodified native captures from production-signed Fire TV UI 1.22.0/code 86 on Android TV API 34 at 1920x1080. Examples use sample apps and retained original HD logos. The PS5 artwork is a selected custom image on a sample app, not a detected console input. Holiday scenes and button mappings are optional; your apps, inputs, widgets and saved choices determine your Home.
 
 <table>
