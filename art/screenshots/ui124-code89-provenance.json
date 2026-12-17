@@ -1,0 +1,89 @@
+{
+  "version": "1.24.0",
+  "versionCode": 89,
+  "package": "com.jeremykenedy.firetv.ui",
+  "apkSha256": "ebdb8d0ca1c1185f5e4c4c5829adb13e4e1e3601a41a2148e97025a28b80022e",
+  "platform": "Google TV API 34 emulator",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "imagesUnmodified": true,
+  "captures": [
+    {
+      "file": "home-ui124-code89-api34.png",
+      "sha256": "1909cbe86e37754aab561ae7ada2b5373f0a418576dc01859d623dc55792294c",
+      "caption": "Existing Home with the original app tray"
+    },
+    {
+      "file": "holiday-chooser-ui124-code89-api34.png",
+      "sha256": "c2e77a71d0aca5f227bb868c573f292a94697d72ea3ebd6eccb90b207040635d",
+      "caption": "Holiday scene chooser"
+    },
+    {
+      "file": "background-editor-ui124-code89-api34.png",
+      "sha256": "dcb23a2b48ec6c682f9f6d6858a380f9cf4cff6e1157dfca4c07cc53b0dcbf87",
+      "caption": "Holi background with animation enabled"
+    },
+    {
+      "file": "lunar_new_year-ui124-code89-api34.png",
+      "sha256": "c7445c59d11ec9a26e869dc0a7351572def4504ad56fdc4fe2ba6d7579f2d6d2",
+      "caption": "Lunar New Year scene"
+    },
+    {
+      "file": "valentine-ui124-code89-api34.png",
+      "sha256": "a89d4a459f263ef9d3602e7ecdc54c5b8d4d1c1bb59c86781e295cc6693fb444",
+      "caption": "Valentine's Day scene"
+    },
+    {
+      "file": "ramadan-ui124-code89-api34.png",
+      "sha256": "d97dc27444df57e0053acaf9e6dc79ed64d06f7c2ab0229e318951aa04e70c52",
+      "caption": "Ramadan scene"
+    },
+    {
+      "file": "gurpurab-ui124-code89-api34.png",
+      "sha256": "aa9aba5f412380097b82a7d3344d5a1dd6b11c3f99c452fa8ba81f588c23307a",
+      "caption": "Gurpurab scene"
+    },
+    {
+      "file": "paryushan-ui124-code89-api34.png",
+      "sha256": "e8a799a503e0aac9109ebca8b125d786cd27a1802d02af36831ef1a36249378e",
+      "caption": "Paryushan scene"
+    },
+    {
+      "file": "kwanzaa-ui124-code89-api34.png",
+      "sha256": "565c92a988c605eec33037c7a1fcc5d19568126599d5bec429e4a960806ec27c",
+      "caption": "Kwanzaa scene"
+    },
+    {
+      "file": "nowruz-ui124-code89-api34.png",
+      "sha256": "1aafeb6f211f25b966c9a8eee3653ad9a0a93c461fbdc8e7cb503ff627fd8102",
+      "caption": "Nowruz scene"
+    },
+    {
+      "file": "juneteenth-ui124-code89-api34.png",
+      "sha256": "fcf7a731434e3df95634c88e4b13cb4e90ef77d5b7ca080290b3f63a02b0d8cf",
+      "caption": "Juneteenth scene"
+    },
+    {
+      "file": "summer-ui124-code89-api34.png",
+      "sha256": "f22d243a9a7331ed26308a5789df127bac20f1aa6f5093477f3250c5edb7546c",
+      "caption": "Summer solstice scene"
+    },
+    {
+      "file": "overlay-ui124-code89-api34.png",
+      "sha256": "b486d949941804f218191dfde0889f3296fc34116146137ad9d4e2706a64dbfa",
+      "caption": "Vesak overlay with the original wallpaper"
+    },
+    {
+      "file": "still-ui124-code89-api34.png",
+      "sha256": "ffa59bcb6e356e03e815bad3a10b9566841274dddee961a0bac4986d66dd0837",
+      "caption": "Still mode for the illustrated background"
+    },
+    {
+      "file": "saved-setup-ui124-code89-api34.png",
+      "sha256": "6560fa8240ef69f293586f0f5f87cd5ee093844d19ea91091921f8de10374c2f",
+      "caption": "Named holiday setup"
+    }
+  ]
+}

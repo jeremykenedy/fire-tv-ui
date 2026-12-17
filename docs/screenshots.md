@@ -2,6 +2,40 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.24.0/code 89 on Google TV API 34 at 1920x1080. These examples use the emulator's installed apps. Your apps, cards, widgets and saved choices determine your Home. Holiday scenes are optional; the original layout and HD artwork remain available. All 41 scenes were rendered and reviewed on the native platform.
+
+<table>
+  <tr>
+    <td><a href="../art/screenshots/home-ui124-code89-api34.png"><img src="../art/screenshots/home-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Existing Home with the original app tray"></a><br>Existing Home with the original app tray</td>
+    <td><a href="../art/screenshots/holiday-chooser-ui124-code89-api34.png"><img src="../art/screenshots/holiday-chooser-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Holiday scene chooser"></a><br>Holiday scene chooser</td>
+    <td><a href="../art/screenshots/background-editor-ui124-code89-api34.png"><img src="../art/screenshots/background-editor-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Holi background with animation enabled"></a><br>Holi background with animation enabled</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/lunar_new_year-ui124-code89-api34.png"><img src="../art/screenshots/lunar_new_year-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Lunar New Year scene"></a><br>Lunar New Year scene</td>
+    <td><a href="../art/screenshots/valentine-ui124-code89-api34.png"><img src="../art/screenshots/valentine-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Valentine's Day scene"></a><br>Valentine's Day scene</td>
+    <td><a href="../art/screenshots/ramadan-ui124-code89-api34.png"><img src="../art/screenshots/ramadan-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Ramadan scene"></a><br>Ramadan scene</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/gurpurab-ui124-code89-api34.png"><img src="../art/screenshots/gurpurab-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Gurpurab scene"></a><br>Gurpurab scene</td>
+    <td><a href="../art/screenshots/paryushan-ui124-code89-api34.png"><img src="../art/screenshots/paryushan-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Paryushan scene"></a><br>Paryushan scene</td>
+    <td><a href="../art/screenshots/kwanzaa-ui124-code89-api34.png"><img src="../art/screenshots/kwanzaa-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Kwanzaa scene"></a><br>Kwanzaa scene</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/nowruz-ui124-code89-api34.png"><img src="../art/screenshots/nowruz-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Nowruz scene"></a><br>Nowruz scene</td>
+    <td><a href="../art/screenshots/juneteenth-ui124-code89-api34.png"><img src="../art/screenshots/juneteenth-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Juneteenth scene"></a><br>Juneteenth scene</td>
+    <td><a href="../art/screenshots/summer-ui124-code89-api34.png"><img src="../art/screenshots/summer-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Summer solstice scene"></a><br>Summer solstice scene</td>
+  </tr>
+  <tr>
+    <td><a href="../art/screenshots/overlay-ui124-code89-api34.png"><img src="../art/screenshots/overlay-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Vesak overlay with the original wallpaper"></a><br>Vesak overlay with the original wallpaper</td>
+    <td><a href="../art/screenshots/still-ui124-code89-api34.png"><img src="../art/screenshots/still-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Still mode for the illustrated background"></a><br>Still mode for the illustrated background</td>
+    <td><a href="../art/screenshots/saved-setup-ui124-code89-api34.png"><img src="../art/screenshots/saved-setup-ui124-code89-api34.png" alt="Fire TV UI 1.24.0 Named holiday setup"></a><br>Named holiday setup</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui124-code89-provenance.json) records the exact signed APK and raw image hashes. Earlier release galleries below are historical.
+
+## Fire TV UI 1.23.0, code 87
+
 Unmodified native captures from production-signed Fire TV UI 1.23.0/code 87 on Android TV API 34 at 1920x1080. This isolated lab uses synthetic recommendations and a sample Plex row to show the actual interface safely. These images do not demonstrate real vendor feeds or personal account availability. Your installed apps, shared content and saved choices determine your Home. The original layout and HD artwork remain available.
 
 <table>
