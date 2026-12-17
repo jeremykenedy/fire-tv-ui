@@ -77,11 +77,11 @@ public final class PlexItemActivity extends CardActivity {
         hiddenKey = FeaturedCardRules.key(getPackageName(), false,
                 PlexValues.providerItemId(source, id), "");
         hide.setVisibility(View.VISIBLE);
-        addButton(body, button("Hide all cards from " + FeedOrder.appName(this, getPackageName()),
+        addButton(body, button("Hide all cards from Plex",
                 new View.OnClickListener() {
                     @Override public void onClick(View view) {
                         try {
-                            FeaturedCardMenu.hideSource(PlexItemActivity.this, getPackageName());
+                            FeaturedCardMenu.hideSource(PlexItemActivity.this, "com.plexapp.android");
                             returnHome();
                         } catch (IllegalStateException failure) {
                             error(failure);
