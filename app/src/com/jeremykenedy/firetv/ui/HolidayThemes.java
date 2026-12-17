@@ -63,10 +63,7 @@ public final class HolidayThemes {
     };
 
     public static boolean hasScene(String id) {
-        return "halloween".equals(id) || "christmas".equals(id) || "winter".equals(id)
-                || "hanukkah".equals(id) || "diwali".equals(id) || "new_year".equals(id)
-                || "lunar_new_year".equals(id) || "ramadan".equals(id) || "eid_fitr".equals(id)
-                || "spring".equals(id) || "autumn".equals(id);
+        return find(id) != null;
     }
 
     static String appearance(Theme theme) {

@@ -12,6 +12,7 @@ class MenuBackgroundMotionChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             subprocess.run(['javac', '-d', folder,
                             str(source / 'MenuBackgroundOptions.java'),
+                            str(source / 'HolidayThemes.java'),
                             str(source / 'MenuBackgroundClock.java'),
                             str(source / 'MenuBackgroundMotion.java'),
                             str(ROOT / 'tests/MenuBackgroundMotionTest.java')], check=True)

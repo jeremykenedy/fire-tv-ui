@@ -68,8 +68,9 @@ public class HolidaySceneTest {
  static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
  static Bitmap cache(HolidayScene scene)throws Exception{Field field=HolidayScene.class.getDeclaredField("bitmap");field.setAccessible(true);return (Bitmap)field.get(scene);}
  public static void main(String[] args)throws Exception{
-  HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>();
-  for(String id:new String[]{"halloween","christmas","winter","hanukkah","diwali","new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn"}){
+  HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>(), overlays=new HashSet<>();
+  for(HolidayThemes.Theme theme:HolidayThemes.ALL){
+   String id=theme.id;
    HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080,true);Bitmap b=cache(scene);
    check(b.getAllocationByteCount()<=2073600,"Cache exceeds 960x540 ARGB bound");
    int[] pixels=b.image.getRGB(0,0,b.getWidth(),b.getHeight(),null,0,b.getWidth());
@@ -83,7 +84,8 @@ public class HolidaySceneTest {
    scene.prepare(id,colors,true,1920,1080,true);check(b.recycled,"Layer change did not release previous cache");
    Bitmap overlay=cache(scene);check((overlay.image.getRGB(480,200)>>>24)==0,"Overlay covered central wallpaper");
    check(overlay.image.getRGB(0,0)==0,"Overlay painted full sky");
-   if(Arrays.asList("new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn").contains(id)) {
+   check(overlays.add(Arrays.hashCode(overlay.image.getRGB(0,0,960,540,null,0,960))),"Identical overlay artwork: "+id);
+   if(!Arrays.asList("halloween","christmas","winter","hanukkah","diwali").contains(id)) {
     int painted=0;
     for(int y=0;y<540;y++)for(int x=0;x<960;x++) {
      if((overlay.image.getRGB(x,y)>>>24)==0)continue;
@@ -106,7 +108,7 @@ public class HolidaySceneTest {
    scene.release();
 
   }
-  scene.release();System.out.println("Eleven distinct scenes, six new scenes outside status/content/app tray, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
+  scene.release();System.out.println("Forty-one distinct scenes, thirty-six new scenes outside status/content/app tray, transparent overlays, bounded reusable cache, palette/size/Off/detach release passed (desktop raster only).");
  }
 }'''
         with tempfile.TemporaryDirectory(prefix='holiday-scene-test-') as folder:
