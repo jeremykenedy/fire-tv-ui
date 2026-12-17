@@ -21,6 +21,7 @@ The guides below describe the retained stable 1.x product unless explicitly labe
 
 ## Release notes
 
+- [Fire TV UI 1.24.0 holiday scenes and upgrade guide](releases/v1.24.0.md)
 - [Fire TV UI 1.23.0 channel cards and upgrade guide](releases/v1.23.0.md)
 - [Fire TV UI 1.22.0 holiday scenes, remote buttons and upgrade guide](releases/v1.22.0.md)
 - [Fire TV UI 1.21.0 shared Home layout and upgrade guide](releases/v1.21.0.md)

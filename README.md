@@ -22,14 +22,14 @@
 
 | Version | Use it for | Start here |
 | --- | --- | --- |
-| Stable 1.23.0 | The existing Fire TV UI installation and supported 1.x updates. | [Stable download](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.23.0) |
+| Stable 1.24.0 | The existing Fire TV UI installation and supported 1.x updates. | [Stable download](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.24.0) |
 | Source Preview 2.0.0-alpha.3 | Try the independently built launcher in a separate app. | [Source preview guide](docs/source-preview.md) |
 
-Stable 1.23.0 recognizes more app recommendation sources and keeps each service's card visibility separate. The existing layout remains the default. The alpha preview uses a separate package and separate data; it does not upgrade or migrate a 1.x installation. See the [source preview guide](docs/source-preview.md) for included features and limits.
+Stable 1.24.0 adds distinct full-scene artwork for all 41 holiday choices, with independent backgrounds, overlays and Still mode. The existing layout remains the default. The alpha preview uses a separate package and separate data; it does not upgrade or migrate a 1.x installation. See the [source preview guide](docs/source-preview.md) for included features and limits.
 
-The installation, feature guides and screenshots below describe stable 1.23.0 unless explicitly labeled as source preview.
+The installation, feature guides and screenshots below describe stable 1.24.0 unless explicitly labeled as source preview.
 
-[![Fire TV UI 1.23.0 Home captured on Android TV](art/screenshots/home-ui123-code87-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.24.0 Halloween background on the existing Home, captured on Android TV](art/screenshots/home-ui124-code89-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -63,7 +63,7 @@ Use the [source preview guide](docs/source-preview.md) for installation, include
 
 ## Installation
 
-Stable Fire TV UI 1.23.0 and the isolated Source Preview 2.0.0-alpha.3 are available from [published releases](https://github.com/jeremykenedy/fire-tv-ui/releases). The preview uses a separate package and settings; see the [preview guide](docs/source-preview.md).
+Stable Fire TV UI 1.24.0 and the isolated Source Preview 2.0.0-alpha.3 are available from [published releases](https://github.com/jeremykenedy/fire-tv-ui/releases). The preview uses a separate package and settings; see the [preview guide](docs/source-preview.md).
 
 The repository installer is currently unavailable. The source-native production build is a candidate and is not a verified upgrade; keep the existing installation and its data. See [Installation and updates](docs/installation.md) for the current status and backup guidance.
 
@@ -147,7 +147,7 @@ The script builds an isolated unsigned preview and runs the source-native host a
 - [Animated menu backgrounds](docs/animated-backgrounds.md)
 - [Backgrounds, overlays and holiday themes](docs/backgrounds-and-overlays.md)
 - [Saved UI setups](docs/saved-setups.md)
-- [Fire TV UI 1.23.0 channel cards and upgrade guide](docs/releases/v1.23.0.md)
+- [Fire TV UI 1.24.0 holiday scenes and upgrade guide](docs/releases/v1.24.0.md)
 - [Fire TV UI 1.21.0 shared Home layout and upgrade guide](docs/releases/v1.21.0.md)
 - [Fire TV UI 1.20.1 UI repair and upgrade guide](docs/releases/v1.20.1.md)
 - [Fire TV UI 1.19.0 controls and upgrade guide](docs/releases/v1.19.0.md)
@@ -179,7 +179,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See the [Fire TV UI 1.23.0 Home, card controls and source settings](docs/screenshots.md#current-stable-interface), captured from the final signed app on Android TV with safe sample data. Your apps, inputs and saved appearance determine your Home layout. The [source preview gallery](docs/source-preview.md#screenshots) is separately labeled.
+See the [Fire TV UI 1.24.0 Home, holiday scenes and background controls](docs/screenshots.md#current-stable-interface), captured from the final signed app on Android TV with safe sample data. Your apps, inputs and saved appearance determine your Home layout. The [source preview gallery](docs/source-preview.md#screenshots) is separately labeled.
 
 ## License
 
