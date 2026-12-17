@@ -1,0 +1,17 @@
+{
+  "version": "1.23.0",
+  "versionCode": 87,
+  "apkSha256": "3fb34875a5f9330e4b5d363788ca24e698e0f481451a7ab28e3d7304b4f91963",
+  "platform": "Android TV API34, 1920x1080",
+  "capture": "Unedited adb screencap output from final production-signed APK",
+  "data": "Isolated lab with synthetic recommendations and a synthetic personal Plex row; not evidence of vendor account feeds",
+  "images": {
+    "art/screenshots/home-ui123-code87-api34.png": "850773909b9af2ea5a65df1c687659639da4757040c4ad53e302177b31c7d151",
+    "art/screenshots/card-menu-ui123-code87-api34.png": "72eecb41345a3a0127ffbde5f76a4247fcfb4c2b217e3689ba118436f48c6e17",
+    "art/screenshots/featured-cards-ui123-code87-api34.png": "ebd7d7dfcd0331d0d4e03ea77b65977443a08fd93908caa2fc3701fce585bf8a",
+    "art/screenshots/card-sources-ui123-code87-api34.png": "c244774e5f8849fb6765828ae08246ab1fba0569ef07077976b353b856857559",
+    "art/screenshots/recommendations-ui123-code87-api34.png": "35d8acd511b6432f5a705a4b667c32b9a17ac2a1db808e77a759923769947ad9",
+    "art/screenshots/source-status-ui123-code87-api34.png": "249edf77c7a1cb9f0ff31d269a0f2ef78354a6d093e9e18d1142f739fe45f42b",
+    "art/screenshots/source-status-down-ui123-code87-api34.png": "d144f9a8e7f5480db6e0ffa8116599ebc42695fea1ca16753c3ef54bccdacb87"
+  }
+}
