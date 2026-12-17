@@ -19,8 +19,9 @@ public final class RecommendationCardsActivity extends CardActivity {
         title("App recommendation cards");
         LinearLayout body = scrollBody();
         body.addView(text("Show movie, show, video and music recommendations shared by your installed"
-                + " apps. Only recommendation notifications from Netflix, Prime Video, Live TV, News,"
-                + " YouTube, Spotify and Tubi are used. Availability depends on each app.", 18, INK));
+                + " apps, including Plex, Netflix, Tubi, Prime Video, Live TV, Fire IPTV, OwnTV,"
+                + " OpenIPTV, Spotify, Luna, Sling, AirPlay, News, Hulu, Amazon Music and YouTube."
+                + " An app must share a recommendation before a content card can appear.", 18, INK));
         body.addView(text("Android notification access is required. The listener ignores other apps"
                 + " and other notification categories. Recommendations stay on this TV; card actions"
                 + " use the original app's action. Hiding a card does not dismiss its notification.", 17, MUTED));
@@ -68,6 +69,11 @@ public final class RecommendationCardsActivity extends CardActivity {
                 home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(home); finish();
             }
+            }
+        }));
+        addButton(body, button("View cards available from each app", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(RecommendationCardsActivity.this, CardSourcesActivity.class));
             }
         }));
         toggle.requestFocus();

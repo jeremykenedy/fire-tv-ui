@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class HiddenCardChecks(unittest.TestCase):
     def test_hide_one_preserves_next_source_and_restore_choices(self):
         sources = {
+            'com/jeremykenedy/firetv/ui/RecommendationSources.java': 'package com.jeremykenedy.firetv.ui; class RecommendationSources { static boolean visible(android.content.Context c,android.database.Cursor r){return true;} }',
             'android/media/tv/TvContract.java': '''package android.media.tv; public class TvContract { public static android.net.Uri buildPreviewProgramsUriForChannel(long channel){return android.net.Uri.parse("content://android.media.tv/channel/"+channel+"/preview_program");} }''',
             'android/content/Context.java': '''package android.content; public class Context { public String getPackageName(){return "ui.test";} public final Prefs prefs=new Prefs(); public ContentResolver getContentResolver(){return new ContentResolver();} }''',
             'android/content/ComponentName.java': '''package android.content; public class ComponentName { public String getClassName(){return "ui.test.PlexItemActivity";} }''',

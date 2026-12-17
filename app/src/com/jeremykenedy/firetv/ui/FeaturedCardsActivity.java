@@ -116,6 +116,11 @@ public final class FeaturedCardsActivity extends CardActivity {
                                                 PlexCardsActivity.class));
                             }
                         }));
+        addButton(body, button("App recommendation cards", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) {
+                startActivity(new Intent(FeaturedCardsActivity.this, RecommendationCardsActivity.class));
+            }
+        }));
         addButton(
                 body,
                 button(
@@ -270,9 +275,8 @@ public final class FeaturedCardsActivity extends CardActivity {
                                             failed++;
                                             continue;
                                         }
-                                        int column = cursor.getColumnIndexOrThrow("package_name");
                                         while (cursor.moveToNext()) {
-                                            String source = cursor.getString(column);
+                                            String source = RecommendationSources.row(FeaturedCardsActivity.this, cursor);
                                             if (source == null || source.isEmpty()) continue;
                                             Integer old = counts.get(source);
                                             counts.put(source, old == null ? 1 : old + 1);
@@ -328,9 +332,9 @@ public final class FeaturedCardsActivity extends CardActivity {
     }
 
     private void source(String name, int count) {
-        String label;
+        String label = RecommendationRules.label(name);
         try {
-            label =
+            if (label == null) label =
                     getPackageManager()
                             .getApplicationLabel(getPackageManager().getApplicationInfo(name, 0))
                             .toString();

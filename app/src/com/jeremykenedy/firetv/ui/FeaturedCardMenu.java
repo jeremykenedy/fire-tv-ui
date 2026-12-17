@@ -31,7 +31,10 @@ public final class FeaturedCardMenu {
     public static void show(Context context, String source, Uri intent, long channel,
             String key, String title, Runnable open) {
         final HiddenCards.Card card = HiddenCards.selected(key, source, title, channel);
-        final String sourceOption = validSource(source) ? "Hide all cards from " + FeedOrder.appName(context, source) : null;
+        final String original = RecommendationSources.channel(context, source, channel);
+        String name = RecommendationRules.label(original);
+        final String sourceOption = validSource(original) ? "Hide all cards from "
+                + (name == null ? FeedOrder.appName(context, original) : name) : null;
         final long feed = channel;
         List<String> choices = new ArrayList<>();
         if (open != null) choices.add("Open");
@@ -66,7 +69,7 @@ public final class FeaturedCardMenu {
                                 }
                                 if (action.equals(sourceOption)) {
                                     try {
-                                        hideSource(context, source);
+                                        hideSource(context, original);
                                         reload(context);
                                     } catch (IllegalStateException error) {
                                         new AlertDialog.Builder(context).setTitle("App cards could not be hidden")

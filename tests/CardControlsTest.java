@@ -55,6 +55,18 @@ public final class CardControlsTest {
         check(Boolean.TRUE.equals(changed.optJSONObject(source).get("hideWatchNext")), "Whole source hide writes the existing Boolean choice.");
         check(Boolean.FALSE.equals(changed.optJSONObject(source).get("showIcon")) && "keep".equals(changed.optJSONObject(source).get("custom"))
                 && Boolean.FALSE.equals(changed.optJSONObject("com.other.app").get("hideWatchNext")), "Other app metadata and other sources are preserved.");
+        RecommendationSources.mapped = "com.hulu.plus";
+        FeaturedCardMenu.show(context, context.getPackageName(), originalIntent, 9, key, "Shared title", open);
+        check(Arrays.asList(AlertDialog.last.options).contains("Hide all cards from Hulu"),
+                "Imported cards name their original service instead of the launcher.");
+        AlertDialog.last.choose("Hide all cards from Hulu");
+        JSONObject imported = new JSONObject((String) context.prefs.values.get("app_visibility"));
+        check(Boolean.TRUE.equals(imported.optJSONObject("com.hulu.plus").get("hideWatchNext")),
+                "Hiding an imported service targets only its original package.");
+        check(imported.optJSONObject(context.getPackageName()) == null
+                && Boolean.FALSE.equals(imported.optJSONObject("com.other.app").get("hideWatchNext")),
+                "Other imported services and launcher feeds remain unchanged.");
+        RecommendationSources.mapped = null;
         context.prefs.values.put("app_visibility", encoded);
         Map<String,Object> before = new HashMap<>(context.prefs.values); context.prefs.failNext = true;
         try { FeaturedCardMenu.hideSource(context, source); throw new AssertionError("Failed write accepted."); }

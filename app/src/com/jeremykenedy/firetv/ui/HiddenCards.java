@@ -23,7 +23,8 @@ public final class HiddenCards {
         remember(card);
         if (series != null) remember(series);
         Set<String> hidden = keys(context);
-        return !hidden.contains(card.key) && (series == null || !hidden.contains(series.key));
+        return RecommendationSources.visible(context, cursor)
+                && !hidden.contains(card.key) && (series == null || !hidden.contains(series.key));
     }
 
     private static void remember(Card card) {

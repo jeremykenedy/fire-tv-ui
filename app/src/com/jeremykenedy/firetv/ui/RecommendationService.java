@@ -176,6 +176,18 @@ public final class RecommendationService extends NotificationListenerService {
         main.postDelayed(reload, 150);
     }
 
+    private static boolean eligible(StatusBarNotification posted) {
+        if (posted == null) return false;
+        try {
+            Notification notification = posted.getNotification();
+            if (notification == null || notification.contentIntent == null) return false;
+            CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
+            return RecommendationRules.eligible(posted.getPackageName(), notification.category,
+                    notification.contentIntent.getCreatorPackage(),
+                    title == null ? null : title.toString().trim());
+        } catch (RuntimeException malformed) { return false; }
+    }
+
     private void collect(StatusBarNotification[] notifications) {
         LinkedHashMap<String, ArrayList<Card>> sources = new LinkedHashMap<>();
         if (notifications == null) {
@@ -187,6 +199,11 @@ public final class RecommendationService extends NotificationListenerService {
                 return Long.compare(b.getPostTime(), a.getPostTime());
             }
         });
+        Set<String> available = new HashSet<>();
+        for (StatusBarNotification posted : notifications) {
+            if (eligible(posted)) available.add(posted.getPackageName());
+        }
+        int perSource = RecommendationRules.perSourceLimit(available.size());
         int count = 0;
         for (StatusBarNotification posted : notifications) {
             if (!active || !enabled(this)) break;
@@ -202,12 +219,16 @@ public final class RecommendationService extends NotificationListenerService {
                         notification.contentIntent.getCreatorPackage(), title)) continue;
                 ArrayList<Card> cards = sources.get(source);
                 if (cards == null) { cards = new ArrayList<>(); sources.put(source, cards); }
-                if (cards.size() >= 24) continue;
+                if (cards.size() >= perSource) continue;
                 String id = RecommendationRules.identity(source, posted.getKey(), title);
                 CharSequence summary = notification.extras.getCharSequence(Notification.EXTRA_TEXT);
                 String description = summary == null ? "" : summary.toString();
                 if (description.length() > 2048) description = description.substring(0, 2048);
-                Uri art = cache(id, source, notification);
+                Uri art = null;
+                try { art = cache(id, source, notification); }
+                catch (Exception unavailable) {
+                    // Keep the title and original action when the app's artwork is unavailable.
+                }
                 cards.add(new Card(id, source, title, description, art, notification.contentIntent));
                 count++;
             } catch (Exception malformed) {
