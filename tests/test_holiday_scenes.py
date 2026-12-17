@@ -17,7 +17,10 @@ class HolidaySceneChecks(unittest.TestCase):
         assets = {path.name: path.read_bytes() for path in (ROOT / 'app/holiday-scenes').glob('*.jpg')}
         self.assertEqual(set(assets), expected)
         version = json.loads((ROOT / 'build.json').read_text())['version']
-        with ZipFile(ROOT / 'dist' / ('fire-tv-ui-' + version + '.apk')) as apk:
+        archive = ROOT / 'dist' / ('fire-tv-ui-' + version + '.apk')
+        if not archive.exists():
+            archive = archive.with_name('fire-tv-ui-' + version + '-unsigned.apk')
+        with ZipFile(archive) as apk:
             packaged = {Path(name).name: apk.read(name) for name in apk.namelist()
                         if name.startswith('assets/holiday-scenes/') and name.endswith('.jpg')}
         self.assertEqual(packaged, assets)
