@@ -32,7 +32,7 @@ public final class MenuBackgroundView extends View {
     private Shader base, ribbon, water, coolGlow, warmGlow;
     private Shader contourInk, contourLight, fireflyBase, fireflyLight, fireflyGlow;
     private android.graphics.Bitmap ambientScene;
-    private final HolidayScene holidayScene = new HolidayScene();
+    private final HolidayScene holidayScene = new HolidayScene(getContext().getAssets());
     private final android.graphics.RectF ambientBounds = new android.graphics.RectF();
     private int sceneStyle = -1, sceneIntensity, sceneBrightness, sceneWidth, sceneHeight;
     private String scenePalette = "";

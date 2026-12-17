@@ -1,6 +1,8 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.content.res.AssetManager;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -9,9 +11,12 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
+import java.io.IOException;
+import java.io.InputStream;
 
-/** Edge illustrations cached separately from the moving seasonal particles. */
+/** Scene artwork cached separately from the moving seasonal particles. */
 final class HolidayScene {
+    private final AssetManager assets;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path path = new Path();
     private final RectF bounds = new RectF();
@@ -20,6 +25,10 @@ final class HolidayScene {
     private HolidayThemes.Theme palette;
     private boolean overlay;
     private int width, height;
+
+    HolidayScene(AssetManager assets) {
+        this.assets = assets;
+    }
 
     void prepare(String id, HolidayThemes.Theme colors, boolean transparent, int w, int h, boolean resumed) {
         if (id == null || w <= 0 || h <= 0) { release(); return; }
@@ -34,6 +43,7 @@ final class HolidayScene {
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(bitmap.getWidth() / 1280f, bitmap.getHeight() / 720f);
         paint.setAlpha(255); paint.setStyle(Paint.Style.FILL);
+        if (!overlay && drawArtwork(canvas)) return;
         if (!overlay) sky(canvas);
         if ("halloween".equals(id)) halloween(canvas);
         else if ("christmas".equals(id)) christmas(canvas);
@@ -77,6 +87,25 @@ final class HolidayScene {
         else if ("independence".equals(id)) independence(canvas);
         else if ("juneteenth".equals(id)) juneteenth(canvas);
         paint.setShader(null);
+    }
+
+    private boolean drawArtwork(Canvas canvas) {
+        try (InputStream stream = assets.open("holiday-scenes/" + scene + ".png")) {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = 2;
+            Bitmap artwork = BitmapFactory.decodeStream(stream, null, options);
+            if (artwork == null) return false;
+            try {
+                bounds.set(0, 0, 1280, 720);
+                paint.setShader(null);
+                canvas.drawBitmap(artwork, null, bounds, paint);
+            } finally {
+                artwork.recycle();
+            }
+            return true;
+        } catch (IOException unavailable) {
+            return false;
+        }
     }
 
     void draw(Canvas canvas, int w, int h, int opacity) {

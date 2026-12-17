@@ -40,6 +40,13 @@ class HolidaySceneChecks(unittest.TestCase):
  public static Bitmap createBitmap(int w,int h,Config c){return new Bitmap(w,h);}
  public int getWidth(){return image.getWidth();} public int getHeight(){return image.getHeight();}
  public int getAllocationByteCount(){return getWidth()*getHeight()*4;} public void recycle(){recycled=true;}''',
+            'BitmapFactory': '''public static final class Options { public int inSampleSize=1; }
+ public static Bitmap decodeStream(java.io.InputStream stream,Object padding,Options options){
+  try{java.awt.image.BufferedImage source=javax.imageio.ImageIO.read(stream);if(source==null)return null;
+   Bitmap b=Bitmap.createBitmap(source.getWidth()/options.inSampleSize,source.getHeight()/options.inSampleSize,Bitmap.Config.ARGB_8888);
+   java.awt.Graphics2D g=b.image.createGraphics();g.drawImage(source,0,0,b.getWidth(),b.getHeight(),null);g.dispose();return b;
+  }catch(java.io.IOException error){return null;}
+ }''',
             'Canvas': '''final java.awt.Graphics2D graphics; final java.util.Stack<java.awt.geom.AffineTransform> transforms=new java.util.Stack<>();
  public Canvas(Bitmap b){graphics=b.image.createGraphics();graphics.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);}
  public void scale(float x,float y){graphics.scale(x,y);} public void translate(float x,float y){graphics.translate(x,y);}
@@ -68,7 +75,7 @@ public class HolidaySceneTest {
  static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
  static Bitmap cache(HolidayScene scene)throws Exception{Field field=HolidayScene.class.getDeclaredField("bitmap");field.setAccessible(true);return (Bitmap)field.get(scene);}
  public static void main(String[] args)throws Exception{
-  HolidayScene scene=new HolidayScene();Set<Integer> fingerprints=new HashSet<>(), overlays=new HashSet<>();
+  HolidayScene scene=new HolidayScene(new android.content.res.AssetManager(args[0]));Set<Integer> fingerprints=new HashSet<>(), overlays=new HashSet<>();
   for(HolidayThemes.Theme theme:HolidayThemes.ALL){
    String id=theme.id;
    HolidayThemes.Theme colors=HolidayThemes.find(id);scene.prepare(id,colors,false,1920,1080,true);Bitmap b=cache(scene);
@@ -76,7 +83,7 @@ public class HolidaySceneTest {
    int[] pixels=b.image.getRGB(0,0,b.getWidth(),b.getHeight(),null,0,b.getWidth());
    for(int pixel:pixels)check((pixel>>>24)==255,"Full scene must be opaque");
    check(fingerprints.add(Arrays.hashCode(pixels)),"Scenes have identical rendering");
-   if(args.length>0)javax.imageio.ImageIO.write(b.image,"png",new File(args[0],id+"-host-only.png"));
+   if(args.length>1)javax.imageio.ImageIO.write(b.image,"png",new File(args[1],id+"-host-only.png"));
    scene.prepare(id,colors,false,1920,1080,true);check(cache(scene)==b,"Unchanged frame rebuilt cache");
    scene.prepare(id,HolidayThemes.find("new_year"),false,1920,1080,false);
    check(cache(scene)==b && !b.recycled,"Visible paused transition lost or rebuilt its static scene");
@@ -113,6 +120,10 @@ public class HolidaySceneTest {
 }'''
         with tempfile.TemporaryDirectory(prefix='holiday-scene-test-') as folder:
             files = []
+            asset = Path(folder) / 'android/content/res/AssetManager.java'
+            asset.parent.mkdir(parents=True, exist_ok=True)
+            asset.write_text('package android.content.res; public class AssetManager { final String root; public AssetManager(String root){this.root=root;} public java.io.InputStream open(String path)throws java.io.IOException{return new java.io.FileInputStream(new java.io.File(root,path));} }')
+            files.append(str(asset))
             for name, body in sources.items():
                 base = ''
                 if body.startswith('extends Shader {'):
@@ -130,4 +141,4 @@ public class HolidaySceneTest {
             if output:
                 Path(output).mkdir(parents=True, exist_ok=True)
             subprocess.run(['java', '-Djava.awt.headless=true', '-cp', folder,
-                            'com.jeremykenedy.firetv.ui.HolidaySceneTest', *([output] if output else [])], check=True)
+                            'com.jeremykenedy.firetv.ui.HolidaySceneTest', str(ROOT / 'app'), *([output] if output else [])], check=True)
