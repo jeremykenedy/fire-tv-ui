@@ -90,7 +90,7 @@ final class HolidayScene {
     }
 
     private boolean drawArtwork(Canvas canvas) {
-        try (InputStream stream = assets.open("holiday-scenes/" + scene + ".png")) {
+        try (InputStream stream = assets.open("holiday-scenes/" + scene + ".jpg")) {
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inSampleSize = 2;
             Bitmap artwork = BitmapFactory.decodeStream(stream, null, options);

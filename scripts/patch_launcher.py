@@ -1064,7 +1064,7 @@ def patch(decoded):
     shutil.rmtree(decoded / 'assets/dexopt', ignore_errors=True)
     shutil.copytree(ROOT / 'app/previews', decoded / 'assets/screensaver-previews', dirs_exist_ok=True)
     (decoded / 'assets/holiday-scenes').mkdir(exist_ok=True)
-    for image in (ROOT / 'app/holiday-scenes').glob('*.png'):
+    for image in (ROOT / 'app/holiday-scenes').glob('*.jpg'):
         shutil.copy(image, decoded / 'assets/holiday-scenes' / image.name)
     shutil.copy(ROOT / 'app/simple-setup.json', decoded / 'assets/simple-setup.json')
     (decoded / 'assets/native-tiles').mkdir(exist_ok=True)

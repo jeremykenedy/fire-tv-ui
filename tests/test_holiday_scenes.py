@@ -1,13 +1,27 @@
 from pathlib import Path
+import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class HolidaySceneChecks(unittest.TestCase):
+    def test_every_catalog_background_is_packaged(self):
+        themes = (ROOT / 'app/src/com/jeremykenedy/firetv/ui/HolidayThemes.java').read_text()
+        expected = {name + '.jpg' for name in re.findall(r'theme\("([^"]+)"', themes)}
+        assets = {path.name: path.read_bytes() for path in (ROOT / 'app/holiday-scenes').glob('*.jpg')}
+        self.assertEqual(set(assets), expected)
+        version = json.loads((ROOT / 'build.json').read_text())['version']
+        with ZipFile(ROOT / 'dist' / ('fire-tv-ui-' + version + '.apk')) as apk:
+            packaged = {Path(name).name: apk.read(name) for name in apk.namelist()
+                        if name.startswith('assets/holiday-scenes/') and name.endswith('.jpg')}
+        self.assertEqual(packaged, assets)
+
     def test_cache_bounds_transparency_invalidation_and_release(self):
         # Desktop raster stand-ins exercise the same illustration commands, not Android rendering.
         sources = {
