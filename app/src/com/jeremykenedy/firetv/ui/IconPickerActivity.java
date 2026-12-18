@@ -48,7 +48,7 @@ public final class IconPickerActivity extends CardActivity {
             new ArrayBlockingQueue<Runnable>(24), new ThreadPoolExecutor.DiscardOldestPolicy());
     private int generation;
     private volatile boolean closed;
-    private boolean saving, choosing;
+    private boolean saving, choosing, restoreGridFocus;
     private GridView grid;
     private TextView category, status, newer, older;
     private LinearLayout paging;
@@ -78,7 +78,12 @@ public final class IconPickerActivity extends CardActivity {
         tile = getIntent().getStringExtra("tile");
         if (tile == null || tile.isEmpty()) { finish(); return; }
         if (RecommendationRules.label(tile) != null) source = "channels";
-        if (state != null) { source = state.getString("source", source); selected = state.getString("selected", ""); personalPage = Math.max(0, state.getInt("page", 0)); }
+        if (state != null) {
+            source = state.getString("source", source);
+            selected = state.getString("selected", "");
+            personalPage = Math.max(0, state.getInt("page", 0));
+            restoreGridFocus = state.getBoolean("grid_focused", false);
+        }
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff232323));
         title("Choose icon");
         category = button("", new View.OnClickListener() { @Override public void onClick(View view) { chooseCategory(); } });
@@ -135,6 +140,7 @@ public final class IconPickerActivity extends CardActivity {
     @Override public void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         state.putString("source", source); state.putString("selected", selected); state.putInt("page", personalPage);
+        state.putBoolean("grid_focused", grid != null && grid.hasFocus());
     }
 
     @Override protected void onDestroy() {
@@ -262,7 +268,9 @@ public final class IconPickerActivity extends CardActivity {
                 newer.setText(page > 0 ? "Newer images" : "Newer images (first page)");
                 older.setText(more ? "Older images" : "Older images (last page)");
                 grid.setAdapter(new ArtworkAdapter());
+                if (restoreGridFocus && !entries.isEmpty()) grid.requestFocus();
                 for (int i = 0; i < entries.size(); i++) if (entries.get(i).location.equals(selected)) grid.setSelection(i);
+                restoreGridFocus = false;
             } });
         } });
     }
