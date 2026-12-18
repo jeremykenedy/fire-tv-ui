@@ -19,8 +19,8 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = Path(__file__).resolve()
-DEFAULT_VERSION = '1.25.1'
-VERSIONS = ('1.17.1', '1.18.0', '1.18.1', '1.19.0', '1.20.0', '1.20.1', '1.21.0', '1.22.0', '1.23.0', '1.24.0', '1.25.0', DEFAULT_VERSION)
+DEFAULT_VERSION = '1.25.2'
+VERSIONS = ('1.17.1', '1.18.0', '1.18.1', '1.19.0', '1.20.0', '1.20.1', '1.21.0', '1.22.0', '1.23.0', '1.24.0', '1.25.0', '1.25.1', DEFAULT_VERSION)
 
 
 def digest(path):

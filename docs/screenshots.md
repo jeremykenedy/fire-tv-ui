@@ -2,6 +2,21 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.25.2/code 92 on Google TV API 34 at 1920x1080. Your installed apps and saved choices determine your Home. The larger-text capture shows border opacity still selected after Android reloads the screen.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 Existing Home"><br>Existing Home</td>
+    <td><img src="../art/screenshots/app-focus-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 App hover and focus controls"><br>App hover and focus controls</td>
+    <td><img src="../art/screenshots/large-app-focus-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 Retained border opacity selection at 150 percent text size"><br>Retained border opacity selection at 150 percent text size</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui1252-code92-provenance.json) records the signed APK and image hashes. See the [release notes](releases/v1.25.2.md#verification-and-limits) for upgrade checks and limitations. Earlier galleries below are historical.
+
+
+## Historical stable 1.25.1 interface
+
 Unmodified native captures from production-signed Fire TV UI 1.25.1/code 91 on Google TV API 34 at 1920x1080. These examples use sample saved setups and the emulator's installed apps. Your installed apps and saved choices determine your Home. The Retry example uses an injected loading failure in the isolated emulator.
 
 <table>
