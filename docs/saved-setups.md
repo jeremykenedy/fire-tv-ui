@@ -4,6 +4,8 @@ Open **Settings > Theme and wallpaper > Saved setups** to keep named versions of
 
 Choose **Save current setup**, enter a name, and save. Select a saved setup to apply it, rename it, replace it with your current setup, or delete it. Applying a setup replaces the current presentation settings, so save the current setup first if you want to return to it. You can leave **Apply saved icons too** unchecked to keep the current icon pack and custom tile images.
 
+The selected setup stays in view after renaming or a screen reload. Deleting it moves focus to the next setup, or the previous setup at the end of the list. If the list cannot load, choose **Retry loading saved setups**. An empty list keeps **Save current setup** selected.
+
 ## What is saved
 
 | Area | Included settings |

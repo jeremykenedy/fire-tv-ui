@@ -2,6 +2,26 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.25.1/code 91 on Google TV API 34 at 1920x1080. These examples use sample saved setups and the emulator's installed apps. Your installed apps and saved choices determine your Home. The Retry example uses an injected loading failure in the isolated emulator.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Existing Home"><br>Existing Home</td>
+    <td><img src="../art/screenshots/saved-setups-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Selected saved setup"><br>Selected saved setup</td>
+    <td><img src="../art/screenshots/empty-setups-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Empty saved setup library"><br>Empty saved setup library</td>
+  </tr>
+  <tr>
+    <td><img src="../art/screenshots/retry-setups-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Retry after a load failure"><br>Retry after a load failure</td>
+    <td><img src="../art/screenshots/large-setups-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Last setup at 150 percent text size"><br>Last setup at 150 percent text size</td>
+    <td><img src="../art/screenshots/large-overlay-ui1251-code91-api34.png" alt="Fire TV UI 1.25.1 Overlay selection retained at 150 percent text size"><br>Overlay selection retained at 150 percent text size</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui1251-code91-provenance.json) records the signed APK and image hashes. See the [release notes](releases/v1.25.1.md#verification-and-limits) for upgrade checks and limitations. Earlier galleries below are historical.
+
+
+## Historical stable 1.25.0 interface
+
 Unmodified native captures from production-signed Fire TV UI 1.25.0/code 90 on Google TV API 34 at 1920x1080. The existing production Home and controls are retained. Channel artwork comes from installed-app test packages; these screenshots show artwork and navigation, not service playback. Your installed apps and saved choices determine your Home.
 
 <table>

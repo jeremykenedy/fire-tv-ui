@@ -1,0 +1,41 @@
+{
+  "version": "1.25.1",
+  "versionCode": 91,
+  "apkSha256": "0fca82e541f44a105ba80b0b2e73692f0c6afebd1df37d9660afa1e63dacb582",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "27c289367b28efe792ba276c92518e560686de21",
+  "capture": "Unmodified native screenshots with sample setups; load failure was injected in the isolated emulator.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1251-code91-api34.png",
+      "sha256": "7c47ca6b38ad0f078c965b2e2dfca8bb06e08c65e57bb43f238290caaa0479e0",
+      "caption": "Existing Home"
+    },
+    {
+      "file": "art/screenshots/saved-setups-ui1251-code91-api34.png",
+      "sha256": "6805708d72e4fed4d121eba32d796c250f37e05310cea03f0ecf34f30e099c5c",
+      "caption": "Selected saved setup"
+    },
+    {
+      "file": "art/screenshots/empty-setups-ui1251-code91-api34.png",
+      "sha256": "bf0c88b73f3059d6fb39648142f97a047de70c0d3bcdb4c8d70f923fcca46b6e",
+      "caption": "Empty saved setup library"
+    },
+    {
+      "file": "art/screenshots/retry-setups-ui1251-code91-api34.png",
+      "sha256": "7a3631232cec6556faebdc5ca01dc2fe5977a73d5a9d4233c1e2bf1dfb1af23a",
+      "caption": "Retry after a load failure"
+    },
+    {
+      "file": "art/screenshots/large-setups-ui1251-code91-api34.png",
+      "sha256": "a091bc8a244535886f0815045f45ad165d06b3cb46a456cd9b7b0a07327e9ba3",
+      "caption": "Last setup at 150 percent text size"
+    },
+    {
+      "file": "art/screenshots/large-overlay-ui1251-code91-api34.png",
+      "sha256": "9a590f70adf340b7b36c7b8764d025ef3e564a89c781d43127db98056200940c",
+      "caption": "Overlay selection retained at 150 percent text size"
+    }
+  ]
+}

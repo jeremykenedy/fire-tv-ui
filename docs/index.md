@@ -21,6 +21,8 @@ The guides below describe the retained stable 1.x product unless explicitly labe
 
 ## Release notes
 
+- [Fire TV UI 1.25.1 navigation fixes and upgrade guide](releases/v1.25.1.md)
+
 - [Fire TV UI 1.25.0 channel icons and upgrade guide](releases/v1.25.0.md)
 
 - [Fire TV UI 1.24.0 holiday scenes and upgrade guide](releases/v1.24.0.md)
