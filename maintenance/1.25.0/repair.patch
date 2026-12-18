@@ -572290,10 +572290,10 @@ index b8eef82..ffa3921 100644
      public static long border(long original) {
 diff --git a/app/src/com/jeremykenedy/firetv/ui/IconPickerActivity.java b/app/src/com/jeremykenedy/firetv/ui/IconPickerActivity.java
 new file mode 100644
-index 0000000..0cab23c
+index 0000000..c2f3bee
 --- /dev/null
 +++ b/app/src/com/jeremykenedy/firetv/ui/IconPickerActivity.java
-@@ -0,0 +1,440 @@
+@@ -0,0 +1,448 @@
 +package com.jeremykenedy.firetv.ui;
 +
 +import android.app.AlertDialog;
@@ -572344,7 +572344,7 @@ index 0000000..0cab23c
 +            new ArrayBlockingQueue<Runnable>(24), new ThreadPoolExecutor.DiscardOldestPolicy());
 +    private int generation;
 +    private volatile boolean closed;
-+    private boolean saving, choosing;
++    private boolean saving, choosing, restoreGridFocus;
 +    private GridView grid;
 +    private TextView category, status, newer, older;
 +    private LinearLayout paging;
@@ -572374,7 +572374,12 @@ index 0000000..0cab23c
 +        tile = getIntent().getStringExtra("tile");
 +        if (tile == null || tile.isEmpty()) { finish(); return; }
 +        if (RecommendationRules.label(tile) != null) source = "channels";
-+        if (state != null) { source = state.getString("source", source); selected = state.getString("selected", ""); personalPage = Math.max(0, state.getInt("page", 0)); }
++        if (state != null) {
++            source = state.getString("source", source);
++            selected = state.getString("selected", "");
++            personalPage = Math.max(0, state.getInt("page", 0));
++            restoreGridFocus = state.getBoolean("grid_focused", false);
++        }
 +        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff232323));
 +        title("Choose icon");
 +        category = button("", new View.OnClickListener() { @Override public void onClick(View view) { chooseCategory(); } });
@@ -572431,6 +572436,7 @@ index 0000000..0cab23c
 +    @Override public void onSaveInstanceState(Bundle state) {
 +        super.onSaveInstanceState(state);
 +        state.putString("source", source); state.putString("selected", selected); state.putInt("page", personalPage);
++        state.putBoolean("grid_focused", grid != null && grid.hasFocus());
 +    }
 +
 +    @Override protected void onDestroy() {
@@ -572558,7 +572564,9 @@ index 0000000..0cab23c
 +                newer.setText(page > 0 ? "Newer images" : "Newer images (first page)");
 +                older.setText(more ? "Older images" : "Older images (last page)");
 +                grid.setAdapter(new ArtworkAdapter());
++                if (restoreGridFocus && !entries.isEmpty()) grid.requestFocus();
 +                for (int i = 0; i < entries.size(); i++) if (entries.get(i).location.equals(selected)) grid.setSelection(i);
++                restoreGridFocus = false;
 +            } });
 +        } });
 +    }

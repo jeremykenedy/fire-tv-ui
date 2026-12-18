@@ -25,7 +25,7 @@ In Fire TV UI, long press the app or input tile you want to change and choose **
 
 Artwork keeps its original proportions. Saved channel images retain their source size up to a 2048-pixel longest edge, without enlarging smaller originals. The picker uses smaller previews. Quality depends on the installed app's artwork; the bundled 48 HD logos stay unchanged.
 
-Select an image to apply it to that tile, or press Back to cancel. The image is copied into private app storage, so removing or replacing the original file does not change an existing tile. Select the updated image again to update the tile. The picker preserves original image proportions and supports personal images up to 20 MiB. Personal-image access depends on the TV's existing media permissions; built-in logos need no shared-storage grant.
+Select an image to apply it to that tile, or press Back to cancel. The selected logo keeps its position and focus if Android recreates the chooser. The image is copied into private app storage, so removing or replacing the original file does not change an existing tile. Select the updated image again to update the tile. The picker preserves original image proportions and supports personal images up to 20 MiB. Personal-image access depends on the TV's existing media permissions; built-in logos need no shared-storage grant.
 
 Long press a tile and choose **Use factory icon** to remove its custom image and show its original artwork. This affects only that tile, even when an icon pack is enabled. **Use theme icon** removes the individual override and follows the selected icon pack again. **Change Icon** still lets you choose another image. The image picker also offers **Use factory icon** and **Use theme icon**.
 
