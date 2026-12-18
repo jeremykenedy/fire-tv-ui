@@ -18,6 +18,7 @@ import java.util.Locale;
 
 public final class UiSettingsActivity extends CardActivity {
     private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow, focusSpeed, borderOpacity;
+    private LinearLayout body;
     private static final int[] FOCUS_COLORS = {
             0xffffffff, 0xff9ebcfa, 0xffbcacff, 0xffffcd78, 0xffffa9a2, 0xff263a5c
     };
@@ -38,19 +39,20 @@ public final class UiSettingsActivity extends CardActivity {
         if (getIntent().getBooleanExtra("app_focus", false)) {
             getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(35, 35, 35)));
             title("App hover and focus");
-            LinearLayout body = scrollBody();
+            body = scrollBody();
             body.addView(text("Choose how app focus moves on Home and in folders, with separate growth, shadow and border opacity.", 18, MUTED));
             addFocusSizes(body);
             refreshFocusSizes();
-            focusGrowth.requestFocus();
+            restoreFocus(state, focusGrowth);
             return;
         }
         title("Layout and focus");
-        LinearLayout body = scrollBody();
+        body = scrollBody();
         body.addView(text("Arrange the apps on Home. Horizontal scrolls sideways; the visible app count controls tile size. Your app order and All apps button choice are preserved.", 18, MUTED));
         columns = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseColumns(); }
         });
+        columns.setTag(LauncherLayout.COLUMNS);
         addButton(body, columns);
         direction = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseDirection(); }
@@ -58,6 +60,8 @@ public final class UiSettingsActivity extends CardActivity {
         maximumRows = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseMaximumRows(); }
         });
+        direction.setTag(LauncherLayout.DIRECTION);
+        maximumRows.setTag(LauncherLayout.MAX_ROWS);
         addButton(body, direction);
         addButton(body, maximumRows);
         refreshColumns();
@@ -72,6 +76,7 @@ public final class UiSettingsActivity extends CardActivity {
                 });
             }
         });
+        transitions.setTag(MenuMotionOptions.SETTING);
         addButton(body, transitions);
         body.addView(text("Default keeps your existing highlight. Border only leaves the icon background unchanged. Color and border adds a fill behind the artwork.", 16, MUTED));
         focusStyle = button("", new View.OnClickListener() {
@@ -87,12 +92,28 @@ public final class UiSettingsActivity extends CardActivity {
                 chooseFocusColor(IconFocus.BORDER, "Focus border color", focusBorder);
             }
         });
+        focusStyle.setTag(IconFocus.STYLE);
+        focusBackground.setTag(IconFocus.BACKGROUND);
+        focusBorder.setTag(IconFocus.BORDER);
         addButton(body, focusStyle);
         addButton(body, focusBackground);
         addButton(body, focusBorder);
         addFocusSizes(body);
         refreshFocus();
-        columns.requestFocus();
+        restoreFocus(state, columns);
+    }
+
+    private void restoreFocus(Bundle state, View fallback) {
+        View focus = state == null ? null : body.findViewWithTag(state.getString("focused_control"));
+        if (focus == null || !focus.requestFocus()) fallback.requestFocus();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        View focus = body.findFocus();
+        if (focus != null && focus.getTag() instanceof String) {
+            state.putString("focused_control", (String) focus.getTag());
+        }
+        super.onSaveInstanceState(state);
     }
 
     private void addFocusSizes(LinearLayout body) {
@@ -102,6 +123,8 @@ public final class UiSettingsActivity extends CardActivity {
         focusShadow = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseFocusSize(true); }
         });
+        focusGrowth.setTag(IconFocus.GROWTH);
+        focusShadow.setTag(IconFocus.SHADOW_SIZE);
         addButton(body, focusGrowth);
         addButton(body, focusShadow);
         focusSpeed = button("", new View.OnClickListener() {
@@ -110,6 +133,8 @@ public final class UiSettingsActivity extends CardActivity {
         borderOpacity = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseBorderOpacity(); }
         });
+        focusSpeed.setTag(IconFocus.DURATION);
+        borderOpacity.setTag(IconFocus.BORDER_OPACITY);
         addButton(body, focusSpeed);
         addButton(body, borderOpacity);
     }
