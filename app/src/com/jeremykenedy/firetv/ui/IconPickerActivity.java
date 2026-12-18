@@ -77,18 +77,24 @@ public final class IconPickerActivity extends CardActivity {
         super.onCreate(state);
         tile = getIntent().getStringExtra("tile");
         if (tile == null || tile.isEmpty()) { finish(); return; }
+        if (RecommendationRules.label(tile) != null) source = "channels";
         if (state != null) { source = state.getString("source", source); selected = state.getString("selected", ""); personalPage = Math.max(0, state.getInt("page", 0)); }
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff232323));
         title("Choose icon");
         category = button("", new View.OnClickListener() { @Override public void onClick(View view) { chooseCategory(); } });
-        card.addView(category);
+        addButton(card, category);
         LinearLayout actions = new LinearLayout(this);
         TextView factory = button("Use factory icon", new View.OnClickListener() { @Override public void onClick(View view) { reset(true); } });
         TextView theme = button("Use theme icon", new View.OnClickListener() { @Override public void onClick(View view) { reset(false); } });
-        actions.addView(factory, new LinearLayout.LayoutParams(0, -2, 1));
-        actions.addView(theme, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams factoryLayout = new LinearLayout.LayoutParams(0, -2, 1);
+        factoryLayout.rightMargin = dp(3);
+        actions.addView(factory, factoryLayout);
+        LinearLayout.LayoutParams themeLayout = new LinearLayout.LayoutParams(0, -2, 1);
+        themeLayout.leftMargin = dp(3);
+        actions.addView(theme, themeLayout);
         card.addView(actions);
         status = text("", 16, MUTED);
+        status.setPadding(0, 0, 0, dp(4));
         card.addView(status);
         paging = new LinearLayout(this);
         newer = button("Newer images", new View.OnClickListener() {
@@ -108,7 +114,9 @@ public final class IconPickerActivity extends CardActivity {
         grid.setNumColumns(3);
         grid.setVerticalSpacing(dp(8));
         grid.setHorizontalSpacing(dp(8));
-        grid.setSelector(background(0xffb8b0ff, 8));
+        android.graphics.drawable.GradientDrawable selection = background(0xff514276, 8);
+        selection.setStroke(dp(2), INK);
+        grid.setSelector(selection);
         grid.setDrawSelectorOnTop(false);
         grid.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
             @Override public void onItemClick(android.widget.AdapterView<?> parent, View view, int position, long id) { Entry entry = (Entry) view.getTag(); if (entries.contains(entry)) save(entry); }
@@ -160,8 +168,9 @@ public final class IconPickerActivity extends CardActivity {
         worker.execute(new Runnable() { @Override public void run() {
             try {
                 final LinkedHashMap<String, String> choices = new LinkedHashMap<>();
-                choices.put("All built-in icons", "All built-in icons (48)");
                 JSONArray catalog = catalog();
+                choices.put("channels", "Channel icons (installed apps)");
+                choices.put("All built-in icons", "All built-in icons (" + catalog.length() + ")");
                 for (int i = 0; i < catalog.length(); i++) {
                     String brand = catalog.getJSONObject(i).getString("brand"); choices.put(brand, brand);
                 }
@@ -211,7 +220,7 @@ public final class IconPickerActivity extends CardActivity {
         hasOlder = false;
         paging.setVisibility(chosen.equals("personal") ? View.VISIBLE : View.GONE);
         entries.clear(); unavailable.clear(); thumbnails.evictAll();
-        category.setText("Category: " + (chosen.startsWith("pack:") ? "Installed icon pack" : chosen.equals("personal") ? "Personal images" : chosen));
+        category.setText("Category: " + (chosen.equals("channels") ? "Channel icons" : chosen.startsWith("pack:") ? "Installed icon pack" : chosen.equals("personal") ? "Personal images" : chosen));
         status.setText("Loading icons...");
         grid.setAdapter(new ArtworkAdapter());
         worker.getQueue().clear();
@@ -220,7 +229,14 @@ public final class IconPickerActivity extends CardActivity {
             String message;
             boolean next = false;
             try {
-                if (chosen.equals("personal")) next = loadPersonal(result, page);
+                if (chosen.equals("channels")) {
+                    for (java.util.Map.Entry<String, String> channel : ChannelIcons.installed(IconPickerActivity.this).entrySet()) {
+                        String location = "com.amazon.tv.livetv".equals(channel.getValue())
+                                ? "asset:native-tiles/live-tv.4d2b0f25ad0a.png" : "app:" + channel.getValue();
+                        result.add(new Entry(channel.getKey(), location));
+                    }
+                }
+                else if (chosen.equals("personal")) next = loadPersonal(result, page);
                 else if (chosen.startsWith("pack:")) loadPack(chosen.substring(5), result);
                 else {
                     JSONArray catalog = catalog();
@@ -232,7 +248,9 @@ public final class IconPickerActivity extends CardActivity {
                         }
                     }
                 }
-                message = result.isEmpty() ? "No readable images. Choose another category or page."
+                message = result.isEmpty() ? chosen.equals("channels")
+                        ? "No channel apps are installed. Choose another icon category."
+                        : "No readable images. Choose another category or page."
                         : result.size() + (chosen.equals("personal") ? " images on page " + (page + 1) : " icons")
                                 + ". Select to apply; Back to cancel";
             } catch (Exception failure) { message = "Images unavailable. Choose another category or grant image access in device settings."; }
@@ -288,6 +306,7 @@ public final class IconPickerActivity extends CardActivity {
     }
 
     private Bitmap decode(Entry entry) throws Exception {
+        if (entry.location.startsWith("app:")) return ChannelIcons.render(this, entry.location.substring(4), 512);
         if (entry.resources != null) {
             BitmapFactory.Options options = new BitmapFactory.Options(); options.inJustDecodeBounds = true;
             BitmapFactory.decodeResource(entry.resources, entry.drawable, options);
@@ -329,12 +348,13 @@ public final class IconPickerActivity extends CardActivity {
         worker.execute(new Runnable() { @Override public void run() {
             File candidate = null;
             try {
-                Bitmap bitmap = decode(entry);
+                Bitmap bitmap = entry.location.startsWith("app:")
+                        ? ChannelIcons.render(IconPickerActivity.this, entry.location.substring(4), 2048) : decode(entry);
                 File directory = new File(getFilesDir(), "selected-icons");
                 if (!directory.isDirectory() && !directory.mkdirs()) throw new java.io.IOException("Icon storage is unavailable.");
                 candidate = File.createTempFile("pending-", ".png", directory);
                 try (FileOutputStream stream = new FileOutputStream(candidate)) {
-                    if (entry.resources != null) {
+                    if (entry.resources != null || entry.location.startsWith("app:")) {
                         if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) throw new java.io.IOException("Icon could not be saved.");
                     } else {
                         try (InputStream input = open(entry)) {
