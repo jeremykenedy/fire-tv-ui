@@ -1,0 +1,26 @@
+{
+  "version": "1.25.2",
+  "versionCode": 92,
+  "apkSha256": "1f0e12e097b8527804bc8bd7d0cdc68047ad4a07c4daba05cdb34946c851d179",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "e99675dfe43eb6df1035d464e52d3139bd3cbbbb",
+  "capture": "Unmodified native screenshots using the isolated emulator's installed apps and retained appearance.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1252-code92-api34.png",
+      "sha256": "da39954fb6471f69f0ede76f15532565808cf6625bc99cd06e719cabbbb90d03",
+      "caption": "Existing Home"
+    },
+    {
+      "file": "art/screenshots/app-focus-ui1252-code92-api34.png",
+      "sha256": "5529ffeef97a2f123c2df9830933e022e8704e14ada0e952e6e10e782faac2b7",
+      "caption": "App hover and focus controls"
+    },
+    {
+      "file": "art/screenshots/large-app-focus-ui1252-code92-api34.png",
+      "sha256": "9653022fc10172bcde890e64d8c0a23941d015a913439bc6ec2cf4c69db9e925",
+      "caption": "Retained border opacity selection at 150 percent text size"
+    }
+  ]
+}
