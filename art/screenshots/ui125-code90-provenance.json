@@ -1,0 +1,16 @@
+{
+  "version": "1.25.0",
+  "versionCode": 90,
+  "apkSha256": "cd588e43d6039cbd75b7ec386620e0d9c3c951a2452337f7c54428c5864624c9",
+  "platform": "Google TV API 34 emulator, 1920x1080",
+  "sourceCommit": "88e89fbb1da838130a9cecc415c3ad709bc3f354",
+  "artwork": "Channel test packages contain artwork from installed TV apps; screenshots do not establish service playback.",
+  "images": {
+    "home-ui125-code90-api34.png": "071746e3b12ffcfb67ebe1b77a8ea8a5abfc7b8774b2e8f936d88b67f01cabef",
+    "channels-ui125-code90-api34.png": "f70fda20b7fb762441d415e37c2bedd969d103cdbb766f072e1d23b7bb0fe384",
+    "channels-last-ui125-code90-api34.png": "f103ce66e218aeb6b713e3cbf03f18d82434c04b964736f8f86595fe1e9287eb",
+    "icons-ui125-code90-api34.png": "7acf843733aa64762cfde4ed89538f6ac6ba20deada57d679dd780acdda90652",
+    "large-text-ui125-code90-api34.png": "8ceb3aa93bd5eada05de22b3919921f9e5b3c689f4f4263b7505a72d25f76090",
+    "large-text-last-ui125-code90-api34.png": "7c3432eb55b4424fb1af69c7119b5e24388103d16ae282722beaed8c68e8bad5"
+  }
+}

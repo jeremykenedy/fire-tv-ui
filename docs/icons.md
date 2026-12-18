@@ -18,7 +18,12 @@ Each release also includes `fire-tv-ui-icons-VERSION.zip`. Extract its `Icons` d
 
 ## Choose an icon
 
-In Fire TV UI, long press the app or input tile you want to change and choose **Change Icon**. **Choose icon** opens the 48 original HD logos by default. Use **Category** to select a brand, an available installed icon pack, or the separate **Personal images (browse device)** collection. Screenshots and downloads do not appear in the built-in catalog. Personal images has Older and Newer page controls so images remain reachable in larger collections.
+In Fire TV UI, long press the app or input tile you want to change and choose **Change Icon**. **Choose icon** opens Channel icons for recognized service apps and the 48 original HD logos for other tiles. Use **Category** to select a brand, an available installed icon pack, or the separate **Personal images (browse device)** collection. Screenshots and downloads do not appear in the built-in catalog. Personal images has Older and Newer page controls so images remain reachable in larger collections.
+
+
+**Channel icons (installed apps)** includes Plex, Netflix, Tubi, Prime Video, Live TV, Fire IPTV, OwnTV, OpenIPTV, Spotify, Luna, Sling, AirPlay, News, Hulu, Amazon Music and YouTube when their recognized app is installed. It reads the app's TV banner, falling back to its icon; Live TV uses the existing bundled tile. Duplicate package variants appear once. No account or recommendation permission is needed. This chooses artwork for a tile; it does not install services, add TV broadcasts or supply streaming content.
+
+Artwork keeps its original proportions. Saved channel images retain their source size up to a 2048-pixel longest edge, without enlarging smaller originals. The picker uses smaller previews. Quality depends on the installed app's artwork; the bundled 48 HD logos stay unchanged.
 
 Select an image to apply it to that tile, or press Back to cancel. The image is copied into private app storage, so removing or replacing the original file does not change an existing tile. Select the updated image again to update the tile. The picker preserves original image proportions and supports personal images up to 20 MiB. Personal-image access depends on the TV's existing media permissions; built-in logos need no shared-storage grant.
 
@@ -40,9 +45,9 @@ Theme and wallpaper > Icon pack also offers Clean line and Muted solid. These us
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/icon-picker-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Original 48 HD logos"><br>Original 48 HD logos</td>
-    <td><img src="../art/screenshots/app-icons-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 App Icons controls"><br>App Icons controls</td>
-    <td><img src="../art/screenshots/home-ui122-code86-api34.png" alt="Fire TV UI 1.22.0 Existing Home artwork"><br>Existing Home artwork</td>
+    <td><img src="../art/screenshots/channels-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 installed channel icons"><br>Installed channel artwork</td>
+    <td><img src="../art/screenshots/icons-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 original HD logos with readable focus"><br>Original 48 HD logos</td>
+    <td><img src="../art/screenshots/large-text-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 channel chooser at 150 percent system font scale"><br>Larger text</td>
   </tr>
 </table>
 
