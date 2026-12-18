@@ -2,6 +2,26 @@
 
 ## Current stable interface
 
+Unmodified native captures from production-signed Fire TV UI 1.25.0/code 90 on Google TV API 34 at 1920x1080. The existing production Home and controls are retained. Channel artwork comes from installed-app test packages; these screenshots show artwork and navigation, not service playback. Your installed apps and saved choices determine your Home.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 existing Home"><br>Existing Home</td>
+    <td><img src="../art/screenshots/channels-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 installed channel artwork"><br>Channel icons</td>
+    <td><img src="../art/screenshots/channels-last-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 later channel choices with AirPlay selected"><br>More installed channels</td>
+  </tr>
+  <tr>
+    <td><img src="../art/screenshots/icons-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 original 48 HD icons"><br>Original HD logos</td>
+    <td><img src="../art/screenshots/large-text-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 channel chooser at 150 percent font scale"><br>Larger text</td>
+    <td><img src="../art/screenshots/large-text-last-ui125-code90-api34.png" alt="Fire TV UI 1.25.0 last channel reachable with larger text"><br>Last channel at larger text</td>
+  </tr>
+</table>
+
+[Capture provenance](../art/screenshots/ui125-code90-provenance.json) records the signed APK and image hashes. Upgrade verification and limitations are in the [release notes](releases/v1.25.0.md#verification-and-limits). Earlier galleries below are historical.
+
+
+## Historical stable 1.24.0 interface
+
 Unmodified native captures from production-signed Fire TV UI 1.24.0/code 89 on Google TV API 34 at 1920x1080. These examples use the emulator's installed apps. Your apps, cards, widgets and saved choices determine your Home. Holiday scenes are optional; the original layout and HD artwork remain available. All 41 scenes were rendered and reviewed on the native platform.
 
 <table>

@@ -1,0 +1,13 @@
+{
+  "version": "1.25.0",
+  "versionCode": 90,
+  "package": "com.jeremykenedy.firetv.ui",
+  "baseCommit": "7caa623879fe5734049cd164278a5b50b835c103",
+  "baseTag": "v1.17.0",
+  "reviewedRepairCommit": "349724f7f3eb211ea36ed4fdf319177a6df46f45",
+  "expectedSourceTree": "532de5b49ba4eff31b8e637dd81a13f46359e7b5",
+  "patchSha256": "94901d02430471f2b942b18a59f8e20aee618efb451bc92c1da3d0f811326ef9",
+  "launcherBaseSha256": "ac34c0abf1ceee5d5133dc3e99bde9173a00c5a16132852507ed23c0fbd41341",
+  "apktoolSha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+  "independentReplacement": false
+}

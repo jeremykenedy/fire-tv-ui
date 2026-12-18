@@ -22,14 +22,14 @@
 
 | Version | Use it for | Start here |
 | --- | --- | --- |
-| Stable 1.24.0 | The existing Fire TV UI installation and supported 1.x updates. | [Stable download](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.24.0) |
+| Stable 1.25.0 | The existing Fire TV UI installation and supported 1.x updates. | [Stable download](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.0) |
 | Source Preview 2.0.0-alpha.3 | Try the independently built launcher in a separate app. | [Source preview guide](docs/source-preview.md) |
 
-Stable 1.24.0 adds distinct full-scene artwork for all 41 holiday choices, with independent backgrounds, overlays and Still mode. The existing layout remains the default. The alpha preview uses a separate package and separate data; it does not upgrade or migrate a 1.x installation. See the [source preview guide](docs/source-preview.md) for included features and limits.
+Stable 1.25.0 adds installed channel artwork to Change Icon, with clearer focus and spacing in the chooser. The existing layout remains the default. The alpha preview uses a separate package and separate data; it does not upgrade or migrate a 1.x installation. See the [source preview guide](docs/source-preview.md) for included features and limits.
 
-The installation, feature guides and screenshots below describe stable 1.24.0 unless explicitly labeled as source preview.
+The installation, feature guides and screenshots below describe stable 1.25.0 unless explicitly labeled as source preview.
 
-[![Fire TV UI 1.24.0 Halloween background on the existing Home, captured on Android TV](art/screenshots/home-ui124-code89-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.25.0 existing Home with app artwork, captured on Android TV](art/screenshots/home-ui125-code90-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -102,7 +102,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 
 ## Input icons
 
-The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR, and computers. **Change Icon** opens these logos first, with brand categories and a separate Personal images choice. Each tile contains a centered logo at 1920x1080, with its original proportions and no extra caption. The standalone icon script copies them into the TV's shared `Pictures/Icons` folder and makes them visible to image pickers.
+The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR, and computers. **Change Icon** opens installed channel artwork for recognized service apps, and these HD logos for other tiles. Category keeps both collections, installed icon packs and Personal images available. Each tile contains a centered logo at 1920x1080, with its original proportions and no extra caption. The standalone icon script copies them into the TV's shared `Pictures/Icons` folder and makes them visible to image pickers.
 
 The APK also recovers missing shared icons when storage access is available. Open **Settings > Updates** for access status and retry; existing custom files are preserved. The release icon ZIP and standalone icon script remain available; see the [icon guide](docs/icons.md).
 
