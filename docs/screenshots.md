@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.5 (code 137) on Google TV API 34 at 1920x1080. The first two captures show the same Help visit before and after pressing Back.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/help-resize-ui1505-code137-api34.png" alt="Fire TV UI 1.50.5 Appearance help at 150% text"><br>Appearance help at 150% text</td>
+    <td><img src="../art/screenshots/help-back-ui1505-code137-api34.png" alt="Fire TV UI 1.50.5 Back returns to Help in Settings"><br>Back returns to Help in Settings</td>
+    <td><img src="../art/screenshots/menu-resize-ui1505-code137-api34.png" alt="Fire TV UI 1.50.5 App menu after switching to 200% text"><br>App menu after switching to 200% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1505-code137-provenance.json) include APK and image hashes. See [Illustrated Help](configuration.md#help) and the [upgrade guide](releases/v1.50.5.md).
+
+## Historical stable 1.50.4 interface
+
 Fire TV UI 1.50.4 (code 136) on Google TV API 34 at 1920x1080. These captures show the app menu opened by holding Select on the Settings tile.
 
 <table>

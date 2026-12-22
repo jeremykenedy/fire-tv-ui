@@ -1,0 +1,26 @@
+{
+  "version": "1.50.5",
+  "versionCode": 137,
+  "apkSha256": "bd7cd39ebce59493432bcdfb9f4154722d53f3093388ffbd2678629a4fe5e290",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "5419411911e759182ed2398e6995c069ba90212b",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.4 installation. The first two captures show the same Help visit before and after pressing Back.",
+  "images": [
+    {
+      "file": "art/screenshots/help-resize-ui1505-code137-api34.png",
+      "sha256": "cfe30c9e62541267671f0a1492a03a79b0f16242c15b19d9fd4492d6cb4074e3",
+      "caption": "Appearance help at 150% text"
+    },
+    {
+      "file": "art/screenshots/help-back-ui1505-code137-api34.png",
+      "sha256": "0e1d3da6e009d47b56531482b9220a63a09df4d2838b0a474c2d38eaa4819c3d",
+      "caption": "Back returns to Help in Settings"
+    },
+    {
+      "file": "art/screenshots/menu-resize-ui1505-code137-api34.png",
+      "sha256": "d7e55bb6b41f727aeb31c01d5b309f9ccccb332289f64c0fd229e773e6d928f7",
+      "caption": "App menu after switching to 200% text"
+    }
+  ]
+}

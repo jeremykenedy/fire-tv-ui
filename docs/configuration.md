@@ -15,7 +15,7 @@
 
 ## Help
 
-Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to Settings.
+Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to the Help row in Settings. Changing the TV text size keeps your topic and the Settings menu open.
 
 Examples are stored on the TV and work offline. They show sample settings and results from the 1.x launcher. A pictured button, countdown or release number is part of the example. To make a change, leave Help and open the setting named in the instructions.
 

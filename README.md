@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.50.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.4) | [Upgrade guide](docs/releases/v1.50.4.md)
+[Download Fire TV UI 1.50.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.5) | [Upgrade guide](docs/releases/v1.50.5.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -63,7 +63,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 
 | Feature | What it does | Guide |
 | --- | --- | --- |
-| Illustrated Help | Browse ten topics and enlarge examples with the remote. | [Help](docs/configuration.md#help) |
+| Illustrated Help | Enlarge examples and return to the same Settings row after resizing text. | [Help](docs/configuration.md#help) |
 | Home layout | Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
 | Featured cards | Show shared recommendations and personal Plex feeds. Choose combined or separate new releases and filter Plex activity by viewer. Hide titles and adjust card size and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
@@ -185,9 +185,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Cancel selected at 150% text in Fire TV UI 1.50.4 on Google TV](art/screenshots/app-menu-cancel-ui1504-code136-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Appearance help at 150% text in Fire TV UI 1.50.5 on Google TV](art/screenshots/help-resize-ui1505-code137-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [App menu focus in Fire TV UI 1.50.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Help navigation in Fire TV UI 1.50.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
