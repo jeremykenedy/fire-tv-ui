@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.44.0 (code 126) on Google TV API 34 at 1920x1080. The calendars and events in these screenshots are local samples.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/calendar-home-ui1440-code126-api34.png" alt="Fire TV UI 1.44.0 Next event time and count on Home"><br>Next event time and count on Home</td>
+    <td><img src="../art/screenshots/calendar-picker-ui1440-code126-api34.png" alt="Fire TV UI 1.44.0 Selecting a visible calendar"><br>Selecting a visible calendar</td>
+    <td><img src="../art/screenshots/calendar-detail-ui1440-code126-api34.png" alt="Fire TV UI 1.44.0 Timed and all-day events in the calendar time zone"><br>Timed and all-day events in the calendar time zone</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1440-code126-provenance.json) include APK and image hashes. See [Calendar Agenda](configuration.md#calendar-agenda) and the [upgrade guide](releases/v1.44.0.md).
+
+## Historical stable 1.43.0 interface
+
 Fire TV UI 1.43.0 (code 125) on Google TV API 34 at 1920x1080. The two examples use real readings captured during testing.
 
 <table>

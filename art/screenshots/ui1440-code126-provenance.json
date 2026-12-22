@@ -1,0 +1,26 @@
+{
+  "version": "1.44.0",
+  "versionCode": 126,
+  "apkSha256": "d18aa366adeba25a216826e0f3a780528df36b204164aa5bb321daee92398140",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "be093a619ac969207f1ae95a9082eee954ffa0a7",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.43.0 installation. The calendars and events in these screenshots are local samples.",
+  "images": [
+    {
+      "file": "art/screenshots/calendar-home-ui1440-code126-api34.png",
+      "sha256": "1f177ca9e2641cda855fa8aefa25310f17051ebe586c9c677fb1da8f0980c727",
+      "caption": "Next event time and count on Home"
+    },
+    {
+      "file": "art/screenshots/calendar-picker-ui1440-code126-api34.png",
+      "sha256": "b3c587000124ed319d8b44236dbe8d1e250f85c7e5dd671de4b7b084344f713a",
+      "caption": "Selecting a visible calendar"
+    },
+    {
+      "file": "art/screenshots/calendar-detail-ui1440-code126-api34.png",
+      "sha256": "4d2cc49c431ec1ecb3e213b42e80f5ed4c26251a684e5ce4a8e3208753fb5d1c",
+      "caption": "Timed and all-day events in the calendar time zone"
+    }
+  ]
+}

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.44.0 Calendar Agenda widget](releases/v1.44.0.md)
+
 - [Fire TV UI 1.43.0 Hourly Forecast widget](releases/v1.43.0.md)
 
 - [Fire TV UI 1.42.1 Weather setup](releases/v1.42.1.md)

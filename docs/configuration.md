@@ -165,6 +165,16 @@ The widget checks for fresh data hourly while visible. If a refresh fails, **Sav
 
 [Open-Meteo](https://open-meteo.com/en/docs) receives the city search and the selected coordinates. It provides the forecasts and uses [GeoNames](https://www.geonames.org/) for [city search](https://open-meteo.com/en/docs/geocoding-api). The launcher rounds temperatures, converts units and displays times in the selected city’s time zone. Data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free service](https://open-meteo.com/en/terms) is for noncommercial use and has request limits.
 
+## Calendar Agenda
+
+Enable **Settings > UI settings > Widgets**. Select **Add Widget > Calendar Agenda** and open the tile. Choose **Allow calendar access** to request Android read access to calendars on this TV. The picker shows visible calendar names and their accounts. Choose one for this tile. The TV needs a calendar provider and an existing visible calendar. The launcher cannot add or sync an account.
+
+Home shows the next event time and the number of events over seven days including today. Anyone using the TV can open the tile to read event titles. Use **Next events** for groups of three and **First events** to return. The agenda refreshes each minute while visible. Canceled and finished events are excluded.
+
+**Use calendar time zone** switches from TV time to the calendar’s time zone when available. All-day events keep their date. **Change calendar** switches the source. **Forget calendar** removes this tile’s selection and time zone preference. These choices stay on the device. The launcher reads events locally and does not save their titles.
+
+Use **Manage calendar access** to open the app settings and revoke calendar permission across all tiles. If the TV cannot open that screen, use the TV’s app permission settings.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
