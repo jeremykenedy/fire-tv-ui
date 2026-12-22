@@ -1,0 +1,26 @@
+{
+  "version": "1.45.0",
+  "versionCode": 127,
+  "apkSha256": "e552d5c0a42a11a14245cd31a808ac9be218f2be563d8f023ddc4537035e3a90",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "f0fe186896f2b085eda57789a18838ad4613330b",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.44.0 installation. The estimates shown came from CAMS ENSEMBLE and CAMS Global via Open-Meteo during testing.",
+  "images": [
+    {
+      "file": "art/screenshots/air-home-ui1450-code127-api34.png",
+      "sha256": "0eec987183ac1fbd39253772819c9934c8b78296d3cc9c66e7f3b2a044e82fc1",
+      "caption": "Local time, US AQI and UV for two cities"
+    },
+    {
+      "file": "art/screenshots/air-portland-ui1450-code127-api34.png",
+      "sha256": "c2a9de88e86e9ae6f6e6abaabcbe1b357a5519f033948c7717808488273b953b",
+      "caption": "Portland with unavailable pollen data"
+    },
+    {
+      "file": "art/screenshots/air-paris-ui1450-code127-api34.png",
+      "sha256": "8b4dbd4f2dc0e77eaa536a839c10f577ee060cc30979b401aa3e176b8c6430b5",
+      "caption": "Paris with six reported pollen types"
+    }
+  ]
+}

@@ -175,6 +175,16 @@ Home shows the next event time and the number of events over seven days includin
 
 Use **Manage calendar access** to open the app settings and revoke calendar permission across all tiles. If the TV cannot open that screen, use the TV’s app permission settings.
 
+## Air Quality and UV
+
+Enable **Settings > UI settings > Widgets**, then select **Add Widget > Air Quality and UV**. Open the tile, choose **Choose a city**, enter at least two characters, dismiss the keyboard and select **Search**. Check the region and country before selecting a city. Each tile keeps its own city on the device.
+
+The tile shows local time for the model estimate, the US air quality index and the UV index. Open the tile to see pollen in grains per cubic meter. Pollen coverage is seasonal in Europe. Only plants with reported readings appear. A zero is a reported value. Missing coverage shows **Pollen unavailable**.
+
+The widget checks for the next hour’s data while visible. If a refresh fails, **Saved** marks the previous estimate. Estimates expire after three hours. Automatic retries wait ten minutes. Select **Refresh** to retry sooner. **Change city** clears the previous readings.
+
+[Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) receives city searches and the selected coordinates. Estimates use [CAMS ENSEMBLE](https://confluence.ecmwf.int/spaces/CKB/pages/202173092/CAMS+Regional+European+air+quality+analysis+and+forecast+data+documentation) and CAMS Global. City results come from [GeoNames](https://www.geonames.org/) through [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api). The launcher rounds values and converts timestamps to city time. Data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free API](https://open-meteo.com/en/terms) is limited to noncommercial use and has request limits.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

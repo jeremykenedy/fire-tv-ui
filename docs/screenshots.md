@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.45.0 (code 127) on Google TV API 34 at 1920x1080. The estimates shown came from CAMS ENSEMBLE and CAMS Global via Open-Meteo during testing.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/air-home-ui1450-code127-api34.png" alt="Fire TV UI 1.45.0 Local time, US AQI and UV for two cities"><br>Local time, US AQI and UV for two cities</td>
+    <td><img src="../art/screenshots/air-portland-ui1450-code127-api34.png" alt="Fire TV UI 1.45.0 Portland with unavailable pollen data"><br>Portland with unavailable pollen data</td>
+    <td><img src="../art/screenshots/air-paris-ui1450-code127-api34.png" alt="Fire TV UI 1.45.0 Paris with six reported pollen types"><br>Paris with six reported pollen types</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1450-code127-provenance.json) include APK and image hashes. See [Air Quality and UV](configuration.md#air-quality-and-uv) and the [upgrade guide](releases/v1.45.0.md).
+
+## Historical stable 1.44.0 interface
+
 Fire TV UI 1.44.0 (code 126) on Google TV API 34 at 1920x1080. The calendars and events in these screenshots are local samples.
 
 <table>
