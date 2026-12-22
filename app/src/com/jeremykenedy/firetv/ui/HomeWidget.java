@@ -14,12 +14,18 @@ abstract class HomeWidget extends LinearLayout {
     final TextView status, title, detail;
 
     static void open(Context context, String type, String id) {
-        Class<?> screen = type.equals("Countdown") ? CountdownActivity.class : NowPlayingActivity.class;
+        Class<?> screen;
+        switch (type) {
+            case "Countdown": screen = CountdownActivity.class; break;
+            case "WorldClock": screen = WorldClockActivity.class; break;
+            default: screen = NowPlayingActivity.class;
+        }
         context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
     }
 
     static View create(Context context, String type, String id) {
         if (type.equals("Countdown")) return new CountdownView(context, id);
+        if (type.equals("WorldClock")) return new WorldClockView(context, id);
         return new NowPlayingView(context);
     }
 

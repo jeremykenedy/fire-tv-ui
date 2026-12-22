@@ -13,6 +13,8 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/IdleDispatch.java \
   app/src/com/jeremykenedy/firetv/ui/Countdown.java \
   tests/CountdownTest.java \
+  app/src/com/jeremykenedy/firetv/ui/WorldClock.java \
+  tests/WorldClockTest.java \
   app/src/com/jeremykenedy/firetv/ui/GuardReport.java \
   app/src/com/jeremykenedy/firetv/ui/SettingsFocusReturn.java \
   tests/SettingsFocusReturnTest.java \
@@ -30,4 +32,5 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.InputValuesTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.IdleDispatchTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.GuardReportTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.CountdownTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.WorldClockTest
 python3 -m unittest discover -s tests -p 'test_*.py' -v
