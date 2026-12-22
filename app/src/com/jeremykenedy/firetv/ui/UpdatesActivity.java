@@ -8,6 +8,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
 import android.provider.Settings;
+import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -22,17 +24,21 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import org.json.JSONObject;
 
 /** User-initiated stable release checks and normal Android replacement installs. */
 public final class UpdatesActivity extends CardActivity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final ExecutorService iconWorker = Executors.newSingleThreadExecutor();
     private final List<Row> apps = new ArrayList<>();
     private LinearLayout rows;
     private TextView status;
     private TextView check;
     private ProgressBar progress;
-    private String focusPackage;
+    private final List<View> primaryActions = new ArrayList<>();
+    private Future<?> scan;
+    private int scanId;
     private TextView iconStatus, iconAction;
     private boolean iconsBusy;
     private boolean busy;
@@ -55,7 +61,8 @@ public final class UpdatesActivity extends CardActivity {
         boolean checked;
         boolean checking;
         boolean limited;
-        TextView heading;
+        boolean cached;
+        boolean canInstall;
         TextView detail;
         TextView action;
         TextView verification;
@@ -76,28 +83,32 @@ public final class UpdatesActivity extends CardActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         title("Updates");
-        status = text("Check for updates, then choose an app to install. Your TV asks you to confirm each update. Settings are preserved.", 16, MUTED);
+        status = text("Select Check for updates or check a single app. Move right for release details.", 16, MUTED);
         card.addView(status);
         check = button("Check for updates", new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                checkUpdates();
+                if (scan != null) stopScan();
+                else checkUpdates(null);
             }
         });
         addButton(card, check);
+        addNavigation(check, null);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setVisibility(View.INVISIBLE);
         card.addView(progress, new LinearLayout.LayoutParams(-1, dp(8)));
-        iconStatus = text("Checking shared icon files...", 14, MUTED);
-        card.addView(iconStatus);
+        rows = scrollBody();
+        LinearLayout icons = actionRow();
+        iconStatus = rowSummary(icons, "Shared icons");
         iconAction = button("Add missing icon files", new View.OnClickListener() {
             @Override public void onClick(View view) {
+                if (iconsBusy) return;
                 if (BundledIcons.hasAccess(UpdatesActivity.this)) refreshIcons();
                 else allowIconAccess();
             }
         });
-        addButton(card, iconAction);
-        rows = scrollBody();
+        icons.addView(iconAction, new LinearLayout.LayoutParams(0, -2, 5));
+        addNavigation(iconAction, null);
         Row self = new Row("Fire TV UI", getPackageName(), null);
         self.sourceRepo = "jeremykenedy/fire-tv-ui";
         self.sourceAsset = "fire-tv-ui-{version}.apk";
@@ -151,78 +162,130 @@ public final class UpdatesActivity extends CardActivity {
         check.requestFocus();
     }
 
-    private void render() {
-        check.setEnabled(!busy);
-        for (final Row app : apps) {
-            if (app.heading == null) {
-                app.heading = text(app.name, 21, INK);
-                app.heading.setPadding(0, dp(12), 0, dp(4));
-                rows.addView(app.heading);
-                app.detail = text("", 15, MUTED);
-                app.detail.setMinLines(3);
-                rows.addView(app.detail);
-                app.action = button("", new View.OnClickListener() {
-                    @Override public void onClick(View view) {
-                        focusPackage = app.pkg;
-                        if (app.published == null) checkUpdates(app);
-                        else install(app);
-                    }
-                });
-                addButton(rows, app.action);
-                app.verification = button("Release details", new View.OnClickListener() {
-                    @Override public void onClick(View view) {
-                        if (app.checking || app.published == null) return;
-                        new AlertDialog.Builder(UpdatesActivity.this)
-                                .setTitle(app.name + " release details")
-                                .setMessage(app.message + "\n\nSource: " + app.sourceRepo
-                                        + "\n\nSHA-256: " + app.published.sha256
-                                        + "\n\nPackage, checksum, signing certificate and version are verified before installation.")
-                                .setPositiveButton("Close", null).show();
-                    }
-                });
-                addButton(rows, app.verification);
+    private LinearLayout actionRow() {
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setPadding(0, dp(9), 0, dp(9));
+        rows.addView(line, new LinearLayout.LayoutParams(-1, -2));
+        return line;
+    }
+
+    private TextView rowSummary(LinearLayout line, String name) {
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(0, 0, dp(12), 0);
+        info.addView(text(name, 20, INK));
+        TextView detail = text("", 15, MUTED);
+        info.addView(detail);
+        line.addView(info, new LinearLayout.LayoutParams(0, -2, 5));
+        return detail;
+    }
+
+    private void addNavigation(final View primary, final View details) {
+        final int index = primaryActions.size();
+        primaryActions.add(primary);
+        // Android's geometric focus search can skip the install button when rows wrap.
+        View.OnKeyListener navigation = new View.OnKeyListener() {
+            @Override public boolean onKey(View view, int code, KeyEvent event) {
+                if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+                View target = null;
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT) target = primary;
+                else if (code == KeyEvent.KEYCODE_DPAD_RIGHT) target = details;
+                else if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    int next = index + (code == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1);
+                    if (next >= 0 && next < primaryActions.size()) target = primaryActions.get(next);
+                } else return false;
+                if (target != null && target.isShown()) target.requestFocus();
+                return true;
             }
+        };
+        primary.setOnKeyListener(navigation);
+        if (details != null) details.setOnKeyListener(navigation);
+    }
+
+    private void addRow(final Row app) {
+        LinearLayout line = actionRow();
+        app.detail = rowSummary(line, app.name);
+        app.action = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (app.sourceRepo == null) {
+                    new AlertDialog.Builder(UpdatesActivity.this).setTitle(app.name)
+                            .setMessage(app.message).setPositiveButton("Close", null).show();
+                    return;
+                }
+                if (app.checking || (busy && scan == null)) return;
+                if (scan != null) stopScan();
+                if (app.canInstall) install(app);
+                else checkUpdates(app);
+            }
+        });
+        line.addView(app.action, new LinearLayout.LayoutParams(0, -2, 3));
+        app.verification = button("Release details", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (app.published == null) return;
+                new AlertDialog.Builder(UpdatesActivity.this)
+                        .setTitle(app.name + " release details")
+                        .setMessage(app.message + "\n\nSource: " + app.sourceRepo
+                                + "\n\nSHA-256: " + app.published.sha256
+                                + "\n\nPackage, checksum, signing certificate and version are verified before installation.")
+                        .setPositiveButton("Close", null).show();
+            }
+        });
+        app.verification.setContentDescription(app.name + " release details");
+        LinearLayout.LayoutParams details = new LinearLayout.LayoutParams(0, -2, 2);
+        details.leftMargin = dp(8);
+        line.addView(app.verification, details);
+        addNavigation(app.action, app.verification);
+    }
+
+    private static String actionLabel(boolean checked, boolean checking, String version, Integer order) {
+        if (checking) return "Checking...";
+        if (version == null) return checked ? "Retry check" : "Check this app";
+        if (order == null) return "Verify and install " + version;
+        return order > 0 ? "Install update " + version : "Check again";
+    }
+
+    private void render() {
+        check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : "Check for updates");
+        for (Row app : apps) {
+            if (app.action == null) addRow(app);
+            app.canInstall = false;
             try {
                 PackageInfo installed = getPackageManager().getPackageInfo(app.pkg, 0);
-                String available = app.published == null ? "Not checked"
-                        : app.publishedAppVersion == null ? app.published.tag : app.publishedAppVersion;
-                if (app.sourceRepo == null) available = "No publisher source";
-                else if (app.checked && app.published == null) available = "Check unavailable";
-                if (app.checking) available = "Checking...";
-                app.detail.setText("Installed: " + installed.versionName + "   Available: " + available
-                        + "\n" + app.message);
+                String version = app.published == null ? null : app.publishedAppVersion == null
+                        ? app.published.tag : app.publishedAppVersion;
                 Integer order = app.published == null ? null
                         : UpdateVersions.compare(app.published.tag, installed.versionName,
                                 app.publishedCode, versionCode(installed));
-                String label = app.published == null ? (app.checked ? "Retry check" : "Check this app")
-                        : order == null ? "Verify and install release " + available
-                        : order > 0 ? "Install update " + available
-                        : order == 0 ? "Matches checked release" : "Installed version is newer";
-                if (app.sourceRepo == null) label = "No update source available";
-                if (app.checking) label = "Checking...";
+                app.canInstall = version != null && (order == null || order > 0);
+                String info = "Installed " + installed.versionName;
+                String label = actionLabel(app.checked, app.checking, version, order);
+                if (app.sourceRepo == null) {
+                    info += "   No publisher source";
+                    label = "How to update";
+                } else if (app.checking) info += "   Checking...";
+                else if (app.published != null) {
+                    if (app.canInstall) info += "   " + PackageStorage.size(app.published.bytes);
+                    else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
+                    if (app.cached) info += " (cached)";
+                    if (app.staged) info += " (sent by computer)";
+                } else if (app.checked) info += "\n" + app.message;
+                if (busy && pending == app) label = "Installing...";
+                app.detail.setText(info);
                 app.action.setText(label);
-                app.action.setEnabled(!busy && app.sourceRepo != null
-                        && (app.published == null || order == null || order > 0));
-                app.action.setContentDescription(label + ": " + app.name);
-                app.verification.setVisibility(app.published == null ? View.INVISIBLE : View.VISIBLE);
+                app.action.setContentDescription(app.name + ": " + label);
+                app.verification.setVisibility(version == null ? View.INVISIBLE : View.VISIBLE);
             } catch (PackageManager.NameNotFoundException removed) {
                 app.detail.setText("This app is no longer installed.");
-                app.action.setEnabled(false);
+                app.action.setText("Check again");
                 app.verification.setVisibility(View.INVISIBLE);
             }
         }
     }
 
     private void restoreFocus() {
-        for (Row app : apps) {
-            if (app.pkg.equals(focusPackage)) {
-                if (app.action.isEnabled()) app.action.requestFocus();
-                else if (app.verification.getVisibility() == View.VISIBLE) app.verification.requestFocus();
-                else check.requestFocus();
-                return;
-            }
-        }
-        check.requestFocus();
+        if (pending != null) pending.action.requestFocus();
+        pending = null;
     }
 
     private String checkSummary() {
@@ -240,12 +303,7 @@ public final class UpdatesActivity extends CardActivity {
                 unavailable++;
                 continue;
             }
-            try {
-                PackageInfo installed = getPackageManager().getPackageInfo(app.pkg, 0);
-                Integer order = UpdateVersions.compare(app.published.tag, installed.versionName,
-                        app.publishedCode, versionCode(installed));
-                if (order == null || order > 0) updates++;
-            } catch (PackageManager.NameNotFoundException ignored) { }
+            if (app.canInstall) updates++;
         }
         return summary(checked, updates, unavailable, noSource, limited);
     }
@@ -270,34 +328,46 @@ public final class UpdatesActivity extends CardActivity {
                 : "Check unavailable: " + reason;
     }
 
-    private void checkUpdates() {
-        focusPackage = null;
-        checkUpdates(null);
+    private void stopScan() {
+        scanId++;
+        scan.cancel(true);
+        scan = null;
+        busy = false;
+        for (Row app : apps) app.checking = false;
+        progress.setVisibility(View.INVISIBLE);
+        status.setText("Check stopped. Completed results are still available.");
+        render();
     }
 
     private void checkUpdates(final Row retry) {
-        if (busy) {
-            return;
-        }
+        if (busy) return;
         busy = true;
         final int total = resetCheck(apps, retry);
-        status.setText(retry == null ? "Checking installed apps..." : "Checking " + retry.name + "...");
-        progress.setIndeterminate(true);
+        status.setText("Checking " + (retry == null ? apps.get(0).name : retry.name) + "...");
+        progress.setIndeterminate(false);
+        progress.setMax(total);
+        progress.setProgress(0);
         progress.setVisibility(View.VISIBLE);
-        render();
-        worker.submit(new Runnable() {
+        final int id = ++scanId;
+        scan = worker.submit(new Runnable() {
             @Override
             public void run() {
                 boolean rateLimited = false;
                 int checkedCount = 0;
                 for (final Row app : apps) {
                     if (app.sourceRepo == null || (retry != null && retry != app)) continue;
-                    if (Thread.currentThread().isInterrupted()) {
-                        return;
-                    }
+                    if (Thread.currentThread().isInterrupted()) return;
+                    final int position = checkedCount + 1;
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            if (id == scanId && !isFinishing() && !isDestroyed())
+                                status.setText("Checking " + app.name + " (" + position + " of " + total + ")");
+                        }
+                    });
                     ScreensaverCatalog.Entry found = null;
                     boolean local = false;
                     boolean limited = false;
+                    boolean reused = false;
                     Long apkCode = null;
                     String apkName = null;
                     String message;
@@ -305,6 +375,7 @@ public final class UpdatesActivity extends CardActivity {
                         try {
                             JSONObject cached = retry == app ? null : cached(app);
                             if (cached != null) {
+                                reused = true;
                                 found = new ScreensaverCatalog.Entry(cached.getJSONObject("release"));
                                 message = checkedMessage(found, cached.getLong("checked_at"), app.apkVersioned) + " (cached)";
                             } else {
@@ -355,15 +426,17 @@ public final class UpdatesActivity extends CardActivity {
                     final ScreensaverCatalog.Entry release = found;
                     final String result = message;
                     final boolean paused = limited;
+                    final boolean fromCache = reused;
                     final int completed = ++checkedCount;
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            if (!isFinishing() && !isDestroyed()) {
+                            if (id == scanId && !isFinishing() && !isDestroyed()) {
+                                progress.setProgress(completed);
                                 app.checking = false;
                                 app.checked = true;
                                 app.limited = paused;
-                                status.setText("Checked " + completed + " of " + total + " - " + app.name);
+                                app.cached = fromCache;
                                 app.published = release;
                                 app.publishedCode = release == null ? null : checkedCode;
                                 app.publishedAppVersion = release == null ? null : checkedName;
@@ -377,17 +450,18 @@ public final class UpdatesActivity extends CardActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        if (!isFinishing() && !isDestroyed()) {
+                        if (id == scanId && !isFinishing() && !isDestroyed()) {
+                            scan = null;
                             busy = false;
                             progress.setVisibility(View.INVISIBLE);
                             status.setText(checkSummary());
                             render();
-                            restoreFocus();
                         }
                     }
                 });
             }
         });
+        render();
     }
 
     private static int resetCheck(List<Row> apps, Row retry) {
@@ -449,6 +523,7 @@ public final class UpdatesActivity extends CardActivity {
                 startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + getPackageName())), 30);
             } catch (RuntimeException unsupported) {
+                restoreFocus();
                 error(new IllegalStateException("Allow app installation for Fire TV UI in the TV's settings first."));
             }
             return;
@@ -456,6 +531,7 @@ public final class UpdatesActivity extends CardActivity {
         busy = true;
         status.setText("Downloading and verifying " + app.name + "...");
         progress.setIndeterminate(false);
+        progress.setMax(100);
         progress.setProgress(0);
         progress.setVisibility(View.VISIBLE);
         render();
@@ -562,19 +638,20 @@ public final class UpdatesActivity extends CardActivity {
     private void refreshIcons() {
         if (iconsBusy || iconStatus == null) return;
         if (!BundledIcons.hasAccess(this)) {
-            iconStatus.setText("Shared icon files need storage access. Allow icon file access, then return here to retry. Custom images stay unchanged.");
+            iconStatus.setText("Allow storage access to add missing files. Existing images stay unchanged.");
             iconAction.setText("Allow icon file access");
             return;
         }
         iconsBusy = true;
-        iconAction.setText("Add missing icon files");
-        iconAction.setEnabled(false);
-        iconStatus.setText("Adding missing icons and checking image-picker visibility...");
-        worker.execute(new Runnable() {
+        iconAction.setText("Checking icons...");
+        iconStatus.setText("Adding missing files and refreshing the picker.");
+        iconWorker.execute(new Runnable() {
             @Override public void run() {
                 String result;
                 try {
-                    result = BundledIcons.install(getApplicationContext(), 15000).message();
+                    IconFiles.Result files = BundledIcons.install(getApplicationContext(), 15000);
+                    result = files.access ? files.copied + " added, " + files.preserved
+                            + " kept, " + files.indexed + " indexed" : files.message();
                 } catch (Exception failed) {
                     result = "Icon files could not be completed. Existing images were kept. Check storage access and retry. If copying was interrupted and an image remains damaged, remove that image in a file manager before retrying.";
                 }
@@ -585,7 +662,8 @@ public final class UpdatesActivity extends CardActivity {
                         if (isDestroyed() || isFinishing()) return;
                         iconsBusy = false;
                         iconStatus.setText(message);
-                        iconAction.setEnabled(true);
+                        iconAction.setText(BundledIcons.hasAccess(UpdatesActivity.this)
+                                ? "Add missing icon files" : "Allow icon file access");
                     }
                 });
             }
@@ -617,6 +695,7 @@ public final class UpdatesActivity extends CardActivity {
     @Override
     protected void onDestroy() {
         worker.shutdownNow();
+        iconWorker.shutdownNow();
         super.onDestroy();
     }
 }

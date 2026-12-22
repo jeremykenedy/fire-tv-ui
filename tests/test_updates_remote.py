@@ -1,0 +1,57 @@
+import os
+import subprocess
+import time
+import unittest
+import xml.etree.ElementTree as ET
+
+SERIAL = os.environ.get('FIRE_TV_UI_UPDATES_EMULATOR')
+PACKAGE = 'com.jeremykenedy.firetv.ui'
+
+
+@unittest.skipUnless(SERIAL, 'Requires a configured emulator with icon access and an older Aerial Views.')
+class UpdatesRemoteChecks(unittest.TestCase):
+    def shell(self, *args):
+        return subprocess.check_output(['adb', '-s', SERIAL, 'shell', *args], text=True, timeout=20).strip()
+
+    def keys(self, *codes):
+        self.shell('input', 'keyevent', *map(str, codes))
+        time.sleep(0.4)
+
+    def focused(self, expected):
+        deadline = time.monotonic() + 25
+        while True:
+            xml = subprocess.check_output(
+                ['adb', '-s', SERIAL, 'exec-out', 'uiautomator', 'dump', '/dev/tty'],
+                text=True, timeout=20).split('</hierarchy>')[0]
+            node = ET.fromstring(xml + '</hierarchy>').find('.//node[@focused="true"]')
+            value = (node.get('content-desc') or node.get('text')) if node is not None else ''
+            if value.startswith(expected) or time.monotonic() >= deadline:
+                self.assertTrue(value.startswith(expected), (expected, value))
+                return
+            time.sleep(0.3)
+
+    def test_icon_retry_and_aerial_install_focus(self):
+        self.assertTrue(SERIAL.startswith('emulator-'))
+        self.assertEqual(self.shell('getprop', 'ro.kernel.qemu'), '1')
+        self.assertTrue(self.shell('pm', 'path', 'com.neilturner.aerialviews'))
+        self.shell('am', 'force-stop', PACKAGE)
+        self.shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
+        time.sleep(1.5)
+        self.keys(19, 22, 22, 23)
+        self.keys(*([20] * 9))
+        self.keys(23)
+        self.focused('Check for updates')
+        self.keys(20)
+        self.focused('Add missing icon files')
+        self.keys(23)
+        self.focused('Add missing icon files')
+        self.keys(20, 20)
+        self.focused('Aerial Views: Check this app')
+        self.keys(23)
+        self.focused('Aerial Views: Install update')
+        self.keys(22)
+        self.focused('Aerial Views release details')
+        self.keys(19, 20)
+        self.focused('Aerial Views: Install update')
+        self.keys(22, 21)
+        self.focused('Aerial Views: Install update')
