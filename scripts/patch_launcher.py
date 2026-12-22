@@ -34,6 +34,37 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_welcome(text):
+    # Give enlarged text a wider card without reducing the system font scale.
+    text = replace_once(text, '    const/16 v0, 0x208\n\n    int-to-float v0, v0',
+        '    sget-object v0, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->a:LN/y;\n'
+        '    invoke-virtual {v7, v0}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v0\n'
+        '    check-cast v0, Landroid/content/res/Configuration;\n'
+        '    iget v0, v0, Landroid/content/res/Configuration;->fontScale:F\n'
+        '    const/high16 v5, 0x3f800000\n'
+        '    cmpl-float v0, v0, v5\n'
+        '    if-lez v0, :welcome_normal\n'
+        '    const/16 v0, 0x340\n'
+        '    goto :welcome_width\n'
+        '    :welcome_normal\n'
+        '    const/16 v0, 0x208\n'
+        '    :welcome_width\n'
+        '    int-to-float v0, v0')
+    text = replace_once(text, '    const/16 v5, 0x1a\n\n    int-to-float v5, v5',
+                        '    const/16 v5, 0x14\n\n    int-to-float v5, v5')
+    text = replace_once(text, '    const/16 v5, 0x10\n\n    int-to-float v8, v5',
+                        '    const/16 v5, 0x8\n\n    int-to-float v8, v5')
+    # Highlight whichever choice has focus, with the same treatment for both answers.
+    text = replace_once(text, 'const-wide v19, 0xff4caf50L', 'const-wide v19, 0xff1565c0L')
+    text = replace_once(text, 'const-wide v4, 0xff757575L', 'const-wide v4, 0xff1565c0L')
+    text = replace_once(text, 'const v9, 0x3f4ccccd    # 0.8f',
+                        'sget-wide v6, Lg0/v;->f:J\n    const v9, 0x3e19999a    # 0.15f')
+    return replace_once(text,
+        r'Welcome to Fire TV UI, when and IF enabled from settings, uses the AccessibilityService API to detect hardware button presses. This allows the launcher to intercept remote button actions for custom features.\n\nNo data is collected, stored, or shared. All processing happens on device only.\n\nDo you agree?',
+        r'If you enable it in Settings, Fire TV UI uses the AccessibilityService API to detect and intercept remote button presses for custom actions.\nAll processing happens on this TV. No data is collected, stored, or shared.\nDo you agree?')
+
+
 def patch_hidden_card_widget_row(text):
     gate = ('    iget-object v6, v4, LQ3/T5;->R:LN/R0;\n\n'
             '    if-eqz v2, :cond_1f\n\n'
@@ -1075,6 +1106,16 @@ def patch(decoded):
         # Normalize the punctuation in UI prose.
         text = text.replace(r'\u2014', '-').replace(r'\u2013', '-')
         path.write_text(text)
+
+    # Request focus again if the TV rebuilds the welcome dialog at another text size.
+    dialogs = class_paths['LA3/a;']
+    dialogs.write_text(replace_once(dialogs.read_text(),
+        '    sget-object v5, Lb4/n;->a:Lb4/n;\n\n    const v6, 0x44dfee1f',
+        '    sget-object v5, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->a:LN/y;\n'
+        '    invoke-virtual {p1, v5}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v5\n\n    const v6, 0x44dfee1f'))
+    welcome = class_paths['LQ3/Q0;']
+    welcome.write_text(patch_welcome(welcome.read_text()))
 
     destination = decoded / 'smali/com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
