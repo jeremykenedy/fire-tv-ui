@@ -192,8 +192,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                     @Override public void onClick(DialogInterface dialog, final int choice) {
                         new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(AppearancePresets.NAMES[choice])
                                 .setMessage(AppearancePresets.DETAILS[choice]
-                                        + "\n\nYour wallpaper, icons, layout and other settings stay saved. Motion choices are kept."
-                                        + "\n\nSave your current setup to restore this appearance later. Existing saved setups stay available.")
+                                        + "\n\nLayout and motion choices stay saved. Save this setup first to restore it later.")
                                 .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) { control.requestFocus(); }
                                 }).setNeutralButton("Save current setup first", new DialogInterface.OnClickListener() {
@@ -201,10 +200,10 @@ public final class MenuBackgroundActivity extends CardActivity {
                                 }).setPositiveButton("Apply", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) {
                                         try {
-                                            boolean lagoon = lagoonSelected();
+                                            int oldFocus = selectedPanelFocus();
                                             SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this), AppearancePresets.values(choice));
                                             control.requestFocus();
-                                            if (lagoon != lagoonSelected()) recreate();
+                                            if (oldFocus != selectedPanelFocus()) recreate();
                                             else refresh();
                                         } catch (java.io.IOException failed) { error(failed); }
                                     }

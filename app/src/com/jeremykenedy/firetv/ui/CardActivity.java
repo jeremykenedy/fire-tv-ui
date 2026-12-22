@@ -17,7 +17,7 @@ import android.widget.TextView;
 /** Shared TV card, focus treatment, and error presentation. */
 public abstract class CardActivity extends Activity {
     protected LinearLayout card;
-    private boolean lagoon;
+    private int panelFocus;
     private MenuBackgroundView menuBackground, menuOverlay;
     protected static final int INK = Color.WHITE;
     protected static final int MUTED = Color.rgb(207, 207, 207);
@@ -25,9 +25,10 @@ public abstract class CardActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        lagoon = lagoonSelected();
-        if (lagoon) {
-            int theme = getResources().getIdentifier("LagoonPanels", "style", getPackageName());
+        panelFocus = selectedPanelFocus();
+        if (panelFocus != Color.WHITE) {
+            String name = panelFocus == AppearancePresets.HIGH_CONTRAST ? "ContrastPanels" : "LagoonPanels";
+            int theme = getResources().getIdentifier(name, "style", getPackageName());
             if (theme != 0) getTheme().applyStyle(theme, true);
         }
         getWindow().setBackgroundDrawable(new ColorDrawable(0xff232323));
@@ -68,18 +69,23 @@ public abstract class CardActivity extends Activity {
         super.onPause();
     }
 
-    protected boolean lagoonSelected() {
-        return DeviceSettings.prefs(this).getInt(AppearancePresets.PANEL_FOCUS, Color.WHITE) == AppearancePresets.LAGOON;
+    protected int selectedPanelFocus() {
+        int color = DeviceSettings.prefs(this).getInt(AppearancePresets.PANEL_FOCUS, Color.WHITE);
+        return color == AppearancePresets.LAGOON || color == AppearancePresets.HIGH_CONTRAST ? color : Color.WHITE;
     }
 
     protected int focusColor() {
-        return lagoon ? AppearancePresets.LAGOON : Color.WHITE;
+        return panelFocus;
     }
 
     protected void refreshMenuBackground() {
         menuBackground.refresh();
         menuOverlay.refresh();
-        if (lagoon) {
+        if (panelFocus == AppearancePresets.HIGH_CONTRAST) {
+            GradientDrawable panel = background(Color.BLACK, 16);
+            panel.setStroke(dp(2), Color.WHITE);
+            card.setBackground(panel);
+        } else if (panelFocus == AppearancePresets.LAGOON) {
             GradientDrawable panel = background(0xf30b1c29, 16);
             panel.setStroke(dp(1), 0xff2a4855);
             card.setBackground(panel);
@@ -114,13 +120,15 @@ public abstract class CardActivity extends Activity {
         button.setFocusable(true);
         button.setFocusableInTouchMode(true);
         button.setClickable(true);
-        button.setBackground(background(Color.argb(28, 255, 255, 255), 8));
+        final boolean contrast = panelFocus == AppearancePresets.HIGH_CONTRAST;
+        final int idle = contrast ? 0xff1c1c1c : Color.argb(28, 255, 255, 255);
+        final int activeText = contrast ? Color.BLACK : Color.rgb(35, 35, 35);
+        button.setBackground(background(idle, 8));
         button.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View view, boolean focused) {
-                button.setTextColor(focused ? Color.rgb(35, 35, 35) : INK);
-                button.setBackground(background(focused ? focusColor()
-                        : Color.argb(28, 255, 255, 255), 8));
+                button.setTextColor(focused ? activeText : INK);
+                button.setBackground(background(focused ? focusColor() : idle, 8));
             }
         });
         button.setOnClickListener(action);
@@ -137,7 +145,7 @@ public abstract class CardActivity extends Activity {
         TextView view = new TextView(this);
         view.setText(value);
         view.setTextSize(size);
-        view.setTextColor(color);
+        view.setTextColor(panelFocus == AppearancePresets.HIGH_CONTRAST && color == MUTED ? INK : color);
         return view;
     }
 

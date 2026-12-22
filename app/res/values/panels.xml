@@ -1,0 +1,22 @@
+<resources>
+    <style name="LagoonPanels">
+        <item name="android:colorAccent">#81EDDA</item>
+        <item name="android:alertDialogTheme">@style/LagoonDialog</item>
+    </style>
+    <style name="LagoonDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#81EDDA</item>
+        <item name="android:windowBackground">@drawable/lagoon_dialog</item>
+        <item name="android:textColorPrimary">#F4FAFC</item>
+    </style>
+    <style name="ContrastPanels">
+        <item name="android:colorAccent">#FFE45C</item>
+        <item name="android:alertDialogTheme">@style/ContrastDialog</item>
+    </style>
+    <style name="ContrastDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFE45C</item>
+        <item name="android:windowBackground">@drawable/contrast_dialog</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#FFFFFF</item>
+        <item name="android:colorControlHighlight">#B39E33</item>
+    </style>
+</resources>

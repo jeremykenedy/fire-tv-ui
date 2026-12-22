@@ -36,9 +36,12 @@ public class AppearancePresetsTest {
             SavedSetupSettings.apply(context.prefs, AppearancePresets.values(choice));
             for (Map.Entry<String, Object> entry : preserved.entrySet())
                 check(entry.getValue().equals(owner.get(entry.getKey())), "Preset changed " + entry.getKey());
-            check(owner.get("icon_focus_border_opacity").equals(90), "Preset focus must be visible");
+            check(owner.get("icon_focus_border_opacity").equals(choice == 5 ? 100 : 90), "Preset focus must be visible");
             check(store.list().size() == 1 && store.list().get(0).getString("id").equals(saved), "Preset overwrote a named setup");
         }
+        check(owner.get("icon_focus_border").equals(0xffffe45c) && owner.get("color_settings_focus_argb").equals(0xffffe45c),
+                "High contrast should mark Home and panel focus together");
+        String contrast = store.save("High contrast", null);
         SavedSetupSettings.apply(context.prefs, AppearancePresets.values(4));
         check(owner.get("icon_focus_border").equals(owner.get("color_settings_focus_argb")), "Lagoon focus colors differ");
         String lagoon = store.save("Lagoon", null);
@@ -46,6 +49,9 @@ public class AppearancePresetsTest {
         check(!owner.containsKey("color_settings_focus_argb"), "Older setup retained Lagoon panels");
         store.apply(lagoon, true);
         check(owner.get("color_settings_focus_argb").equals(0xff81edda), "Saved setup lost Lagoon focus");
+        store.apply(contrast, true);
+        check(owner.get("color_settings_focus_argb").equals(0xffffe45c) && owner.get("icon_focus_border_opacity").equals(100),
+                "Saved high contrast lost its focus treatment");
         Map<String, Object> before = new LinkedHashMap<>(owner);
         context.prefs.failures = 1;
         try {
