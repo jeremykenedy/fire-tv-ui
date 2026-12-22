@@ -1,0 +1,26 @@
+{
+  "version": "1.46.0",
+  "versionCode": 128,
+  "apkSha256": "4e5c5c6143b21aeb00a328a899585995bde446bc8b214109446dcf22141fce4c",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7fba20f30d422c924c5dae7bc16f866ede075314",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.45.0 installation. The screenshots show a sample round and the two tile sizes.",
+  "images": [
+    {
+      "file": "art/screenshots/trivia-home-ui1460-code128-api34.png",
+      "sha256": "639d64798208b495635bc8018bc734b5a5040c5b7399d413979d0d62b059d6b8",
+      "caption": "Trivia in both tile sizes"
+    },
+    {
+      "file": "art/screenshots/trivia-question-ui1460-code128-api34.png",
+      "sha256": "f72d9f94595666d774d5bd4fcff4ceb1c03b67b0aea6e41ed89ca50f795fa302",
+      "caption": "Choosing one of three answers"
+    },
+    {
+      "file": "art/screenshots/trivia-score-ui1460-code128-api34.png",
+      "sha256": "c9d6002031158515ae3856ae3ed7b435978f5efa65bd93b4a9491acdfba10d4f",
+      "caption": "Answer explanation and final score"
+    }
+  ]
+}

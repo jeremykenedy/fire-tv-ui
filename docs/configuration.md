@@ -185,6 +185,14 @@ The widget checks for the next hour’s data while visible. If a refresh fails, 
 
 [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) receives city searches and the selected coordinates. Estimates use [CAMS ENSEMBLE](https://confluence.ecmwf.int/spaces/CKB/pages/202173092/CAMS+Regional+European+air+quality+analysis+and+forecast+data+documentation) and CAMS Global. City results come from [GeoNames](https://www.geonames.org/) through [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api). The launcher rounds values and converts timestamps to city time. Data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free API](https://open-meteo.com/en/terms) is limited to noncommercial use and has request limits.
 
+## Trivia
+
+Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. Choose either tile size. The tile shows the first topic in today’s round. Open it, use Up and Down to highlight an answer, then press Select. Read the explanation and choose **Next question**. The fifth answer shows the final score.
+
+**Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
+
+The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

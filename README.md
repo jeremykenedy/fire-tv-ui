@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.45.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.45.0) | [Upgrade guide](docs/releases/v1.45.0.md)
+[Download Fire TV UI 1.46.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.46.0) | [Upgrade guide](docs/releases/v1.46.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -86,6 +86,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Hourly Forecast | See hourly temperatures and precipitation chances for a city you choose. | [Hourly Forecast](docs/configuration.md#hourly-forecast) |
 | Calendar Agenda | Show the next event time and open a seven-day agenda for one calendar on your TV. | [Calendar Agenda](docs/configuration.md#calendar-agenda) |
 | Air Quality and UV | See air quality and UV estimates for a city, plus seasonal pollen where available. | [Air Quality and UV](docs/configuration.md#air-quality-and-uv) |
+| Trivia | Play five offline questions with the remote and see an explanation after each answer. | [Trivia](docs/configuration.md#trivia) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -180,9 +181,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Air Quality and UV widget in Fire TV UI 1.45.0 on Google TV](art/screenshots/air-home-ui1450-code127-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Trivia widget in Fire TV UI 1.46.0 on Google TV](art/screenshots/trivia-home-ui1460-code128-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Air Quality and UV in Fire TV UI 1.45.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Trivia in Fire TV UI 1.46.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

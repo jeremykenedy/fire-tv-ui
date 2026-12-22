@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.46.0 (code 128) on Google TV API 34 at 1920x1080. The screenshots show a sample round and the two tile sizes.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/trivia-home-ui1460-code128-api34.png" alt="Fire TV UI 1.46.0 Trivia in both tile sizes"><br>Trivia in both tile sizes</td>
+    <td><img src="../art/screenshots/trivia-question-ui1460-code128-api34.png" alt="Fire TV UI 1.46.0 Choosing one of three answers"><br>Choosing one of three answers</td>
+    <td><img src="../art/screenshots/trivia-score-ui1460-code128-api34.png" alt="Fire TV UI 1.46.0 Answer explanation and final score"><br>Answer explanation and final score</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1460-code128-provenance.json) include APK and image hashes. See [Trivia](configuration.md#trivia) and the [upgrade guide](releases/v1.46.0.md).
+
+## Historical stable 1.45.0 interface
+
 Fire TV UI 1.45.0 (code 127) on Google TV API 34 at 1920x1080. The estimates shown came from CAMS ENSEMBLE and CAMS Global via Open-Meteo during testing.
 
 <table>

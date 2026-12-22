@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.46.0 Trivia widget](releases/v1.46.0.md)
+
 - [Fire TV UI 1.45.0 Air Quality and UV widget](releases/v1.45.0.md)
 
 - [Fire TV UI 1.44.0 Calendar Agenda widget](releases/v1.44.0.md)
