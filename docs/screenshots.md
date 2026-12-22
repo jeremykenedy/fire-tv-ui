@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.26.1 (code 98) on Google TV API 34 at 1920x1080. Left and Right stop at the first and last actions on the same screensaver.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1261-code98-api34.png" alt="Fire TV UI 1.26.1 Home after the update"><br>Home after the update</td>
+    <td><img src="../art/screenshots/configure-ui1261-code98-api34.png" alt="Fire TV UI 1.26.1 Left stops at Configure"><br>Left stops at Configure</td>
+    <td><img src="../art/screenshots/activate-ui1261-code98-api34.png" alt="Fire TV UI 1.26.1 Right stops at Set active"><br>Right stops at Set active</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1261-code98-provenance.json) include APK and image hashes. See [screensaver controls](device-controls.md#screensavers) and the [upgrade guide](releases/v1.26.1.md).
+
+## Historical stable 1.26.0 interface
+
 Fire TV UI 1.26.0 (code 97) on Google TV API 34 at 1920x1080. The same switch is shown at normal and enlarged system text sizes.
 
 <table>

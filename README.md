@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.26.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.26.0) | [Upgrade guide](docs/releases/v1.26.0.md)
+[Download Fire TV UI 1.26.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.26.1) | [Upgrade guide](docs/releases/v1.26.1.md)
 
-[![Fire TV UI 1.26.0 Home with Reduce motion on Google TV](art/screenshots/home-ui1260-code97-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.26.1 Home after upgrading on Google TV](art/screenshots/home-ui1261-code98-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -71,7 +71,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Test a shortcut, choose an app to open from Home or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
-| Screensavers | Select, preview, configure and install reviewed screensaver releases. | [Screensavers](docs/device-controls.md#screensavers) |
+| Screensavers | Move across a screensaver’s actions with Left and Right. Use Up and Down to change rows. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
@@ -159,7 +159,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and Reduce motion at two text sizes in Fire TV UI 1.26.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home and screensaver remote navigation in Fire TV UI 1.26.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

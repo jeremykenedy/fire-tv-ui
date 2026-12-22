@@ -1,0 +1,26 @@
+{
+  "version": "1.26.1",
+  "versionCode": 98,
+  "apkSha256": "936ea28e041c4813b366a88be2dff27746ef83e8011357b2e010f1a089d953f8",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "b2dc8f4b6c89050849c7e62272697393ab18cb76",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.26.0 installation. The emulator has installed screensavers and no active catalog selection.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1261-code98-api34.png",
+      "sha256": "6e29d2337586a877695a65364e503ed2b4c79d383b24b8529e3f404aaa1e8578",
+      "caption": "Home after the update"
+    },
+    {
+      "file": "art/screenshots/configure-ui1261-code98-api34.png",
+      "sha256": "23eb03db60882c0095d56001b7c084bf5fe3c5bda09147aa2b146b8785ba1eca",
+      "caption": "Left stops at Configure"
+    },
+    {
+      "file": "art/screenshots/activate-ui1261-code98-api34.png",
+      "sha256": "656c7ec3b493545e3facf8811cc83696a4e18b51fdd61150841089acd236a6b0",
+      "caption": "Right stops at Set active"
+    }
+  ]
+}
