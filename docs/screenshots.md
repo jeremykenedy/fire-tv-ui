@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.34.0 (code 115) on Google TV API 34 at 1920x1080. The test album contains copies of the bundled Autumn and Christmas scenes.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/photo-frames-ui1340-code115-api34.png" alt="Fire TV UI 1.34.0 Two independent frames on Home"><br>Two independent frames on Home</td>
+    <td><img src="../art/screenshots/photo-frame-access-ui1340-code115-api34.png" alt="Fire TV UI 1.34.0 Photo selection and access settings"><br>Photo selection and access settings</td>
+    <td><img src="../art/screenshots/photo-frame-preview-ui1340-code115-api34.png" alt="Fire TV UI 1.34.0 Preview before adding a photo"><br>Preview before adding a photo</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1340-code115-provenance.json) include APK and image hashes. See [Photo Frame](configuration.md#photo-frame) and the [upgrade guide](releases/v1.34.0.md).
+
+## Historical stable 1.33.0 interface
+
 Fire TV UI 1.33.0 (code 114) on Google TV API 34 at 1920x1080. Each clock uses the time zone selected for that tile.
 
 <table>

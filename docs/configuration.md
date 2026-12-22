@@ -81,6 +81,14 @@ Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > World
 
 Add a separate clock for each time zone. The date and time follow the TV’s clock, 12-hour or 24-hour preference and installed time zone rules. The launcher leaves the TV’s system time zone unchanged. If a saved zone becomes unavailable, select another city. City choices stay on this TV and are excluded from portable backups.
 
+## Photo Frame
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Photo Frame** and pick **Add** or **Add Small**. Select the tile and choose **Choose a photo**. Android may grant access to your entire photo library. Choose only photos you want everyone using this TV to see.
+
+Select an album and file from the local Android media library. Choose **Use photo** in the preview or press Back to cancel. Home crops the image to fit. For a missing album, put a supported image in Pictures and check **Manage photo access**. Extremely large images over 100 megapixels or 32,768 pixels on either side are skipped.
+
+Select the frame to change or clear the photo. **Clear photo** removes its selection without deleting the file. Hold Select to remove the tile. The local media reference stays on this TV. Portable backups exclude both the selection and the photo.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

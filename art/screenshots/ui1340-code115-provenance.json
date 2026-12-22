@@ -1,0 +1,26 @@
+{
+  "version": "1.34.0",
+  "versionCode": 115,
+  "apkSha256": "7929aa4cbf22310ba871ae6fc7d8af9afe645bfb55c65c45a2a97fbc2a093c65",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "632458923f2194731e8f5b27fe7e689de50c98c9",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.33.0 installation. The test album contains copies of the bundled Autumn and Christmas scenes.",
+  "images": [
+    {
+      "file": "art/screenshots/photo-frames-ui1340-code115-api34.png",
+      "sha256": "0857473ffd67726c1e65efe9c0701cbccc1dafae06baa1901f830f4c7ca6c8cf",
+      "caption": "Two independent frames on Home"
+    },
+    {
+      "file": "art/screenshots/photo-frame-access-ui1340-code115-api34.png",
+      "sha256": "880d133f81ce590dfa60ec709c74e162cbc503d175aee63bcabcb807a6d509f3",
+      "caption": "Photo selection and access settings"
+    },
+    {
+      "file": "art/screenshots/photo-frame-preview-ui1340-code115-api34.png",
+      "sha256": "ea50facd126c30195343dba283010879f8881bec94e8f99fcee07790c913d8c8",
+      "caption": "Preview before adding a photo"
+    }
+  ]
+}
