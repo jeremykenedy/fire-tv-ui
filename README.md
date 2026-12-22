@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.28.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.1) | [Upgrade guide](docs/releases/v1.28.1.md)
+[Download Fire TV UI 1.28.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.2) | [Upgrade guide](docs/releases/v1.28.2.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -77,7 +77,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | Check versions, retry a failed check for one app and confirm verified updates. | [Updates](docs/updates.md) |
+| App updates | Move up or down to install an update, press Right for release details and refresh shared icons without losing focus. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
@@ -163,7 +163,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and settings in Fire TV UI 1.28.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Updates and remote navigation in Fire TV UI 1.28.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

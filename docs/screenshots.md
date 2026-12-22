@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.2 (code 104) on Google TV API 34 at 1920x1080. The first two screens show a single app check. The last screen shows the result after a full scan and installation. The launcher was tested before publication, when the latest public build was 1.28.1.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/icon-refresh-ui1282-code104-api34.png" alt="Fire TV UI 1.28.2 Focus stays on Add missing icon files"><br>Focus stays on Add missing icon files</td>
+    <td><img src="../art/screenshots/aerial-update-ui1282-code104-api34.png" alt="Fire TV UI 1.28.2 Install update for Aerial Views"><br>Install update for Aerial Views</td>
+    <td><img src="../art/screenshots/aerial-installed-ui1282-code104-api34.png" alt="Fire TV UI 1.28.2 Aerial Views after the confirmed update"><br>Aerial Views after the confirmed update</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1282-code104-provenance.json) include APK and image hashes. See [Using the remote](updates.md#using-the-remote) and the [upgrade guide](releases/v1.28.2.md).
+
+## Historical stable 1.28.1 interface
+
 Fire TV UI 1.28.1 (code 103) on Google TV API 34 at 1920x1080. These captures show a clean installation on a Google TV emulator. The [original Fire TV app grid](../art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png) shows a physical TV running 1.4.1 with a larger app library.
 
 <table>

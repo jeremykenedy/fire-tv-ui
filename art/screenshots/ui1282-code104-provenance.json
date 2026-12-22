@@ -1,0 +1,26 @@
+{
+  "version": "1.28.2",
+  "versionCode": 104,
+  "apkSha256": "1b33003f6eb0759f3affac2d13e906045660edd83b3957800dd4628229445625",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "90b2970d717087ef251541b615d432d93631f642",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.1 installation. The first two screens show a single app check. The last screen shows the result after a full scan and installation. The launcher was tested before publication, when the latest public build was 1.28.1.",
+  "images": [
+    {
+      "file": "art/screenshots/icon-refresh-ui1282-code104-api34.png",
+      "sha256": "1aa63013496fe98ac8c899a79de7374df764bf9118e5d898247f5983fec9c2a0",
+      "caption": "Focus stays on Add missing icon files"
+    },
+    {
+      "file": "art/screenshots/aerial-update-ui1282-code104-api34.png",
+      "sha256": "d144d9c36e883cafd88a2bb7e34caa5bb8f1f669fba18ac1f29b789863f25d59",
+      "caption": "Install update for Aerial Views"
+    },
+    {
+      "file": "art/screenshots/aerial-installed-ui1282-code104-api34.png",
+      "sha256": "c54057b9c18987c1e5b0b891083989876a20b408eb03edffa88b3e60c0f142e5",
+      "caption": "Aerial Views after the confirmed update"
+    }
+  ]
+}

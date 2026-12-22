@@ -2,7 +2,20 @@
 
 Open **Settings > Updates** (also available through Advanced), or **Screensavers > Install screensavers > Check for updates to installed apps**. Select **Check for updates** to request stable published releases. The screen includes Fire TV UI and installed catalog screensavers, launchers and IPTV apps. Other discovered DreamServices show an unavailable publisher source rather than an invented update status.
 
-Rows keep their position while checks run, show progress and offer a per-app retry after failure. Each successful check shows the installed and available versions, published tag, check time and download size. Open **Release details** for the source and SHA-256. Verified metadata is reused for six hours to limit GitHub requests. A cached check is labelled with its original time. Network errors, missing published checksums, inaccessible repositories and rate limits remain unavailable. Matching a checked release is a version comparison, not a guarantee that a newer release has not appeared since that check.
+## Using the remote
+
+| Button | Action |
+| --- | --- |
+| Up or Down | Move to the main action on the previous or next row. |
+| Right | Move to **Release details** when an app has a checked release. |
+| Left | Return to the main action on that row. |
+| Select | Run the focused action. Android asks for confirmation before installing. |
+
+Choose **Check this app** to check one app without waiting for the rest of the list. **Check again** and **Retry check** request fresh results for that app. A full check can reuse metadata for six hours. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
+
+During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
+
+**Add missing icon files** keeps focus while it runs. The counts beside **Shared icons** show how many files were added, kept and indexed. Icon work runs separately from the app checks.
 
 ## Reading the results
 
