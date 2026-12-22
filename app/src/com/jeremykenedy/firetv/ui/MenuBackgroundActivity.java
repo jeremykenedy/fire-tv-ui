@@ -16,6 +16,7 @@ public final class MenuBackgroundActivity extends CardActivity {
     private TextView style, motion, speed, intensity, brightness, palette;
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;
+    private LinearLayout body;
 
     public static void open(Context context) {
         context.startActivity(new Intent(context, MenuBackgroundActivity.class));
@@ -24,7 +25,7 @@ public final class MenuBackgroundActivity extends CardActivity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         title("Backgrounds and overlays");
-        LinearLayout body = scrollBody();
+        body = scrollBody();
         body.addView(text("Keep your wallpaper and add a transparent overlay, or choose a full background. Each layer has its own motion and colors. The preview uses a neutral base.", 18, MUTED));
         FrameLayout sample = new FrameLayout(this);
         sample.setBackground(background(Color.rgb(34, 40, 51), 8));
@@ -35,9 +36,16 @@ public final class MenuBackgroundActivity extends CardActivity {
         LinearLayout.LayoutParams previewSize = new LinearLayout.LayoutParams(dp(320), dp(180));
         previewSize.topMargin = dp(10); previewSize.bottomMargin = dp(10);
         body.addView(sample, previewSize);
-        addButton(body, button("Holiday themes", new View.OnClickListener() {
+        TextView presets = button("Appearance presets", new View.OnClickListener() {
+            @Override public void onClick(final View view) { choosePreset(view); }
+        });
+        presets.setTag("appearance_presets");
+        addButton(body, presets);
+        TextView holidays = button("Holiday themes", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseHoliday(); }
-        }));
+        });
+        holidays.setTag("holiday_themes");
+        addButton(body, holidays);
         style = choice(body, "Background", MenuBackgroundOptions.STYLE, MenuBackgroundOptions.LABELS, MenuBackgroundOptions.STYLES);
         motion = motion(body, MenuBackgroundOptions.FROZEN);
         speed = level(body, MenuBackgroundOptions.SPEED, "Background speed", MenuBackgroundOptions.SPEEDS);
@@ -55,7 +63,16 @@ public final class MenuBackgroundActivity extends CardActivity {
         overlayOpacity = level(body, MenuBackgroundOptions.OVERLAY_OPACITY, "Overlay opacity", MenuBackgroundOptions.LEVELS);
         overlayPalette = palette(body, true);
         refresh();
-        style.requestFocus();
+        View focus = state == null ? null : body.findViewWithTag(state.getString("focused_control"));
+        if (focus == null || !focus.requestFocus()) style.requestFocus();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        View focus = body.findFocus();
+        if (focus != null && focus.getTag() instanceof String) {
+            state.putString("focused_control", (String) focus.getTag());
+        }
+        super.onSaveInstanceState(state);
     }
 
     private TextView choice(LinearLayout body, final String title, final String key,
@@ -73,6 +90,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
             }
         });
+        control.setTag(key);
         addButton(body, control);
         return control;
     }
@@ -91,6 +109,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
             }
         });
+        control.setTag(key);
         addButton(body, control);
         return control;
     }
@@ -111,17 +130,18 @@ public final class MenuBackgroundActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
             }
         });
+        control.setTag(key);
         addButton(body, control);
         return control;
     }
 
     private TextView palette(LinearLayout body, final boolean overlayLayer) {
+        final String key = overlayLayer ? MenuBackgroundOptions.OVERLAY_PALETTE : MenuBackgroundOptions.PALETTE;
         TextView control = button("Colors", new View.OnClickListener() {
             @Override public void onClick(final View view) {
                 String[] names = new String[HolidayThemes.ALL.length + 1];
                 names[0] = "Original colors";
                 for (int i = 0; i < HolidayThemes.ALL.length; i++) names[i + 1] = HolidayThemes.ALL[i].name;
-                final String key = overlayLayer ? MenuBackgroundOptions.OVERLAY_PALETTE : MenuBackgroundOptions.PALETTE;
                 String current = DeviceSettings.prefs(MenuBackgroundActivity.this).getString(key, "");
                 int selected = 0;
                 for (int i = 0; i < HolidayThemes.ALL.length; i++) if (HolidayThemes.ALL[i].id.equals(current)) selected = i + 1;
@@ -135,6 +155,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
             }
         });
+        control.setTag(key);
         addButton(body, control);
         return control;
     }
@@ -153,6 +174,31 @@ public final class MenuBackgroundActivity extends CardActivity {
                         .setPositiveButton("Choose appearance", null).show();
             }
         }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void choosePreset(final View control) {
+        new AlertDialog.Builder(this).setTitle("Appearance presets")
+                .setItems(AppearancePresets.NAMES, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, final int choice) {
+                        new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(AppearancePresets.NAMES[choice])
+                                .setMessage(AppearancePresets.DETAILS[choice]
+                                        + "\n\nYour wallpaper, icons, layout and other settings stay saved. Motion choices are kept."
+                                        + "\n\nSave your current setup to restore this appearance later. Existing saved setups stay available.")
+                                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) { control.requestFocus(); }
+                                }).setNeutralButton("Save current setup first", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) { SavedSetupsActivity.open(MenuBackgroundActivity.this); }
+                                }).setPositiveButton("Apply", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) {
+                                        try {
+                                            SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this), AppearancePresets.values(choice));
+                                            refresh();
+                                            control.requestFocus();
+                                        } catch (java.io.IOException failed) { error(failed); }
+                                    }
+                                }).show();
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     private void configureHoliday(final HolidayThemes.Theme theme) {

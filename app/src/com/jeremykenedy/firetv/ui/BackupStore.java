@@ -155,7 +155,13 @@ public final class BackupStore {
         if (data.length() == 0) {
             throw new JSONException("This backup contains no settings.");
         }
+        Object cardWidth = data.has(FeaturedCardSize.WIDTH) ? data.get(FeaturedCardSize.WIDTH) : null;
+        Object cardHeight = data.has(FeaturedCardSize.HEIGHT) ? data.get(FeaturedCardSize.HEIGHT) : null;
+        if (!FeaturedCardSize.valid(cardWidth, cardHeight)) throw new JSONException("Invalid channel card size.");
         SharedPreferences prefs = preferences(context);
+        if (!replace && (cardWidth != null || cardHeight != null)
+                && prefs.getAll().containsKey(FeaturedCardSize.WIDTH) != prefs.getAll().containsKey(FeaturedCardSize.HEIGHT))
+            throw new JSONException("The existing channel card size is incomplete.");
         String localRemote = prefs.getString(EquipmentControl.REMOTE, null);
         SharedPreferences.Editor editor = prefs.edit();
         if (replace) editor.clear();
@@ -180,7 +186,8 @@ public final class BackupStore {
                     || ((JSONArray) value).length() > CardOrderRules.LIMIT)) {
                 throw new JSONException("Invalid featured card order.");
             }
-            if (("hidden_featured_cards".equals(key) || FeaturedCardTiming.OVERRIDES.equals(key)) && !(value instanceof JSONArray)) {
+            if (("hidden_featured_cards".equals(key) || "hidden_featured_series_labels".equals(key)
+                    || FeaturedCardTiming.OVERRIDES.equals(key)) && !(value instanceof JSONArray)) {
                 throw new JSONException("Wrong value type in setting: " + key);
             }
             if (FeaturedCardTiming.SETTING.equals(key)
@@ -194,6 +201,22 @@ public final class BackupStore {
             if ("app_scroll_direction".equals(key)
                     && !("vertical".equals(value) || "horizontal".equals(value))) {
                 throw new JSONException("Invalid app scroll direction.");
+            }
+            if ("icon_focus_growth".equals(key)
+                    && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 30)) {
+                throw new JSONException("Invalid app focus growth.");
+            }
+            if ("icon_focus_shadow_size".equals(key)
+                    && (!(value instanceof Integer) || (Integer) value < 1 || (Integer) value > 38)) {
+                throw new JSONException("Invalid app focus shadow size.");
+            }
+            if ("icon_focus_duration_ms".equals(key)
+                    && (!(value instanceof Integer) || !java.util.Arrays.asList(120, 180, 300).contains(value))) {
+                throw new JSONException("Invalid app focus speed.");
+            }
+            if ("icon_focus_border_opacity".equals(key)
+                    && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 100)) {
+                throw new JSONException("Invalid app focus border opacity.");
             }
             if ("app_max_rows".equals(key)
                     && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 6)) {
@@ -267,7 +290,8 @@ public final class BackupStore {
                 editor.putString(key, (String) value);
             } else if (value instanceof JSONArray) {
                 JSONArray array = (JSONArray) value;
-                if ("hidden_featured_cards".equals(key) && array.length() > 2048) {
+                if (("hidden_featured_cards".equals(key) || "hidden_featured_series_labels".equals(key))
+                        && array.length() > 2048) {
                     throw new JSONException("Too many hidden featured cards.");
                 }
                 Set<String> strings = new HashSet<>();
@@ -279,6 +303,9 @@ public final class BackupStore {
                             && !array.getString(i).matches("[a-f0-9]{64}")) {
                         throw new JSONException("Invalid hidden featured card identity.");
                     }
+                    if ("hidden_featured_series_labels".equals(key)
+                            && !FeaturedCardRules.validSeriesLabel(array.getString(i)))
+                        throw new JSONException("Invalid hidden show label.");
                     if ((CardOrderRules.SETTING.equals(key) || FeedOrder.SETTING.equals(key))
                             && !CardOrderRules.valid(array.getString(i)))
                         throw new JSONException("Invalid featured card position.");
@@ -288,6 +315,9 @@ public final class BackupStore {
                         && (strings.size() != array.length() || !FeaturedCardTiming.validOverrides(strings))) {
                     throw new JSONException("Invalid channel card timers.");
                 }
+                if (HomeContentOrderRules.SETTING.equals(key)
+                        && (strings.size() != array.length() || !HomeContentOrderRules.valid(strings)))
+                    throw new JSONException("Invalid widgets and cards order.");
                 editor.putStringSet(key, strings);
             } else {
                 throw new JSONException("Invalid value in setting: " + key);

@@ -25,17 +25,17 @@ final class SavedSetupSettings {
                 "status_bar_weather_unit", "subreddit_wallpaper_name", "widgets_config",
                 "menu_animation", "menu_transition_style", "app_scroll_direction", "icon_focus_style",
                 "menu_background_palette", "menu_overlay", "menu_overlay_palette", "input_names");
-        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets",
+        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets", "mix_widgets_and_cards",
                 "featured_artwork_fit", "hide_favorites_background", "hide_status_bar_unless_focused",
                 "hide_watch_next", "hide_watch_next_titles", "icon_shadow", "keep_dock_bottom",
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
                 "text_outside_cards", "tinted_status_bar", "use_24h_clock", "white_border",
                 "menu_animation_frozen", "menu_overlay_frozen");
-        add(result, "Int", "apps_per_row", "app_max_rows", "featured_rotation_seconds", "icon_radius",
+        add(result, "Int", "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
-                "icon_focus_background", "icon_focus_border", "menu_overlay_speed",
+                "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
-        add(result, "StringSet", "featured_card_order", "featured_feed_order", "hidden_featured_cards",
+        add(result, "StringSet", "home_content_order", "featured_card_order", "featured_feed_order", "hidden_featured_cards", "hidden_featured_series_labels",
                 "featured_feed_rotation_seconds", "factory_icon_packages");
         return result;
     }
@@ -81,6 +81,8 @@ final class SavedSetupSettings {
         for (java.util.Iterator<String> i = values.keys(); i.hasNext();) {
             if (!result.containsKey(i.next())) throw invalid();
         }
+        if (!FeaturedCardSize.valid(result.get(FeaturedCardSize.WIDTH), result.get(FeaturedCardSize.HEIGHT))) throw invalid();
+        if (result.containsKey(FeaturedCardSize.WIDTH) != result.containsKey(FeaturedCardSize.HEIGHT)) throw invalid();
         return result;
     }
 
@@ -102,7 +104,17 @@ final class SavedSetupSettings {
             }
             value = strings;
         }
+        if (HomeContentOrderRules.SETTING.equals(key)
+                && !HomeContentOrderRules.valid((Set<String>) value)) throw invalid();
+        if ("hidden_featured_series_labels".equals(key)) {
+            for (String label : (Set<String>) value)
+                if (!FeaturedCardRules.validSeriesLabel(label)) throw invalid();
+        }
         if ("featured_rotation_seconds".equals(key) && ((Integer) value < 0 || (Integer) value > 86400)) throw invalid();
+        if ("icon_focus_growth".equals(key) && ((Integer) value < 0 || (Integer) value > 30)) throw invalid();
+        if ("icon_focus_shadow_size".equals(key) && ((Integer) value < 1 || (Integer) value > 38)) throw invalid();
+        if ("icon_focus_duration_ms".equals(key) && !Arrays.asList(120, 180, 300).contains(value)) throw invalid();
+        if ("icon_focus_border_opacity".equals(key) && ((Integer) value < 0 || (Integer) value > 100)) throw invalid();
         if ("app_max_rows".equals(key) && ((Integer) value < 0 || (Integer) value > 6)) throw invalid();
         if ("app_scroll_direction".equals(key) && !Arrays.asList("vertical", "horizontal").contains(value)) throw invalid();
         if ("menu_transition_style".equals(key) && !Arrays.asList("default", "none", "fade", "slide").contains(value)) throw invalid();
@@ -116,6 +128,10 @@ final class SavedSetupSettings {
 
     static Map<String, Object> toApply(JSONObject snapshot, Map<String, ?> current, boolean icons) throws JSONException {
         Map<String, Object> result = validate(snapshot);
+        if (!result.containsKey(FeaturedCardSize.WIDTH)) {
+            result.put(FeaturedCardSize.WIDTH, null);
+            result.put(FeaturedCardSize.HEIGHT, null);
+        }
         for (String key : current.keySet()) if (isColor(key) && !result.containsKey(key)) result.put(key, null);
         if (!icons) {
             result.remove("icon_pack_package");

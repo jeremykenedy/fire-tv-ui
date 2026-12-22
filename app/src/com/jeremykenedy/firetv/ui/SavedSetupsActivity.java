@@ -23,6 +23,8 @@ public final class SavedSetupsActivity extends CardActivity {
     private LinearLayout body;
     private TextView status;
     private boolean busy;
+    private String focusedSetup;
+    private int focusedPosition;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
     public static void open(Context context) {
@@ -39,11 +41,15 @@ public final class SavedSetupsActivity extends CardActivity {
         status = text("", 15, MUTED);
         card.addView(status);
         body = scrollBody();
-        load(null);
+        if (state != null) {
+            focusedSetup = state.getString("focused_setup");
+            focusedPosition = Math.max(0, state.getInt("focused_position", 0));
+        }
+        load(focusedSetup);
     }
 
     private void load(final String focusId) {
-        execute(new Job() { public Runnable run() throws Exception {
+        execute("Loading saved setups...", new Job() { public Runnable run() throws Exception {
             final List<JSONObject> items = store.list();
             return new Runnable() { public void run() { render(items, focusId); } };
         } });
@@ -52,39 +58,61 @@ public final class SavedSetupsActivity extends CardActivity {
     private void render(List<JSONObject> items, String focusId) {
         body.removeAllViews();
         TextView save = button("Save current setup", new View.OnClickListener() { public void onClick(View v) { nameDialog(null, false); } });
+        save.setTag("");
         addButton(body, save);
-        TextView focus = save;
+        TextView focus = null;
         for (final JSONObject item : items) {
             String id = item.optString("id");
             String date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(item.optLong("savedAt")));
             TextView row = button(item.optString("name") + "\n" + date, new View.OnClickListener() { public void onClick(View v) { actions(item); } });
+            row.setTag(id);
             addButton(body, row);
             if (id.equals(focusId)) focus = row;
         }
         TextView scope = text("TV power, sleep, Home protection, account connections and settings inside other apps stay as they are. Still wallpaper and icon images are copied to private TV storage. Video wallpapers keep their source reference, so the original video must remain accessible. Installed icon packs must remain installed. Setups are removed when Fire TV UI app data is cleared or the app is uninstalled.", 14, MUTED);
         scope.setPadding(0, dp(14), 0, 0);
         body.addView(scope);
-        status.setText(items.size() + " of " + SavedSetupStore.MAX_SETUPS + " setups saved");
+        status.setText(items.isEmpty() ? "No saved setups yet. Choose Save current setup to create one."
+                : items.size() + " of " + SavedSetupStore.MAX_SETUPS + " setups saved");
+        if (focus == null) focus = (TextView) body.getChildAt(Math.min(focusedPosition, items.size()));
+        focusedSetup = (String) focus.getTag();
+        focusedPosition = body.indexOfChild(focus);
         focus.requestFocus();
     }
 
+    private void rememberFocus() {
+        View focused = body.findFocus();
+        if (focused != null && focused.getTag() instanceof String) {
+            focusedSetup = (String) focused.getTag();
+            focusedPosition = body.indexOfChild(focused);
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        rememberFocus();
+        state.putString("focused_setup", focusedSetup);
+        state.putInt("focused_position", focusedPosition);
+        super.onSaveInstanceState(state);
+    }
+
     private void actions(final JSONObject item) {
+        rememberFocus();
         final String id = item.optString("id");
         new AlertDialog.Builder(this).setTitle(item.optString("name"))
                 .setItems(new String[]{"Apply setup", "Rename", "Update with current setup", "Delete"}, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int selected) {
                         if (selected == 0) applyDialog(item);
                         else if (selected == 1) nameDialog(item, true);
-                        else if (selected == 2) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", new Job() {
+                        else if (selected == 2) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", "Updating saved setup...", new Job() {
                             public Runnable run() throws Exception {
                                 store.save(item.getString("name"), id);
                                 return new Runnable() { public void run() { load(id); } };
                             }
                         });
-                        else confirm("Delete saved setup?", "Delete " + item.optString("name") + "? Your current TV setup will stay as it is.", "Delete", new Job() {
+                        else confirm("Delete saved setup?", "Delete " + item.optString("name") + "? Your current TV setup will stay as it is.", "Delete", "Deleting saved setup...", new Job() {
                             public Runnable run() throws Exception {
                                 store.delete(id);
-                                return new Runnable() { public void run() { load(null); } };
+                                return new Runnable() { public void run() { load(id); } };
                             }
                         });
                     }
@@ -92,6 +120,7 @@ public final class SavedSetupsActivity extends CardActivity {
     }
 
     private void nameDialog(final JSONObject item, final boolean rename) {
+        rememberFocus();
         final EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setHint("Setup name");
@@ -102,7 +131,7 @@ public final class SavedSetupsActivity extends CardActivity {
         dialog.setOnShowListener(new DialogInterface.OnShowListener() { public void onShow(DialogInterface shown) {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() { public void onClick(View view) {
                 final String name = input.getText().toString();
-                execute(new Job() { public Runnable run() throws Exception {
+                execute(rename ? "Renaming setup..." : "Saving current setup...", new Job() { public Runnable run() throws Exception {
                     final String id;
                     if (rename) { id = item.getString("id"); store.rename(id, name); }
                     else id = store.save(name, null);
@@ -123,7 +152,7 @@ public final class SavedSetupsActivity extends CardActivity {
                 .setView(icons).setNegativeButton("Cancel", null)
                 .setPositiveButton("Apply", new DialogInterface.OnClickListener() { public void onClick(DialogInterface dialog, int which) {
                     final boolean includeIcons = icons.isChecked();
-                    execute(new Job() { public Runnable run() throws Exception {
+                    execute("Applying saved setup...", new Job() { public Runnable run() throws Exception {
                         store.apply(item.getString("id"), includeIcons);
                         return new Runnable() { public void run() {
                             Intent home = getPackageManager().getLaunchIntentForPackage(getPackageName());
@@ -137,20 +166,21 @@ public final class SavedSetupsActivity extends CardActivity {
                 } }).show();
     }
 
-    private void confirm(String heading, String message, String action, final Job job) {
+    private void confirm(String heading, String message, String action, final String progress, final Job job) {
         new AlertDialog.Builder(this).setTitle(heading).setMessage(message)
                 .setNegativeButton("Cancel", null).setPositiveButton(action, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) { execute(job); }
+                    public void onClick(DialogInterface dialog, int which) { execute(progress, job); }
                 }).show();
     }
 
     private interface Job { Runnable run() throws Exception; }
 
-    private void execute(final Job job) {
+    private void execute(String progress, final Job job) {
         if (busy) return;
         busy = true;
+        final View previousFocus = body.findFocus();
         enableActions(false);
-        status.setText("Saving or loading your setup...");
+        status.setText(progress);
         worker.execute(new Runnable() { public void run() {
             try {
                 final Runnable complete = job.run();
@@ -163,7 +193,20 @@ public final class SavedSetupsActivity extends CardActivity {
                 runOnUiThread(new Runnable() { public void run() {
                     busy = false;
                     enableActions(true);
-                    if (!isFinishing() && !isDestroyed()) { status.setText("Could not complete the change."); error(failure); }
+                    if (!isFinishing() && !isDestroyed()) {
+                        if (body.getChildCount() == 0) {
+                            status.setText("Saved setups could not be loaded. Try again.");
+                            TextView retry = button("Retry loading saved setups", new View.OnClickListener() {
+                                public void onClick(View view) { load(focusedSetup); }
+                            });
+                            addButton(body, retry);
+                            retry.requestFocus();
+                        } else {
+                            status.setText("Could not complete the change. Try again.");
+                            if (previousFocus != null) previousFocus.requestFocus();
+                        }
+                        error(failure);
+                    }
                 } });
             }
         } });
@@ -172,7 +215,7 @@ public final class SavedSetupsActivity extends CardActivity {
     private void enableActions(boolean enabled) {
         for (int i = 0; i < body.getChildCount(); i++) {
             View child = body.getChildAt(i);
-            if (child.isClickable()) { child.setEnabled(enabled); child.setFocusable(enabled); }
+            if (child.isClickable()) { child.setEnabled(enabled); child.setFocusableInTouchMode(enabled); }
         }
     }
 

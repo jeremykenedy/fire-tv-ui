@@ -4,8 +4,10 @@ import android.accessibilityservice.AccessibilityService;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
 /**
  * Sends the Home button to the Fire TV UI launcher. Fire OS has no normal
@@ -35,6 +37,7 @@ public class HomeRedirectService extends AccessibilityService {
     private static final String TARGET_LAUNCHER = "com.jeremykenedy.firetv.ui";
 
     private static final long SETTLE_MS = 550;
+    private static final long RETRY_MS = 6000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -49,6 +52,36 @@ public class HomeRedirectService extends AccessibilityService {
     private boolean waiting;
 
     private boolean settingsMayFollow;
+
+    private String homePackage;
+
+    private final Runnable retry = new Runnable() {
+        @Override
+        public void run() {
+            PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
+            if (homePackage == null || power == null || !power.isInteractive()) {
+                cancelWait();
+                return;
+            }
+            AccessibilityNodeInfo root = getRootInActiveWindow();
+            if (root == null) {
+                handler.postDelayed(this, RETRY_MS);
+                return;
+            }
+            boolean stillHome;
+            try {
+                stillHome = homePackage.contentEquals(root.getPackageName() == null
+                        ? "" : root.getPackageName());
+            } finally {
+                root.recycle();
+            }
+            if (stillHome) {
+                openTargetLauncher();
+            } else {
+                cancelWait();
+            }
+        }
+    };
 
     private EquipmentDialogRecovery equipmentDialogs;
 
@@ -104,6 +137,7 @@ public class HomeRedirectService extends AccessibilityService {
         if (waiting) {
             return;
         }
+        homePackage = pkg.toString();
         if (settingsMayFollow) {
             waiting = true;
             handler.postDelayed(redirect, SETTLE_MS);
@@ -114,7 +148,9 @@ public class HomeRedirectService extends AccessibilityService {
 
     private void cancelWait() {
         waiting = false;
+        homePackage = null;
         handler.removeCallbacks(redirect);
+        handler.removeCallbacks(retry);
     }
 
     private void openTargetLauncher() {
@@ -131,7 +167,10 @@ public class HomeRedirectService extends AccessibilityService {
                     | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                     | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             startActivity(launch);
-            Log.i(TAG, "Window Home launched");
+            Log.i(TAG, "Window Home launch requested");
+            // Another Home press can cancel Fire OS's queued activity start.
+            handler.removeCallbacks(retry);
+            handler.postDelayed(retry, RETRY_MS);
         } catch (RuntimeException failed) {
             // Leave system Home available and the accessibility callback alive.
             Log.w(TAG, "Window Home launch failed");

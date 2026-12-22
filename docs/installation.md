@@ -1,14 +1,23 @@
 # Installation and updates
 
-Stable Fire TV UI 1.25.2/code 92 is the latest stable release. Its verified direct upgrade source is 1.25.1/code 91. See the [1.25.2 upgrade guide](releases/v1.25.2.md). Source Preview 2.0.0-alpha.3 is a separate application with separate settings. Use [published releases](https://github.com/jeremykenedy/fire-tv-ui/releases) for downloads and the [preview guide](source-preview.md) for its qualified installation path. A draft or local candidate is not a published release.
+Download the signed APK and checksum from [Fire TV UI 1.25.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.2). For an existing installation, follow [Updating](#updating).
 
-The preview package is `com.jeremykenedy.firetv.ui.preview`; it does not replace stable Fire TV UI, import its private data or register as the TV's Home app. Alpha.3 uses version code 4 and retains the maintained preview signing certificate from public alpha.1. This permits an Android update only when the installed preview has the same certificate. A local lab build may use another signer. A matching signer alone does not qualify preservation of a populated preview installation; that result must be recorded for the final release.
+## First installation
 
-Before changing an existing preview, export supported settings and retain selected personal files separately. Do not uninstall it to bypass a signer mismatch: uninstalling deletes its private data. Preview exports do not restore account credentials, Android URI grants or production settings. To stop using the preview, return to the existing Home app; no production downgrade is needed.
+With ADB connected to your TV, verify the checksum and install the APK. Replace `YOUR_TV_IP:5555` with the TV's ADB serial.
 
-The repository installer is currently unavailable. The source-native production candidate is not a verified upgrade, and its unsigned build must not be installed. Keep the existing app and its data while migration and device acceptance are pending. For the previously published 1.17.0 instructions, use the [1.17.0 release notes](releases/v1.17.0.md) and the installer from that release's tagged source.
+```sh
+shasum -a 256 -c fire-tv-ui-1.25.2.apk.sha256
+adb -s YOUR_TV_IP:5555 install fire-tv-ui-1.25.2.apk
+```
 
-The remaining controls described below document the published 1.x app and require the device capabilities and permissions indicated in their guides.
+## Screensaver setup
+
+To let Fire TV UI change the active screensaver, grant the permission once.
+
+```sh
+adb -s YOUR_TV_IP:5555 shell pm grant com.jeremykenedy.firetv.ui android.permission.WRITE_SECURE_SETTINGS
+```
 
 Select **Settings > Screensavers**. Each row includes a sample image to help identify the screensaver. Selecting an app makes it the active TV screensaver and enables it. The On/Off control preserves the selected app while changing the enabled state.
 
@@ -30,9 +39,9 @@ Manage TV backups saves `/sdcard/Download/fire-tv-ui-backup.txt`, which survives
 
 ## Updating
 
-For stable 1.25.1/code 91, install the signed [1.25.2 update](releases/v1.25.2.md) in place through **Settings > Updates > Check for updates**, or use its documented ADB replacement command. The package and production certificate are unchanged. Keep the existing installation and data. No new permissions or migration are required; Android API 27 remains the runtime minimum. Existing layouts, icons and card choices remain. App recommendation access is still optional. Earlier paths remain in the [1.25.0 to 1.25.1 guide](releases/v1.25.1.md), [1.24.0 to 1.25.0 guide](releases/v1.25.0.md), [1.23.0 to 1.24.0 guide](releases/v1.24.0.md), [1.22.0 to 1.23.0 guide](releases/v1.23.0.md), [1.21.0 to 1.22.0 guide](releases/v1.22.0.md), [1.20.1 to 1.21.0 guide](releases/v1.21.0.md), [1.20.0 to 1.20.1 repair guide](releases/v1.20.1.md), [1.19.0 to 1.20.0 guide](releases/v1.20.0.md), [1.18.1 to 1.19.0 guide](releases/v1.19.0.md), [1.18.0 to 1.18.1 guide](releases/v1.18.1.md), [1.17.1 to 1.18.0 guide](releases/v1.18.0.md) and [1.17.0 to 1.17.1 guide](releases/v1.17.1.md). The source preview does not replace stable Fire TV UI.
+For stable 1.25.1/code 91, install the signed [1.25.2 update](releases/v1.25.2.md) in place through **Settings > Updates > Check for updates**, or use its documented ADB replacement command. The package and production certificate are unchanged. Keep the existing installation and data. No new permissions or migration are required; Android API 27 remains the runtime minimum. Existing layouts, icons and card choices remain. App recommendation access is still optional. Earlier paths remain in the [1.25.0 to 1.25.1 guide](releases/v1.25.1.md), [1.24.0 to 1.25.0 guide](releases/v1.25.0.md), [1.23.0 to 1.24.0 guide](releases/v1.24.0.md), [1.22.0 to 1.23.0 guide](releases/v1.23.0.md), [1.21.0 to 1.22.0 guide](releases/v1.22.0.md), [1.20.1 to 1.21.0 guide](releases/v1.21.0.md), [1.20.0 to 1.20.1 repair guide](releases/v1.20.1.md), [1.19.0 to 1.20.0 guide](releases/v1.20.0.md), [1.18.1 to 1.19.0 guide](releases/v1.19.0.md), [1.18.0 to 1.18.1 guide](releases/v1.18.1.md), [1.17.1 to 1.18.0 guide](releases/v1.18.0.md) and [1.17.0 to 1.17.1 guide](releases/v1.17.1.md).
 
-Save a backup before any upgrade. The source-native production candidate has not yet passed its migration and device acceptance gates; do not replace the published app with it. Installing an APK signed with a different key requires uninstalling the existing installation, which deletes its app data.
+Save a backup before upgrading. If Android reports a signing mismatch, keep the installed app and its data. Uninstalling deletes private settings.
 
 ## Removing Fire TV UI
 

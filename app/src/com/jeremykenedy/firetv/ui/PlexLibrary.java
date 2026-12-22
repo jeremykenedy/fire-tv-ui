@@ -49,6 +49,10 @@ final class PlexLibrary {
                 continue;
             if (result.containsKey(id)) continue;
             String series = value.optString("grandparentTitle", "").trim();
+            String seriesId = "show".equals(type) ? id
+                    : "episode".equals(type) ? value.optString("grandparentRatingKey", "") : "";
+            if (!seriesId.matches("[0-9]{1,18}")) seriesId = "";
+            String seriesTitle = "show".equals(type) ? title : series;
             if (!series.isEmpty()) title = series + ": " + title;
             String art = value.optString("art", "");
             boolean landscape = PlexValues.libraryPath(art);
@@ -66,7 +70,9 @@ final class PlexLibrary {
                             Math.max(0, value.optLong("viewOffset", 0)),
                             Math.max(0, value.optLong("duration", 0)),
                             value.optString("key", ""),
-                            playable(value.optJSONArray("Media"))));
+                            playable(value.optJSONArray("Media")),
+                            seriesId,
+                            seriesTitle));
         }
     }
 
@@ -96,6 +102,8 @@ final class PlexLibrary {
         final long duration;
         final String key;
         final boolean playable;
+        final String seriesId;
+        final String seriesTitle;
 
         Item(
                 String id,
@@ -108,6 +116,24 @@ final class PlexLibrary {
                 long duration,
                 String key,
                 boolean playable) {
+            this(id, title, summary, type, art, landscape, position, duration, key, playable, "", "");
+        }
+
+        Item(
+                String id,
+                String title,
+                String summary,
+                String type,
+                String art,
+                boolean landscape,
+                long position,
+                long duration,
+                String key,
+                boolean playable,
+                String seriesId,
+                String seriesTitle) {
+            this.seriesId = seriesId;
+            this.seriesTitle = seriesTitle;
             this.id = id;
             this.title = title;
             this.summary = summary;

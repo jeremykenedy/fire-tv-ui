@@ -1,4 +1,4 @@
-name: Source-native production build and checks
+name: Native build and checks
 on:
   push:
     branches: [main]
@@ -26,14 +26,17 @@ jobs:
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdkmanager" --licenses >/dev/null || test "${PIPESTATUS[1]}" -eq 0
           "$sdkmanager" "platforms;android-36" "build-tools;36.0.0"
-      - name: Build unsigned source-native production candidate
-        run: python3 scripts/build.py --unsigned --output-dir "$RUNNER_TEMP/native-production"
-      - name: Check production build and manifest contracts
+      - name: Expose the SDK path used by existing host checks
+        shell: bash
         run: |
-          python3 -m unittest discover -s tests/production_release -v
-          python3 -m unittest discover -s tests -p test_installer.py -v
-          python3 -m unittest discover -s tests -p test_build.py -v
-          python3 native/tests/device/production_contract_test.py
-          python3 native/tests/device/run.py
+          mkdir -p "$HOME/Library/Android"
+          if [ ! -e "$HOME/Library/Android/sdk" ]; then
+            ln -s "$ANDROID_HOME" "$HOME/Library/Android/sdk"
+          fi
+          test "$(readlink -f "$HOME/Library/Android/sdk")" = "$(readlink -f "$ANDROID_HOME")"
+      - name: Build unsigned launcher and icon bundle
+        run: python3 scripts/build.py --unsigned
+      - name: Test launcher and built artifacts
+        run: bash scripts/test.sh
       - name: Check whitespace
         run: git diff --check

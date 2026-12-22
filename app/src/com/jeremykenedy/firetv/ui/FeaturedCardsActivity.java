@@ -1,6 +1,10 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.text.InputType;
+import android.widget.EditText;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +20,7 @@ public final class FeaturedCardsActivity extends CardActivity {
     private LinearLayout sources;
     private TextView enabled;
     private TextView artwork;
+    private TextView size;
     private TextView rotation;
     private TextView status;
     private int generation;
@@ -49,7 +54,7 @@ public final class FeaturedCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, enabled);
-        addButton(body, button("Arrange top-level cards", new android.view.View.OnClickListener() {
+        addButton(body, button("Arrange widgets and cards", new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View view) {
                 startActivity(new Intent(FeaturedCardsActivity.this, FeedOrderActivity.class));
             }
@@ -69,6 +74,10 @@ public final class FeaturedCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, artwork);
+        size = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseSize(); }
+        });
+        addButton(body, size);
         rotation =
                 button(
                         "",
@@ -107,6 +116,11 @@ public final class FeaturedCardsActivity extends CardActivity {
                                                 PlexCardsActivity.class));
                             }
                         }));
+        addButton(body, button("App recommendation cards", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) {
+                startActivity(new Intent(FeaturedCardsActivity.this, RecommendationCardsActivity.class));
+            }
+        }));
         addButton(
                 body,
                 button(
@@ -147,8 +161,9 @@ public final class FeaturedCardsActivity extends CardActivity {
         body.addView(sources);
         body.addView(
                 text(
-                        "Press Menu while a featured card is focused to hide only that card."
-                                + " Changes are saved. Reload home cards to apply setup changes.",
+                        "Select a featured card or press Menu for Open and card controls."
+                                + " Hide this title removes the current item; Hide cards from an app"
+                                + " hides all of that app's feeds. Changes are saved.",
                         17,
                         MUTED));
         labels();
@@ -169,10 +184,63 @@ public final class FeaturedCardsActivity extends CardActivity {
                                 ? "Off"
                                 : "On"));
         artwork.setText("Artwork: " + (fit(this) ? "Fit entire image" : "Fill card (crop edges)"));
+        size.setText("Channel card size: " + FeaturedCardSize.label(this));
         rotation.setText(
                 "Card timers: "
                         + FeaturedCardTiming.label(
                                 DeviceSettings.prefs(this).getInt(FeaturedCardTiming.SETTING, 8)));
+    }
+
+    private void chooseSize() {
+        new AlertDialog.Builder(this).setTitle("Channel card size")
+                .setSingleChoiceItems(FeaturedCardSize.LABELS, FeaturedCardSize.selected(this), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (which == 4) { dialog.dismiss(); customSize(); return; }
+                        try {
+                            FeaturedCardSize.preset(FeaturedCardsActivity.this, which);
+                            labels(); dialog.dismiss(); size.requestFocus();
+                        } catch (RuntimeException failure) { error(failure); }
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void customSize() {
+        LinearLayout fields = new LinearLayout(this);
+        fields.setOrientation(LinearLayout.VERTICAL);
+        final EditText width = sizeInput("Width (240 to 600 dp)", FeaturedCardSize.WIDTH, 400);
+        final EditText height = sizeInput("Height (135 to 300 dp)", FeaturedCardSize.HEIGHT, 210);
+        fields.addView(width); fields.addView(height);
+        final AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Custom channel card size")
+                .setMessage("Width: 240 to 600 dp. Height: 135 to 300 dp. Widgets keep their own size.")
+                .setView(fields).setPositiveButton("Save", null).setNegativeButton("Cancel", null).create();
+        dialog.setOnShowListener(new DialogInterface.OnShowListener() {
+            @Override public void onShow(DialogInterface ignored) {
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new android.view.View.OnClickListener() {
+                    @Override public void onClick(android.view.View view) {
+                        try {
+                            int w = Integer.parseInt(width.getText().toString().trim());
+                            int h = Integer.parseInt(height.getText().toString().trim());
+                            if (!FeaturedCardSize.valid(w, h)) throw new NumberFormatException();
+                            FeaturedCardSize.save(FeaturedCardsActivity.this, w, h);
+                            labels(); dialog.dismiss(); size.requestFocus();
+                        } catch (NumberFormatException invalid) {
+                            width.setError("Width: 240 to 600 dp. Height: 135 to 300 dp."); width.requestFocus();
+                        } catch (RuntimeException failure) { error(failure); }
+                    }
+                });
+            }
+        });
+        dialog.show();
+    }
+
+    private EditText sizeInput(String hint, String key, int fallback) {
+        EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setSingleLine(true); input.setHint(hint);
+        Object value = DeviceSettings.prefs(this).getAll().get(key);
+        input.setText(String.valueOf(value instanceof Integer ? value : fallback));
+        input.selectAll();
+        return input;
     }
 
     private void readSources() {
@@ -197,7 +265,8 @@ public final class FeaturedCardsActivity extends CardActivity {
                                                                 "title",
                                                                 "internal_provider_id",
                                                                 "content_id",
-                                                                "intent_uri"
+                                                                "intent_uri",
+                                                                "internal_provider_data"
                                                             },
                                                             null,
                                                             null,
@@ -206,9 +275,8 @@ public final class FeaturedCardsActivity extends CardActivity {
                                             failed++;
                                             continue;
                                         }
-                                        int column = cursor.getColumnIndexOrThrow("package_name");
                                         while (cursor.moveToNext()) {
-                                            String source = cursor.getString(column);
+                                            String source = RecommendationSources.row(FeaturedCardsActivity.this, cursor);
                                             if (source == null || source.isEmpty()) continue;
                                             Integer old = counts.get(source);
                                             counts.put(source, old == null ? 1 : old + 1);
@@ -264,9 +332,9 @@ public final class FeaturedCardsActivity extends CardActivity {
     }
 
     private void source(String name, int count) {
-        String label;
+        String label = RecommendationRules.label(name);
         try {
-            label =
+            if (label == null) label =
                     getPackageManager()
                             .getApplicationLabel(getPackageManager().getApplicationInfo(name, 0))
                             .toString();

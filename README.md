@@ -3,7 +3,7 @@
   <a href="https://github.com/jeremykenedy/fire-tv-ui#gh-dark-mode-only"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/banner-mobile-still-dark.a324d51d0cd9.svg"><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still-dark.c72c1431c05d.svg"><source media="(max-width: 600px)" srcset="art/banner-mobile-dark.6cfcbd32ad7d.svg"><img src="art/banner-dark.bf78d582be0e.svg#gh-dark-mode-only" alt="Fire TV UI" width="800"></picture></a>
 </p>
 
-<p align="center">A customizable Fire TV home screen, with a separately installed source preview.</p>
+<p align="center">A customizable Fire TV home screen with app shortcuts, channel cards, widgets and screensavers.</p>
 
 <p align="center">
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/fire-tv-ui/total" alt="Total downloads"></a>
@@ -18,23 +18,12 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-## Choose a version
+[Download Fire TV UI 1.25.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.2) | [Upgrade guide](docs/releases/v1.25.2.md)
 
-| Version | Use it for | Start here |
-| --- | --- | --- |
-| Stable 1.25.2 | The existing Fire TV UI installation and supported 1.x updates. | [Stable download](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.2) |
-| Source Preview 2.0.0-alpha.3 | Try the independently built launcher in a separate app. | [Source preview guide](docs/source-preview.md) |
-
-Stable 1.25.2 keeps selection in Layout and focus and App hover and focus when the screen reloads. It includes the Saved setups and background navigation fixes from 1.25.1. The existing layout remains the default. The alpha preview uses a separate package and separate data; it does not upgrade or migrate a 1.x installation. See the [source preview guide](docs/source-preview.md) for included features and limits.
-
-The installation, feature guides and screenshots below describe stable 1.25.2 unless explicitly labeled as source preview.
-
-[![Fire TV UI 1.25.2 existing Home with app artwork, captured on Android TV](art/screenshots/home-ui1252-code92-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.25.2 Home after installation on Google TV](art/screenshots/home-ui1252-code92-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
-- [Choose a version](#choose-a-version)
-- [Source preview](#source-preview)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
@@ -48,13 +37,6 @@ The installation, feature guides and screenshots below describe stable 1.25.2 un
 - [Screenshots](#screenshots)
 - [License](#license)
 
-## Source preview
-
-The independently built preview restores the existing Home tray, wallpaper menu, App Manager and Settings layout. It includes app organization, mixed cards and widgets, appearance controls and named local setups. It keeps production Home routing and production migration outside the preview contract. Provider content and system actions depend on platform support and explicit permissions.
-
-Use the [source preview guide](docs/source-preview.md) for installation, included features, data boundaries and known limits. External service additions remain deferred.
-
-
 ## Requirements
 
 - Fire TV or Android TV running Android 8.1 / API 27 or newer.
@@ -63,9 +45,7 @@ Use the [source preview guide](docs/source-preview.md) for installation, include
 
 ## Installation
 
-Stable Fire TV UI 1.25.2 and the isolated Source Preview 2.0.0-alpha.3 are available from [published releases](https://github.com/jeremykenedy/fire-tv-ui/releases). The preview uses a separate package and settings; see the [preview guide](docs/source-preview.md).
-
-The repository installer is currently unavailable. The source-native production build is a candidate and is not a verified upgrade; keep the existing installation and its data. See [Installation and updates](docs/installation.md) for the current status and backup guidance.
+Download the signed APK and its checksum. Follow the [installation guide](docs/installation.md) for a new TV. To update an existing installation, back up your settings and use **Settings > Updates > Check for updates**.
 
 ## Quick Start
 
@@ -115,25 +95,24 @@ Use the preferences icon to open the remote-friendly Settings menu. [Configurati
 
 ## Building
 
-Build an unsigned production-package candidate from the maintained native source:
+Build the unsigned APK and icon bundle in `dist/`. See [Build and source layout](docs/building.md) for requirements and signing.
 
 ```bash
-python3 scripts/build.py --unsigned --output-dir /tmp/fire-tv-production
+python3 scripts/build.py --unsigned
 ```
 
-The output is unsigned and cannot be installed as a production update. Signing, migration, parity and device acceptance remain separate gates. See [Build and source layout](docs/building.md) for toolchain and signing requirements.
-
 ## Testing
+
+After building, run the host checks against the launcher and its assets.
 
 ```bash
 bash scripts/test.sh
 ```
 
-The script builds an isolated unsigned preview and runs the source-native host and production contract checks. Native device checks and physical-TV acceptance require separate verification; see [Verification](docs/verification.md).
+See [Verification](docs/verification.md) for device checks and platform limits.
 
 ## Documentation
 
-- [Source Preview 2.0.0-alpha.3 guide](docs/source-preview.md)
 - [Documentation index](docs/index.md)
 - [Configuration](docs/configuration.md)
 - [Full screenshot gallery](docs/screenshots.md)
@@ -179,7 +158,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See the [Fire TV UI 1.24.0 Home, holiday scenes and background controls](docs/screenshots.md#current-stable-interface), captured from the final signed app on Android TV with safe sample data. Your apps, inputs and saved appearance determine your Home layout. The [source preview gallery](docs/source-preview.md#screenshots) is separately labeled.
+See [Home and app focus controls in Fire TV UI 1.25.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

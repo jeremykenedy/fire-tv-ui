@@ -4,6 +4,13 @@ final class CardSourceStatus {
     private CardSourceStatus() {
     }
 
+    static String app(boolean installed, int cards, boolean failed) {
+        if (!installed) return "Not installed on this TV";
+        if (failed) return "Installed; card availability could not be read";
+        if (cards > 0) return cards + " shared content cards";
+        return "Installed; no shared content cards yet";
+    }
+
     static String summary(boolean hidden, int preview, int watchNext, boolean failed) {
         if (failed) {
             return "Some card sources could not be read. Review the source results below; an unavailable source is not an empty source.";

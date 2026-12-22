@@ -55,7 +55,7 @@ public final class HiddenCardsActivity extends CardActivity {
             addButton(
                     body,
                     button(
-                            "Restore " + HiddenCards.label(key),
+                            "Restore " + HiddenCards.label(this, key),
                             new android.view.View.OnClickListener() {
                                 @Override
                                 public void onClick(android.view.View view) {

@@ -1,0 +1,121 @@
+package com.jeremykenedy.firetv.ui;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public final class HomeContentOrder {
+    static final String MIXED = "mix_widgets_and_cards";
+    private static Context context;
+
+    private HomeContentOrder() {}
+
+    public static void initialize(Context value) { context = value.getApplicationContext(); }
+    public static boolean enabled() { return context != null && enabled(context); }
+    static boolean enabled(Context value) { return DeviceSettings.prefs(value).getBoolean(MIXED, false); }
+    public static int columnWidth() { return Math.max(120, (context.getResources().getConfiguration().screenWidthDp - 112) / 4); }
+    public static String columnKey(int index) { return HomeContentOrderRules.column(index); }
+    public static String feedKey(String source, long channel) { return FeaturedGroups.feedKey(source, channel); }
+    static Set<String> saved(Context value) {
+        return DeviceSettings.prefs(value).getStringSet(HomeContentOrderRules.SETTING, Collections.<String>emptySet());
+    }
+    public static List<String> order(List<String> available) {
+        try { return HomeContentOrderRules.visible(saved(context), available); }
+        catch (IllegalArgumentException | IllegalStateException invalid) { return new ArrayList<>(available); }
+    }
+
+    public static List<HomeContentSlot> slots(String[] feedKeys) {
+        Map<String, HomeContentSlot> slots = new LinkedHashMap<>();
+        for (int i = 0; i < 4; i++) {
+            String key = columnKey(i);
+            slots.put(key, new HomeContentSlot(key, i, -1));
+        }
+        boolean cards = !DeviceSettings.prefs(context).getBoolean("hide_watch_next", false);
+        for (int i = 0; cards && i < feedKeys.length; i++) {
+            String key = feedKeys[i];
+            if (key == null) key = FeaturedCardRules.key("fire-tv-ui", false, "temporary-feed:" + i, "");
+            slots.put(key, new HomeContentSlot(key, -1, i));
+        }
+        List<HomeContentSlot> result = new ArrayList<>();
+        for (String key : order(new ArrayList<>(slots.keySet()))) result.add(slots.get(key));
+        return result;
+    }
+
+    static void enabled(Context value, boolean enabled) {
+        SharedPreferences prefs = DeviceSettings.prefs(value);
+        boolean present = prefs.contains(MIXED);
+        boolean previous = prefs.getBoolean(MIXED, false);
+        if (!prefs.edit().putBoolean(MIXED, enabled).commit()) {
+            SharedPreferences.Editor rollback = prefs.edit();
+            if (present) rollback.putBoolean(MIXED, previous); else rollback.remove(MIXED);
+            rollback.commit();
+            throw new IllegalStateException("The widgets and cards setting could not be saved.");
+        }
+    }
+
+    static void move(Context value, List<FeedOrder.Feed> entries, String key, int direction) {
+        List<String> available = new ArrayList<>();
+        for (FeedOrder.Feed entry : entries) if (entry.available) available.add(entry.key);
+        save(value, HomeContentOrderRules.move(saved(value), available, key, direction));
+    }
+
+    static void reset(Context value) { save(value, Collections.<String>emptySet()); }
+
+    private static void save(Context value, Set<String> next) {
+        SharedPreferences prefs = DeviceSettings.prefs(value);
+        boolean present = prefs.contains(HomeContentOrderRules.SETTING);
+        Set<String> previous = new java.util.LinkedHashSet<>(saved(value));
+        if (!prefs.edit().putStringSet(HomeContentOrderRules.SETTING, next).commit()) {
+            SharedPreferences.Editor rollback = prefs.edit();
+            if (present) rollback.putStringSet(HomeContentOrderRules.SETTING, previous);
+            else rollback.remove(HomeContentOrderRules.SETTING);
+            rollback.commit();
+            throw new IllegalStateException("The widgets and cards order could not be saved.");
+        }
+    }
+
+    static List<FeedOrder.Feed> read(Context value, List<FeedOrder.Feed> feeds) {
+        Map<String, FeedOrder.Feed> entries = new LinkedHashMap<>();
+        JSONArray columns;
+        try { columns = new JSONArray(DeviceSettings.prefs(value).getString("widgets_config", "[]")); }
+        catch (Exception unavailable) { columns = new JSONArray(); }
+        for (int i = 0; i < 4; i++) {
+            List<String> names = new ArrayList<>();
+            JSONArray widgets = columns.optJSONArray(i);
+            if (widgets != null) for (int j = 0; j < widgets.length(); j++) {
+                JSONObject widget = widgets.optJSONObject(j);
+                if (widget != null) {
+                    String type = widget.optString("type", "Empty");
+                    if (!"Empty".equals(type)) names.add(widgetName(type));
+                }
+            }
+            String name = names.isEmpty() ? "empty" : android.text.TextUtils.join(" + ", names);
+            String key = columnKey(i);
+            entries.put(key, new FeedOrder.Feed(key, "Widget column " + (i + 1) + ": " + name));
+        }
+        for (FeedOrder.Feed feed : feeds) entries.put(feed.key, feed);
+        List<FeedOrder.Feed> result = new ArrayList<>();
+        List<String> order;
+        try { order = HomeContentOrderRules.all(saved(value), new ArrayList<>(entries.keySet())); }
+        catch (IllegalStateException full) { order = new ArrayList<>(entries.keySet()); }
+        for (String key : order) {
+            FeedOrder.Feed entry = entries.get(key);
+            result.add(entry == null ? new FeedOrder.Feed(key, "Unavailable saved card feed", false) : entry);
+        }
+        return result;
+    }
+
+    private static String widgetName(String type) {
+        if ("ClockWeather".equals(type)) return "Clock and Weather";
+        if ("RamMonitor".equals(type)) return "RAM Monitor";
+        if ("LcdWeatherClock".equals(type)) return "LCD Weather Clock";
+        return type.replaceAll("([a-z])([A-Z0-9])", "$1 $2").replace("Rss", "RSS");
+    }
+}

@@ -10,6 +10,30 @@ public final class RecommendationRulesTest {
         }
         check(!RecommendationRules.eligible("another.app", "recommendation", "another.app", "A program"));
         check(!RecommendationRules.eligible(null, "recommendation", null, "A program"));
+        String[][] requested = {
+            {"com.plexapp.android", "Plex"}, {"com.jeremykenedy.fireiptv", "Fire IPTV"},
+            {"tv.own.owntv", "OwnTV"}, {"com.openiptv.app", "OpenIPTV"},
+            {"com.amazon.spiderpork", "Luna"}, {"com.sling", "Sling"},
+            {"com.apple.airplay.amazon.airplay", "AirPlay"}, {"com.hulu.plus", "Hulu"},
+            {"com.amazon.bueller.music", "Amazon Music"}
+        };
+        for (String[] source : requested) {
+            check(source[1].equals(RecommendationRules.label(source[0])));
+            check(RecommendationRules.eligible(source[0], "recommendation", source[0], "Shared title"));
+            check(!RecommendationRules.eligible(source[0], "transport", source[0], "Playback controls"));
+        }
+        check(RecommendationRules.perSourceLimit(1) == 24);
+        check(RecommendationRules.perSourceLimit(4) == 24);
+        check(RecommendationRules.perSourceLimit(16) == 6);
+        for (int count = 1; count <= RecommendationRules.PACKAGES.length; count++) {
+            check(RecommendationRules.perSourceLimit(count) > 0);
+            check(RecommendationRules.perSourceLimit(count) * count <= 96);
+        }
+        check("com.hulu.plus".equals(RecommendationRules.source("fire-tv-ui-recommendations:com.hulu.plus")));
+        check("com.hulu.plus".equals(RecommendationRules.source("fire-tv-ui-recommendations:com.hulu.plus:" + "a".repeat(64))));
+        check(RecommendationRules.source("fire-tv-ui-recommendations:com.hulu.plus:invalid") == null);
+        check(RecommendationRules.source("fire-tv-ui-recommendations:unknown.app") == null);
+        check(RecommendationRules.source("not-our-feed:com.hulu.plus") == null);
         String first = RecommendationRules.identity("com.netflix.ninja", "key", "A program");
         check(RecommendationRules.validIdentity(first));
         check(first.equals(RecommendationRules.identity("com.netflix.ninja", "key", "A program")));
