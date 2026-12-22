@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.SystemClock;
 import android.text.InputFilter;
 import android.view.KeyEvent;
 import android.view.View;
@@ -24,18 +25,20 @@ public final class RemoteButtonsActivity extends CardActivity {
     private final Handler handler = new Handler();
     private LinearLayout body;
     private TextView status;
-    private boolean learning, testing;
+    private TextView countdown;
+    private boolean testing;
     private RemoteButtons.Button pressed;
-    private long downTime;
-    private final Runnable timeout = new Runnable() {
+    private long downTime, deadline;
+    private final Runnable tick = new Runnable() {
         @Override public void run() {
-            if (pressed != null) {
-                status.setText("Release the button to finish learning or testing it. Back cancels.");
+            long remaining = deadline - SystemClock.elapsedRealtime();
+            if (remaining <= 0) {
+                render(pressed == null ? "No supported shortcut received. Try another app button or remote."
+                        : "The button release was missing. Try a short press.");
                 return;
             }
-            learning = testing = false;
-            pressed = null;
-            status.setText("No supported button detected. Nothing changed. Try another button or remote.");
+            countdown.setText((testing ? "Test" : "Learn") + " a button  |  " + ((remaining + 999) / 1000) + "s left");
+            handler.postDelayed(this, Math.min(1000, remaining));
         }
     };
 
@@ -43,44 +46,80 @@ public final class RemoteButtonsActivity extends CardActivity {
         super.onCreate(state);
         title("Remote buttons");
         body = scrollBody();
-        render();
+        render("Learn a shortcut to choose its app, or test a button without making changes.");
     }
 
-    private void render() {
+    private void render(String message) {
+        handler.removeCallbacks(tick);
+        countdown = null;
+        pressed = null;
         body.removeAllViews();
-        body.addView(text("Choose which app a supported remote shortcut opens from Fire TV UI Home. These mappings apply only on Home. "
-                + "Some buttons are handled by the TV and are unavailable here.", 18, MUTED));
-        status = text("Select Learn a button, then press the shortcut you want to change.", 16, MUTED);
+        status = text(message, 20, INK);
+        status.setPadding(0, 0, 0, dp(14));
         body.addView(status);
         TextView learn = button("Learn a button", new View.OnClickListener() {
             @Override public void onClick(View view) { begin(false); }
         });
         addButton(body, learn);
-        addButton(body, button("Test a button", new View.OnClickListener() {
+        TextView test = button("Test a button", new View.OnClickListener() {
             @Override public void onClick(View view) { begin(true); }
-        }));
-        for (final RemoteButtons.Button saved : RemoteButtons.saved(this)) {
+        });
+        addButton(body, test);
+        List<RemoteButtons.Button> mappings = RemoteButtons.saved(this);
+        for (final RemoteButtons.Button saved : mappings) {
             addButton(body, button(saved.label + " (" + saved.device + ") opens " + appLabel(saved.app), new View.OnClickListener() {
                 @Override public void onClick(View view) { edit(saved); }
             }));
         }
-        addButton(body, button("Restore all", new View.OnClickListener() {
-            @Override public void onClick(View view) { restore(null); }
-        }));
-        learn.requestFocus();
+        if (!mappings.isEmpty()) {
+            addButton(body, button("Restore all", new View.OnClickListener() {
+                @Override public void onClick(View view) { restore(null); }
+            }));
+        }
+        body.addView(text("Shortcuts work on Fire TV UI Home with menus closed. Some TVs handle branded buttons themselves.", 17, MUTED));
+        (testing ? test : learn).requestFocus();
     }
 
     private void begin(boolean test) {
-        learning = !test;
         testing = test;
-        pressed = null;
-        status.setText("Press an app shortcut button within 15 seconds. Back cancels. If the TV opens the original app, the button was not captured here.");
-        handler.removeCallbacks(timeout);
-        handler.postDelayed(timeout, 15000);
+        body.removeAllViews();
+        countdown = text("", 24, focusColor());
+        body.addView(countdown);
+        status = text("Press and release a printed app button on your remote now.", 21, INK);
+        status.setPadding(0, dp(12), 0, dp(8));
+        body.addView(status);
+        body.addView(text(test ? "You’ll see what this button opens. Testing won’t change any shortcuts."
+                : "Next, name the button and choose the app it should open.", 18, MUTED));
+        TextView hint = text("If the original app opens, your TV may control that button. Press Back to cancel.", 17, MUTED);
+        hint.setPadding(0, dp(8), 0, dp(18));
+        body.addView(hint);
+        TextView cancel = button("Cancel", new View.OnClickListener() {
+            @Override public void onClick(View view) { cancelListening(); }
+        });
+        addButton(body, cancel);
+        cancel.requestFocus();
+        deadline = SystemClock.elapsedRealtime() + 15000;
+        tick.run();
+    }
+
+    private void cancelListening() {
+        render((testing ? "Test" : "Learning") + " cancelled. Nothing changed.");
+    }
+
+    @Override public void onBackPressed() {
+        if (countdown != null) cancelListening();
+        else super.onBackPressed();
+    }
+
+    private String testResult(RemoteButtons.Button button) {
+        for (RemoteButtons.Button saved : RemoteButtons.saved(this)) {
+            if (saved.id.equals(button.id)) return saved.label + " on " + saved.device + " opens " + appLabel(saved.app) + " from Home.";
+        }
+        return "Shortcut detected on " + button.device + ". Choose Learn a button to assign an app.";
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
-        if ((!learning && !testing) || !RemoteButtons.eligible(event)) return super.dispatchKeyEvent(event);
+        if (countdown == null || !RemoteButtons.eligible(event)) return super.dispatchKeyEvent(event);
         RemoteButtons.Button button = RemoteButtons.received(event);
         if (button == null) {
             status.setText("This button could not be identified safely. Nothing changed.");
@@ -90,19 +129,18 @@ public final class RemoteButtonsActivity extends CardActivity {
             if (event.getRepeatCount() == 0) {
                 pressed = button;
                 downTime = event.getDownTime();
+                status.setText("Release the button to finish.");
             }
             return pressed != null && pressed.id.equals(button.id) && downTime == event.getDownTime();
         }
         if (event.getAction() != KeyEvent.ACTION_UP || pressed == null || !pressed.id.equals(button.id)
                 || downTime != event.getDownTime()) return super.dispatchKeyEvent(event);
-        handler.removeCallbacks(timeout);
-        boolean wasTesting = testing;
-        learning = testing = false;
-        pressed = null;
-        if (event.isCanceled()) { status.setText("Button press cancelled. Nothing changed."); return true; }
-        status.setText("Detected a shortcut from " + button.device
-                + ". Confirm that the original app did not also open. These mappings apply only on Home.");
-        if (!wasTesting) name(button);
+        if (event.isCanceled()) {
+            cancelListening();
+            return true;
+        }
+        render(testing ? testResult(button) : "Shortcut detected on " + button.device + ".");
+        if (!testing) name(button);
         return true;
     }
 
@@ -147,7 +185,10 @@ public final class RemoteButtonsActivity extends CardActivity {
         for (int i = 0; i < labels.length; i++) labels[i] = appLabel(packages.get(i));
         new AlertDialog.Builder(this).setTitle("Open an app with " + label).setItems(labels, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
-                try { RemoteButtons.save(RemoteButtonsActivity.this, button, label, packages.get(which)); render(); }
+                try {
+                    RemoteButtons.save(RemoteButtonsActivity.this, button, label, packages.get(which));
+                    render(label + " now opens " + appLabel(packages.get(which)) + " from Home.");
+                }
                 catch (RuntimeException failed) { error(failed); }
             }
         }).setNegativeButton("Cancel", null).show();
@@ -175,16 +216,16 @@ public final class RemoteButtonsActivity extends CardActivity {
                         try {
                             if (button == null) RemoteButtons.restoreAll(RemoteButtonsActivity.this);
                             else RemoteButtons.restore(RemoteButtonsActivity.this, button);
-                            render();
+                            render(button == null ? "All shortcuts removed." : button.label + " shortcut removed.");
                         } catch (RuntimeException failed) { error(failed); }
                     }
                 }).show();
     }
 
     @Override protected void onPause() {
-        handler.removeCallbacks(timeout);
-        learning = testing = false;
-        pressed = null;
+        if (countdown != null) {
+            render("Listening stopped when you left. If the original app opened, try another button. Nothing changed.");
+        }
         super.onPause();
     }
 }
