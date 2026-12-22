@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.4 (code 144) on Google TV API 34 at 1920x1080. We delayed the emulator network to trigger a timeout and then restored it for the retry. The launcher under test was newer than the published version.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-recovered-ui1514-code144-api34.png" alt="Fire TV UI 1.51.4 Successful launcher retry with another update available"><br>Successful launcher retry with another update available</td>
+    <td><img src="../art/screenshots/updates-timeout-ui1514-code144-api34.png" alt="Fire TV UI 1.51.4 Launcher timeout with Retry check selected"><br>Launcher timeout with Retry check selected</td>
+    <td><img src="../art/screenshots/updates-timeout-large-ui1514-code144-api34.png" alt="Fire TV UI 1.51.4 Retry check at 150% text"><br>Retry check at 150% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1514-code144-provenance.json) include APK and image hashes. See [Reading the results](updates.md#reading-the-results) and the [upgrade guide](releases/v1.51.4.md).
+
+## Historical stable 1.51.3 interface
+
 Fire TV UI 1.51.3 (code 143) on Google TV API 34 at 1920x1080. The example starts with Play Store hidden. Back discards the edits and leaves Apps selected.
 
 <table>

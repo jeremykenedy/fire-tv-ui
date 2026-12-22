@@ -33,7 +33,9 @@ Fire TV UI compares the installed launcher file against the published size and S
 
 The summary counts apps without a reviewed source separately. They stay visible while the launcher checks other apps. Use their publisher or TV system settings for updates.
 
-If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses API requests, the launcher can use the latest public release page for apps that publish their APK there. It checks the asset name, size and published checksum before offering the update. An unavailable or conflicting checksum blocks the update.
+After an individual check, the heading names the app you checked. If the check failed, read the reason on its row. Other results stay available. Changing the text size keeps the same heading.
+
+After a full scan, the heading summarizes all apps. If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses API requests, the launcher can use the latest public release page for apps that publish their APK there. It checks the asset name, size and published checksum before offering the update. An unavailable or conflicting checksum blocks the update.
 
 Home Redirect needs a search through older Toolkit releases. During an API pause it can use a recent cached result. If none is available, try again after the pause. A Play Protect warning has a separate result.
 

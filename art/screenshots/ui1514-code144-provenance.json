@@ -1,0 +1,26 @@
+{
+  "version": "1.51.4",
+  "versionCode": 144,
+  "apkSha256": "9f4f74e6da679c7dd3903887614affe5ed74174bdcf7f6adb53f0e7703361198",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "fc768223b1e8acd73832c7c8f2ecd46704757731",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.3 installation. We delayed the emulator network to trigger a timeout and then restored it for the retry. The launcher under test was newer than the published version.",
+  "images": [
+    {
+      "file": "art/screenshots/updates-recovered-ui1514-code144-api34.png",
+      "sha256": "628d0293aeddaf85300170a33aae5044bcfd44fc5db317fb03c1089e3c45b76c",
+      "caption": "Successful launcher retry with another update available"
+    },
+    {
+      "file": "art/screenshots/updates-timeout-ui1514-code144-api34.png",
+      "sha256": "d5a342e6fcb93d8cf2b1f037598fe203f71c115bf39c150953bb1c782b0b36ae",
+      "caption": "Launcher timeout with Retry check selected"
+    },
+    {
+      "file": "art/screenshots/updates-timeout-large-ui1514-code144-api34.png",
+      "sha256": "5b803f45e728c371651b84e70730eed47a1769f0b0bbabd02667add750328351",
+      "caption": "Retry check at 150% text"
+    }
+  ]
+}
