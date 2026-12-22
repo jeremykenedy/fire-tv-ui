@@ -13,6 +13,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -134,6 +135,15 @@ public final class ScreensaverActivity extends CardActivity {
             }
         });
         button.setGravity(Gravity.CENTER);
+        // The wider toolbar can otherwise win a diagonal focus search at either edge.
+        button.setOnKeyListener(new View.OnKeyListener() {
+            @Override public boolean onKey(View view, int code, KeyEvent event) {
+                if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+                boolean left = code == KeyEvent.KEYCODE_DPAD_LEFT;
+                boolean start = row.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? !left : left;
+                return row.getChildAt(start ? 0 : row.getChildCount() - 1) == view;
+            }
+        });
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(42), 1);
         if (row.getChildCount() > 0) {
             params.leftMargin = dp(6);

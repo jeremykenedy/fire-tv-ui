@@ -119,6 +119,12 @@ class SettingsRouteChecks(unittest.TestCase):
                             break
                         self.shell('input', 'keyevent', 'DPAD_DOWN')
                     self.assertIsNotNone(before_bounds, 'Configure was not reachable: ' + label)
+                    self.shell('input', 'keyevent', 'DPAD_RIGHT', 'DPAD_RIGHT', 'DPAD_RIGHT')
+                    right = self.read_window(ORIGINAL_SETTINGS_ACTIVITY)
+                    self.assertTrue(any(node.get('focused') == 'true' and node.get('content-desc') in
+                                        ('Set active: ' + label, 'Active screensaver: ' + label)
+                                        for node in right.iter()), 'Focus jumped past the last action for ' + label)
+                    self.shell('input', 'keyevent', 'DPAD_LEFT', 'DPAD_LEFT', 'DPAD_LEFT')
                     self.shell('input', 'keyevent', 'DPAD_CENTER')
 
                     expected_activity = package + '/.SettingsActivity'
@@ -150,8 +156,10 @@ class SettingsRouteChecks(unittest.TestCase):
                                           if node.get('content-desc') == target), before_bounds)
 
         finally:
-            self.write_setting('screensaver_components', before_component)
-            self.write_setting('screensaver_enabled', before_enabled)
+            if self.setting('screensaver_components') != before_component:
+                self.write_setting('screensaver_components', before_component)
+            if self.setting('screensaver_enabled') != before_enabled:
+                self.write_setting('screensaver_enabled', before_enabled)
             self.assertEqual(self.setting('screensaver_components'), before_component)
             self.assertEqual(self.setting('screensaver_enabled'), before_enabled)
 
