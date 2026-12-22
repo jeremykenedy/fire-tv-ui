@@ -21,6 +21,8 @@ javac -encoding UTF-8 -d .build/tests \
   tests/TimerStateTest.java \
   app/src/com/jeremykenedy/firetv/ui/SunMoon.java \
   tests/SunMoonTest.java \
+  app/src/com/jeremykenedy/firetv/ui/Horoscope.java \
+  tests/HoroscopeTest.java \
   app/src/com/jeremykenedy/firetv/ui/GuardReport.java \
   app/src/com/jeremykenedy/firetv/ui/SettingsFocusReturn.java \
   tests/SettingsFocusReturnTest.java \
@@ -42,4 +44,5 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.WorldClockTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.PhotoSampleTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TimerStateTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.SunMoonTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.HoroscopeTest
 python3 -m unittest discover -s tests -p 'test_*.py' -v
