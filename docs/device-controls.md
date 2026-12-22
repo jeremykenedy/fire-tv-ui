@@ -76,6 +76,8 @@ Each installation remembers whether it has shown the welcome notice. Starting wi
 
 Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Download/fire-tv-ui-backup.txt` atomically. Restore validates every value before replacing preferences. This Downloads file survives uninstall/reinstall. External wallpaper images and videos must remain accessible separately.
 
+Changing the text size keeps the selected action highlighted. Back cancels a restore prompt. Dismissing a result keeps you on the same action. A successful restore reopens Home with the saved layout.
+
 ADB can export a fresh backup or transfer a reviewed Fire TV UI backup. These commands require the app's existing storage setup and Android's shell access; they do not grant new permissions. Every broadcast must finish with `result=0` and `data="ok"` before continuing.
 
 Export from the source TV:

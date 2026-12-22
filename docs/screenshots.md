@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.1 (code 133) on Google TV API 34 at 1920x1080. The last capture shows the selected action after Android recreated the screen at 150% text.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/backup-actions-ui1501-code133-api34.png" alt="Fire TV UI 1.50.1 Restore saved TV backup after cancelling"><br>Restore saved TV backup after cancelling</td>
+    <td><img src="../art/screenshots/backup-saved-ui1501-code133-api34.png" alt="Fire TV UI 1.50.1 Confirmation after saving on the TV"><br>Confirmation after saving on the TV</td>
+    <td><img src="../art/screenshots/backup-access-ui1501-code133-api34.png" alt="Fire TV UI 1.50.1 Backup access at 150% text"><br>Backup access at 150% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1501-code133-provenance.json) include APK and image hashes. See [Persistent TV backups](device-controls.md#persistent-tv-backups) and the [upgrade guide](releases/v1.50.1.md).
+
+## Historical stable 1.50.0 interface
+
 Fire TV UI 1.50.0 (code 132) on Google TV API 34 at 1920x1080. Event text from [English Wikipedia contributors](https://en.wikipedia.org/wiki/Wikipedia:On_this_day/December_22) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 <table>

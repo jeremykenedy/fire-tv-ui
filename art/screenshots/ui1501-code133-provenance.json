@@ -1,0 +1,26 @@
+{
+  "version": "1.50.1",
+  "versionCode": 133,
+  "apkSha256": "1dbafaf1628f79e9601c2c42c723bfbb3c0801fa96f46ed6a0377fa6195ceb5c",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ed05043a108c812fac222ea515d71a329548fd15",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.0 installation. The last capture shows the selected action after Android recreated the screen at 150% text.",
+  "images": [
+    {
+      "file": "art/screenshots/backup-actions-ui1501-code133-api34.png",
+      "sha256": "c2192fde478d7c08d8b3cf7cb978b5428dae97c366c30b9a7f4f1a1803ee2502",
+      "caption": "Restore saved TV backup after cancelling"
+    },
+    {
+      "file": "art/screenshots/backup-saved-ui1501-code133-api34.png",
+      "sha256": "9581e9def1e0080df2dadccd3df43df27f632da77a9265b801771075f844cde2",
+      "caption": "Confirmation after saving on the TV"
+    },
+    {
+      "file": "art/screenshots/backup-access-ui1501-code133-api34.png",
+      "sha256": "04a5d2fb34002ee2ebad0715e47682b6a3d959e87e2613de2cf7d36f9897db9a",
+      "caption": "Backup access at 150% text"
+    }
+  ]
+}
