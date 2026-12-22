@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.0 (code 132) on Google TV API 34 at 1920x1080. Event text from [English Wikipedia contributors](https://en.wikipedia.org/wiki/Wikipedia:On_this_day/December_22) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/history-home-ui1500-code132-api34.png" alt="Fire TV UI 1.50.0 On This Day in both sizes"><br>On This Day in both sizes</td>
+    <td><img src="../art/screenshots/history-event-ui1500-code132-api34.png" alt="Fire TV UI 1.50.0 A selected anniversary from December 22"><br>A selected anniversary from December 22</td>
+    <td><img src="../art/screenshots/history-last-ui1500-code132-api34.png" alt="Fire TV UI 1.50.0 End of the list with the first event one press away"><br>End of the list with the first event one press away</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1500-code132-provenance.json) include APK and image hashes. See [On This Day](configuration.md#on-this-day) and the [upgrade guide](releases/v1.50.0.md).
+
+## Historical stable 1.49.0 interface
+
 Fire TV UI 1.49.0 (code 131) on Google TV API 34 at 1920x1080. The launcher draws these maps from NASA JPL orbital elements on the TV.
 
 <table>

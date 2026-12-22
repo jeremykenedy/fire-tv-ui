@@ -1,0 +1,26 @@
+{
+  "version": "1.50.0",
+  "versionCode": 132,
+  "apkSha256": "739aaad40308e75551afbf36f700396e46becc5a556b31a8dc0f7035b020fab2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "bcc6b4df84811e3dff0a4a7c0e3933706df29943",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.49.0 installation. Event text from [English Wikipedia contributors](https://en.wikipedia.org/wiki/Wikipedia:On_this_day/December_22) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+  "images": [
+    {
+      "file": "art/screenshots/history-home-ui1500-code132-api34.png",
+      "sha256": "36bcb673f7d91463b86a97feac5aadc13b06b15cd4b45f891bdc95f9438e1325",
+      "caption": "On This Day in both sizes"
+    },
+    {
+      "file": "art/screenshots/history-event-ui1500-code132-api34.png",
+      "sha256": "0fc90ba35b47122b2674a0577cc6dad55867998927e43fc4fe85d038b074d2dd",
+      "caption": "A selected anniversary from December 22"
+    },
+    {
+      "file": "art/screenshots/history-last-ui1500-code132-api34.png",
+      "sha256": "bf1a2b6bf518239ff821fd820b61171270cfe216e5e20ce338c6938ab2d761e6",
+      "caption": "End of the list with the first event one press away"
+    }
+  ]
+}

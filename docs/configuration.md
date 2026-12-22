@@ -221,6 +221,14 @@ The map looks down on the solar system with the Sun in the center. It shows four
 
 The launcher draws the map locally using [NASA JPL’s orbital elements and formulas](https://ssd.jpl.nasa.gov/planets/approx_pos.html), table 1 for 1800 to 2050. It needs no location, remote imagery or download. Use [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) for precision coordinates.
 
+## On This Day
+
+Enable **Settings > UI settings > Widgets**, choose **Add Widget > On This Day** and select either size. Home shows the TV’s local date. Open the tile to see the first event. Select **Next event** or **Previous event** to move through the list. Both controls wrap. **Show yesterday** changes the date and **Show today** returns.
+
+Opening an uncached date sends the month and day to English Wikipedia. The launcher keeps years and descriptions locally for reuse. A successful download drops cached dates older than yesterday. If no usable events are available, select **Retry** or try the other date. The feed is community edited and may contain sensitive topics.
+
+The source URL and license appear with the entries. Event text comes from [English Wikipedia contributors](https://en.wikipedia.org/wiki/Wikipedia:On_this_day) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The app omits related media and shows the year separately.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
