@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.37.0 Timer widget](releases/v1.37.0.md)
+
 - [Fire TV UI 1.36.0 Network Status widget](releases/v1.36.0.md)
 
 - [Fire TV UI 1.35.0 TV and Audio widget](releases/v1.35.0.md)

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.37.0 (code 118) on Google TV API 34 at 1920x1080. These are local widget timers. System sleep settings are separate.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/timer-home-ui1370-code118-api34.png" alt="Fire TV UI 1.37.0 Five-minute timer running on Home"><br>Five-minute timer running on Home</td>
+    <td><img src="../art/screenshots/timer-paused-ui1370-code118-api34.png" alt="Fire TV UI 1.37.0 Resume or change a paused timer"><br>Resume or change a paused timer</td>
+    <td><img src="../art/screenshots/timer-sound-ui1370-code118-api34.png" alt="Fire TV UI 1.37.0 Optional chime selected"><br>Optional chime selected</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1370-code118-provenance.json) include APK and image hashes. See [Timer](configuration.md#timer) and the [upgrade guide](releases/v1.37.0.md).
+
+## Historical stable 1.36.0 interface
+
 Fire TV UI 1.36.0 (code 117) on Google TV API 34 at 1920x1080. Addresses belong to the emulator’s virtual network.
 
 <table>

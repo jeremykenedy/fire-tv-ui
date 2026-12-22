@@ -1,0 +1,26 @@
+{
+  "version": "1.37.0",
+  "versionCode": 118,
+  "apkSha256": "b83da8a421d775b8cb3b0aa23f8460d7dd3c5ee1557f963f94e1df9a4adc22c5",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "1cf3fe7f230bac7661012537a60b18733a0899b6",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.36.0 installation. These are local widget timers. System sleep settings are separate.",
+  "images": [
+    {
+      "file": "art/screenshots/timer-home-ui1370-code118-api34.png",
+      "sha256": "ad1891cdee4b1fbddb99b9264b1aa9a39523a399d54656a8d2d546322d79b93f",
+      "caption": "Five-minute timer running on Home"
+    },
+    {
+      "file": "art/screenshots/timer-paused-ui1370-code118-api34.png",
+      "sha256": "f8ab11b32698ec1e4fa623a0d9b87d8540f88f02f89fea25fb2c38d574715eff",
+      "caption": "Resume or change a paused timer"
+    },
+    {
+      "file": "art/screenshots/timer-sound-ui1370-code118-api34.png",
+      "sha256": "8dbf2a78de572527d630c6ce049d7ed8d946c24cf3d4d94c6185297c7a3d60c6",
+      "caption": "Optional chime selected"
+    }
+  ]
+}

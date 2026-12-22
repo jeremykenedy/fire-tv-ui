@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.36.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.36.0) | [Upgrade guide](docs/releases/v1.36.0.md)
+[Download Fire TV UI 1.37.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.37.0) | [Upgrade guide](docs/releases/v1.37.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -76,6 +76,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Photo Frame | Choose a local photo for each frame and preview it before it appears on Home. | [Photo Frame](docs/configuration.md#photo-frame) |
 | TV and Audio | See display resolution, refresh rate and Android media volume without changing any settings. | [TV and Audio](docs/configuration.md#tv-and-audio) |
 | Network Status | Show Wi-Fi or Ethernet and the local IP address on Home. | [Network Status](docs/configuration.md#network-status) |
+| Timer | Pause, resume or reset a local timer and choose Silent or Chime. | [Timer](docs/configuration.md#timer) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -170,9 +171,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Network Status widget in Fire TV UI 1.36.0 on Google TV](art/screenshots/network-status-ui1360-code117-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Timer widget in Fire TV UI 1.37.0 on Google TV](art/screenshots/timer-home-ui1370-code118-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Network Status in Fire TV UI 1.36.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Timer in Fire TV UI 1.37.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

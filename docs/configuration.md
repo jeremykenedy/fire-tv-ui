@@ -101,6 +101,14 @@ Enable **Settings > UI settings > Widgets**. Return to Home and choose **Add Wid
 
 Home refreshes every ten seconds while visible. The tile prefers the active Wi-Fi or Ethernet connection and shows its IPv4 address when available. IPv6 addresses appear in the details. An active VPN is shown separately. A local connection does not guarantee internet access. For configuration, use [Settings > Network and IP](device-controls.md#network-and-ip).
 
+## Timer
+
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Timer** on Home. Select the tile to open its controls. Use Up and Down to choose **Minutes** or **Seconds**. Left and Right adjust the duration from one second to 23 hours, 59 minutes and 59 seconds. Choose **Start** and press Back to see the countdown on Home.
+
+Select a running timer to pause or reset it. Resume continues from the remaining time. Reset returns to the original duration. Changing a paused duration starts a fresh interval on the next **Start**. Each tile keeps its own time and sound choice on the TV. Portable backups exclude timer state.
+
+**Sound** switches between **Silent** and **Chime**. The optional chime uses media volume when the timer finishes on Home or in its panel. The timer counts elapsed time during standby. It does not wake the TV, play an alarm in another app or sound later when you return. The Timer widget is separate from the TV sleep timer.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
