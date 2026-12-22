@@ -1,10 +1,32 @@
 package com.jeremykenedy.firetv.ui;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.math.BigInteger;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Locale;
 
 /** Compares plain published numeric versions without guessing mirror tag meanings. */
 final class UpdateVersions {
     private UpdateVersions() {
+    }
+
+    static boolean matchesInstalledApk(File apk, long size, String checksum) throws InterruptedException {
+        if (size <= 0 || apk.length() != size) return false;
+        try (FileInputStream input = new FileInputStream(apk)) {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[65536];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedException("Check cancelled.");
+                digest.update(buffer, 0, count);
+            }
+            return String.format(Locale.ROOT, "%064x", new BigInteger(1, digest.digest())).equals(checksum);
+        } catch (IOException | NoSuchAlgorithmException unavailable) {
+            return false;
+        }
     }
 
     static boolean cacheFresh(long checkedAt, long now) {

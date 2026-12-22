@@ -534,7 +534,10 @@ public final class UpdatesActivity extends CardActivity {
                         }
                         found.requireAvailable();
                         if (!local && (app.apkVersioned || app.bundled != null && UpdateVersions.needsApkVersion(found.tag))) {
-                            PackageInfo inspected = ScreensaverDownload.inspectRelease(UpdatesActivity.this, found);
+                            boolean installed = getPackageName().equals(found.pkg)
+                                    && UpdateVersions.matchesInstalledApk(new File(getPackageCodePath()), found.bytes, found.sha256);
+                            PackageInfo inspected = installed ? getPackageManager().getPackageInfo(found.pkg, 0)
+                                    : ScreensaverDownload.inspectRelease(UpdatesActivity.this, found);
                             apkCode = versionCode(inspected);
                             if (apkCode <= 0) throw new IllegalStateException("The Android APK has no usable version code.");
                             apkName = inspected.versionName == null || inspected.versionName.isEmpty()

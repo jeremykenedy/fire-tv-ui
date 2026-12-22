@@ -7,6 +7,8 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLStreamHandler;
 import java.net.URLStreamHandlerFactory;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONArray;
@@ -268,6 +270,22 @@ public final class ReleaseUpdatesTest {
                 || UpdateVersions.cacheFresh(2000, 1000)
                 || UpdateVersions.cacheFresh(0, 1000)) throw new AssertionError();
         checks += 11;
+        Path installed = Files.createTempFile("installed", ".apk");
+        try {
+            String expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+            Files.writeString(installed, "abc");
+            if (!UpdateVersions.matchesInstalledApk(installed.toFile(), 3, expected)
+                    || UpdateVersions.matchesInstalledApk(installed.toFile(), 4, expected)) {
+                throw new AssertionError("Installed APK size and checksum must both match");
+            }
+            Files.writeString(installed, "abd");
+            if (UpdateVersions.matchesInstalledApk(installed.toFile(), 3, expected)) {
+                throw new AssertionError("Different APK with the same size matched");
+            }
+            checks += 3;
+        } finally {
+            Files.deleteIfExists(installed);
+        }
         System.out.println("Published release and version checks passed: " + checks);
     }
 }
