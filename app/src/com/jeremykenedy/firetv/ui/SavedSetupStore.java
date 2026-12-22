@@ -100,6 +100,7 @@ final class SavedSetupStore {
                     DeviceSettings.prefs(context).getAll(), icons);
             Map<String, Object> restoredImages = new LinkedHashMap<>(values);
             if (!icons) restoredImages.remove("app_visibility");
+            if (!usesWallpaperImage(values.get("mode"))) restoredImages.remove("custom_wallpaper_uri");
             verifyVideo(values);
             verifyImages(restoredImages);
             Object previousWallpaper = DeviceSettings.prefs(context).getAll().get("custom_wallpaper_uri");
@@ -167,10 +168,16 @@ final class SavedSetupStore {
         return -1;
     }
 
+    private static boolean usesWallpaperImage(Object mode) {
+        return "customi".equals(mode) || "customu".equals(mode)
+                || "custom_multi".equals(mode) || "subreddit".equals(mode);
+    }
+
     private void preserveImages(JSONObject snapshot, List<File> created) throws Exception {
         JSONObject values = snapshot.getJSONObject("values");
         Map<String, String> copies = new HashMap<>();
-        if (values.has("custom_wallpaper_uri")) values.put("custom_wallpaper_uri", copyImage(values.getString("custom_wallpaper_uri"), copies, created));
+        if (usesWallpaperImage(values.opt("mode")) && values.has("custom_wallpaper_uri"))
+            values.put("custom_wallpaper_uri", copyImage(values.getString("custom_wallpaper_uri"), copies, created));
         if (values.has("app_visibility")) {
             JSONObject apps = new JSONObject(values.getString("app_visibility"));
             for (Iterator<String> i = apps.keys(); i.hasNext();) {

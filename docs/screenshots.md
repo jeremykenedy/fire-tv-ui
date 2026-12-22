@@ -6,7 +6,7 @@ Unmodified native captures from production-signed Fire TV UI 1.25.2/code 92 on G
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/home-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 Existing Home"><br>Existing Home</td>
+    <td><img src="../art/screenshots/home-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 Home after installation"><br>Home after installation</td>
     <td><img src="../art/screenshots/app-focus-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 App hover and focus controls"><br>App hover and focus controls</td>
     <td><img src="../art/screenshots/large-app-focus-ui1252-code92-api34.png" alt="Fire TV UI 1.25.2 Retained border opacity selection at 150 percent text size"><br>Retained border opacity selection at 150 percent text size</td>
   </tr>
@@ -323,7 +323,7 @@ Unmodified native captures from the production-signed Fire TV UI 1.18.0/code 80 
   </tr>
 </table>
 
-[Capture provenance](../art/screenshots/ui118-code80-provenance.json) records the exact signed APK and raw image hashes. The [source preview gallery](source-preview.md#screenshots) describes the separate alpha interface. Earlier captures remain labeled by version below.
+[Capture provenance](../art/screenshots/ui118-code80-provenance.json) records the exact signed APK and raw image hashes. Earlier captures remain labeled by version below.
 
 ## Fire TV UI 1.17.1, code 79
 
@@ -341,7 +341,7 @@ Unmodified captures from the final production-signed Fire TV UI 1.17.1/code 79 A
   </tr>
 </table>
 
-[Capture provenance](../art/screenshots/ui1171-code79-provenance.json) records the exact signed APK and raw image hashes. The [source preview gallery](source-preview.md#screenshots) describes the separate alpha interface. Earlier captures remain labeled by version below.
+[Capture provenance](../art/screenshots/ui1171-code79-provenance.json) records the exact signed APK and raw image hashes. Earlier captures remain labeled by version below.
 
 ## Fire TV UI 1.17.0, code 78
 

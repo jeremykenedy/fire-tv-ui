@@ -18,24 +18,78 @@ public class SavedSetupsTest {
     }
     public static void main(String[] args) throws Exception {
         Context c = new Context(new File(args[0], "data"));
+        c.prefs.values.put("icon_focus_growth", 30);
+        c.prefs.values.put("icon_focus_shadow_size", 38);
+        c.prefs.values.put("icon_shadow", false);
+        c.prefs.values.put("icon_focus_duration_ms", 300);
+        c.prefs.values.put("icon_focus_border_opacity", 0);
         c.prefs.values.put("apps_per_row", 7);
+        c.prefs.values.put("mix_widgets_and_cards", true);
+        Set<String> sharedOrder = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        c.prefs.values.put(HomeContentOrderRules.SETTING, sharedOrder);
         c.prefs.values.put("input_names", "{\"tvinput_name:HDMI 1\":\"Sony Receiver\"}");
         c.prefs.values.put("factory_icon_packages", new LinkedHashSet<>(Arrays.asList("app.one")));
         c.prefs.values.put("menu_overlay", "snow");
         c.prefs.values.put("menu_overlay_frozen", false);
         c.prefs.values.put("color_widget_bg_color_argb", 123);
         c.prefs.values.put("featured_feed_rotation_seconds", new LinkedHashSet<>(Arrays.asList(repeat('a',64)+":0",repeat('b',64)+":300")));
+        String showLabel = repeat('a', 64) + "\nEntire show: Verified series";
+        c.prefs.values.put("hidden_featured_series_labels", new LinkedHashSet<>(Arrays.asList(showLabel)));
         c.prefs.values.put("fire_tv_ui_sleep", 1200000);
         c.prefs.values.put("fire_tv_ui_equipment_remote", "device-local");
         c.prefs.values.put("access_token", "local-secret");
         c.prefs.values.put("folder_lock_pin", "local-pin");
+        Map<String, Object> original = new HashMap<>(c.prefs.values);
+        for (String id : new String[]{"halloween", "christmas", "winter", "hanukkah", "diwali"}) {
+            c.prefs.values.put("menu_animation", "scene_" + id);
+            c.prefs.values.put("menu_overlay", "scene_" + id);
+            c.prefs.values.put("menu_background_palette", id);
+            c.prefs.values.put("menu_overlay_palette", id);
+            c.prefs.values.put("menu_overlay_frozen", true);
+            Map<String, Object> scene = SavedSetupSettings.validate(SavedSetupSettings.capture(c.prefs.getAll()));
+            check(scene.get("menu_animation").equals("scene_" + id)
+                    && scene.get("menu_overlay").equals("scene_" + id)
+                    && scene.get("menu_overlay_frozen").equals(true), "Scene layers and Still preserved");
+            check(scene.get("factory_icon_packages").equals(original.get("factory_icon_packages"))
+                    && scene.get("apps_per_row").equals(7), "Scene capture keeps owner icons and layout");
+        }
+        c.prefs.values.clear(); c.prefs.values.putAll(original);
         JSONObject capture = SavedSetupSettings.capture(c.prefs.getAll());
         Map<String,Object> saved = SavedSetupSettings.validate(capture);
         check(saved.get("apps_per_row").equals(7), "typed integer");
+        check(Boolean.TRUE.equals(saved.get("mix_widgets_and_cards")) && sharedOrder.equals(saved.get(HomeContentOrderRules.SETTING)), "shared mode and typed order round trip");
+        JSONObject malformedShared = new JSONObject(capture.toString());
+        malformedShared.getJSONObject("values").put(HomeContentOrderRules.SETTING, new JSONArray().put("invalid"));
+        rejects(() -> SavedSetupSettings.validate(malformedShared), "invalid shared order rejected");
+        check(saved.get("icon_focus_growth").equals(30) && saved.get("icon_focus_shadow_size").equals(38)
+                && saved.get("icon_shadow").equals(false), "focus size and explicit shadow Off round trip");
+        for (String key : new String[]{"icon_focus_growth", "icon_focus_shadow_size"}) {
+            for (Object invalid : new Object[]{-1, 39, "18", 18.5, true}) {
+                JSONObject malformed = new JSONObject(capture.toString());
+                malformed.getJSONObject("values").put(key, invalid);
+                rejects(() -> SavedSetupSettings.validate(malformed), "invalid focus size rejected");
+            }
+        }
+        check(saved.get("icon_focus_duration_ms").equals(300) && saved.get("icon_focus_border_opacity").equals(0), "focus speed and border Off round trip");
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
+            Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : new Object[]{-1, 101, "50", 50.5, false};
+            for (Object invalid : invalids) {
+                JSONObject malformed = new JSONObject(capture.toString());
+                malformed.getJSONObject("values").put(key, invalid);
+                rejects(() -> SavedSetupSettings.validate(malformed), "invalid focus motion setting rejected");
+            }
+        }
         check(((String)saved.get("input_names")).contains("Sony Receiver"), "input names saved");
         check(((Set<?>)saved.get("factory_icon_packages")).contains("app.one"), "factory icon choice saved");
         check(saved.get("menu_overlay_frozen").equals(false), "typed boolean");
         check(saved.get("featured_feed_rotation_seconds") instanceof Set, "typed set");
+        check(((Set<?>) saved.get("hidden_featured_series_labels")).contains(showLabel), "hidden show label round trip");
+        JSONObject badShow = new JSONObject(capture.toString());
+        badShow.getJSONObject("values").put("hidden_featured_series_labels", new JSONArray().put("bad\nShow"));
+        rejects(() -> SavedSetupSettings.validate(badShow), "invalid show label rejected");
         check(saved.containsKey("menu_animation") && saved.get("menu_animation")==null, "absent settings recorded");
         check(!saved.containsKey("fire_tv_ui_sleep") && !saved.containsKey("access_token") && !saved.containsKey("folder_lock_pin"), "operational and secret exclusions");
         c.prefs.values.put("menu_animation", "aurora");
@@ -56,6 +110,7 @@ public class SavedSetupsTest {
         rejects(()->SavedSetupSettings.apply(c.prefs,Collections.singletonMap("apps_per_row",3)),"failed preference commit");
         check(c.prefs.values.equals(before),"failed preference commit rolls back memory");
         File source = new File(args[0],"wallpaper.png"); Files.write(source.toPath(),new byte[]{1,2,3,4});
+        c.prefs.values.put("mode","customi");
         c.prefs.values.put("custom_wallpaper_uri",Uri.fromFile(source).toString());
         c.prefs.values.put("icon_pack_package","builtin:holiday:winter");
         c.prefs.values.put("app_visibility",new JSONObject().put("app.one",new JSONObject().put("hidden",true).put("customIconUri",Uri.fromFile(source).toString())).toString());
@@ -125,9 +180,80 @@ public class SavedSetupsTest {
         Files.write(registry.toPath(),"{broken".getBytes("UTF-8"));
         rejects(()->store.apply(next,true),"corrupt registry fails before apply");
         check(c.prefs.values.equals(unchanged),"invalid snapshot leaves all preferences unchanged");
+        Context sizes = new Context(new File(args[0], "card-size-data"));
+        sizes.prefs.values.put("widgets_config", "independent");
+        sizes.prefs.values.put(FeaturedCardSize.WIDTH, 600);
+        sizes.prefs.values.put(FeaturedCardSize.HEIGHT, 300);
+        SavedSetupStore sizeStore = new SavedSetupStore(sizes);
+        String large = sizeStore.save("Large cards", null);
+        sizes.prefs.values.remove(FeaturedCardSize.WIDTH);sizes.prefs.values.remove(FeaturedCardSize.HEIGHT);
+        String defaultCards = sizeStore.save("Default cards", null);
+        sizeStore.apply(large, true);
+        check(sizes.prefs.values.get(FeaturedCardSize.WIDTH).equals(600) && sizes.prefs.values.get(FeaturedCardSize.HEIGHT).equals(300), "setup restores paired custom size");
+        sizeStore.apply(defaultCards, true);
+        check(!sizes.prefs.values.containsKey(FeaturedCardSize.WIDTH) && !sizes.prefs.values.containsKey(FeaturedCardSize.HEIGHT), "default setup removes both dimensions");
+        check(sizes.prefs.values.get("widgets_config").equals("independent"), "card sizing does not alter widgets");
+        for (Object[] pair : new Object[][]{{240,null},{null,135},{239,135},{600,301},{"400",210}}) {
+            JSONObject badSize = new JSONObject().put("keys", new org.json.JSONArray().put("mode").put(FeaturedCardSize.WIDTH).put(FeaturedCardSize.HEIGHT))
+                    .put("values", new JSONObject().put("mode","custom").put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]));
+            Map<String,Object> beforeSize = new LinkedHashMap<>(sizes.prefs.values);
+            rejects(() -> SavedSetupSettings.apply(sizes.prefs, SavedSetupSettings.toApply(badSize, sizes.prefs.values, true)), "malformed card size pair");
+            check(beforeSize.equals(sizes.prefs.values), "malformed setup cannot partially apply");
+        }
+        inactiveWallpapers(new File(args[0], "inactive-wallpaper-data"));
         videoReferences(new File(args[0], "video-data"));
         System.out.println("Saved setups: "+checks+" checks passed");
     }
+    private static void inactiveWallpapers(File directory) throws Exception {
+        Context c = new Context(directory);
+        SavedSetupStore store = new SavedSetupStore(c);
+        String missing = Uri.fromFile(new File(directory, "missing.png")).toString();
+        for (String mode : new String[]{"light", "dark", "custom"}) {
+            c.prefs.values.put("mode", mode);
+            c.prefs.values.put("custom_wallpaper_uri", missing);
+            c.prefs.values.put("apps_per_row", 7);
+            Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+            String id = store.save(mode + " with inactive image", null);
+            check(c.prefs.values.equals(before), "saving inactive image history does not change current settings");
+            JSONObject values = store.list().get(store.list().size()-1).getJSONObject("settings").getJSONObject("values");
+            check(values.getString("custom_wallpaper_uri").equals(missing), "inactive stale URI is kept exactly");
+            c.prefs.values.put("apps_per_row", 3);
+            store.apply(id, true);
+            check(c.prefs.values.get("apps_per_row").equals(7) && c.prefs.values.get("mode").equals(mode)
+                    && c.prefs.values.get("custom_wallpaper_uri").equals(missing), "inactive missing image does not block setup apply");
+        }
+        for (String mode : new String[]{"customi", "customu", "custom_multi", "subreddit"}) {
+            c.prefs.values.put("mode", mode);
+            Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+            int count = store.list().size();
+            rejects(() -> store.save("Missing active " + mode, null), "active missing image remains rejected");
+            check(c.prefs.values.equals(before) && store.list().size()==count, "failed active image save is atomic");
+        }
+        File source = new File(directory, "active.png");
+        Files.write(source.toPath(), new byte[]{1,2,3});
+        c.prefs.values.put("mode", "customi");
+        c.prefs.values.put("custom_wallpaper_uri", Uri.fromFile(source).toString());
+        String active = store.save("Active image", null);
+        JSONObject activeValues = store.list().get(store.list().size()-1).getJSONObject("settings").getJSONObject("values");
+        File copy = new File(Uri.parse(activeValues.getString("custom_wallpaper_uri")).getPath());
+        Files.delete(copy.toPath());
+        c.prefs.values.put("mode", "light");
+        c.prefs.values.put("apps_per_row", 3);
+        File blur = new File(directory, "wallpaper_blur.jpg");Files.write(blur.toPath(),new byte[]{8,9});
+        Map<String, Object> before = new LinkedHashMap<>(c.prefs.values);
+        rejects(() -> store.apply(active, true), "active saved image missing rejects apply");
+        check(c.prefs.values.equals(before) && Arrays.equals(Files.readAllBytes(blur.toPath()), new byte[]{8,9}), "failed active image apply preserves settings and cache");
+        File dormant = new File(directory, "saved-setups/dormant.image");Files.write(dormant.toPath(),new byte[]{4,5});
+        c.prefs.values.put("custom_wallpaper_uri", Uri.fromFile(dormant).toString());
+        String old = store.save("Dormant saved image", null);
+        c.prefs.values.remove("custom_wallpaper_uri");store.save("Different layout", null);
+        check(dormant.exists(), "pruning preserves an inactive saved asset referenced by an older setup");
+        Files.delete(dormant.toPath());store.apply(old, true);
+        check(c.prefs.values.get("custom_wallpaper_uri").equals(Uri.fromFile(dormant).toString()), "older inactive missing asset remains restorable without rewriting its URI");
+        c.prefs.values.put("app_visibility", new JSONObject().put("app.one",new JSONObject().put("customIconUri",missing)).toString());
+        rejects(() -> store.save("Missing icon",null), "inactive wallpaper does not bypass custom icon validation");
+    }
+
     private static void videoReferences(File directory) throws Exception {
         Context c = new Context(directory);
         SavedSetupStore store = new SavedSetupStore(c);
@@ -137,6 +263,11 @@ public class SavedSetupsTest {
         c.prefs.values.put("mode", "customv");
         c.prefs.values.put("custom_video_uri", uri);
         c.prefs.values.put("apps_per_row", 7);
+        c.prefs.values.put("mix_widgets_and_cards", true);
+        Set<String> sharedOrder = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        c.prefs.values.put(HomeContentOrderRules.SETTING, sharedOrder);
         String id = store.save("Video wallpaper", null);
         JSONObject values = store.list().get(0).getJSONObject("settings").getJSONObject("values");
         check(values.getString("custom_video_uri").equals(uri), "video source saved without replacement");

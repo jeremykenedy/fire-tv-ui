@@ -8,7 +8,10 @@ final class RecommendationRules {
         "com.netflix.ninja", "com.amazon.firebat", "com.amazon.avod.thirdpartyclient",
         "com.amazon.tv.livetv", "com.amazon.hedwig", "com.amazon.firetv.youtube",
         "com.amazon.firetv.youtube.tv", "com.google.android.youtube.tv",
-        "com.spotify.tv.android", "com.tubitv.ott"
+        "com.spotify.tv.android", "com.tubitv.ott", "com.plexapp.android",
+        "com.jeremykenedy.fireiptv", "tv.own.owntv", "com.openiptv.app",
+        "com.amazon.spiderpork", "com.sling", "com.apple.airplay.amazon.airplay",
+        "com.hulu.plus", "com.amazon.bueller.music"
     };
 
     private RecommendationRules() {}
@@ -26,6 +29,15 @@ final class RecommendationRules {
             case "com.google.android.youtube.tv": return "YouTube";
             case "com.spotify.tv.android": return "Spotify";
             case "com.tubitv.ott": return "Tubi";
+            case "com.plexapp.android": return "Plex";
+            case "com.jeremykenedy.fireiptv": return "Fire IPTV";
+            case "tv.own.owntv": return "OwnTV";
+            case "com.openiptv.app": return "OpenIPTV";
+            case "com.amazon.spiderpork": return "Luna";
+            case "com.sling": return "Sling";
+            case "com.apple.airplay.amazon.airplay": return "AirPlay";
+            case "com.hulu.plus": return "Hulu";
+            case "com.amazon.bueller.music": return "Amazon Music";
             default: return null;
         }
     }
@@ -34,6 +46,22 @@ final class RecommendationRules {
         return label(source) != null && source.equals(creator)
                 && "recommendation".equals(category) && title != null
                 && !title.trim().isEmpty() && title.length() <= 512;
+    }
+
+    static String source(String provider) {
+        String prefix = "fire-tv-ui-recommendations:";
+        if (provider == null || !provider.startsWith(prefix)) return null;
+        String value = provider.substring(prefix.length());
+        int separator = value.indexOf(':');
+        if (separator >= 0) {
+            if (!validIdentity(value.substring(separator + 1))) return null;
+            value = value.substring(0, separator);
+        }
+        return label(value) == null ? null : value;
+    }
+
+    static int perSourceLimit(int sources) {
+        return sources <= 0 ? 24 : Math.min(24, 96 / sources);
     }
 
     static String identity(String source, String notificationKey, String title) {

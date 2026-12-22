@@ -51,6 +51,17 @@ public final class IconOverridesTest {
         try {IconOverrides.save(prefs,"app.two",true);throw new AssertionError("write failure ignored");}catch(IllegalStateException expected){}
         check(before.equals(prefs.getString("app_visibility","")),"failed store did not clear artwork");
         check(!prefs.values.containsKey(IconOverrides.FACTORY),"failed store did not retain factory override");
+        try {IconPickerSettings.save(prefs,"app.two","file:///candidate.png");throw new AssertionError("selection failure ignored");}catch(IllegalStateException expected){}
+        check(before.equals(prefs.getString("app_visibility","")),"failed selection restored exact original bytes after in-memory commit mutation");
+        prefs.fail=false;
+        IconPickerSettings.save(prefs,"app.one","file:///retained.png");
+        JSONObject selected = new JSONObject(prefs.getString("app_visibility",""));
+        check(selected.getJSONObject("app.one").getString("customIconUri").equals("file:///retained.png"),"selected icon stored");
+        check(selected.getJSONObject("app.one").getBoolean("hidden") && selected.getJSONObject("app.one").getString("future").equals("preserved"),"selection preserves selected tile behavior");
+        check(selected.getJSONObject("app.two").toString().equals(new JSONObject(before).getJSONObject("app.two").toString()),"selection preserves other icons");
+        Prefs absent = new Prefs(); absent.fail=true;
+        try {IconPickerSettings.save(absent,"app.one","file:///candidate.png");throw new AssertionError("absent selection failure ignored");}catch(IllegalStateException expected){}
+        check(!absent.values.containsKey("app_visibility"),"failed selection restores original absence");
         prefs.fail=false;prefs.values.put("app_visibility","bad json");
         try {IconOverrides.save(prefs,"app.two",true);throw new AssertionError("malformed settings overwritten");}catch(org.json.JSONException expected){}
         check(prefs.values.get("app_visibility").equals("bad json"),"malformed state preserved");

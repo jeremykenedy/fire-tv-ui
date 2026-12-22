@@ -2,6 +2,10 @@ package com.jeremykenedy.firetv.ui;
 
 public final class CardSourceStatusTest {
     public static void main(String[] args) {
+        check(CardSourceStatus.app(false, 0, false).equals("Not installed on this TV"), "Missing app is not an empty feed.");
+        check(CardSourceStatus.app(true, 0, false).contains("no shared content"), "Installed app alone is not content.");
+        check(CardSourceStatus.app(true, 7, false).equals("7 shared content cards"), "Show real published count.");
+        check(CardSourceStatus.app(true, 0, true).contains("could not be read"), "Failed reads must not look empty.");
         String empty = CardSourceStatus.summary(false, 0, 0, false);
         check(empty.contains("enabled") && empty.contains("have not published"), "Empty feed must explain missing published content.");
         String unavailable = CardSourceStatus.summary(false, 0, 0, true);

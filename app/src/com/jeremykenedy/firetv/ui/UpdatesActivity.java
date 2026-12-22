@@ -53,6 +53,7 @@ public final class UpdatesActivity extends CardActivity {
         Long publishedCode;
         String publishedAppVersion;
         boolean checked;
+        boolean checking;
         TextView heading;
         TextView detail;
         TextView action;
@@ -169,6 +170,7 @@ public final class UpdatesActivity extends CardActivity {
                 addButton(rows, app.action);
                 app.verification = button("Release details", new View.OnClickListener() {
                     @Override public void onClick(View view) {
+                        if (app.checking || app.published == null) return;
                         new AlertDialog.Builder(UpdatesActivity.this)
                                 .setTitle(app.name + " release details")
                                 .setMessage(app.message + "\n\nSource: " + app.sourceRepo
@@ -184,6 +186,7 @@ public final class UpdatesActivity extends CardActivity {
                 String available = app.published == null ? "Not checked"
                         : app.publishedAppVersion == null ? app.published.tag : app.publishedAppVersion;
                 if (app.checked && app.published == null) available = "Check unavailable";
+                if (app.checking) available = "Checking...";
                 app.detail.setText("Installed: " + installed.versionName + "   Available: " + available
                         + "\n" + app.message);
                 Integer order = app.published == null ? null
@@ -194,6 +197,7 @@ public final class UpdatesActivity extends CardActivity {
                         : order > 0 ? "Install update " + available
                         : order == 0 ? "Matches checked release" : "Installed version is newer";
                 if (app.sourceRepo == null) label = "No update source available";
+                if (app.checking) label = "Checking...";
                 app.action.setText(label);
                 app.action.setEnabled(!busy && app.sourceRepo != null
                         && (app.published == null || order == null || order > 0));
@@ -248,6 +252,7 @@ public final class UpdatesActivity extends CardActivity {
             return;
         }
         busy = true;
+        resetCheck(apps, retry);
         status.setText(retry == null ? "Checking installed apps..." : "Checking " + retry.name + "...");
         progress.setIndeterminate(true);
         progress.setVisibility(View.VISIBLE);
@@ -326,6 +331,7 @@ public final class UpdatesActivity extends CardActivity {
                         @Override
                         public void run() {
                             if (!isFinishing() && !isDestroyed()) {
+                                app.checking = false;
                                 app.checked = true;
                                 status.setText("Checked " + completed + " of " + (retry == null ? apps.size() : 1) + " apps: " + app.name);
                                 app.published = release;
@@ -352,6 +358,19 @@ public final class UpdatesActivity extends CardActivity {
                 });
             }
         });
+    }
+
+    private static void resetCheck(List<Row> apps, Row retry) {
+        for (Row app : apps) {
+            if (retry != null && retry != app) continue;
+            app.checking = true;
+            app.checked = false;
+            app.published = null;
+            app.publishedCode = null;
+            app.publishedAppVersion = null;
+            app.staged = false;
+            app.message = "Checking published release...";
+        }
     }
 
     private String checkedMessage(ScreensaverCatalog.Entry release, long checkedAt, boolean repositoryTag) {

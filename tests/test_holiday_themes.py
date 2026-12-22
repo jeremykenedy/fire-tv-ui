@@ -48,10 +48,31 @@ public class HolidayTest {
     String style=overlay?MenuBackgroundOptions.OVERLAY:MenuBackgroundOptions.STYLE;
     String palette=overlay?MenuBackgroundOptions.OVERLAY_PALETTE:MenuBackgroundOptions.PALETTE;
     String frozen=overlay?MenuBackgroundOptions.OVERLAY_FROZEN:MenuBackgroundOptions.FROZEN;
-    before.put(style,t.motif);before.put(palette,t.id);before.put(frozen,!animated);
+    before.put(style,HolidayThemes.appearance(t));before.put(palette,t.id);before.put(frozen,!animated);
     check(before.equals(DeviceSettings.values),"Preset altered unselected settings: "+t.id);
    }
   }
+  int scenes=0;
+  for(HolidayThemes.Theme t:HolidayThemes.ALL) {
+   if(HolidayThemes.hasScene(t.id)) {
+    scenes++;
+    int selected=MenuBackgroundOptions.style(HolidayThemes.appearance(t));
+    check(t.id.equals(MenuBackgroundOptions.holidayScene(selected)),"Scene selection lost");
+    check(MenuBackgroundOptions.animated(selected),"Scene cannot animate");
+    int motion=MenuBackgroundOptions.seasonalStyle(selected);
+    check(motion>=17 && motion<=23,"Unsupported scene motion: "+t.id);
+   } else check(HolidayThemes.appearance(t).equals(t.motif),"Existing palette choice changed");
+  }
+  check(scenes==41 && HolidayThemes.ALL.length==41,"Scene completion scope changed");
+  check(!HolidayThemes.hasScene("unknown") && !HolidayThemes.hasScene(null),"Unknown holiday accepted");
+  check(MenuBackgroundOptions.style("scene_unknown")==0,"Unknown style did not fall back to wallpaper");
+  String[] legacy={"off","particles","aurora","constellation","prism","silk","bokeh","stars","embers","waves","rain","orbits","rays",
+   "still_midnight","still_graphite","still_forest","still_plum","snow","snowflakes","leaves","hearts_falling","hearts_floating","petals","lanterns",
+   "contours","fireflies","scene_halloween","scene_christmas","scene_winter","scene_hanukkah","scene_diwali"};
+  for(int i=0;i<legacy.length;i++)check(MenuBackgroundOptions.style(legacy[i])==i,"Existing persisted style ID moved");
+  String[] additions={"new_year","lunar_new_year","ramadan","eid_fitr","spring","autumn","valentine","st_patrick","easter","kwanzaa","thanksgiving","summer","epiphany","eid_adha","passover","rosh_hashanah","yom_kippur","sukkot","purim","holi","navratri","janmashtami","ganesh_chaturthi","vaisakhi","gurpurab","vesak","losar","obon","mahavir_jayanti","paryushan","naw_ruz","ridvan","nowruz","mehrgan","independence","juneteenth"};
+  for(int i=0;i<additions.length;i++)check(MenuBackgroundOptions.holidayScene(31+i).equals(additions[i]),"New scene did not append in order");
+  check(MenuBackgroundOptions.STYLES.length==MenuBackgroundOptions.LABELS.length,"Missing scene control label");
   for(String id:new String[]{"christmas","hanukkah","ramadan","diwali","vaisakhi","vesak","paryushan","naw_ruz","nowruz"})
    check(ids.contains(id),"Missing community preset");
   for(String value:new String[]{"snow","snowflakes","leaves","hearts_falling","hearts_floating"})

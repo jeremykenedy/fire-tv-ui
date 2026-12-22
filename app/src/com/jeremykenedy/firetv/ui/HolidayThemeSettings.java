@@ -11,7 +11,7 @@ final class HolidayThemeSettings {
         HolidayThemes.Theme theme = HolidayThemes.find(id);
         if (theme == null) throw new IllegalArgumentException("Choose a holiday theme.");
         SharedPreferences.Editor edit = DeviceSettings.prefs(context).edit();
-        edit.putString(overlay ? MenuBackgroundOptions.OVERLAY : MenuBackgroundOptions.STYLE, theme.motif);
+        edit.putString(overlay ? MenuBackgroundOptions.OVERLAY : MenuBackgroundOptions.STYLE, HolidayThemes.appearance(theme));
         edit.putString(overlay ? MenuBackgroundOptions.OVERLAY_PALETTE : MenuBackgroundOptions.PALETTE, id);
         edit.putBoolean(overlay ? MenuBackgroundOptions.OVERLAY_FROZEN : MenuBackgroundOptions.FROZEN, !animated);
         if (icons) {

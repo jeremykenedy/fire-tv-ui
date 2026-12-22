@@ -103,6 +103,14 @@ public final class BackupMigrationTest {
         BackupStore.save(context);
         check(new JSONObject(Files.readString(BackupStore.file(false).toPath()))
                 .getJSONArray("hidden_featured_cards").getString(0).equals(hidden));
+        String showLabel = hidden + "\nEntire show: Verified series";
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("hidden_featured_series_labels", new org.json.JSONArray().put(showLabel)).toString());
+        BackupStore.restore(context, true);
+        check(((java.util.Set<?>) context.prefs.values.get("hidden_featured_series_labels")).contains(showLabel));
+        BackupStore.save(context);
+        check(new JSONObject(Files.readString(BackupStore.file(false).toPath()))
+                .getJSONArray("hidden_featured_series_labels").getString(0).equals(showLabel));
         Map<String,Object> hiddenBefore = new HashMap<>(context.prefs.values);
         for (Object bad : new Object[] {"raw-intent", new org.json.JSONArray().put("raw-intent")}) {
             Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
@@ -110,6 +118,10 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context, true); throw new AssertionError("Invalid hidden identity accepted"); }
             catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         }
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("hidden_featured_series_labels", new org.json.JSONArray().put("raw-identity\nShow")).toString());
+        try { BackupStore.restore(context, true); throw new AssertionError("Invalid show label accepted"); }
+        catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         for (String key : new String[]{"menu_animation", "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness"}) {
             Object invalid = key.equals("menu_animation") ? "unknown-style" : 6;
             Files.writeString(BackupStore.file(true).toPath(), new JSONObject().put(key, invalid).toString());
@@ -133,6 +145,16 @@ public final class BackupMigrationTest {
         BackupStore.restore(context, true); BackupStore.save(context);
         JSONObject restoredLayers = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
         for (String key : layers.keySet()) check(layers.get(key).equals(restoredLayers.get(key)));
+        for (String id : new String[]{"halloween", "christmas", "winter", "hanukkah", "diwali"}) {
+            JSONObject scene = new JSONObject().put("menu_animation", "scene_" + id)
+                    .put("menu_overlay", "scene_" + id).put("menu_background_palette", id)
+                    .put("menu_overlay_palette", id).put("menu_animation_frozen", true)
+                    .put("menu_overlay_frozen", false);
+            Files.writeString(BackupStore.file(true).toPath(), scene.toString());
+            BackupStore.restore(context, true); BackupStore.save(context);
+            JSONObject exportedScene = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
+            for (String key : scene.keySet()) check(scene.get(key).equals(exportedScene.get(key)));
+        }
         JSONObject animation = new JSONObject().put("menu_animation", "aurora")
                 .put("menu_animation_speed", 25).put("menu_animation_intensity", 75)
                 .put("menu_animation_brightness", 50);
@@ -174,6 +196,42 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context, true); throw new AssertionError("Invalid rotation accepted"); }
             catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         }
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
+            int[] choices = key.endsWith("_ms") ? new int[]{120, 180, 300} : new int[]{0, 25, 50, 75, 90, 100};
+            for (int value : choices) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, value).toString());
+                BackupStore.restore(context, true);
+                check(context.prefs.values.get(key).equals(value));
+                BackupStore.save(context);
+                check(new JSONObject(Files.readString(BackupStore.file(false).toPath())).getInt(key) == value);
+            }
+            Map<String,Object> focusBefore = new HashMap<>(context.prefs.values);
+            Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : new Object[]{-1, 101, "50", 50.5, false};
+            for (Object invalid : invalids) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, invalid).toString());
+                try { BackupStore.restore(context, true); throw new AssertionError("Invalid focus setting accepted"); }
+                catch (org.json.JSONException expected) { check(context.prefs.values.equals(focusBefore)); }
+            }
+        }
+        for (String key : new String[]{"icon_focus_growth", "icon_focus_shadow_size"}) {
+            for (int value : key.equals("icon_focus_growth") ? new int[]{0,18,30} : new int[]{1,18,28,38}) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key,value).put("icon_shadow",false).toString());
+                BackupStore.restore(context,true);
+                check(context.prefs.values.get(key).equals(value));
+                check(context.prefs.values.get("icon_shadow").equals(false));
+                BackupStore.save(context);
+                check(new JSONObject(Files.readString(BackupStore.file(false).toPath())).getInt(key)==value);
+            }
+            for(Object invalid:new Object[]{-1,39,"18",18.5,true}) {
+                Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key,invalid).toString());
+                Map<String,Object> beforeInvalid=new HashMap<>(context.prefs.values);
+                try { BackupStore.restore(context,true);throw new AssertionError("Invalid focus size accepted"); }
+                catch(org.json.JSONException expected){check(beforeInvalid.equals(context.prefs.values));}
+            }
+        }
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).toString());
+        BackupStore.restore(context,true);
         for (String key : new String[] {"menu_transition_style", "app_scroll_direction", "app_max_rows"}) {
             Object[] good = key.equals("menu_transition_style") ? new Object[] {"default", "none", "fade", "slide"}
                     : key.equals("app_scroll_direction") ? new Object[] {"vertical", "horizontal"}
@@ -219,6 +277,34 @@ public final class BackupMigrationTest {
                 check(hiddenBefore.equals(context.prefs.values));
             }
         }
+        for (int[] pair : new int[][]{{240,135},{320,168},{400,210},{480,252},{600,300}}) {
+            Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore)
+                    .put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]).toString());
+            BackupStore.restore(context,true); BackupStore.save(context);
+            JSONObject saved = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
+            check(saved.getInt(FeaturedCardSize.WIDTH)==pair[0] && saved.getInt(FeaturedCardSize.HEIGHT)==pair[1]);
+        }
+        for (Object[] pair : new Object[][]{{240,null},{null,135},{239,135},{600,301},{"400",210},{400,210.5}}) {
+            Map<String,Object> beforeSize=new HashMap<>(context.prefs.values);
+            Files.writeString(BackupStore.file(true).toPath(), new JSONObject().put("theme","must-not-apply")
+                    .put(FeaturedCardSize.WIDTH,pair[0]).put(FeaturedCardSize.HEIGHT,pair[1]).toString());
+            try { BackupStore.restore(context,true);throw new AssertionError("Invalid card size accepted"); }
+            catch(org.json.JSONException expected){check(beforeSize.equals(context.prefs.values));}
+        }
+        java.util.Set<String> shared = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
+                java.util.Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
+                HomeContentOrderRules.column(1), -1);
+        JSONObject mixed = new JSONObject().put("mix_widgets_and_cards",true)
+                .put(HomeContentOrderRules.SETTING,new org.json.JSONArray(shared));
+        Files.writeString(BackupStore.file(true).toPath(),mixed.toString());
+        BackupStore.restore(context,true);
+        check(Boolean.TRUE.equals(context.prefs.values.get("mix_widgets_and_cards")));
+        check(shared.equals(context.prefs.values.get(HomeContentOrderRules.SETTING)));
+        Map<String,Object> mixedBefore = new HashMap<>(context.prefs.values);
+        mixed.put(HomeContentOrderRules.SETTING,new org.json.JSONArray().put("bad"));
+        Files.writeString(BackupStore.file(true).toPath(),mixed.toString());
+        try { BackupStore.restore(context,true); throw new AssertionError("Invalid shared order accepted"); }
+        catch(org.json.JSONException expected) { check(mixedBefore.equals(context.prefs.values)); }
         System.out.println("Device-local backup migration checks passed.");
     }
 }

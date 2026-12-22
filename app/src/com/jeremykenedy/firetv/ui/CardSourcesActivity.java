@@ -111,6 +111,8 @@ public final class CardSourcesActivity extends CardActivity {
                                                         preview.error != null
                                                                 || watchNext.error != null)
                                                 + "\n\n"
+                                                + requestedApps(preview, watchNext)
+                                                + "\n\n"
                                                 + preview.describe(
                                                         "Featured cards", CardSourcesActivity.this)
                                                 + "\n\n"
@@ -139,6 +141,70 @@ public final class CardSourcesActivity extends CardActivity {
                         },
                         "read-card-sources")
                 .start();
+    }
+
+    private String requestedApps(Source preview, Source watchNext) {
+        Source shared = sharedCards();
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        Map<String, Boolean> installed = new LinkedHashMap<>();
+        for (String source : RecommendationRules.PACKAGES) {
+            String label = RecommendationRules.label(source);
+            if (!counts.containsKey(label)) { counts.put(label, 0); installed.put(label, false); }
+            for (Source snapshot : new Source[] {preview, watchNext, shared}) {
+                Integer count = snapshot.packages.get(source);
+                if (count != null) counts.put(label, counts.get(label) + count);
+            }
+            try {
+                getPackageManager().getApplicationInfo(source, 0);
+                installed.put(label, true);
+            } catch (android.content.pm.PackageManager.NameNotFoundException absent) { }
+        }
+        boolean failed = preview.error != null || watchNext.error != null || shared.error != null;
+        StringBuilder value = new StringBuilder("Cards from your apps:");
+        for (String label : counts.keySet()) {
+            value.append("\n").append(label).append(": ")
+                    .append(CardSourceStatus.app(installed.get(label), counts.get(label), failed));
+        }
+        return value.append("\n\nCounts include shared recommendations and connected Plex feeds."
+                + " Hidden cards remain published; an installed app alone does not supply content.")
+                .toString();
+    }
+
+    private Source sharedCards() {
+        Source result = new Source();
+        Map<Long, String> channels = new LinkedHashMap<>();
+        try {
+            try (Cursor cursor = getContentResolver().query(
+                    Uri.parse("content://android.media.tv/channel"),
+                    new String[] {"_id", "package_name", "internal_provider_id"}, null, null, null)) {
+                if (cursor == null) throw new IllegalStateException();
+                while (cursor.moveToNext()) {
+                    if (!getPackageName().equals(cursor.getString(1))) continue;
+                    String provider = cursor.getString(2);
+                    if (provider == null) continue;
+                    String source = null;
+                    String prefix = "fire-tv-ui-recommendations:";
+                    if (provider.startsWith(prefix)) {
+                        String candidate = provider.substring(prefix.length());
+                        if (RecommendationRules.label(candidate) != null) source = candidate;
+                    } else if (PlexFeedData.label(provider) != null) source = "com.plexapp.android";
+                    if (source != null) channels.put(cursor.getLong(0), source);
+                }
+            }
+            try (Cursor cursor = getContentResolver().query(
+                    Uri.parse("content://android.media.tv/preview_program"),
+                    new String[] {"package_name", "channel_id"}, null, null, null)) {
+                if (cursor == null) throw new IllegalStateException();
+                while (cursor.moveToNext()) {
+                    if (!getPackageName().equals(cursor.getString(0))) continue;
+                    String source = channels.get(cursor.getLong(1));
+                    if (source == null) continue;
+                    Integer previous = result.packages.get(source);
+                    result.packages.put(source, previous == null ? 1 : previous + 1);
+                }
+            }
+        } catch (Exception unavailable) { result.error = "Shared cards could not be read."; }
+        return result;
     }
 
     private String personalFeeds() {
