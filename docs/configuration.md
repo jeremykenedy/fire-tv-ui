@@ -59,6 +59,14 @@ Open **UI settings > Cards**. Select a Home card or press Menu for **Open**, **H
 
 Turning cards Off removes the reserved card band when widgets are also disabled. Enabled widgets retain their row. **Channel Cards** manages channel visibility and individual items. **Card timers** sets the global title interval and optional individual channel timers, including Manual and custom whole seconds. Each channel can return to the global timer independently.
 
+## Now Playing
+
+Enable **Settings > UI settings > Widgets**, return to Home and choose **Add Widget > Now Playing**. Choose **Add** or **Add Small**. Hold Select on the widget to replace or remove it.
+
+Select the widget to open controls. If prompted, choose **Manage notification access**. Android grants broad notification access to Fire TV UI. This is the same permission used for app recommendation cards. The recommendation setting stays separate. If your TV hides this settings screen, the widget cannot grant itself access.
+
+Start music or video in an app that shares an Android media session. A playing session takes priority over a paused session. Select the widget for Play, Pause, Previous or Next when the player supports them. Back returns to the same tile. Playback details stay in memory and are excluded from launcher backups.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

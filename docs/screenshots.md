@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.31.0 (code 112) on Google TV API 34 at 1920x1080. A local test player provided sample tracks through an Android media session.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/playing-ui1310-code112-api34.png" alt="Fire TV UI 1.31.0 Now Playing selected on Home"><br>Now Playing selected on Home</td>
+    <td><img src="../art/screenshots/playback-controls-ui1310-code112-api34.png" alt="Fire TV UI 1.31.0 Play and Next for a paused track"><br>Play and Next for a paused track</td>
+    <td><img src="../art/screenshots/playback-readonly-ui1310-code112-api34.png" alt="Fire TV UI 1.31.0 A player that shares a title without controls"><br>A player that shares a title without controls</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1310-code112-provenance.json) include APK and image hashes. See [Now Playing](configuration.md#now-playing) and the [upgrade guide](releases/v1.31.0.md).
+
+## Historical stable 1.30.0 interface
+
 Fire TV UI 1.30.0 (code 111) on Google TV API 34 at 1920x1080. Help includes examples from earlier 1.x versions. The version and results inside the Updates example are sample data.
 
 <table>

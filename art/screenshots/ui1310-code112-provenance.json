@@ -1,0 +1,26 @@
+{
+  "version": "1.31.0",
+  "versionCode": 112,
+  "apkSha256": "ef65eb8b40b6f0273f0a3417070e7f58ea6f8c533f08a00802edb1ed9de68af2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "a59332e5eef8ad20e142475f8c4ccc165eed94ca",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.30.0 installation. A local test player provided sample tracks through an Android media session.",
+  "images": [
+    {
+      "file": "art/screenshots/playing-ui1310-code112-api34.png",
+      "sha256": "8bb1e85206a8028033fb0154eb41fb83056175ea2de6e4c67ef18d22498e6dc7",
+      "caption": "Now Playing selected on Home"
+    },
+    {
+      "file": "art/screenshots/playback-controls-ui1310-code112-api34.png",
+      "sha256": "592276059c55bde7b469354b4382ba3b23b3c88c22435c85c29bf36b2849fc52",
+      "caption": "Play and Next for a paused track"
+    },
+    {
+      "file": "art/screenshots/playback-readonly-ui1310-code112-api34.png",
+      "sha256": "96e12f36549cf4ce78dec5c2b276f1dadaac3e70603e7cfcc288617e99adf1e2",
+      "caption": "A player that shares a title without controls"
+    }
+  ]
+}
