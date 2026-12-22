@@ -113,7 +113,7 @@ def patch_home_widgets(paths):
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
     init = [f'    move-object/16 v{last+1}, v1', f'    move-object/16 v{last+2}, v2']
-    dispatch = []
+    dispatch = ['    sget-object v6, LQ3/b9;->t:LQ3/b9;', '    if-eq v5, v6, :home_widget']
     for ordinal, (key, label) in enumerate(widgets, 21):
         field = key[0].lower() + key[1:] + ':LQ3/b9;'
         anchor = '.field public static final synthetic x:'
@@ -1204,7 +1204,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',
