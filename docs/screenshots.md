@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.27.2 (code 101) on Google TV API 34 at 1920x1080. The second capture shows a connection timeout. The third shows the same app after retry, when 1.27.1 was still the latest public release.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1272-code101-api34.png" alt="Fire TV UI 1.27.2 Home after upgrading"><br>Home after upgrading</td>
+    <td><img src="../art/screenshots/timeout-ui1272-code101-api34.png" alt="Fire TV UI 1.27.2 Connection timeout with Retry check focused"><br>Connection timeout with Retry check focused</td>
+    <td><img src="../art/screenshots/retry-ui1272-code101-api34.png" alt="Fire TV UI 1.27.2 Release details after a successful retry"><br>Release details after a successful retry</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1272-code101-provenance.json) include APK and image hashes. See [update checks](updates.md) and the [upgrade guide](releases/v1.27.2.md).
+
+## Historical stable 1.27.1 interface
+
 Fire TV UI 1.27.1 (code 100) on Google TV API 34 at 1920x1080. The landscape images come from an example icon pack used for testing. The bundled gallery still has 48 logos.
 
 <table>

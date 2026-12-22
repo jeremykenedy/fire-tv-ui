@@ -1,0 +1,26 @@
+{
+  "version": "1.27.2",
+  "versionCode": 101,
+  "apkSha256": "d120e234d6826fab0954db70063d206b8a5f9b348922ef6019030b0e4ef7783d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "c2427d5f6bf7ab3f81d18657310d667b0f8752dd",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.27.1 installation. The update check timed out under simulated network delay. Retry reached GitHub before publication.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1272-code101-api34.png",
+      "sha256": "063c2b04003bb097255940a333a75d1b70a9d71b3e090ff57b518cc11216791e",
+      "caption": "Home after upgrading"
+    },
+    {
+      "file": "art/screenshots/timeout-ui1272-code101-api34.png",
+      "sha256": "0b02e3bd21c14bb52c8e07eb9d83fdc1cc7ee3767182b1dbc1aabaf0cd434c74",
+      "caption": "Connection timeout with Retry check focused"
+    },
+    {
+      "file": "art/screenshots/retry-ui1272-code101-api34.png",
+      "sha256": "0ee06de162c53af7d9a90110bd04b55f1803b6f64e3bbc59cd82ec9e32b14415",
+      "caption": "Release details after a successful retry"
+    }
+  ]
+}

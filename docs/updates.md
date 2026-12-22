@@ -4,6 +4,14 @@ Open **Settings > Updates** (also available through Advanced), or **Screensavers
 
 Rows keep their position while checks run, show progress and offer a per-app retry after failure. Each successful check shows the installed and available versions, published tag, check time and download size. Open **Release details** for the source and SHA-256. Verified metadata is reused for six hours to limit GitHub requests. A cached check is labelled with its original time. Network errors, missing published checksums, inaccessible repositories and rate limits remain unavailable. Matching a checked release is a version comparison, not a guarantee that a newer release has not appeared since that check.
 
+## Reading the results
+
+The summary counts apps without a reviewed source separately. They stay visible while the launcher checks other apps. Use their publisher or TV system settings for updates.
+
+If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses requests, wait before trying again. A successful check on one app does not establish the status of any unchecked app.
+
+## Choosing a release
+
 OwnTV releases use the exact TV artifact name `OwnTV-{tag}.apk`, with the checked numeric release tag substituted. Mobile APKs, a lone APK for an older tag and ambiguous alternatives are rejected. Cached metadata must match that exact filename too.
 
 Choose **Install update** to download and verify the APK. Fire TV UI checks its byte count, SHA-256, expected package, installed signing certificate and higher Android version code before opening the normal Android installation confirmation. Replacement installs retain the existing app's data. A cancelled or rejected install does not remove the current app. The TV may require you to allow installation from Fire TV UI through its normal settings screen.
