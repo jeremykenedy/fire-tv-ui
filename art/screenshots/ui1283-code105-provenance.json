@@ -1,0 +1,26 @@
+{
+  "version": "1.28.3",
+  "versionCode": 105,
+  "apkSha256": "e5adf3576b56f50ff4a6b85aa6086239594adb2905c6836be1a6919961f51cd5",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "56d3107fddc6dbc060e51d6db31c22aa3a90d902",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.2 installation. The first two screens show what happens when you allow file access for Fire TV UI and return to Updates.",
+  "images": [
+    {
+      "file": "art/screenshots/icon-access-ui1283-code105-api34.png",
+      "sha256": "83e0b64ce6af789c0d493f4f9035609074d081cf26e6da295cb2768e6948a632",
+      "caption": "Allow icon file access"
+    },
+    {
+      "file": "art/screenshots/icons-restored-ui1283-code105-api34.png",
+      "sha256": "379fd0a3d6f0c17a947163ef094ea55bfa1403ece411fab9e5bcd967af60f3a7",
+      "caption": "One icon restored and 47 kept"
+    },
+    {
+      "file": "art/screenshots/install-action-ui1283-code105-api34.png",
+      "sha256": "b3a879718e71a1d5c1f2ff5196e14217c2200bc3bf75455412513c115ddd095a",
+      "caption": "Aerial Views with Install update focused"
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.3 (code 105) on Google TV API 34 at 1920x1080. The first two screens show what happens when you allow file access for Fire TV UI and return to Updates.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/icon-access-ui1283-code105-api34.png" alt="Fire TV UI 1.28.3 Allow icon file access"><br>Allow icon file access</td>
+    <td><img src="../art/screenshots/icons-restored-ui1283-code105-api34.png" alt="Fire TV UI 1.28.3 One icon restored and 47 kept"><br>One icon restored and 47 kept</td>
+    <td><img src="../art/screenshots/install-action-ui1283-code105-api34.png" alt="Fire TV UI 1.28.3 Aerial Views with Install update focused"><br>Aerial Views with Install update focused</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1283-code105-provenance.json) include APK and image hashes. See [Shared icon access](updates.md#shared-icon-access) and the [upgrade guide](releases/v1.28.3.md).
+
+## Historical stable 1.28.2 interface
+
 Fire TV UI 1.28.2 (code 104) on Google TV API 34 at 1920x1080. The first two screens show a single app check. The last screen shows the result after a full scan and installation. The launcher was tested before publication, when the latest public build was 1.28.1.
 
 <table>

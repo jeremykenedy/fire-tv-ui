@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.28.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.2) | [Upgrade guide](docs/releases/v1.28.2.md)
+[Download Fire TV UI 1.28.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.3) | [Upgrade guide](docs/releases/v1.28.3.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -77,7 +77,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | Move up or down to install an update, press Right for release details and refresh shared icons without losing focus. | [Updates](docs/updates.md) |
+| App updates | Move up or down to an install button. Press Select to start the update or Right for release details. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
@@ -89,7 +89,7 @@ Small vector icons from installed packs now keep fine details on TV. To refresh 
 
 The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR, and computers. **Change Icon** opens installed channel artwork for recognized service apps, and these HD logos for other tiles. Category keeps both collections, installed icon packs and Personal images available. Each tile contains a centered logo at 1920x1080, with its original proportions and no extra caption. The standalone icon script copies them into the TV's shared `Pictures/Icons` folder and makes them visible to image pickers.
 
-The APK also recovers missing shared icons when storage access is available. Open **Settings > Updates** for access status and retry; existing custom files are preserved. The release icon ZIP and standalone icon script remain available; see the [icon guide](docs/icons.md).
+Open **Settings > Updates > Shared icons** to restore missing files. If prompted, choose **Allow icon file access**, select **Fire TV UI** in Android settings and press Back after granting access. Existing images stay unchanged. The release icon ZIP and standalone icon script remain available; see the [icon guide](docs/icons.md).
 
 Long press the app or input tile, choose **Change Icon**, then select an image. For LTvLauncher, use **Set Custom Banner** on an app. See the [icon guide](docs/icons.md) for the full catalog and standalone installation.
 
@@ -163,7 +163,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Updates and remote navigation in Fire TV UI 1.28.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Shared icons and app updates in Fire TV UI 1.28.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

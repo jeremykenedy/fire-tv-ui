@@ -15,6 +15,12 @@ Choose **Check this app** to check one app without waiting for the rest of the l
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
 
+## Shared icon access
+
+**Allow icon file access** opens Android settings. On TVs that show a list, select **Fire TV UI**. Android calls this permission **Allow access to manage all files**. It gives broad file access and is optional. You can skip it and use the [icon ZIP](icons.md) instead. This permission is separate from approval to install app updates.
+
+Press Back to return to the same button. If you allowed access, the launcher adds missing icons automatically. If you declined, the button remains available. When neither Android settings screen is available, use the computer icon installer or the release ZIP.
+
 **Add missing icon files** keeps focus while it runs. The counts beside **Shared icons** show how many files were added, kept and indexed. Icon work runs separately from the app checks.
 
 ## Reading the results
