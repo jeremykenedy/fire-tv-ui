@@ -118,7 +118,11 @@ def patch_home_widgets(paths):
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
     init = [f'    move-object/16 v{last+1}, v1', f'    move-object/16 v{last+2}, v2']
-    dispatch = ['    sget-object v6, LQ3/b9;->t:LQ3/b9;', '    if-eq v5, v6, :home_widget']
+    dispatch = [
+        '    invoke-static/range {p0 .. p0}, Lcom/jeremykenedy/firetv/ui/HomeWidgetTile;->needsLocation(LQ3/Z8;)Z',
+        '    move-result v6',
+        '    if-nez v6, :home_widget',
+        '    sget-object v6, LQ3/b9;->t:LQ3/b9;', '    if-eq v5, v6, :home_widget']
     for ordinal, (key, label) in enumerate(widgets, 21):
         field = key[0].lower() + key[1:] + ':LQ3/b9;'
         anchor = '.field public static final synthetic x:'

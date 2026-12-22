@@ -33,6 +33,14 @@ abstract class HomeWidget extends LinearLayout {
     }
 
     static View create(Context context, String type, String id) {
+        if (type.equals("Weather") || type.equals("ClockAndWeather") || type.equals("LcdWeatherClock")) {
+            HomeWidget prompt = new HomeWidget(context) {};
+            prompt.status.setText(type.equals("Weather") ? "Weather"
+                    : type.equals("ClockAndWeather") ? "Clock and Weather" : "LCD Weather Clock");
+            prompt.title.setText("Choose a city");
+            prompt.detail.setText("Select to set up");
+            return prompt;
+        }
         if (type.equals("Countdown")) return new CountdownView(context, id);
         if (type.equals("WorldClock")) return new WorldClockView(context, id);
         if (type.equals("PhotoFrame")) return new PhotoFrameView(context, id);
