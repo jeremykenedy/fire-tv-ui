@@ -1,0 +1,26 @@
+{
+  "version": "1.42.0",
+  "versionCode": 123,
+  "apkSha256": "d495c1cf89d5ed9251c93e65207b1b5c4393f1a4508eb93766a0355a792a1423",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "80877876311e523ec425075af689b46bb963f36b",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.41.0 installation. The examples show consecutive days using the TV\u2019s local date.",
+  "images": [
+    {
+      "file": "art/screenshots/inspiration-home-ui1420-code123-api34.png",
+      "sha256": "df68192fe458c39a1014a9016e9ada8e94e5067ccb6ff34d8c4fb09c480aa9eb",
+      "caption": "Daily Inspiration selected on Home"
+    },
+    {
+      "file": "art/screenshots/inspiration-today-ui1420-code123-api34.png",
+      "sha256": "68d3df2d928944a2d73d2e61aa43e38ea5e72d0a3bc8a512efdd0fd4fb3d0a41",
+      "caption": "Reading today\u2019s prompt"
+    },
+    {
+      "file": "art/screenshots/inspiration-yesterday-ui1420-code123-api34.png",
+      "sha256": "2c1e649fb3ffca7ac661a78b77e765362cc0abd8a46b7df9a531249b36519d09",
+      "caption": "Revisiting yesterday\u2019s prompt"
+    }
+  ]
+}

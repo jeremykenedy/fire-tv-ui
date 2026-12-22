@@ -141,6 +141,14 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and 
 
 The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
 
+## Daily Inspiration
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Daily Inspiration**, then **Add** or **Add Small**.
+
+Select the tile to read today’s prompt. **Show yesterday** opens the previous day and **Show today** returns. Press Back or select **Back to Home** to leave. The Home tile always shows today’s title.
+
+The widget cycles through 31 original prompts using the TV’s local date. Both sizes follow the same schedule. It works offline without an account. If the day is off, check the TV’s date and time zone.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
