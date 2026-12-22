@@ -13,6 +13,7 @@ class HourlyForecastChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             runtime = str(json_runtime())
             subprocess.run(['javac', '-cp', runtime, '-d', folder,
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/WidgetData.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HourlyForecast.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AirQuality.java'),
                             str(ROOT / 'tests/AirQualityTest.java'),
