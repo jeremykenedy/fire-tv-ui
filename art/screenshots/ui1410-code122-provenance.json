@@ -1,0 +1,26 @@
+{
+  "version": "1.41.0",
+  "versionCode": 122,
+  "apkSha256": "dd2ec5d7e7d6762df95d9517acd417486376393e23ca10b548b899f734ebd65e",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "75a9de6e542707fd32d32b34d2cf17674334d7fc",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.40.0 installation. Both tiles open the same list. These examples use sample entries.",
+  "images": [
+    {
+      "file": "art/screenshots/notes-home-ui1410-code122-api34.png",
+      "sha256": "6fada978890554dd935381d11b5c1469645da5b503802640db931975d8ed6585",
+      "caption": "Small and regular tiles showing the same household list"
+    },
+    {
+      "file": "art/screenshots/notes-list-ui1410-code122-api34.png",
+      "sha256": "91ad5cb4ea7722a84c78ab2392fd78cd0c3854e94c377ed6a955ffeab61523a4",
+      "caption": "A note and an unfinished list item"
+    },
+    {
+      "file": "art/screenshots/notes-actions-ui1410-code122-api34.png",
+      "sha256": "9a4edc4bd537af28ba9ae061b1313dcf0accdd6744d1ae114ce1c226c668420e",
+      "caption": "Marking an item done, editing it or deleting it"
+    }
+  ]
+}

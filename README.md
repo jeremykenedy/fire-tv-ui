@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.40.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.40.0) | [Upgrade guide](docs/releases/v1.40.0.md)
+[Download Fire TV UI 1.41.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.41.0) | [Upgrade guide](docs/releases/v1.41.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -80,6 +80,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Quick Actions | Group apps and TV settings in a shortcut menu on Home. | [Quick Actions](docs/configuration.md#quick-actions) |
 | Sun and Moon | See estimated sunrise, sunset and moon phase for a city you choose. | [Sun and Moon](docs/configuration.md#sun-and-moon) |
 | Daily Horoscope | Choose a sign for an offline daily reading, just for entertainment. | [Daily Horoscope](docs/configuration.md#daily-horoscope) |
+| Notes and Lists | Keep notes and check off household tasks on this TV. Home shows counts only. | [Notes and Lists](docs/configuration.md#notes-and-lists) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -174,9 +175,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Daily Horoscope widget in Fire TV UI 1.40.0 on Google TV](art/screenshots/daily-horoscope-ui1400-code121-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Notes and Lists widget in Fire TV UI 1.41.0 on Google TV](art/screenshots/notes-home-ui1410-code122-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Daily Horoscope in Fire TV UI 1.40.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Notes and Lists in Fire TV UI 1.41.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

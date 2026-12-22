@@ -131,6 +131,16 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Notes and Lists
+
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and Lists** on Home. Both **Add** and **Add Small** show counts. All tiles on this TV open the same list.
+
+1. Select the tile and choose **Add note** or **Add list item**.
+2. Enter up to 160 characters. Close the keyboard, press Down and select **Save**.
+3. Select a list item to **Mark done** or **Mark unfinished**. Both notes and items support **Edit** and **Delete**. Deletion requires confirmation.
+
+The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

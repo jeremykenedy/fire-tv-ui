@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.41.0 (code 122) on Google TV API 34 at 1920x1080. Both tiles open the same list. These examples use sample entries.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/notes-home-ui1410-code122-api34.png" alt="Fire TV UI 1.41.0 Small and regular tiles showing the same household list"><br>Small and regular tiles showing the same household list</td>
+    <td><img src="../art/screenshots/notes-list-ui1410-code122-api34.png" alt="Fire TV UI 1.41.0 A note and an unfinished list item"><br>A note and an unfinished list item</td>
+    <td><img src="../art/screenshots/notes-actions-ui1410-code122-api34.png" alt="Fire TV UI 1.41.0 Marking an item done, editing it or deleting it"><br>Marking an item done, editing it or deleting it</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1410-code122-provenance.json) include APK and image hashes. See [Notes and Lists](configuration.md#notes-and-lists) and the [upgrade guide](releases/v1.41.0.md).
+
+## Historical stable 1.40.0 interface
+
 Fire TV UI 1.40.0 (code 121) on Google TV API 34 at 1920x1080. These are examples of the built-in entertainment readings.
 
 <table>
