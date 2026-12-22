@@ -245,6 +245,12 @@ def patch(decoded):
     main = class_paths["Lcom/overdevs/at4k/MainActivity;"]
     text = main.read_text()
     text = replace_once(text,
+        '    :goto_3\n    if-nez v4, :cond_9',
+        '    :goto_3\n'
+        '    invoke-static {p0, v4}, Lcom/jeremykenedy/firetv/ui/ListingsPermission;->shouldRequest(Landroid/app/Activity;Z)Z\n'
+        '    move-result v5\n'
+        '    if-eqz v5, :cond_9')
+    text = replace_once(text,
         '    const-string v0, "event"\n\n'
         '    invoke-static {p1, v0}, Lo4/j;->e(Ljava/lang/Object;Ljava/lang/String;)V',
         '    const-string v0, "event"\n\n'
