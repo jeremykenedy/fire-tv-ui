@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.36.0 (code 117) on Google TV API 34 at 1920x1080. Addresses belong to the emulator’s virtual network.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/network-status-ui1360-code117-api34.png" alt="Fire TV UI 1.36.0 Ethernet address on Home"><br>Ethernet address on Home</td>
+    <td><img src="../art/screenshots/network-details-ui1360-code117-api34.png" alt="Fire TV UI 1.36.0 Read-only local network details"><br>Read-only local network details</td>
+    <td><img src="../art/screenshots/network-large-ui1360-code117-api34.png" alt="Fire TV UI 1.36.0 Network details at 150% text size"><br>Network details at 150% text size</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1360-code117-provenance.json) include APK and image hashes. See [Network Status](configuration.md#network-status) and the [upgrade guide](releases/v1.36.0.md).
+
+## Historical stable 1.35.0 interface
+
 Fire TV UI 1.35.0 (code 116) on Google TV API 34 at 1920x1080. The values reflect the emulator display and Android media stream.
 
 <table>

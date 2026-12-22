@@ -1,0 +1,26 @@
+{
+  "version": "1.36.0",
+  "versionCode": 117,
+  "apkSha256": "8c3da150494b3aea2fff944606e6bdf97bfbcd5d72edac827726e7d23c676c24",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "3b8d72d356598bc812fbdbc473d4b9a20b395a81",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.35.0 installation. Addresses belong to the emulator\u2019s virtual network.",
+  "images": [
+    {
+      "file": "art/screenshots/network-status-ui1360-code117-api34.png",
+      "sha256": "0d7c11a5441bf7ba7128f851784e8bf7beb3ad319217b975e41a67ac0e6e669c",
+      "caption": "Ethernet address on Home"
+    },
+    {
+      "file": "art/screenshots/network-details-ui1360-code117-api34.png",
+      "sha256": "5573f404f371785256dddc405b95148a5ac4f85bc67e52a1921bdeeb13334760",
+      "caption": "Read-only local network details"
+    },
+    {
+      "file": "art/screenshots/network-large-ui1360-code117-api34.png",
+      "sha256": "5b629d5b525e45d9ad2565320e457c9836ccc62e99e7bad8a9962ce7d71b8f3a",
+      "caption": "Network details at 150% text size"
+    }
+  ]
+}

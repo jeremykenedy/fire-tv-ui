@@ -95,6 +95,12 @@ Enable **Settings > UI settings > Widgets**. Return to Home and choose **Add Wid
 
 The widget reads Android status every three seconds while visible. The volume scale belongs to the Android media stream. Some devices report a fixed level or route volume buttons directly to other equipment. An available output may be idle. This screen cannot confirm receiver power, external volume or which device is playing audio.
 
+## Network Status
+
+Enable **Settings > UI settings > Widgets**. Return to Home and choose **Add Widget > Network Status** and either size. Anyone who can see Home can read the local address. Select the tile to see the addresses, prefix lengths, gateways and DNS servers Android reports. Choose **Refresh network details** to update the page. Back returns to the tile.
+
+Home refreshes every ten seconds while visible. The tile prefers the active Wi-Fi or Ethernet connection and shows its IPv4 address when available. IPv6 addresses appear in the details. An active VPN is shown separately. A local connection does not guarantee internet access. For configuration, use [Settings > Network and IP](device-controls.md#network-and-ip).
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
