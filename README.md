@@ -20,7 +20,9 @@
 
 [Download Fire TV UI 1.28.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.1) | [Upgrade guide](docs/releases/v1.28.1.md)
 
-[![Fire TV UI 1.28.1 Home with Plex activity for two sample viewers on Google TV](art/screenshots/home-ui1281-code103-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
+
+*Original Home layout on Fire TV, captured in 1.4.1. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -161,7 +163,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Plex activity filters in Fire TV UI 1.28.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home and settings in Fire TV UI 1.28.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

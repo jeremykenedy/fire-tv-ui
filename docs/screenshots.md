@@ -2,17 +2,17 @@
 
 ## Current stable interface
 
-Fire TV UI 1.28.1 (code 103) on Google TV API 34 at 1920x1080. Fictional accounts and titles demonstrate how to filter shared activity.
+Fire TV UI 1.28.1 (code 103) on Google TV API 34 at 1920x1080. These captures show a clean installation on a Google TV emulator. The [original Fire TV app grid](../art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png) shows a physical TV running 1.4.1 with a larger app library.
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/home-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Home with Plex activity for two sample viewers"><br>Home with Plex activity for two sample viewers</td>
-    <td><img src="../art/screenshots/picker-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Two separate accounts named Sam"><br>Two separate accounts named Sam</td>
-    <td><img src="../art/screenshots/selected-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 A saved selection after reopening the picker"><br>A saved selection after reopening the picker</td>
+    <td><img src="../art/screenshots/home-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Home after setup"><br>Home after setup</td>
+    <td><img src="../art/screenshots/settings-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Launcher settings"><br>Launcher settings</td>
+    <td><img src="../art/screenshots/layout-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Apps, widgets and layout controls"><br>Apps, widgets and layout controls</td>
   </tr>
 </table>
 
-[Capture details](../art/screenshots/ui1281-code103-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.28.1.md).
+[Capture details](../art/screenshots/ui1281-code103-provenance.json) include APK and image hashes. See the [upgrade guide](releases/v1.28.1.md).
 
 ## Historical stable 1.28.0 interface
 

@@ -4,23 +4,23 @@
   "apkSha256": "a6311367e8f42353454ecaa034bb1d479c5ba545d0b5e43cceab76eb8f610230",
   "platform": "Google TV API 34",
   "viewport": "1920x1080",
-  "sourceCommit": "a5d578251418b2d72682138d0ae152d421b7d6d3",
-  "capture": "Unmodified emulator captures after upgrading the signed 1.28.0 installation. Fictional accounts and titles demonstrate how to filter shared activity.",
+  "sourceCommit": "8fff6b2fa4c9961e8841c691273e63fb52ffe560",
+  "capture": "Unmodified screenshots from a clean installation of the signed 1.28.1 release on a Google TV emulator.",
   "images": [
     {
       "file": "art/screenshots/home-ui1281-code103-api34.png",
-      "sha256": "b3174080d8c7dbd87a8f66a8c629b9aa53eb708df96d03194e88c8fc0a6f1632",
-      "caption": "Home with Plex activity for two sample viewers"
+      "sha256": "63aa996a3c39a9321919c2eb30533807d4e1334d26f586275e268e7b5f41b022",
+      "caption": "Home after setup"
     },
     {
-      "file": "art/screenshots/picker-ui1281-code103-api34.png",
-      "sha256": "fc88f215d172f66438cd6f308b2d7fad4245a687cbb808d657fb5e7b6aa5738d",
-      "caption": "Two separate accounts named Sam"
+      "file": "art/screenshots/settings-ui1281-code103-api34.png",
+      "sha256": "8c446e738bb56598375e954eb19909a316d840954501801823d43a7699411814",
+      "caption": "Launcher settings"
     },
     {
-      "file": "art/screenshots/selected-ui1281-code103-api34.png",
-      "sha256": "0c1e5be9527a5944c28ca86aea19d5a68ca149a1321aac82c6db8e2ea961bddb",
-      "caption": "A saved selection after reopening the picker"
+      "file": "art/screenshots/layout-ui1281-code103-api34.png",
+      "sha256": "b009080cd490677a8ab16755b26ae9c881d8743bc69fa308c5e88628c38a0598",
+      "caption": "Apps, widgets and layout controls"
     }
   ]
 }
