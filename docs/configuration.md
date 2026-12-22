@@ -149,6 +149,12 @@ Select the tile to read today’s prompt. **Show yesterday** opens the previous 
 
 The widget cycles through 31 original prompts using the TV’s local date. Both sizes follow the same schedule. It works offline without an account. If the day is off, check the TV’s date and time zone.
 
+## Weather setup
+
+When **Weather**, **Clock and Weather** or **LCD Weather Clock** has no location, select **Choose a city** on Home. Enter a city, close the keyboard, choose a result and select Celsius or Fahrenheit. The original weather service needs internet access for search and readings.
+
+Press Back to dismiss the keyboard and again to cancel. The tile stays available for setup. To change an existing location, hold Select and choose the weather widget and size again. Status bar weather is configured separately.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

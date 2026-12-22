@@ -1,0 +1,26 @@
+{
+  "version": "1.42.1",
+  "versionCode": 124,
+  "apkSha256": "83b39654d0cfc0dcfd87d74648d2ce02e6b6224195693c5c3214b2c0b11d650d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7631a321bdc866ab8b287b9815c548a05b7fe944",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.42.0 installation. The sample weather reading was captured during testing.",
+  "images": [
+    {
+      "file": "art/screenshots/weather-home-ui1421-code124-api34.png",
+      "sha256": "351b994fe6519e4feb94d12ca9ebf5e9453355d169589a47808e95008ad150ff",
+      "caption": "Weather ready to configure on Home"
+    },
+    {
+      "file": "art/screenshots/weather-cities-ui1421-code124-api34.png",
+      "sha256": "23b226fb60217460b2deb57285607c4353ea8cdf87e0b09a38f123e060ec16c6",
+      "caption": "Choosing a city from the search results"
+    },
+    {
+      "file": "art/screenshots/weather-configured-ui1421-code124-api34.png",
+      "sha256": "47f0019f640701937a7c78e248c49f7ed03c21fd61eebc285bda9541de469307",
+      "caption": "Weather after saving the city and restarting"
+    }
+  ]
+}

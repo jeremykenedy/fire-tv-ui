@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.42.1 Weather setup](releases/v1.42.1.md)
+
 - [Fire TV UI 1.42.0 Daily Inspiration widget](releases/v1.42.0.md)
 
 - [Fire TV UI 1.41.0 Notes and Lists widget](releases/v1.41.0.md)

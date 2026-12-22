@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.42.1 (code 124) on Google TV API 34 at 1920x1080. The sample weather reading was captured during testing.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/weather-home-ui1421-code124-api34.png" alt="Fire TV UI 1.42.1 Weather ready to configure on Home"><br>Weather ready to configure on Home</td>
+    <td><img src="../art/screenshots/weather-cities-ui1421-code124-api34.png" alt="Fire TV UI 1.42.1 Choosing a city from the search results"><br>Choosing a city from the search results</td>
+    <td><img src="../art/screenshots/weather-configured-ui1421-code124-api34.png" alt="Fire TV UI 1.42.1 Weather after saving the city and restarting"><br>Weather after saving the city and restarting</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1421-code124-provenance.json) include APK and image hashes. See [Weather setup](configuration.md#weather-setup) and the [upgrade guide](releases/v1.42.1.md).
+
+## Historical stable 1.42.0 interface
+
 Fire TV UI 1.42.0 (code 123) on Google TV API 34 at 1920x1080. The examples show consecutive days using the TV’s local date.
 
 <table>

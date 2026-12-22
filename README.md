@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.42.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.42.0) | [Upgrade guide](docs/releases/v1.42.0.md)
+[Download Fire TV UI 1.42.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.42.1) | [Upgrade guide](docs/releases/v1.42.1.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -82,6 +82,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Daily Horoscope | Choose a sign for an offline daily reading, just for entertainment. | [Daily Horoscope](docs/configuration.md#daily-horoscope) |
 | Notes and Lists | Keep notes and check off household tasks on this TV. Home shows counts only. | [Notes and Lists](docs/configuration.md#notes-and-lists) |
 | Daily Inspiration | Read an original daily prompt or revisit yesterday’s idea offline. | [Daily Inspiration](docs/configuration.md#daily-inspiration) |
+| Weather setup | Select a weather tile with no location to choose a city and temperature unit. | [Weather setup](docs/configuration.md#weather-setup) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -176,9 +177,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Daily Inspiration widget in Fire TV UI 1.42.0 on Google TV](art/screenshots/inspiration-home-ui1420-code123-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Weather setup in Fire TV UI 1.42.1 on Google TV](art/screenshots/weather-home-ui1421-code124-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Daily Inspiration in Fire TV UI 1.42.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Weather setup in Fire TV UI 1.42.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
