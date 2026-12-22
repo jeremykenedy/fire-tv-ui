@@ -50,6 +50,11 @@ public class IconFocusTest {
  public static void main(String[] args){
  Context context=new Context(); IconFocus.configure(context);
  long resting=pack(0xff101820),white=pack(0xffffffff),blue=pack(0xff144071);
+ long black=pack(0xff000000);
+ check(IconFocus.allAppsTint(white,white)==black,"White All Apps grid disappears on a white tile");
+ check(IconFocus.allAppsTint(black,resting)==white,"Dark grid disappears on a dark tile");
+ check(IconFocus.allAppsTint(blue,white)==blue,"A readable custom tint should stay intact");
+ check(IconFocus.allAppsTint(white,0L)==white,"Transparent tiles retain the original tint");
  Bitmap glyph=new Bitmap();
  check(IconFocus.background(resting,white,glyph)==white,"No pack keeps the original fill");
  check(!IconFocus.borderEnabled(false),"Default retains the saved outline toggle");

@@ -216,6 +216,14 @@ public final class IconFocus {
         return packed(glyph.luminance > 0.45 ? 0xff17202f : 0xfff4f4f4);
     }
 
+    public static long allAppsTint(long tint, long background) {
+        int fill = (int) (background >>> 32);
+        if ((fill >>> 24) < 160 || (background & 0xffffffffL) != 0) return tint;
+        double light = luminance(fill);
+        if (contrast(luminance((int) (tint >>> 32)), light) >= 3) return tint;
+        return packed(contrast(0, light) > contrast(1, light) ? 0xff000000 : 0xffffffff);
+    }
+
     public static boolean borderEnabled(boolean original) {
         return number(preferences, BORDER_OPACITY, DEFAULT_BORDER_OPACITY, 0, 100) != 0
                 && (!"default".equals(style(preferences)) || original);

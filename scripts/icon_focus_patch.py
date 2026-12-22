@@ -45,6 +45,15 @@ def patch_icon_focus(class_paths):
         '    check-cast p20, LQ3/C0;\n'
         '    invoke-virtual/range {p20 .. p22}, LQ3/C0;->setArtwork(LQ3/q;Z)V\n\n'
         '    check-cast v5, Ln4/c;')
+    # Only the built-in All Apps vector takes this branch. Custom artwork uses the bitmap path.
+    method = replace_once(method,
+        '    :goto_a4\n    const/16 v6, 0x30',
+        '    :goto_a4\n'
+        '    invoke-virtual/range {p20 .. p20}, LQ3/C0;->tileColor()J\n'
+        '    move-result-wide v5\n'
+        '    invoke-static {v3, v4, v5, v6}, Lcom/jeremykenedy/firetv/ui/IconFocus;->allAppsTint(JJ)J\n'
+        '    move-result-wide v3\n'
+        '    const/16 v6, 0x30')
     method = replace_once(method,
         '    const/16 v0, 0x12\n\n    int-to-float v0, v0',
         '    const/16 v0, 0x12\n\n    int-to-float v0, v0\n'
@@ -156,6 +165,13 @@ def patch_icon_focus(class_paths):
         '    invoke-static {v1, v2, v3, v4, v5}, Lcom/jeremykenedy/firetv/ui/IconFocus;->background(JJLandroid/graphics/Bitmap;)J\n'
         '    move-result-wide v3\n\n'
         '    invoke-static {v1, v2, v3, v4, p1}, Lg0/M;->u(JJF)J')
+    # Use the same animated fill for the grid tint and the tile behind it.
+    start = text.index('    iget-object p1, p0, LQ3/C0;->g:Lr/c;')
+    end = text.index('    move-result-wide v1', text.index('Lg0/M;->u(JJF)J', start))
+    color = text[start:end].replace('p1', 'v7')
+    text = text[:start] + '    invoke-virtual {p0}, LQ3/C0;->tileColor()J\n' + text[end:]
+    text += '\n.method public final tileColor()J\n    .locals 8\n' + color + (
+        '    move-result-wide v1\n    return-wide v1\n.end method\n')
     background.write_text(text)
 
     border = class_paths['LQ3/I0;']
