@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.27.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.27.0) | [Upgrade guide](docs/releases/v1.27.0.md)
+[Download Fire TV UI 1.27.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.27.1) | [Upgrade guide](docs/releases/v1.27.1.md)
 
-[![Fire TV UI 1.27.0 Home with the optional Lagoon preset on Google TV](art/screenshots/home-ui1270-code99-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.27.1 Home with a custom vector icon on Google TV](art/screenshots/home-ui1271-code100-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -82,6 +82,8 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Persistent backups | Transfer settings while keeping the welcome notice local to each TV. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Input icons
+
+Small vector icons from installed packs now keep fine details on TV. To refresh an existing tile, choose its icon again through **Change Icon**.
 
 The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR, and computers. **Change Icon** opens installed channel artwork for recognized service apps, and these HD logos for other tiles. Category keeps both collections, installed icon packs and Personal images available. Each tile contains a centered logo at 1920x1080, with its original proportions and no extra caption. The standalone icon script copies them into the TV's shared `Pictures/Icons` folder and makes them visible to image pickers.
 
@@ -159,7 +161,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Lagoon on Home and in settings in Fire TV UI 1.27.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [The icon picker and Home in Fire TV UI 1.27.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

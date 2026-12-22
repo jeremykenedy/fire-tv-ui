@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.27.1 (code 100) on Google TV API 34 at 1920x1080. The landscape images come from an example icon pack used for testing. The bundled gallery still has 48 logos.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1271-code100-api34.png" alt="Fire TV UI 1.27.1 Home with a selected vector icon"><br>Home with a selected vector icon</td>
+    <td><img src="../art/screenshots/pack-ui1271-code100-api34.png" alt="Fire TV UI 1.27.1 Two sample vector icons"><br>Two sample vector icons</td>
+    <td><img src="../art/screenshots/built-in-ui1271-code100-api34.png" alt="Fire TV UI 1.27.1 Built-in logo picker"><br>Built-in logo picker</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1271-code100-provenance.json) include APK and image hashes. See [choosing icons](icons.md) and the [upgrade guide](releases/v1.27.1.md).
+
+## Historical stable 1.27.0 interface
+
 Fire TV UI 1.27.0 (code 99) on Google TV API 34 at 1920x1080. Lagoon is optional. Installing the update keeps your current appearance.
 
 <table>

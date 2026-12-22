@@ -23,6 +23,8 @@ In Fire TV UI, long press the app or input tile you want to change and choose **
 
 **Channel icons (installed apps)** includes Plex, Netflix, Tubi, Prime Video, Live TV, Fire IPTV, OwnTV, OpenIPTV, Spotify, Luna, Sling, AirPlay, News, Hulu, Amazon Music and YouTube when their recognized app is installed. It reads the app's TV banner, falling back to its icon; Live TV uses the existing bundled tile. Duplicate package variants appear once. No account or recommendation permission is needed. This chooses artwork for a tile; it does not install services, add TV broadcasts or supply streaming content.
 
+For installed icon packs, the picker draws Android vector icons at 512 pixels on the longest edge and preserves their proportions. Starting in 1.27.1 this also applies to vectors designed at small sizes. To refresh a previously saved icon, select it again while its pack is installed. The launcher keeps the saved copy if the pack is later removed.
+
 Artwork keeps its original proportions. Saved channel images retain their source size up to a 2048-pixel longest edge, without enlarging smaller originals. The picker uses smaller previews. Quality depends on the installed app's artwork; the bundled 48 HD logos stay unchanged.
 
 Select an image to apply it to that tile, or press Back to cancel. The selected logo keeps its position and focus if Android recreates the chooser. The image is copied into private app storage, so removing or replacing the original file does not change an existing tile. Select the updated image again to update the tile. The picker preserves original image proportions and supports personal images up to 20 MiB. Personal-image access depends on the TV's existing media permissions; built-in logos need no shared-storage grant.

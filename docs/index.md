@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.27.1 vector icon clarity](releases/v1.27.1.md)
+
 - [Fire TV UI 1.27.0 Lagoon appearance preset](releases/v1.27.0.md)
 
 - [Fire TV UI 1.26.1 screensaver focus fix](releases/v1.26.1.md)

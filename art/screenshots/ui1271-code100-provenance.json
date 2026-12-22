@@ -1,0 +1,26 @@
+{
+  "version": "1.27.1",
+  "versionCode": 100,
+  "apkSha256": "74715b3f1cf8683aaa255bd11992aa2c7cc909ccfac5047418bff66bdfbd82c2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "372aeec490b038cb95bd7a31f69aa29feb28b9bb",
+  "capture": "Unmodified emulator captures with two original landscape vectors in a local test pack. The built-in icons are unchanged.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1271-code100-api34.png",
+      "sha256": "dc4292186c0cdd25dcace468689ca49d10bcc4188bf861bef8b76a6ea35b024a",
+      "caption": "Home with a selected vector icon"
+    },
+    {
+      "file": "art/screenshots/pack-ui1271-code100-api34.png",
+      "sha256": "f7e35ebef6b2fdfe0243c333cd205e8ecb86a2e39a87a7da5c4ef45057a21bf2",
+      "caption": "Two sample vector icons"
+    },
+    {
+      "file": "art/screenshots/built-in-ui1271-code100-api34.png",
+      "sha256": "56ba01cbe11be7d8f35e3db181883552d63d9741b5b364fb6b2227ac6d7de27b",
+      "caption": "Built-in logo picker"
+    }
+  ]
+}
