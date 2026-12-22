@@ -608,9 +608,16 @@ class BuildChecks(unittest.TestCase):
         self.assertNotIn('one-time purchase', settings)
         self.assertNotIn('AT4K', settings)
         self.assertNotIn('View project', settings)
-        for feature in ('Custom Video Wallpaper', 'Clock and Weather', 'Year Progress',
-                        'Custom Multiple Images Slideshow', 'ICON PACKS & CUSTOM ICONS'):
-            self.assertIn(feature, settings)
+        self.assertIn('HelpAction;', settings)
+        self.assertIn('HelpActivity;', paths['Lcom/jeremykenedy/firetv/ui/HelpAction;'].read_text())
+        with ZipFile(ROOT / '.build/combined.apk') as apk:
+            guide = apk.read('classes2.dex')
+            for feature in (b'Custom Video', b'Clock and Weather', b'Year Progress', b'slideshow', b'Change Icon'):
+                self.assertIn(feature, guide)
+            for image in ('app-focus', 'built-in', 'wallpaper', 'widgets', 'featured-cards',
+                          'contrast-panel', 'activate', 'learn-shortcut', 'updates-normal', 'backup'):
+                data = apk.read('assets/help/' + image + '.png')
+                self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n', image)
         self.assertEqual(paths['LQ3/r8;'].read_text().count('Support via BuyMeACoffee'), 0)
 
 

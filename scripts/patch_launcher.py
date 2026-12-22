@@ -754,6 +754,18 @@ def patch(decoded):
         '    invoke-direct {v9, v11}, Lcom/jeremykenedy/firetv/ui/ScreensaverAction;-><init>(Landroid/content/Context;)V\n\n'
         '    goto :native_settings_action_done\n\n'
         '    :normal_settings_action\n'
+        '    const-string v11, "Help"\n'
+        '    invoke-virtual {v11, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n'
+        '    move-result v11\n'
+        '    if-eqz v11, :updates_settings_action\n'
+        '    sget-object v11, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->b:LN/S0;\n'
+        '    invoke-virtual {v10, v11}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v11\n'
+        '    check-cast v11, Landroid/content/Context;\n'
+        '    new-instance v9, Lcom/jeremykenedy/firetv/ui/HelpAction;\n'
+        '    invoke-direct {v9, v11}, Lcom/jeremykenedy/firetv/ui/HelpAction;-><init>(Landroid/content/Context;)V\n'
+        '    goto :native_settings_action_done\n'
+        '    :updates_settings_action\n'
         '    const-string v11, "Updates"\n'
         '    invoke-virtual {v11, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n'
         '    move-result v11\n'
@@ -874,35 +886,12 @@ def patch(decoded):
         (ROOT / 'app/smali/backup-panel.smali').read_text())
     text = replace_once(text, '    const-string v3, "Rate on Play Store"',
         '    move-object/from16 v8, p0\n\n    const-string v3, "Close"')
-    # Remove the paid-tier section while retaining the full feature guide.
-    help_pattern = r'(const-string v0, ")(\\nAT4K Launcher.*?)("\n)'
-    match = re.search(help_pattern, text)
-    if not match:
+    text = replace_once(text, 'Open source license credits at the bottom of Help tab',
+        'Open Help > Credits for open source licenses.')
+    text, count = re.subn(r'const-string v0, "\\nAT4K Launcher.*?"\n',
+        'const-string v0, "Open Settings > Help for illustrated topics."\n', text)
+    if count != 1:
         raise ValueError('Help text anchor was not found')
-    help_text = match.group(2)
-    divider = r'\u2550' * 28
-    section = r'\n\n' + divider + r'\nPREMIUM\n' + divider
-    start = help_text.index(section)
-    end = help_text.index(r'\n\n' + divider + r'\nTHEME MODE & WALLPAPERS', start)
-    help_text = help_text[:start] + help_text[end:]
-    help_text = help_text.replace(r'\u2022 Premium\n', r'\u2022 TV screensaver\n')
-    help_text = help_text.replace(' (Premium)', '').replace(' - Premium', '').replace(' (Free)', '')
-    help_text = help_text.replace('Screensaver: Activates a minimal clock screensaver',
-        'Screensavers: Open the dedicated screensaver controls')
-    help_text = help_text.replace('after ~2 minutes of inactivity.',
-        'to choose the active app, enabled state, preview and idle delay.')
-    help_text = help_text.replace(r'\nLICENSES & CREDITS',
-        r'\nTV SCREENSAVER\n\nOpen Settings > TV screensaver. '
-        r'Select an installed screensaver to make it active, or turn the TV screensaver on or off. '
-        r'Configure and Preview are available beside each saver without making it active. The selected delay is shared by launcher and system idle handling. '
-        r'If setup is needed, follow the on-screen instructions from your computer. '
-        r'The selected screensaver and enabled state are read back from the TV.\n\nLICENSES & CREDITS')
-    help_text = help_text.replace('Select an installed screensaver to make it active,',
-        'Each row includes a small sample preview. Select an installed screensaver to make it active,')
-    help_text = help_text.replace('App Manager & Channel Manager', 'Apps and Cards > Channel Cards')
-    help_text = help_text.replace('Theme Mode & Wallpapers', 'Theme and wallpaper').replace('Appearance settings', 'UI settings')
-    help_text = help_text.replace(r'\u2022 Apps per Row\n\u2022 Appearance', r'\u2022 UI settings (Layout and focus, apps, icons, widgets, cards, status bar and favorites)')
-    text = text[:match.start(2)] + help_text + text[match.end(2):]
     settings.write_text(text)
 
     focus = class_paths['LQ3/k7;']
@@ -1007,6 +996,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/ScreensaverAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/UiSettingsRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/UiSettingsAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/HelpAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/UpdatesAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/BackupAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SystemControlsAction.smali', destination)
@@ -1064,6 +1054,12 @@ def patch(decoded):
         shutil.copy(ROOT / 'app/res' / resource, decoded / 'res' / resource)
     # Compiled profiles refer to the original dex layout.
     shutil.rmtree(decoded / 'assets/dexopt', ignore_errors=True)
+    help_dir = decoded / 'assets/help'
+    shutil.copytree(ROOT / 'app/help', help_dir, dirs_exist_ok=True)
+    for image in ('app-focus-ui1252-code92', 'built-in-ui1271-code100', 'featured-cards-ui123-code87',
+                  'contrast-panel-ui1290-code109', 'activate-ui1261-code98', 'learn-shortcut-ui1284-code106',
+                  'updates-normal-ui1291-code110', 'backup-ui1255-code95'):
+        shutil.copy(ROOT / 'art/screenshots' / (image + '-api34.png'), help_dir / (image.split('-ui')[0] + '.png'))
     shutil.copytree(ROOT / 'app/previews', decoded / 'assets/screensaver-previews', dirs_exist_ok=True)
     (decoded / 'assets/holiday-scenes').mkdir(exist_ok=True)
     for image in (ROOT / 'app/holiday-scenes').glob('*.jpg'):
@@ -1139,7 +1135,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',
