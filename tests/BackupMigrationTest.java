@@ -8,6 +8,7 @@ import java.util.Map;
 import org.json.JSONObject;
 
 public final class BackupMigrationTest {
+    private static final String NOTICE = "accessibility_consent_shown";
     private static final String REMOTE = "fire_tv_ui_equipment_remote";
 
     private static void check(boolean value) {
@@ -21,20 +22,25 @@ public final class BackupMigrationTest {
         context.prefs.values.put(REMOTE, "destination-identity");
         context.prefs.values.put("theme", "old");
         Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
-                .put(REMOTE, "source-identity").put("theme", "new").toString());
+                .put(REMOTE, "source-identity").put(NOTICE, true).put("theme", "new").toString());
         BackupStore.restore(context, true);
         check("destination-identity".equals(context.prefs.values.get(REMOTE)));
         check("new".equals(context.prefs.values.get("theme")));
+        check(!context.prefs.values.containsKey(NOTICE));
+
         check(context.broadcasts.size() == 1);
         check(context.broadcasts.get(0).action.equals("com.jeremykenedy.firetv.ui.PREFS_CHANGED"));
         check(context.broadcasts.get(0).pkg.equals(context.getPackageName()));
         check(context.valuesAtBroadcast.equals(context.prefs.values));
+        context.prefs.values.put(NOTICE, false);
         BackupStore.save(context);
         JSONObject exported = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
+        check(!exported.has(NOTICE));
         check(!exported.has(REMOTE) && exported.getString("theme").equals("new"));
         context.prefs.values.remove(REMOTE);
         BackupStore.restore(context, true);
         check(!context.prefs.values.containsKey(REMOTE));
+        check(Boolean.FALSE.equals(context.prefs.values.get(NOTICE)));
         context.prefs.values.put(REMOTE, "destination-identity");
         Map<String,Object> before = new HashMap<>(context.prefs.values);
         int notificationsBefore = context.broadcasts.size();
@@ -92,7 +98,9 @@ public final class BackupMigrationTest {
         existing.put("apps_per_row", 6);
         BackupStore.freshSetup(fresh);
         check(existing.equals(fresh.prefs.values));
+        fresh.prefs.values.put(NOTICE, true);
         BackupStore.simpleSetup(fresh);
+        check(Boolean.TRUE.equals(fresh.prefs.values.get(NOTICE)));
         check(DeviceSettings.repaired && Integer.valueOf(5).equals(fresh.prefs.values.get("apps_per_row")));
         check(fresh.prefs.values.get(REMOTE).equals("destination-identity"));
         String hidden = new String(new char[64]).replace('\0', 'a');

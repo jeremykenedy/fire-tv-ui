@@ -26,6 +26,7 @@ import java.util.Set;
 public final class BackupStore {
     public static final String BACKUP_NAME = "fire-tv-ui-backup.txt";
     public static final String IMPORT_NAME = "fire-tv-ui-import.txt";
+    private static final String NOTICE_SHOWN = "accessibility_consent_shown";
     private static final int MAX_BYTES = 8 * 1024 * 1024;
 
     private BackupStore() {
@@ -327,6 +328,10 @@ public final class BackupStore {
         if (restored == 0) {
             throw new JSONException("This backup contains no restorable settings.");
         }
+        if (replace) {
+            Object notice = prefs.getAll().get(NOTICE_SHOWN);
+            if (notice instanceof Boolean) editor.putBoolean(NOTICE_SHOWN, (Boolean) notice);
+        }
         if (localRemote != null) {
             editor.putString(EquipmentControl.REMOTE, localRemote);
         }
@@ -349,6 +354,7 @@ public final class BackupStore {
     private static boolean isPortable(String key) {
         return !key.equals("is_premium") && !key.equals("PREF_IS_PREMIUM")
                 && !key.equals(EquipmentControl.REMOTE)
+                && !key.equals(NOTICE_SHOWN)
                 && !key.startsWith("fire_tv_ui_preview_")
                 && !key.startsWith("fire_tv_ui_tv_sleep_")
                 && !key.equals("app_launch_count") && !key.equals("rate_app_shown")
