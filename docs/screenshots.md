@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.25.5 (code 95) on Google TV API 34 at 1920x1080. The welcome notice still appears on a new installation when a backup has already been imported.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1255-code95-api34.png" alt="Fire TV UI 1.25.5 Home after a fresh installation"><br>Home after a fresh installation</td>
+    <td><img src="../art/screenshots/welcome-ui1255-code95-api34.png" alt="Fire TV UI 1.25.5 First launch after importing a backup"><br>First launch after importing a backup</td>
+    <td><img src="../art/screenshots/backup-ui1255-code95-api34.png" alt="Fire TV UI 1.25.5 Backup and restore options"><br>Backup and restore options</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1255-code95-provenance.json) include APK and image hashes. See [fresh installation defaults](fresh-defaults.md) and the [upgrade guide](releases/v1.25.5.md).
+
+## Historical stable 1.25.4 interface
+
 Fire TV UI 1.25.4 (code 94) on Google TV API 34 at 1920x1080. All three examples show the same selected All Apps shortcut. The grid changes color against the white highlight.
 
 <table>

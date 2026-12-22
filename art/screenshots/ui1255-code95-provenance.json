@@ -1,0 +1,26 @@
+{
+  "version": "1.25.5",
+  "versionCode": 95,
+  "apkSha256": "1bf2a1024c19fd35c3fc953f2bb8ecc87027d68138c839954693e489f784e35f",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "a12a8a36003e8ac5dad384dd556e24d46e3c6ed4",
+  "capture": "Unmodified emulator captures on a clean installation and after importing a backup from 1.25.4.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1255-code95-api34.png",
+      "sha256": "ac66cc38b036d6e589086c19bbe9e9322d6021dc65edbe02a5f466873e30848f",
+      "caption": "Home after a fresh installation"
+    },
+    {
+      "file": "art/screenshots/welcome-ui1255-code95-api34.png",
+      "sha256": "462685641944b6f1ffa1dcf2d04cf7b12742652e1f9375eae763eba88eb97d1e",
+      "caption": "First launch after importing a backup"
+    },
+    {
+      "file": "art/screenshots/backup-ui1255-code95-api34.png",
+      "sha256": "bb5d55be121045de5687386834f13f84327844df52b9d3ba3c27f142a8acac61",
+      "caption": "Backup and restore options"
+    }
+  ]
+}

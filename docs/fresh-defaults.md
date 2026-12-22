@@ -8,6 +8,6 @@ The template excludes device-local remote recognition, trusted debugging network
 
 ## Verification
 
-The earlier API34 fresh test used a separate disposable package containing the same compiled classes and assets. That earlier template's five-column layout was viewed, and its saved standby/deep-sleep/wake values and bundled icon references were checked. A same-signer upgrade of the existing UI preserved its typed preferences exactly. Eight OS values, external backup files, storage access and the previous guard state were restored, and the disposable package was removed. Native HDMI image rendering remains part of physical validation because the emulator has no matching HDMI inputs.
+On Google TV API 34, a fresh 1.25.5 installation and Simple setup both exported the same 40 settings. They matched the signed APK template after resolving the two bundled HDMI icon references to files on the emulator. Physical HDMI rendering still requires matching hardware.
 
-The 1.9.0 template adopts the owner-reviewed six-column Electric Indigo layout and current app order. Existing typed preferences are retained during in-place updates; the new template is not applied over an existing layout.
+Importing a 1.25.4 backup before first launch kept the welcome notice visible. Running Simple setup after acknowledging the notice kept it dismissed after a restart. The notice state stays on this installation and is separate from Android accessibility permissions.

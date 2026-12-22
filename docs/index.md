@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.25.5 setup and backup fix](releases/v1.25.5.md)
+
 - [Fire TV UI 1.25.4 All Apps focus fix and upgrade guide](releases/v1.25.4.md)
 
 - [Fire TV UI 1.25.3 remote shortcut fixes and upgrade guide](releases/v1.25.3.md)

@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.25.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.4) | [Upgrade guide](docs/releases/v1.25.4.md)
+[Download Fire TV UI 1.25.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.5) | [Upgrade guide](docs/releases/v1.25.5.md)
 
-[![Fire TV UI 1.25.4 All Apps in focus on Google TV](art/screenshots/home-ui1254-code94-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.25.5 Home after a fresh installation on Google TV](art/screenshots/home-ui1255-code95-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -78,7 +78,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
-| Persistent backups | Save launcher preferences on the TV or transfer a backup from the CLI. | [Backups](docs/device-controls.md#persistent-tv-backups) |
+| Persistent backups | Transfer settings while keeping the welcome notice local to each TV. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Input icons
 
@@ -158,7 +158,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [All Apps with each focus style in Fire TV UI 1.25.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home, welcome and backup options in Fire TV UI 1.25.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

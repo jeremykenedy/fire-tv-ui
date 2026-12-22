@@ -66,6 +66,8 @@ Configure IP in TV settings opens an available native network settings screen. U
 
 ## Persistent TV backups
 
+Each installation remembers whether it has shown the welcome notice. Starting with 1.25.5, TV backups omit this flag, and restoring an older file ignores its copy. Simple setup preserves the local value. Android accessibility permissions remain under system control.
+
 Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Download/fire-tv-ui-backup.txt` atomically. Restore validates every value before replacing preferences. This Downloads file survives uninstall/reinstall. External wallpaper images and videos must remain accessible separately.
 
 ADB can export a fresh backup or transfer a reviewed Fire TV UI backup. These commands require the app's existing storage setup and Android's shell access; they do not grant new permissions. Every broadcast must finish with `result=0` and `data="ok"` before continuing.
