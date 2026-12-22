@@ -31,7 +31,11 @@ public final class UiSettingsActivity extends CardActivity {
     }
 
     public static void openAppFocus(Context context) {
-        context.startActivity(new Intent(context, UiSettingsActivity.class).putExtra("app_focus", true));
+        context.startActivity(appFocusIntent(context));
+    }
+
+    static Intent appFocusIntent(Context context) {
+        return new Intent(context, UiSettingsActivity.class).putExtra("app_focus", true);
     }
 
     @Override public void onCreate(Bundle state) {
