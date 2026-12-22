@@ -25,6 +25,50 @@ def patch_picker_fit(text):
                         '    sget-object v7, Lw0/h;->b:Lw0/J;')
 
 
+def patch_cancel_focus(text):
+    # Use the app menu's normal foreground and background pair for Cancel.
+    start = '    const-string v8, "CMCancel"'
+    end = '    const-string v21, "Cancel"'
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError('Expected one app menu Cancel action')
+    before, section = text.split(start)
+    row, after = section.split(end)
+    row = replace_once(row, '''    if-eqz v2, :cond_68
+
+    sget-wide v2, Lg0/v;->f:J
+
+    const v4, 0x3df5c28f    # 0.12f
+
+    invoke-static {v2, v3, v4}, Lg0/v;->c(JF)J
+
+    move-result-wide v2
+
+    goto :goto_32
+
+    :cond_68
+    sget-wide v2, Lg0/v;->j:J''', '''    if-eqz v2, :cond_68
+
+    sget-wide v2, Lg0/v;->f:J
+    sget-wide v23, Lg0/v;->b:J
+    goto :goto_32
+
+    :cond_68
+    sget-wide v2, Lg0/v;->j:J
+    sget-wide v23, Lg0/v;->f:J''')
+    row = replace_once(row, '''    sget-wide v0, Lg0/v;->f:J
+
+    const v2, 0x3ee66666    # 0.45f
+
+    invoke-static {v0, v1, v2}, Lg0/v;->c(JF)J
+
+    move-result-wide v23
+
+''', '')
+    # Clear the static color bits so Compose redraws the label when focus moves.
+    after = replace_once(after, '    const/16 v40, 0xd86', '    const/16 v40, 0xc06')
+    return before + start + row + end + after
+
+
 def patch_tile_appearance(class_paths):
     menu = class_paths['LA3/a;']
     text = menu.read_text()
@@ -58,7 +102,7 @@ def patch_tile_appearance(class_paths):
     menu.write_text(replace_once(text, anchor, anchor + actions))
 
     dialog = class_paths['LQ3/c1;']
-    text = dialog.read_text()
+    text = patch_cancel_focus(dialog.read_text())
     anchor = ('    invoke-static {v0, v2}, Landroidx/compose/foundation/layout/a;->i(LZ/o;F)LZ/o;\n\n'
               '    move-result-object v0\n\n    sget-object v2, Lx/i;->a:Lx/a;')
     dialog.write_text(replace_once(text, anchor,
