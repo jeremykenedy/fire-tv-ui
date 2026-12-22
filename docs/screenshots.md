@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.40.0 (code 121) on Google TV API 34 at 1920x1080. These are examples of the built-in entertainment readings.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-horoscope-ui1400-code121-api34.png" alt="Fire TV UI 1.40.0 Daily Horoscope selected on Home"><br>Daily Horoscope selected on Home</td>
+    <td><img src="../art/screenshots/horoscope-sign-ui1400-code121-api34.png" alt="Fire TV UI 1.40.0 Choosing a sign with the remote"><br>Choosing a sign with the remote</td>
+    <td><img src="../art/screenshots/horoscope-reading-ui1400-code121-api34.png" alt="Fire TV UI 1.40.0 Reading and lucky color for Leo"><br>Reading and lucky color for Leo</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1400-code121-provenance.json) include APK and image hashes. See [Daily Horoscope](configuration.md#daily-horoscope) and the [upgrade guide](releases/v1.40.0.md).
+
+## Historical stable 1.39.0 interface
+
 Fire TV UI 1.39.0 (code 120) on Google TV API 34 at 1920x1080. These offline examples use reference coordinates for two selected cities.
 
 <table>

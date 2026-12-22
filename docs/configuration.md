@@ -125,6 +125,12 @@ Daylight times use the selected city’s local date and 24-hour clock. The [NOAA
 
 The moon label is the nearest of eight phases on an average 29.53-day cycle, anchored to the [June 2026 new moon](https://aa.usno.navy.mil/calculated/moon/phases?year=2026). It can change earlier or later than an observed phase. Use a local almanac for precise event times.
 
+## Daily Horoscope
+
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horoscope** on Home. Choose **Add** or **Add Small**. Select the tile and pick a sign. Select the tile again to read the full text and lucky color. **Change sign** opens the picker. Press Back to cancel.
+
+The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

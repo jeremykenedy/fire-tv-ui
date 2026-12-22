@@ -1,0 +1,26 @@
+{
+  "version": "1.40.0",
+  "versionCode": 121,
+  "apkSha256": "df38643b6d134b63cd5f164c204fd9710350867db2d14e6d2cb7ebe40bbb95ef",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "af194d604f4c7e9d06e39e65cc85692f4d0cbf17",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.39.0 installation. These are examples of the built-in entertainment readings.",
+  "images": [
+    {
+      "file": "art/screenshots/daily-horoscope-ui1400-code121-api34.png",
+      "sha256": "55c7f63891edd0b0ced8cf007f4127a0661882c6cf1b54e46ccb887a965559a8",
+      "caption": "Daily Horoscope selected on Home"
+    },
+    {
+      "file": "art/screenshots/horoscope-sign-ui1400-code121-api34.png",
+      "sha256": "6f58736e521513ec09d8140145c2b36596b630d2d292f89a579388bc55e968b0",
+      "caption": "Choosing a sign with the remote"
+    },
+    {
+      "file": "art/screenshots/horoscope-reading-ui1400-code121-api34.png",
+      "sha256": "b44676ef0aba0e4f42d0517fc844bc3a4d7df24772fb6cb7994e4e0f066aaa18",
+      "caption": "Reading and lucky color for Leo"
+    }
+  ]
+}

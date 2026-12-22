@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.40.0 Daily Horoscope widget](releases/v1.40.0.md)
+
 - [Fire TV UI 1.39.0 Sun and Moon widget](releases/v1.39.0.md)
 
 - [Fire TV UI 1.38.0 Quick Actions widget](releases/v1.38.0.md)
