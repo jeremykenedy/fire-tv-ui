@@ -61,7 +61,7 @@ public final class UpdatesActivity extends CardActivity {
         boolean checked;
         boolean checking;
         boolean limited;
-        boolean cached;
+        String cachedAt;
         boolean canInstall;
         TextView detail;
         TextView action;
@@ -267,7 +267,7 @@ public final class UpdatesActivity extends CardActivity {
                 else if (app.published != null) {
                     if (app.canInstall) info += "   " + PackageStorage.size(app.published.bytes);
                     else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
-                    if (app.cached) info += " (cached)";
+                    if (app.cachedAt != null) info += " (cached " + app.cachedAt + ")";
                     if (app.staged) info += " (sent by computer)";
                 } else if (app.checked) info += "\n" + app.message;
                 if (busy && pending == app) label = "Installing...";
@@ -339,9 +339,16 @@ public final class UpdatesActivity extends CardActivity {
         render();
     }
 
+    private static ScreensaverCatalog.Entry latest(Row app, boolean history) throws Exception {
+        if (history) return ReleaseUpdates.latestContainingAsset(app.name, app.pkg, app.sourceRepo, app.sourceAsset, "", "");
+        if (app.bundled != null) return ReleaseUpdates.latest(app.bundled);
+        return ReleaseUpdates.latest(app.name, app.pkg, app.sourceRepo, app.sourceAsset, "", "");
+    }
+
     private void checkUpdates(final Row retry) {
         if (busy) return;
         busy = true;
+        final boolean refresh = retry != null && (retry.checked || getPackageName().equals(retry.pkg));
         final int total = resetCheck(apps, retry);
         status.setText("Checking " + (retry == null ? apps.get(0).name : retry.name) + "...");
         progress.setIndeterminate(false);
@@ -352,7 +359,7 @@ public final class UpdatesActivity extends CardActivity {
         scan = worker.submit(new Runnable() {
             @Override
             public void run() {
-                boolean rateLimited = false;
+                boolean rateLimited = ReleaseUpdates.apiPaused();
                 int checkedCount = 0;
                 for (final Row app : apps) {
                     if (app.sourceRepo == null || (retry != null && retry != app)) continue;
@@ -367,27 +374,31 @@ public final class UpdatesActivity extends CardActivity {
                     ScreensaverCatalog.Entry found = null;
                     boolean local = false;
                     boolean limited = false;
-                    boolean reused = false;
+                    String cachedTime = null;
                     Long apkCode = null;
                     String apkName = null;
                     String message;
                     try {
                         try {
-                            JSONObject cached = retry == app ? null : cached(app);
-                            if (cached != null) {
-                                reused = true;
-                                found = new ScreensaverCatalog.Entry(cached.getJSONObject("release"));
-                                message = checkedMessage(found, cached.getLong("checked_at"), app.apkVersioned) + " (cached)";
-                            } else {
-                                if (rateLimited) {
-                                    throw new ReleaseUpdates.RateLimitException();
+                            JSONObject cached = cached(app);
+                            boolean history = app.apkVersioned && !getPackageName().equals(app.pkg);
+                            if (!rateLimited && (cached == null || refresh)) {
+                                try {
+                                    found = latest(app, history);
+                                } catch (ReleaseUpdates.RateLimitException paused) {
+                                    rateLimited = true;
                                 }
-                                found = app.apkVersioned && !getPackageName().equals(app.pkg)
-                                    ? ReleaseUpdates.latestContainingAsset(app.name, app.pkg,
-                                            app.sourceRepo, app.sourceAsset, "", "")
-                                    : app.bundled == null
-                                            ? ReleaseUpdates.latest(app.name, app.pkg, app.sourceRepo, app.sourceAsset, "", "")
-                                            : ReleaseUpdates.latest(app.bundled);
+                            }
+                            if (found == null && cached != null && (!refresh || history)) {
+                                long checkedAt = cached.getLong("checked_at");
+                                cachedTime = DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(checkedAt));
+                                found = new ScreensaverCatalog.Entry(cached.getJSONObject("release"));
+                                message = checkedMessage(found, checkedAt, app.apkVersioned) + " (cached)";
+                            } else {
+                                if (found == null) {
+                                    if (history) throw new ReleaseUpdates.RateLimitException();
+                                    found = ReleaseUpdates.publicRelease(app.name, app.pkg, app.sourceRepo, app.sourceAsset, app.bundled);
+                                }
                                 long checkedAt = System.currentTimeMillis();
                                 saveCached(found, checkedAt);
                                 message = checkedMessage(found, checkedAt, app.apkVersioned);
@@ -410,6 +421,7 @@ public final class UpdatesActivity extends CardActivity {
                                     ? "Unknown" : inspected.versionName;
                         }
                     } catch (Exception failed) {
+                        cachedTime = null;
                         found = null;
                         local = false;
                         limited = failed instanceof ReleaseUpdates.RateLimitException;
@@ -426,7 +438,7 @@ public final class UpdatesActivity extends CardActivity {
                     final ScreensaverCatalog.Entry release = found;
                     final String result = message;
                     final boolean paused = limited;
-                    final boolean fromCache = reused;
+                    final String fromCache = cachedTime;
                     final int completed = ++checkedCount;
                     runOnUiThread(new Runnable() {
                         @Override
@@ -436,7 +448,7 @@ public final class UpdatesActivity extends CardActivity {
                                 app.checking = false;
                                 app.checked = true;
                                 app.limited = paused;
-                                app.cached = fromCache;
+                                app.cachedAt = fromCache;
                                 app.published = release;
                                 app.publishedCode = release == null ? null : checkedCode;
                                 app.publishedAppVersion = release == null ? null : checkedName;
@@ -454,7 +466,11 @@ public final class UpdatesActivity extends CardActivity {
                             scan = null;
                             busy = false;
                             progress.setVisibility(View.INVISIBLE);
-                            status.setText(checkSummary());
+                            if (retry != null && retry.published != null) {
+                                String result = retry.canInstall ? "Update available" : "No update needed";
+                                status.setText(retry.name + "  |  " + result + (retry.cachedAt == null ? "."
+                                        : ". Using the result from " + retry.cachedAt + "."));
+                            } else status.setText(checkSummary());
                             render();
                         }
                     }
@@ -470,6 +486,7 @@ public final class UpdatesActivity extends CardActivity {
             if (app.sourceRepo == null || (retry != null && retry != app)) continue;
             count++;
             app.limited = false;
+            app.cachedAt = null;
             app.checking = true;
             app.checked = false;
             app.published = null;

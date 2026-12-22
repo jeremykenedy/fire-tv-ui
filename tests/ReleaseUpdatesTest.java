@@ -19,6 +19,8 @@ public final class ReleaseUpdatesTest {
     static final String HASH = "a".repeat(64);
     static final Map<String, String> content = new HashMap<>();
     static int status = 200;
+    static final String BASE = "https://github.com/" + REPO + "/releases/";
+    static String latestTag;
     static int checks;
 
     static JSONObject asset(String name, String url) throws Exception {
@@ -63,7 +65,17 @@ public final class ReleaseUpdatesTest {
                             @Override public void connect() { }
                             @Override public boolean usingProxy() { return false; }
                             @Override public void disconnect() { }
-                            @Override public int getResponseCode() { return status; }
+                            @Override public int getResponseCode() {
+                                return url.toString().equals(BASE + "latest") ? 302 : status;
+                            }
+                            @Override public String getHeaderField(String key) {
+                                return "Location".equals(key) ? latestTag : null;
+                            }
+                            @Override public long getContentLengthLong() {
+                                if (!url.toString().equals(APK) || !getRequestMethod().equals("HEAD"))
+                                    throw new AssertionError("Only inspect the selected APK size");
+                                return 12345;
+                            }
                             @Override public InputStream getInputStream() {
                                 String value = content.get(url.toString());
                                 if (value == null) throw new AssertionError("Unexpected network request: " + url);
@@ -157,6 +169,27 @@ public final class ReleaseUpdatesTest {
                     "fire-tv-ui-{version}.apk", "", "");
             throw new AssertionError("Rate limiting was mistaken for private repository access");
         } catch (ReleaseUpdates.RateLimitException expected) { checks++; }
+        if (!ReleaseUpdates.apiPaused()) throw new AssertionError("Forgot the publisher pause");
+        status = 200;
+        latestTag = BASE + "tag/v2.0.0";
+        String fragment = BASE + "expanded_assets/v2.0.0";
+        String row = "<li><a href=\"/" + REPO + "/releases/download/v2.0.0/example.apk\">APK</a>"
+                + "<span>sha256:" + HASH + "</span></li>";
+        content.put(fragment, row);
+        ScreensaverCatalog.Entry alternate = ReleaseUpdates.publicRelease("Example", "example.saver",
+                REPO, "example.apk", null);
+        if (!alternate.sha256.equals(HASH) || alternate.bytes != 12345 || !alternate.url.equals(APK)
+                || !"v2.0.0".equals(alternate.tag)) throw new AssertionError("Public release did not match");
+        for (String invalid : new String[]{row + row, row.replace(HASH, "unknown"),
+                row.replace("example.apk", "wrong.apk"), row.replace(REPO, "other/repo"),
+                row.replace("v2.0.0", "v1.0.0"), row + row.replace("example.apk", "example.apk.sha256")}) {
+            content.put(fragment, invalid);
+            content.put(APK + ".sha256", "b".repeat(64));
+            try {
+                ReleaseUpdates.publicRelease("Example", "example.saver", REPO, "example.apk", null);
+                throw new AssertionError("Invalid or conflicting public asset was accepted");
+            } catch (IllegalStateException expected) { checks++; }
+        }
         JSONObject helper = release().put("tag_name", "v3.9.1")
                 .put("published_at", "2026-10-10T12:00:00Z")
                 .put("assets", new JSONArray().put(asset("firetv-home-redirect.apk",

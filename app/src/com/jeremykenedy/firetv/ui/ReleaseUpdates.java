@@ -22,6 +22,12 @@ final class ReleaseUpdates {
             super("GitHub limited update checks. Remaining network checks were paused; try again later.");
         }
     }
+    private static volatile long apiReset;
+
+    static boolean apiPaused() {
+        return System.currentTimeMillis() < apiReset;
+    }
+
     private ReleaseUpdates() {
     }
 
@@ -74,6 +80,56 @@ final class ReleaseUpdates {
             throw new IllegalStateException("No exact Android APK was found in the last 100 published releases.");
         }
         return fromRelease(name, pkg, repo, filename, dream, preview, selected, false);
+    }
+
+    // GitHub's public latest link names the stable tag even when REST metadata is unavailable.
+    static ScreensaverCatalog.Entry publicRelease(String name, String pkg, String repo,
+            String filename, ScreensaverCatalog.Entry bundled) throws Exception {
+        if (!ScreensaverCatalog.knownRepository(repo)) throw new IllegalArgumentException("Unknown update repository.");
+        String base = "https://github.com/" + repo + "/releases/";
+        HttpURLConnection latest = (HttpURLConnection) new URL(base + "latest").openConnection();
+        String tag;
+        try {
+            configure(latest);
+            latest.setRequestMethod("HEAD");
+            int status = latest.getResponseCode();
+            String target = latest.getHeaderField("Location");
+            if (status == 403 || status == 429) throw new RateLimitException();
+            if (status != 302 || target == null || !target.startsWith(base + "tag/"))
+                throw new IllegalStateException("The publisher did not return a stable release.");
+            tag = target.substring((base + "tag/").length());
+            if (!tag.matches("[a-zA-Z0-9][a-zA-Z0-9._+-]{0,127}"))
+                throw new IllegalStateException("The publisher returned an unsupported release tag.");
+        } finally {
+            latest.disconnect();
+        }
+        String page = read(new URL(base + "expanded_assets/" + tag), 2 * 1048576, false);
+        JSONObject release = publicAssets(repo, tag, page);
+        if (bundled != null) filename = bundled.url.substring(bundled.url.lastIndexOf('/') + 1);
+        return fromRelease(name, pkg, repo, filename, bundled == null ? "" : bundled.dream,
+                bundled == null ? "" : bundled.preview, release, bundled != null);
+    }
+
+    private static JSONObject publicAssets(String repo, String tag, String html) throws Exception {
+        String path = "/" + repo + "/releases/download/" + tag + "/";
+        Pattern link = Pattern.compile("href=\"" + Pattern.quote(path) + "([a-zA-Z0-9._+-]+\\.apk(?:\\.sha256)?)\"");
+        Pattern digest = Pattern.compile(">sha256:([a-fA-F0-9]{64})<");
+        JSONArray assets = new JSONArray();
+        for (String row : html.split("</li>")) {
+            Matcher href = link.matcher(row);
+            if (!href.find()) continue;
+            String file = href.group(1);
+            if (href.find()) throw new IllegalStateException("Ambiguous release download.");
+            JSONObject asset = new JSONObject().put("name", file)
+                    .put("browser_download_url", "https://github.com" + path + file);
+            Matcher hash = digest.matcher(row);
+            if (hash.find()) {
+                asset.put("digest", "sha256:" + hash.group(1));
+                if (hash.find()) throw new IllegalStateException("Ambiguous release digest.");
+            }
+            assets.put(asset);
+        }
+        return new JSONObject().put("tag_name", tag).put("assets", assets);
     }
 
     static boolean matchesRequestedAsset(ScreensaverCatalog.Entry entry, String filename) throws Exception {
@@ -157,13 +213,15 @@ final class ReleaseUpdates {
             throw new IllegalStateException("Published " + release.getString("tag_name")
                     + ": no verifiable APK checksum; installation is unavailable.");
         }
+        URL download = new URL(apk.getString("browser_download_url"));
+        requireReleaseUrl(download, repo);
+        long bytes = apk.has("size") ? apk.getLong("size") : Long.parseLong(request(download, 0, true, true));
         JSONObject value = new JSONObject();
         value.put("name", name).put("package", pkg)
                 .put("repo", repo).put("dream", dream)
                 .put("preview", preview).put("tag", release.getString("tag_name"))
                 .put("url", apk.getString("browser_download_url"))
-                .put("bytes", apk.getLong("size")).put("sha256", hash);
-        requireReleaseUrl(new URL(value.getString("url")), repo);
+                .put("bytes", bytes).put("sha256", hash);
         return new ScreensaverCatalog.Entry(value);
     }
 
@@ -177,6 +235,17 @@ final class ReleaseUpdates {
     }
 
     private static String read(URL source, int limit, boolean redirectsAllowed) throws Exception {
+        return request(source, limit, redirectsAllowed, false);
+    }
+
+    private static void configure(HttpURLConnection connection) {
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(10000);
+        connection.setReadTimeout(15000);
+        connection.setRequestProperty("User-Agent", "Fire-TV-UI");
+    }
+
+    private static String request(URL source, int limit, boolean redirectsAllowed, boolean sizeOnly) throws Exception {
         URL location = source;
         for (int redirects = 0; redirects <= 5; redirects++) {
             String host = location.getHost();
@@ -187,20 +256,25 @@ final class ReleaseUpdates {
                 throw new IllegalStateException("The release check redirected outside GitHub.");
             }
             HttpURLConnection connection = (HttpURLConnection) location.openConnection();
-            connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(10000);
-            connection.setReadTimeout(15000);
-            connection.setRequestProperty("User-Agent", "Fire-TV-UI");
-            connection.setRequestProperty("Accept", "application/vnd.github+json");
+            configure(connection);
+            boolean api = "api.github.com".equals(host);
+            if (api) connection.setRequestProperty("Accept", "application/vnd.github+json");
+            if (sizeOnly) connection.setRequestMethod("HEAD");
             try {
                 int code = connection.getResponseCode();
                 if (code == 429 || code == 403 && "0".equals(connection.getHeaderField("X-RateLimit-Remaining"))) {
+                    if (api) {
+                        long now = System.currentTimeMillis();
+                        long reset = connection.getHeaderFieldLong("X-RateLimit-Reset", 0) * 1000L;
+                        apiReset = reset > now && reset <= now + 3600000L ? reset : now + 60000L;
+                    }
                     throw new RateLimitException();
                 }
                 if (code == 401 || code == 403 || code == 404) {
                     throw new AccessUnavailableException();
                 }
                 if (code == 200) {
+                    if (sizeOnly) return Long.toString(connection.getContentLengthLong());
                     ByteArrayOutputStream output = new ByteArrayOutputStream();
                     try (InputStream input = connection.getInputStream()) {
                         byte[] bytes = new byte[4096];
