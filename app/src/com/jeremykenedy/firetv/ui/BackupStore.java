@@ -74,6 +74,15 @@ public final class BackupStore {
         }
     }
 
+    static void checkRestoreFile(boolean incoming) throws IOException {
+        requireAccess();
+        try (FileInputStream stream = new AtomicFile(file(incoming)).openRead()) {
+            long size = stream.getChannel().size();
+            if (size == 0) throw new IOException("This backup is empty.");
+            if (size > MAX_BYTES) throw new IOException("This backup exceeds the 8 MB limit.");
+        }
+    }
+
     public static void restore(Context context, boolean incoming) throws IOException, JSONException {
         requireAccess();
         try (FileInputStream stream = new AtomicFile(file(incoming)).openRead()) {

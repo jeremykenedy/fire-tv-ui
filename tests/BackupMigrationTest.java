@@ -21,8 +21,15 @@ public final class BackupMigrationTest {
         Context context = new Context();
         context.prefs.values.put(REMOTE, "destination-identity");
         context.prefs.values.put("theme", "old");
+        try { BackupStore.checkRestoreFile(false); throw new AssertionError("Missing backup accepted"); }
+        catch (java.io.FileNotFoundException expected) { check(!BackupStore.file(false).exists()); }
+        Files.writeString(BackupStore.file(true).toPath(), "");
+        try { BackupStore.checkRestoreFile(true); throw new AssertionError("Empty import accepted"); }
+        catch (java.io.IOException expected) { check(expected.getMessage().contains("empty")); }
         Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
                 .put(REMOTE, "source-identity").put(NOTICE, true).put("theme", "new").toString());
+        BackupStore.checkRestoreFile(true);
+        check("old".equals(context.prefs.values.get("theme")) && context.broadcasts.isEmpty());
         BackupStore.restore(context, true);
         check("destination-identity".equals(context.prefs.values.get(REMOTE)));
         check("new".equals(context.prefs.values.get("theme")));

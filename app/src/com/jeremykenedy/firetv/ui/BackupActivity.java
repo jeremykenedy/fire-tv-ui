@@ -16,6 +16,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.util.Date;
 
@@ -110,8 +112,20 @@ public final class BackupActivity extends CardActivity {
     }
 
     private void confirmRestore(final boolean incoming) {
+        if (!BackupStore.hasAccess() || (Build.VERSION.SDK_INT < 30
+                && checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)) {
+            message("Backup access needed", "Choose Allow TV backup access, then try restoring again.");
+            return;
+        }
+        try {
+            BackupStore.checkRestoreFile(incoming);
+        } catch (IOException | SecurityException error) {
+            restoreFailure(incoming, error);
+            return;
+        }
         new AlertDialog.Builder(this).setTitle("Restore settings?")
-                .setMessage("This replaces the current Fire TV UI layout and settings with this backup.")
+                .setMessage("Replace the current layout and settings with "
+                        + BackupStore.file(incoming).getName() + " from TV Downloads?")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Restore", new android.content.DialogInterface.OnClickListener() {
                     @Override
@@ -124,6 +138,11 @@ public final class BackupActivity extends CardActivity {
     private void restore(boolean incoming) {
         try {
             BackupStore.restore(this, incoming);
+        } catch (Exception error) {
+            restoreFailure(incoming, error);
+            return;
+        }
+        try {
             Intent main = getPackageManager().getLaunchIntentForPackage(getPackageName());
             if (main == null) {
                 throw new IllegalStateException("The launcher could not be opened.");
@@ -132,6 +151,24 @@ public final class BackupActivity extends CardActivity {
             startActivity(main);
             finish();
         } catch (Exception error) {
+            message("Settings restored", "Reopen Fire TV UI to see your restored layout.");
+        }
+    }
+
+    private void restoreFailure(boolean incoming, Exception error) {
+        if (error instanceof FileNotFoundException) {
+            if (incoming) {
+                message("Computer backup unavailable", "Send " + BackupStore.IMPORT_NAME
+                        + " to TV Downloads with the Fire TV CLI, then try again.");
+            } else {
+                message("TV backup unavailable", "Choose Save backup on TV to create a backup, "
+                        + "or restore a backup sent from your computer.");
+            }
+        } else if (error instanceof SecurityException) {
+            message("Backup access needed", "Choose Allow TV backup access, then try restoring again.");
+        } else if (error instanceof org.json.JSONException) {
+            message("Invalid backup", "Choose a valid Fire TV UI backup. Your current settings were kept.");
+        } else {
             failure(error);
         }
     }
