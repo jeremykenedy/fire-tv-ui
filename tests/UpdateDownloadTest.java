@@ -71,6 +71,13 @@ public final class UpdateDownloadTest {
             }
         });
         context = new Context(new File(args[0]));
+        ScreensaverCatalog.Entry blocked = entry("2a1230dce85938b482a31ad9fe8f6589d05aa2018e9a1f2bba4e407f8f990370", 3);
+        try {
+            ScreensaverDownload.download(context, blocked, percent -> { });
+            throw new AssertionError("Blocked release offered for installation");
+        } catch (IllegalStateException expected) {
+            if (!expected.getMessage().contains("Play Protect")) throw expected;
+        }
         StringBuilder digest = new StringBuilder();
         for (byte b : MessageDigest.getInstance("SHA-256").digest(BYTES)) digest.append(String.format("%02x",b&255));
         ScreensaverCatalog.Entry entry = entry(digest.toString(),3);

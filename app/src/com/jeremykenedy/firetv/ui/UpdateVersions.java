@@ -37,6 +37,10 @@ final class UpdateVersions {
         return 0;
     }
 
+    static boolean needsApkVersion(String tag) {
+        return numeric(tag) == null;
+    }
+
     private static String numeric(String value) {
         if (value == null || value.length() > 64 || !value.matches("v?[0-9]+(\\.[0-9]+){0,3}")) {
             return null;

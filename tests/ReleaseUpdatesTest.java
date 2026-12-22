@@ -209,6 +209,11 @@ public final class ReleaseUpdatesTest {
         if (ReleaseUpdates.matchesRequestedAsset(stale, "OwnTV-{tag}.apk")) {
             throw new AssertionError("A cached old APK satisfied the new versioned artifact policy");
         }
+        if (!UpdateVersions.needsApkVersion("mirror-v1.0") || UpdateVersions.needsApkVersion("v1.0.0")
+                || UpdateVersions.compare("mirror-v1.0", "1.0", 1L, 1) != 0
+                || UpdateVersions.compare("mirror-v1.0", "1.0", 2L, 1) <= 0) {
+            throw new AssertionError("Mirror tags need the verified Android version");
+        }
         if (UpdateVersions.compare("v3.9.1", "1.2.5", 125L, 125) != 0
                 || UpdateVersions.compare("v3.9.1", "1.2.5", 126L, 125) <= 0
                 || UpdateVersions.compare("v99.0.0", "1.2.5", 124L, 125) >= 0

@@ -43,6 +43,7 @@ final class ScreensaverDownload {
 
     private static File download(Context context, ScreensaverCatalog.Entry entry, Progress progress,
             boolean requireUpgrade) throws Exception {
+        entry.requireAvailable();
         HttpURLConnection connection = null;
         try {
             URL location = new URL(entry.url);

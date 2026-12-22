@@ -78,6 +78,10 @@ public final class CatalogActivity extends CardActivity {
                 TextView label = text(entry.name, 21, INK);
                 label.setPadding(0, dp(12), 0, dp(4));
                 rows.addView(label);
+                if (!installed && entry.blocked()) {
+                    rows.addView(text("Installation unavailable after a Play Protect warning.", 16, MUTED));
+                    continue;
+                }
                 rows.addView(text((installed ? "Installed: " : "Available: ") + version, 16, MUTED));
                 if (!entry.description.isEmpty()) rows.addView(text(entry.description, 14, MUTED));
                 rows.addView(text(installed ? PackageStorage.summary(this, entry.pkg)

@@ -304,7 +304,8 @@ public final class UpdatesActivity extends CardActivity {
                             message = checkedMessage(found, staged.checkedAt, app.apkVersioned)
                                     + " (sent by computer)";
                         }
-                        if (app.apkVersioned && !local) {
+                        found.requireAvailable();
+                        if (!local && (app.apkVersioned || app.bundled != null && UpdateVersions.needsApkVersion(found.tag))) {
                             PackageInfo inspected = ScreensaverDownload.inspectRelease(UpdatesActivity.this, found);
                             apkCode = versionCode(inspected);
                             if (apkCode <= 0) throw new IllegalStateException("The Android APK has no usable version code.");

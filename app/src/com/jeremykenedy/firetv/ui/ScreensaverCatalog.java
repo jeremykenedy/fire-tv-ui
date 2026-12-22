@@ -47,6 +47,15 @@ public final class ScreensaverCatalog {
             }
         }
 
+        boolean blocked() {
+            // Play Protect blocked this specific AndroSaver mirror build during installation.
+            return sha256.equals("2a1230dce85938b482a31ad9fe8f6589d05aa2018e9a1f2bba4e407f8f990370");
+        }
+
+        void requireAvailable() {
+            if (blocked()) throw new IllegalStateException("This release is unavailable after a Play Protect warning.");
+        }
+
         JSONObject json() throws Exception {
             return new JSONObject().put("name", name).put("package", pkg).put("repo", repo)
                     .put("description", description)
