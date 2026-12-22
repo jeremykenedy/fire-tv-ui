@@ -638,7 +638,7 @@ public final class UpdatesActivity extends CardActivity {
     private void refreshIcons() {
         if (iconsBusy || iconStatus == null) return;
         if (!BundledIcons.hasAccess(this)) {
-            iconStatus.setText("Allow storage access to add missing files. Existing images stay unchanged.");
+            iconStatus.setText("Allow file access for Fire TV UI, then press Back to add missing icons.");
             iconAction.setText("Allow icon file access");
             return;
         }
@@ -674,12 +674,20 @@ public final class UpdatesActivity extends CardActivity {
         if (Build.VERSION.SDK_INT < 30) {
             requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE,
                     android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 2);
-        } else {
-            try {
-                startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-            } catch (RuntimeException unavailable) {
-                iconStatus.setText("This TV has no shared-file access screen. Use the computer icon installer or release icon ZIP.");
-            }
+            return;
+        }
+        // Some TV builds expose only the package-specific settings action.
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            // Try the shared list on TVs without an app-specific page.
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            iconStatus.setText("This TV has no shared-file access screen. Use the computer icon installer or release icon ZIP.");
         }
     }
 
