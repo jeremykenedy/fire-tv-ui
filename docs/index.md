@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.35.0 TV and Audio widget](releases/v1.35.0.md)
+
 - [Fire TV UI 1.34.0 Photo Frame widget](releases/v1.34.0.md)
 
 - [Fire TV UI 1.33.0 World Clock widget](releases/v1.33.0.md)

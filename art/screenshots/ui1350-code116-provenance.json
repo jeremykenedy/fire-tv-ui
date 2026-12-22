@@ -1,0 +1,26 @@
+{
+  "version": "1.35.0",
+  "versionCode": 116,
+  "apkSha256": "bba0ddb3b6a8a5a21a94592d7f9648b9c1abd9800943654105ac46728fe337dd",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "697ebba0513ffa032c4802905030db19db8e0b58",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.34.0 installation. The values reflect the emulator display and Android media stream.",
+  "images": [
+    {
+      "file": "art/screenshots/tv-audio-ui1350-code116-api34.png",
+      "sha256": "0b5b45436c87cb8bac745eaf6724700ec62e6b255c3cc52ea458a1e880c5ebba",
+      "caption": "Android media volume and display mode on Home"
+    },
+    {
+      "file": "art/screenshots/tv-audio-details-ui1350-code116-api34.png",
+      "sha256": "bfc069f356bb8cf0ed01fb5ce18b8c1b9be2f4538558c2e7d8333bc275f9a8ff",
+      "caption": "Available audio outputs and refresh rate"
+    },
+    {
+      "file": "art/screenshots/tv-audio-muted-ui1350-code116-api34.png",
+      "sha256": "fb0c02bef0cede35251c8e193130a54d83b94442b63c99387d212386f6fec10a",
+      "caption": "Muted media on Home"
+    }
+  ]
+}

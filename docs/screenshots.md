@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.35.0 (code 116) on Google TV API 34 at 1920x1080. The values reflect the emulator display and Android media stream.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/tv-audio-ui1350-code116-api34.png" alt="Fire TV UI 1.35.0 Android media volume and display mode on Home"><br>Android media volume and display mode on Home</td>
+    <td><img src="../art/screenshots/tv-audio-details-ui1350-code116-api34.png" alt="Fire TV UI 1.35.0 Available audio outputs and refresh rate"><br>Available audio outputs and refresh rate</td>
+    <td><img src="../art/screenshots/tv-audio-muted-ui1350-code116-api34.png" alt="Fire TV UI 1.35.0 Muted media on Home"><br>Muted media on Home</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1350-code116-provenance.json) include APK and image hashes. See [TV and Audio](configuration.md#tv-and-audio) and the [upgrade guide](releases/v1.35.0.md).
+
+## Historical stable 1.34.0 interface
+
 Fire TV UI 1.34.0 (code 115) on Google TV API 34 at 1920x1080. The test album contains copies of the bundled Autumn and Christmas scenes.
 
 <table>
