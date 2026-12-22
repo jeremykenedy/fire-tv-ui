@@ -48,8 +48,9 @@ public final class ScreensaverCatalog {
         }
 
         boolean blocked() {
-            // Play Protect blocked this specific AndroSaver mirror build during installation.
-            return sha256.equals("2a1230dce85938b482a31ad9fe8f6589d05aa2018e9a1f2bba4e407f8f990370");
+            // Play Protect blocked these AndroSaver and Aquarium Live builds on Google TV.
+            return sha256.equals("2a1230dce85938b482a31ad9fe8f6589d05aa2018e9a1f2bba4e407f8f990370")
+                    || sha256.equals("4fd6d949f2a6090787b00b1584510307260133361248fbfb77ada01b5841db4a");
         }
 
         void requireAvailable() {
