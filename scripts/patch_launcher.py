@@ -109,7 +109,8 @@ def patch_home_widgets(paths):
                ('PhotoFrame', 'Photo Frame'),
                ('TvAudio', 'TV and Audio'),
                ('Network', 'Network Status'),
-               ('QuickActions', 'Quick Actions')]
+               ('QuickActions', 'Quick Actions'),
+               ('SunMoon', 'Sun and Moon')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
@@ -1135,6 +1136,7 @@ def patch(decoded):
     for image in (ROOT / 'app/holiday-scenes').glob('*.jpg'):
         shutil.copy(image, decoded / 'assets/holiday-scenes' / image.name)
     shutil.copy(ROOT / 'app/simple-setup.json', decoded / 'assets/simple-setup.json')
+    shutil.copy(ROOT / 'app/zone-locations.txt', decoded / 'assets/zone-locations.txt')
     (decoded / 'assets/native-tiles').mkdir(exist_ok=True)
     for image in (ROOT / 'app/native-tiles').glob('*.png'):
         shutil.copy(image, decoded / 'assets/native-tiles' / image.name)
@@ -1205,7 +1207,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',
