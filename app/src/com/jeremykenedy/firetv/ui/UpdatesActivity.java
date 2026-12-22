@@ -77,6 +77,18 @@ public final class UpdatesActivity extends CardActivity {
             this.bundled = bundled;
             sourceRepo = bundled == null ? null : bundled.repo;
         }
+
+        void copyResult(Row from) {
+            checked = from.checked;
+            published = from.published;
+            publishedCode = from.publishedCode;
+            publishedAppVersion = from.publishedAppVersion;
+            message = from.message;
+            limited = from.limited;
+            cachedAt = from.cachedAt;
+            blockedTag = from.blockedTag;
+            staged = from.staged;
+        }
     }
 
     public static void open(android.content.Context context) {
@@ -167,8 +179,58 @@ public final class UpdatesActivity extends CardActivity {
                 apps.add(app);
             }
         }
+        Row restored = null;
+        Object previous = getLastNonConfigurationInstance();
+        if (previous instanceof Row[]) {
+            for (Row saved : (Row[]) previous) {
+                for (Row app : apps) {
+                    if (app.pkg.equals(saved.pkg) && saved.sourceRepo.equals(app.sourceRepo)) {
+                        app.copyResult(saved);
+                        restored = app;
+                        break;
+                    }
+                }
+            }
+        }
         render();
-        check.requestFocus();
+        if (restored != null) showSummary(((Row[]) previous).length == 1 ? restored : null);
+        View target = check;
+        if (state != null) {
+            if (state.getBoolean("icons")) target = iconAction;
+            for (Row app : apps) {
+                if (app.pkg.equals(state.getString("package"))) {
+                    target = state.getBoolean("details") && app.verification.getVisibility() == View.VISIBLE
+                            ? app.verification : app.action;
+                    break;
+                }
+            }
+        }
+        target.requestFocus();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        state.putBoolean("icons", iconAction.hasFocus());
+        for (Row app : apps) {
+            if (app.action.hasFocus() || app.verification.hasFocus()) {
+                state.putString("package", app.pkg);
+                state.putBoolean("details", app.verification.hasFocus());
+                break;
+            }
+        }
+        super.onSaveInstanceState(state);
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        // Keep completed checks in memory without retaining views or replaying requests.
+        List<Row> results = new ArrayList<>();
+        for (Row app : apps) {
+            if (!app.checked || app.sourceRepo == null) continue;
+            Row saved = new Row(app.name, app.pkg, app.bundled);
+            saved.sourceRepo = app.sourceRepo;
+            saved.copyResult(app);
+            results.add(saved);
+        }
+        return results.isEmpty() ? null : results.toArray(new Row[0]);
     }
 
     private LinearLayout actionRow() {
@@ -325,6 +387,16 @@ public final class UpdatesActivity extends CardActivity {
     private void restoreFocus() {
         if (pending != null) pending.action.requestFocus();
         pending = null;
+    }
+
+    private void showSummary(Row retry) {
+        if (retry != null && retry.blockedTag != null) {
+            status.setText(retry.name + "  |  Release " + retry.blockedTag + " blocked after a Play Protect warning.");
+        } else if (retry != null && retry.published != null) {
+            String result = retry.canInstall ? "Update available" : "No update needed";
+            status.setText(retry.name + "  |  " + result + (retry.cachedAt == null ? "."
+                    : ". Using the result from " + retry.cachedAt + "."));
+        } else status.setText(checkSummary());
     }
 
     private String checkSummary() {
@@ -515,13 +587,7 @@ public final class UpdatesActivity extends CardActivity {
                             scan = null;
                             busy = false;
                             progress.setVisibility(View.INVISIBLE);
-                            if (retry != null && retry.blockedTag != null) {
-                                status.setText(retry.name + "  |  Release " + retry.blockedTag + " blocked after a Play Protect warning.");
-                            } else if (retry != null && retry.published != null) {
-                                String result = retry.canInstall ? "Update available" : "No update needed";
-                                status.setText(retry.name + "  |  " + result + (retry.cachedAt == null ? "."
-                                        : ". Using the result from " + retry.cachedAt + "."));
-                            } else status.setText(checkSummary());
+                            showSummary(retry);
                             render();
                         }
                     }

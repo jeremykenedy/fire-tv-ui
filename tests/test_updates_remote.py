@@ -32,17 +32,41 @@ class UpdatesRemoteChecks(unittest.TestCase):
                 return root
             time.sleep(0.3)
 
-    def test_icon_retry_and_aerial_install_focus(self):
+    def open_updates(self):
         self.assertTrue(SERIAL.startswith('emulator-'))
         self.assertEqual(self.shell('getprop', 'ro.kernel.qemu'), '1')
-        self.assertTrue(self.shell('pm', 'path', 'com.neilturner.aerialviews'))
         self.shell('am', 'force-stop', PACKAGE)
         self.shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
         time.sleep(1.5)
-        self.keys(19, 22, 22, 23)
+        self.keys(19, 19, 19, 22, 22, 23)
         self.keys(*([20] * 9))
         self.keys(23)
         self.focused('Check for updates')
+
+    def test_launcher_result_survives_text_size_change(self):
+        self.open_updates()
+        self.keys(20, 20, 23)
+        self.focused('Fire TV UI: Check again')
+        self.keys(22)
+        self.focused('Fire TV UI release details')
+        scale = self.shell('settings', 'get', 'system', 'font_scale')
+        try:
+            self.shell('settings', 'put', 'system', 'font_scale', '1.0' if scale == '1.5' else '1.5')
+            time.sleep(1.5)
+            root = self.focused('Fire TV UI release details')
+            self.assertTrue(any(n.get('text', '').startswith('Fire TV UI  |  No update needed')
+                                for n in root.iter('node')))
+            self.keys(21)
+            self.focused('Fire TV UI: Check again')
+        finally:
+            if scale == 'null':
+                self.shell('settings', 'delete', 'system', 'font_scale')
+            else:
+                self.shell('settings', 'put', 'system', 'font_scale', scale)
+
+    def test_icon_retry_and_aerial_install_focus(self):
+        self.open_updates()
+        self.assertTrue(self.shell('pm', 'path', 'com.neilturner.aerialviews'))
         self.keys(20)
         self.focused('Add missing icon files')
         self.keys(23)
