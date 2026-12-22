@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.49.0 Daily Astronomy widget](releases/v1.49.0.md)
+
 - [Fire TV UI 1.48.0 Sports Scoreboard widget](releases/v1.48.0.md)
 
 - [Fire TV UI 1.47.0 Weather Radar widget](releases/v1.47.0.md)

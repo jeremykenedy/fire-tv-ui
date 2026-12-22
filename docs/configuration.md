@@ -213,6 +213,14 @@ Scores can be delayed. **Result pending** means kickoff has passed and the sourc
 
 Data from [OpenLigaDB](https://www.openligadb.de/), licensed under [ODbL 1.0](https://www.openligadb.de/en/license). The community maintains match data. See the [API terms](https://www.openligadb.de/en/terms-of-use) for availability and request limits.
 
+## Daily Astronomy
+
+Enable **Settings > UI settings > Widgets**, then choose **Add Widget > Daily Astronomy**. The Home tile features one planet per local calendar day in an eight-day cycle. Open it and use **Next planet** and **Previous planet** to highlight another orbit. Back returns to Home.
+
+The map looks down on the solar system with the Sun in the center. It shows four planets at a time. The scale changes between the inner and outer groups, and the markers are enlarged. Positions are approximate for around noon UTC on the displayed date. Earth represents the Earth-Moon center of mass. One astronomical unit (AU) is about 150 million kilometers.
+
+The launcher draws the map locally using [NASA JPL’s orbital elements and formulas](https://ssd.jpl.nasa.gov/planets/approx_pos.html), table 1 for 1800 to 2050. It needs no location, remote imagery or download. Use [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) for precision coordinates.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

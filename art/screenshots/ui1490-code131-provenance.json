@@ -1,0 +1,26 @@
+{
+  "version": "1.49.0",
+  "versionCode": 131,
+  "apkSha256": "b7a8d5dbeea760544cc78530be5452d0ba64f540c737f849964507db18b1a141",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "26ee92fab6e96863c79c89455b586e3ab3236665",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.48.0 installation. The launcher draws these maps from NASA JPL orbital elements on the TV.",
+  "images": [
+    {
+      "file": "art/screenshots/astronomy-home-ui1490-code131-api34.png",
+      "sha256": "4596b9bdabdbb88107f5a1f282d7c9750008e3cad981b6138fac05cc9a62cf05",
+      "caption": "Featured planet and distance from the Sun"
+    },
+    {
+      "file": "art/screenshots/astronomy-inner-ui1490-code131-api34.png",
+      "sha256": "1ce4d1f6aac4537bb08c53143cb57250b53c2b8ecfe0f08bf6cc4f3afce31f89",
+      "caption": "Venus on the inner planet map"
+    },
+    {
+      "file": "art/screenshots/astronomy-outer-ui1490-code131-api34.png",
+      "sha256": "5f5b261032f7492f67e0e60ce189374b11039dad283c85cb3dabb03d5047fcf3",
+      "caption": "Neptune on the outer planet map"
+    }
+  ]
+}

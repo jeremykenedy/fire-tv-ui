@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.49.0 (code 131) on Google TV API 34 at 1920x1080. The launcher draws these maps from NASA JPL orbital elements on the TV.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/astronomy-home-ui1490-code131-api34.png" alt="Fire TV UI 1.49.0 Featured planet and distance from the Sun"><br>Featured planet and distance from the Sun</td>
+    <td><img src="../art/screenshots/astronomy-inner-ui1490-code131-api34.png" alt="Fire TV UI 1.49.0 Venus on the inner planet map"><br>Venus on the inner planet map</td>
+    <td><img src="../art/screenshots/astronomy-outer-ui1490-code131-api34.png" alt="Fire TV UI 1.49.0 Neptune on the outer planet map"><br>Neptune on the outer planet map</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1490-code131-provenance.json) include APK and image hashes. See [Daily Astronomy](configuration.md#daily-astronomy) and the [upgrade guide](releases/v1.49.0.md).
+
+## Historical stable 1.48.0 interface
+
 Fire TV UI 1.48.0 (code 130) on Google TV API 34 at 1920x1080. Match data from [OpenLigaDB](https://www.openligadb.de/) under [ODbL 1.0](https://www.openligadb.de/en/license) reflects the capture time.
 
 <table>
