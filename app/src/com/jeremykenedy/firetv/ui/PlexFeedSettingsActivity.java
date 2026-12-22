@@ -297,11 +297,10 @@ public final class PlexFeedSettingsActivity extends CardActivity {
             return;
         }
         List<String> ids = new ArrayList<>(available.keySet());
-        String[] labels = new String[ids.size()];
+        String[] labels = PlexFeedData.viewerLabels(available).toArray(new String[0]);
         boolean[] checked = new boolean[ids.size()];
         Set<String> selected = new LinkedHashSet<>(settings.users);
         for (int i = 0; i < ids.size(); i++) {
-            labels[i] = available.get(ids.get(i));
             checked[i] = selected.contains(ids.get(i));
         }
         new AlertDialog.Builder(this)
@@ -361,7 +360,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                 .show();
         status.setText(
                 (partial ? "Some activity could not be read. " : "")
-                        + "Names appear when supplied by active sessions. Choices filter activity"
+                        + "Matching names include user IDs. Choices filter activity"
                         + " only; no profile is switched.");
     }
 }

@@ -59,6 +59,23 @@ public final class PlexFeedDataTest {
                         && combined.get(0).items.get(0).type.equals("episode")
                         && combined.get(0).items.get(1).type.equals("movie"),
                 "Recently Added should retain the original channel and mixed server order.");
+        JSONObject sameName = new JSONObject("{\"MediaContainer\":{\"Metadata\":["
+                + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"User\":{\"id\":3,\"title\":\"Sam\"}},"
+                + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"User\":{\"id\":4,\"title\":\"Sam\"}},"
+                + "{\"ratingKey\":8,\"type\":\"movie\",\"title\":\"Summit\",\"User\":{\"id\":5,\"title\":\" \"}}]}}");
+        JSONObject resolved = PlexFeedData.namedActivity(sameName, PlexFeedData.accounts(accounts));
+        check("Calvin".equals(PlexFeedData.users(resolved).get("5")),
+                "A blank session name should retain the server account name.");
+        List<PlexLibrary.Item> viewers =
+                PlexLibrary.items(PlexFeedData.activity(resolved, PlexFeedSettings.defaults()));
+        check(viewers.get(0).title.equals("Sam (3), Sam (4) - Valley"),
+                "Two different viewers with the same name must remain distinguishable.");
+        PlexFeedSettings oneViewer = new PlexFeedSettings(Collections.singleton("playing"),
+                Collections.singleton("4"), 4);
+        List<PlexLibrary.Item> filtered =
+                PlexLibrary.items(PlexFeedData.activity(resolved, oneViewer));
+        check(filtered.size() == 1 && filtered.get(0).title.equals("Sam - Valley"),
+                "Names from unselected accounts must not affect the displayed viewer.");
         JSONObject sessions =
                 new JSONObject(
                         "{\"MediaContainer\":{\"Metadata\":[{\"ratingKey\":\"1\",\"type\":\"movie\",\"title\":\"Other\",\"User\":{\"id\":\"8\",\"title\":\"Other"

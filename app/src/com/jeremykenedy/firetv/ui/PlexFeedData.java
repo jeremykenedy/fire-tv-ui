@@ -85,7 +85,7 @@ final class PlexFeedData {
         JSONObject container = response.optJSONObject("MediaContainer");
         JSONArray input = container == null ? null : container.optJSONArray("Metadata");
         Map<String, JSONObject> selected = new LinkedHashMap<>();
-        Map<String, java.util.Set<String>> viewers = new LinkedHashMap<>();
+        Map<String, Map<String, String>> viewers = new LinkedHashMap<>();
         if (input != null)
             for (int i = 0; i < input.length(); i++) {
                 JSONObject item = input.optJSONObject(i);
@@ -95,21 +95,36 @@ final class PlexFeedData {
                         user == null ? item.optString("accountID", "") : user.optString("id", "");
                 String media = item.optString("ratingKey", "");
                 if (!options.acceptsUser(id) || !media.matches("[0-9]{1,18}")) continue;
-                String name = user == null ? "User " + id : user.optString("title", "User " + id);
+                String name = viewerName(user, id);
                 if (!selected.containsKey(media)) {
                     selected.put(media, new JSONObject(item.toString()));
-                    viewers.put(media, new java.util.LinkedHashSet<String>());
+                    viewers.put(media, new LinkedHashMap<String, String>());
                 }
-                viewers.get(media).add(name);
+                viewers.get(media).put(id, name);
             }
         JSONArray result = new JSONArray();
         for (Map.Entry<String, JSONObject> entry : selected.entrySet()) {
             JSONObject item = entry.getValue();
-            String names = String.join(", ", viewers.get(entry.getKey()));
+            String names = String.join(", ", viewerLabels(viewers.get(entry.getKey())));
             item.put("title", names + " - " + item.optString("title", ""));
             result.put(item);
         }
         return new JSONObject().put("MediaContainer", new JSONObject().put("Metadata", result));
+    }
+
+    private static String viewerName(JSONObject user, String id) {
+        String name = user == null || user.isNull("title") ? "" : user.optString("title").trim();
+        return name.isEmpty() ? "User " + id : name;
+    }
+
+    static List<String> viewerLabels(Map<String, String> users) {
+        List<String> labels = new ArrayList<>();
+        for (Map.Entry<String, String> user : users.entrySet()) {
+            String name = user.getValue();
+            labels.add(java.util.Collections.frequency(users.values(), name) > 1
+                    ? name + " (" + user.getKey() + ")" : name);
+        }
+        return labels;
     }
 
     static Map<String, String> accounts(JSONObject response) {
@@ -134,10 +149,15 @@ final class PlexFeedData {
         JSONArray rows = container == null ? null : container.optJSONArray("Metadata");
         for (int i = 0; rows != null && i < rows.length(); i++) {
             JSONObject item = rows.optJSONObject(i);
-            if (item == null || item.optJSONObject("User") != null) continue;
-            String id = item.optString("accountID", "");
+            if (item == null) continue;
+            JSONObject user = item.optJSONObject("User");
+            if (user != null && !user.isNull("title") && !user.optString("title").trim().isEmpty())
+                continue;
+            String id = user == null ? item.optString("accountID", "") : user.optString("id", "");
             String name = accounts.get(id);
-            if (name != null) item.put("User", new JSONObject().put("id", id).put("title", name));
+            if (name == null) continue;
+            if (user == null) item.put("User", new JSONObject().put("id", id).put("title", name));
+            else user.put("title", name);
         }
         return named;
     }
@@ -154,9 +174,7 @@ final class PlexFeedData {
                 String id =
                         user == null ? item.optString("accountID", "") : user.optString("id", "");
                 if (!id.matches("[0-9]{1,18}")) continue;
-                String name =
-                        user == null ? "User " + id : user.optString("title", "User " + id).trim();
-                users.put(id, name.isEmpty() ? "User " + id : name);
+                users.put(id, viewerName(user, id));
             }
         return users;
     }
