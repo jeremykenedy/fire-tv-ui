@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.0 (code 140) on Google TV API 34 at 1920x1080. Press Right to open the setting, then Back to return to the same topic. The final example uses 200% text.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/help-updates-ui1510-code140-api34.png" alt="Fire TV UI 1.51.0 Help for Updates"><br>Help for Updates</td>
+    <td><img src="../art/screenshots/help-open-updates-ui1510-code140-api34.png" alt="Fire TV UI 1.51.0 Updates after pressing Right"><br>Updates after pressing Right</td>
+    <td><img src="../art/screenshots/help-return-updates-ui1510-code140-api34.png" alt="Fire TV UI 1.51.0 Back to the Updates topic at 200% text"><br>Back to the Updates topic at 200% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1510-code140-provenance.json) include APK and image hashes. See [Help](configuration.md#help) and the [upgrade guide](releases/v1.51.0.md).
+
+## Historical stable 1.50.7 interface
+
 Fire TV UI 1.50.7 (code 139) on Google TV API 34 at 1920x1080. The emulator kept its previous TV listings denial during the upgrade.
 
 <table>

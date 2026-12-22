@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.0 Help shortcuts](releases/v1.51.0.md)
+
 - [Fire TV UI 1.50.7 Home without TV listings](releases/v1.50.7.md)
 
 - [Fire TV UI 1.50.6 Welcome screen](releases/v1.50.6.md)

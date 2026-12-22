@@ -1,0 +1,26 @@
+{
+  "version": "1.51.0",
+  "versionCode": 140,
+  "apkSha256": "0b1026b3d88a451d73173f694eb1e7bc50cb69e5db4bcd4d95feafe657a4ce55",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ec3dda6e92cc867927fb812448dfc598d1a28576",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.7 installation. Press Right to open the setting, then Back to return to the same topic. The final example uses 200% text.",
+  "images": [
+    {
+      "file": "art/screenshots/help-updates-ui1510-code140-api34.png",
+      "sha256": "5f3b74e014c402aef3d9030fc360db76abd4f3386a9798c653d65b7f6cdcaadf",
+      "caption": "Help for Updates"
+    },
+    {
+      "file": "art/screenshots/help-open-updates-ui1510-code140-api34.png",
+      "sha256": "f007a1ad5f7cd8c72c6124ea1a297e1099d3bae58137983f7376121985d62be1",
+      "caption": "Updates after pressing Right"
+    },
+    {
+      "file": "art/screenshots/help-return-updates-ui1510-code140-api34.png",
+      "sha256": "7aee291ecee41fe1da7c8ff32d900a18fea09aed2d594f1355a0ad59d1887d87",
+      "caption": "Back to the Updates topic at 200% text"
+    }
+  ]
+}
