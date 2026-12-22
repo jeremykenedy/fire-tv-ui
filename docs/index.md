@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.32.0 Countdown widget](releases/v1.32.0.md)
+
 - [Fire TV UI 1.31.0 Now Playing widget](releases/v1.31.0.md)
 
 - [Fire TV UI 1.30.0 illustrated Help](releases/v1.30.0.md)

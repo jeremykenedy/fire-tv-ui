@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.32.0 (code 113) on Google TV API 34 at 1920x1080. The event labels and dates are examples.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/countdown-ui1320-code113-api34.png" alt="Fire TV UI 1.32.0 Two countdowns on Home"><br>Two countdowns on Home</td>
+    <td><img src="../art/screenshots/countdown-editor-ui1320-code113-api34.png" alt="Fire TV UI 1.32.0 Adjusting a named countdown"><br>Adjusting a named countdown</td>
+    <td><img src="../art/screenshots/countdown-date-ui1320-code113-api34.png" alt="Fire TV UI 1.32.0 Choosing a future time"><br>Choosing a future time</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1320-code113-provenance.json) include APK and image hashes. See [Countdown](configuration.md#countdown) and the [upgrade guide](releases/v1.32.0.md).
+
+## Historical stable 1.31.0 interface
+
 Fire TV UI 1.31.0 (code 112) on Google TV API 34 at 1920x1080. A local test player provided sample tracks through an Android media session.
 
 <table>

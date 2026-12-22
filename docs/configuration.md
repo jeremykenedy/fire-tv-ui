@@ -67,6 +67,14 @@ Select the widget to open controls. If prompted, choose **Manage notification ac
 
 Start music or video in an app that shares an Android media session. A playing session takes priority over a paused session. Select the widget for Play, Pause, Previous or Next when the player supports them. Back returns to the same tile. Playback details stay in memory and are excluded from launcher backups.
 
+## Countdown
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Countdown** and pick **Add** or **Add Small**. Select the new widget and choose **Label** to name the event.
+
+Use Up and Down to choose a date or time field. Left and Right move backward or forward by one unit. Check the full date, 24-hour time and TV time zone above the fields, then choose **Save countdown**. Back discards unsaved edits. The event keeps its original time zone if you change the TV clock settings.
+
+Each countdown updates while Home is in use. It shows **Time reached** when the event arrives. It does not wake the TV or play a sound. Select a saved countdown to change it. **Clear countdown** deletes its local details. Hold Select to remove the tile. Portable backups exclude event details.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

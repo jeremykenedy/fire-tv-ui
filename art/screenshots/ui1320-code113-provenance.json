@@ -1,0 +1,26 @@
+{
+  "version": "1.32.0",
+  "versionCode": 113,
+  "apkSha256": "1d72dd373be09ab002ec037287ed6d1ca84f7bbc58e47d7aaa6df7b23bf5344d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "bedd7cc813452b4937fe287799641fbc16772d18",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.31.0 installation. The event labels and dates are examples.",
+  "images": [
+    {
+      "file": "art/screenshots/countdown-ui1320-code113-api34.png",
+      "sha256": "0d9271da7632133c6ca43458d409a29cbb260d5dc7fc0b51170abf76331e0855",
+      "caption": "Two countdowns on Home"
+    },
+    {
+      "file": "art/screenshots/countdown-editor-ui1320-code113-api34.png",
+      "sha256": "fd34ec1a9b4b05086c398962cef4f89a8c8a7402ab8ab52194da8251125df2f1",
+      "caption": "Adjusting a named countdown"
+    },
+    {
+      "file": "art/screenshots/countdown-date-ui1320-code113-api34.png",
+      "sha256": "4012448ffb177840de5a944a0ce7ad0fb5a84ac0f2f9c345bd16a922b178ae8c",
+      "caption": "Choosing a future time"
+    }
+  ]
+}
