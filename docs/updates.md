@@ -11,6 +11,8 @@ Open **Settings > Updates** (also available through Advanced), or **Screensavers
 | Left | Return to the main action on that row. |
 | Select | Run the focused action. Android asks for confirmation before installing. |
 
+The list keeps the selected app, result and action in view when a check finishes. With very large text, a row may be taller than the list. The focused action then takes priority.
+
 Choose **Check this app** to check one app without waiting for the rest of the list. Single and full checks can reuse a verified result for up to six hours. Cached rows show the original check time. **Check again**, **Retry check** and direct Fire TV UI checks request fresh results. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.

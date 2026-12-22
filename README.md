@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.29.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.29.0) | [Upgrade guide](docs/releases/v1.29.0.md)
+[Download Fire TV UI 1.29.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.29.1) | [Upgrade guide](docs/releases/v1.29.1.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -77,7 +77,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | Check one app or all apps, review saved results and see why a release is blocked. | [Updates](docs/updates.md) |
+| App updates | Check one app or all apps. The selected row stays in view as results arrive. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
@@ -163,9 +163,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![High contrast settings in Fire TV UI 1.29.0 on Google TV](art/screenshots/contrast-panel-ui1290-code109-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Aerial Views install action in Fire TV UI 1.29.1 on Google TV](art/screenshots/updates-normal-ui1291-code110-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [High contrast in Fire TV UI 1.29.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Remote navigation in Updates in Fire TV UI 1.29.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

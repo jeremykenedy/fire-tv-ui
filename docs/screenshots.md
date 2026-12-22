@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.29.1 (code 110) on Google TV API 34 at 1920x1080. At 150% system text, the selected row stays visible after a check and when moving back up the list. Empty test packages represent AndroSaver and Aquarium Live.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/update-message-ui1291-code110-api34.png" alt="Fire TV UI 1.29.1 Expanded result with Why blocked focused"><br>Expanded result with Why blocked focused</td>
+    <td><img src="../art/screenshots/update-last-ui1291-code110-api34.png" alt="Fire TV UI 1.29.1 The last app and its update instructions"><br>The last app and its update instructions</td>
+    <td><img src="../art/screenshots/update-install-ui1291-code110-api34.png" alt="Fire TV UI 1.29.1 Back on Install update for Aerial Views"><br>Back on Install update for Aerial Views</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1291-code110-provenance.json) include APK and image hashes. See [Using the remote](updates.md#using-the-remote) and the [upgrade guide](releases/v1.29.1.md).
+
+## Historical stable 1.29.0 interface
+
 Fire TV UI 1.29.0 (code 109) on Google TV API 34 at 1920x1080. The first two screens show High contrast. The third shows the confirmation before applying it with enlarged system text.
 
 <table>

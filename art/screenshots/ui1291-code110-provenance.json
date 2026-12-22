@@ -1,0 +1,31 @@
+{
+  "version": "1.29.1",
+  "versionCode": 110,
+  "apkSha256": "3a7cc041c7b55700bf8d81e8e31318e523cb8b5cf5cb369122a8f19db1e99ac7",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "782ecfbc065aad1f6d2fb1c5a9c98484ae1521fe",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.29.0 installation. At 150% system text, the selected row stays visible after a check and when moving back up the list. Empty test packages represent AndroSaver and Aquarium Live. The README shows the same build at standard text size.",
+  "images": [
+    {
+      "file": "art/screenshots/update-message-ui1291-code110-api34.png",
+      "sha256": "d62a331b33e50feb289e0ab59715887b7bce6eb1c192748b5fc5adc277aee45d",
+      "caption": "Expanded result with Why blocked focused"
+    },
+    {
+      "file": "art/screenshots/update-last-ui1291-code110-api34.png",
+      "sha256": "c5972078622d818a8261b4675daf2a366d6bdcd538cbd23819a11dcc6295065c",
+      "caption": "The last app and its update instructions"
+    },
+    {
+      "file": "art/screenshots/update-install-ui1291-code110-api34.png",
+      "sha256": "056720f6a9f0eb4af39f6b7ae07ab422122b25ad95bf87bc768d242b0e36845b",
+      "caption": "Back on Install update for Aerial Views"
+    },
+    {
+      "file": "art/screenshots/updates-normal-ui1291-code110-api34.png",
+      "sha256": "b9d51c52e2fc55f8fa6620348d39e81afa86025e42d6be8cf1b9975394470be3",
+      "caption": "Aerial Views install action at standard text size"
+    }
+  ]
+}
