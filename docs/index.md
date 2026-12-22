@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.28.5 individual app checks](releases/v1.28.5.md)
+
 - [Fire TV UI 1.28.4 remote button feedback](releases/v1.28.4.md)
 
 - [Fire TV UI 1.28.3 shared icon access](releases/v1.28.3.md)

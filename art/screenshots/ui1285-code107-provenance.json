@@ -1,0 +1,26 @@
+{
+  "version": "1.28.5",
+  "versionCode": 107,
+  "apkSha256": "dcd3a27cb720704feb53f30eac33d10e4f151f396dec6bbf21ffe151117b2952",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "883560e13752c9b2ebdf22a4b36495d6404002e2",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.4 installation. The individual check found Aerial Views 1.9.1 while GitHub limited API requests. The next check used the saved result.",
+  "images": [
+    {
+      "file": "art/screenshots/single-app-update-ui1285-code107-api34.png",
+      "sha256": "f76cf8d39551842115d5f28556ef7a63632822dbe74bcbf1e0347e7ba6ff0717",
+      "caption": "Aerial Views update found with Check this app"
+    },
+    {
+      "file": "art/screenshots/cached-update-ui1285-code107-api34.png",
+      "sha256": "9ce4d9f40bdadd6647641542b8a8a3cdd3d771a2997d90c0a4fbd2dab039f415",
+      "caption": "The same update with the original check time"
+    },
+    {
+      "file": "art/screenshots/installed-update-ui1285-code107-api34.png",
+      "sha256": "1739acc0f7f77f6c7722e5a24c20e8e4bf80ea30a2e6f6b8ed228af2df48818e",
+      "caption": "Installed Aerial Views 1.9.1 with focus restored"
+    }
+  ]
+}

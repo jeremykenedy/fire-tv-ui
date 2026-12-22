@@ -11,7 +11,7 @@ Open **Settings > Updates** (also available through Advanced), or **Screensavers
 | Left | Return to the main action on that row. |
 | Select | Run the focused action. Android asks for confirmation before installing. |
 
-Choose **Check this app** to check one app without waiting for the rest of the list. **Check again** and **Retry check** request fresh results for that app. A full check can reuse metadata for six hours. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
+Choose **Check this app** to check one app without waiting for the rest of the list. Single and full checks can reuse a verified result for up to six hours. Cached rows show the original check time. **Check again**, **Retry check** and direct Fire TV UI checks request fresh results. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
 
@@ -27,7 +27,9 @@ Press Back to return to the same button. If you allowed access, the launcher add
 
 The summary counts apps without a reviewed source separately. They stay visible while the launcher checks other apps. Use their publisher or TV system settings for updates.
 
-If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses requests, wait before trying again. A successful check on one app does not establish the status of any unchecked app.
+If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses API requests, the launcher can use the latest public release page for apps that publish their APK there. It checks the asset name, size and published checksum before offering the update. An unavailable or conflicting checksum blocks the update.
+
+Home Redirect needs a search through older Toolkit releases. During an API pause it can use a recent cached result. If none is available, try again after the pause. A Play Protect warning is separate from a network failure. The launcher keeps those specific releases blocked.
 
 ## Choosing a release
 

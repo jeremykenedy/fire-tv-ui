@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.5 (code 107) on Google TV API 34 at 1920x1080. The individual check found Aerial Views 1.9.1 while GitHub limited API requests. The next check used the saved result.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/single-app-update-ui1285-code107-api34.png" alt="Fire TV UI 1.28.5 Aerial Views update found with Check this app"><br>Aerial Views update found with Check this app</td>
+    <td><img src="../art/screenshots/cached-update-ui1285-code107-api34.png" alt="Fire TV UI 1.28.5 The same update with the original check time"><br>The same update with the original check time</td>
+    <td><img src="../art/screenshots/installed-update-ui1285-code107-api34.png" alt="Fire TV UI 1.28.5 Installed Aerial Views 1.9.1 with focus restored"><br>Installed Aerial Views 1.9.1 with focus restored</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1285-code107-provenance.json) include APK and image hashes. See [App update checks](updates.md#reading-the-results) and the [upgrade guide](releases/v1.28.5.md).
+
+## Historical stable 1.28.4 interface
+
 Fire TV UI 1.28.4 (code 106) on Google TV API 34 at 1920x1080. A simulated Google Reference remote supplied the Netflix button. The TV must pass the shortcut to the launcher.
 
 <table>
