@@ -218,6 +218,27 @@ def patch_home_widgets(paths):
     renderer.write_text(replace_once(text, end, '    :finish_widget\n' + end))
 
 
+def manager_back(field, action, otherwise):
+    # The pinned launcher has separate dismissal callbacks for each manager.
+    return (
+        f'    iget-object v2, v0, LQ3/T3;->{field}:LN/g0;\n'
+        '    invoke-virtual {v2}, LN/g0;->getValue()Ljava/lang/Object;\n'
+        '    move-result-object v2\n'
+        '    check-cast v2, Ljava/lang/Boolean;\n'
+        '    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z\n'
+        '    move-result v2\n'
+        f'    if-eqz v2, :{otherwise}\n'
+        '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I\n'
+        '    move-result v2\n'
+        '    const/4 v1, 0x1\n'
+        '    if-ne v2, v1, :settings_key_consumed\n'
+        '    new-instance v2, LQ3/S3;\n'
+        f'    const/4 v1, 0x{action}\n'
+        '    invoke-direct {v2, v0, v1}, LQ3/S3;-><init>(LQ3/T3;I)V\n'
+        '    invoke-virtual {v2}, LQ3/S3;->a()Ljava/lang/Object;\n'
+        '    goto :settings_key_consumed\n')
+
+
 def patch(decoded):
     class_paths = classes(decoded)
     menu_rows = class_paths['LA3/a;']
@@ -266,23 +287,10 @@ def patch(decoded):
         '    if-eqz v0, :settings_key_done\n'
         '    const/4 v2, 0x4\n'
         '    if-ne v1, v2, :settings_modal_checked\n'
-        '    iget-object v2, v0, LQ3/T3;->K0:LN/g0;\n'
-        '    invoke-virtual {v2}, LN/g0;->getValue()Ljava/lang/Object;\n'
-        '    move-result-object v2\n'
-        '    check-cast v2, Ljava/lang/Boolean;\n'
-        '    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z\n'
-        '    move-result v2\n'
-        '    if-eqz v2, :settings_modal_checked\n'
-        '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I\n'
-        '    move-result v2\n'
-        '    const/4 v1, 0x1\n'
-        '    if-ne v2, v1, :settings_key_consumed\n'
-        '    new-instance v2, LQ3/S3;\n'
-        '    const/4 v1, 0x7\n'
-        '    invoke-direct {v2, v0, v1}, LQ3/S3;-><init>(LQ3/T3;I)V\n'
-        '    invoke-virtual {v2}, LQ3/S3;->a()Ljava/lang/Object;\n'
-        '    goto :settings_key_consumed\n'
-        '    :settings_modal_checked\n'
+        + manager_back('K0', 7, 'settings_check_apps')
+        + '    :settings_check_apps\n'
+        + manager_back('J0', 6, 'settings_modal_checked')
+        + '    :settings_modal_checked\n'
         '    iget-object v2, v0, LQ3/T3;->m0:LN/g0;\n'
         '    invoke-virtual {v2}, LN/g0;->getValue()Ljava/lang/Object;\n'
         '    move-result-object v2\n'

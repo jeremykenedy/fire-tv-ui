@@ -40,6 +40,25 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIn('com.jeremykenedy.firetv.ui/.MainActivity',
                       self.adb('shell', 'dumpsys', 'activity', 'activities'))
 
+    def test_back_closes_app_manager_before_ui_settings(self):
+        self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+        self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+        self.tap('Preferences')
+        self.tap('UI settings')
+        self.assertTrue(any(n.get('text') == 'Apps' for n in self.screen().iter('node')))
+        self.adb('shell', 'input', 'keyevent', '23')
+        self.assertTrue(any(n.get('text') == 'App Manager' for n in self.screen().iter('node')))
+        self.adb('shell', 'input', 'keyevent', '4')
+        labels = [n.get('text') for n in self.screen().iter('node')]
+        self.assertNotIn('App Manager', labels)
+        self.assertIn('UI settings', labels)
+        self.assertIn('Apps', labels)
+        self.adb('shell', 'input', 'keyevent', '23')
+        self.assertTrue(any(n.get('text') == 'App Manager' for n in self.screen().iter('node')))
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.assert_home()
+
     def test_back_from_resized_help_keeps_settings(self):
         if self.adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
             self.skipTest('Text size changes are limited to the emulator')
