@@ -1,0 +1,26 @@
+{
+  "version": "1.50.3",
+  "versionCode": 135,
+  "apkSha256": "713117c600fbd4e79fc932e34900d1441b49dc666a303ada0f7171214500d9c3",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "2f9499376f33a26684aaf9efdfb8a908aa250bff",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.2 installation. The first and last captures use 150% text.",
+  "images": [
+    {
+      "file": "art/screenshots/backup-confirm-ui1503-code135-api34.png",
+      "sha256": "dafaddecbe0def9da80ffa194b7a3972841392564b498cb75300462afadf5a75",
+      "caption": "Restore confirmation with the TV backup filename"
+    },
+    {
+      "file": "art/screenshots/backup-missing-ui1503-code135-api34.png",
+      "sha256": "d7ce2004acddae0c35fbb1eed43acb4d6a6d3f79bd3952582dda9e71ca0f9fcb",
+      "caption": "Missing TV backup guidance"
+    },
+    {
+      "file": "art/screenshots/backup-transfer-ui1503-code135-api34.png",
+      "sha256": "9268145cf1b8fbab6e842217931b028056ccad9accc785fafb0be6aead6f7d18",
+      "caption": "Missing computer transfer at 150% text"
+    }
+  ]
+}

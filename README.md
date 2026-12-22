@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.50.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.2) | [Upgrade guide](docs/releases/v1.50.2.md)
+[Download Fire TV UI 1.50.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.3) | [Upgrade guide](docs/releases/v1.50.3.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -103,7 +103,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
-| Persistent backups | Save or restore settings and keep the selected action when the text size changes. | [Backups](docs/device-controls.md#persistent-tv-backups) |
+| Persistent backups | Check the backup filename before restoring and get help with missing files or permissions. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Input icons
 
@@ -185,9 +185,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Individual Fire TV UI check in Fire TV UI 1.50.2 on Google TV](art/screenshots/updates-launcher-ui1502-code134-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Restore confirmation with the TV backup filename in Fire TV UI 1.50.3 on Google TV](art/screenshots/backup-confirm-ui1503-code135-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Updates in Fire TV UI 1.50.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Backup recovery in Fire TV UI 1.50.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

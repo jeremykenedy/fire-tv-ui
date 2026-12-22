@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.3 (code 135) on Google TV API 34 at 1920x1080. The first and last captures use 150% text.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/backup-confirm-ui1503-code135-api34.png" alt="Fire TV UI 1.50.3 Restore confirmation with the TV backup filename"><br>Restore confirmation with the TV backup filename</td>
+    <td><img src="../art/screenshots/backup-missing-ui1503-code135-api34.png" alt="Fire TV UI 1.50.3 Missing TV backup guidance"><br>Missing TV backup guidance</td>
+    <td><img src="../art/screenshots/backup-transfer-ui1503-code135-api34.png" alt="Fire TV UI 1.50.3 Missing computer transfer at 150% text"><br>Missing computer transfer at 150% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1503-code135-provenance.json) include APK and image hashes. See [Persistent TV backups](device-controls.md#persistent-tv-backups) and the [upgrade guide](releases/v1.50.3.md).
+
+## Historical stable 1.50.2 interface
+
 Fire TV UI 1.50.2 (code 134) on Google TV API 34 at 1920x1080. The installed test build was one patch ahead of the published release during this check.
 
 <table>
