@@ -27,6 +27,7 @@ abstract class HomeWidget extends LinearLayout {
             case "Horoscope": screen = HoroscopeActivity.class; break;
             case "Notes": screen = NotesActivity.class; break;
             case "Inspiration": screen = InspirationActivity.class; break;
+            case "Hourly": screen = HourlyActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
@@ -52,6 +53,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("Horoscope")) return new HoroscopeView(context, id);
         if (type.equals("Notes")) return new NotesView(context);
         if (type.equals("Inspiration")) return new InspirationView(context);
+        if (type.equals("Hourly")) return new HourlyView(context, id);
         return new NowPlayingView(context);
     }
 
