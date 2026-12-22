@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.47.0 (code 129) on Google TV API 34 at 1920x1080. Maps from NOAA National Weather Service reflect the capture time.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/radar-home-ui1470-code129-api34.png" alt="Fire TV UI 1.47.0 Two regions on Home"><br>Two regions on Home</td>
+    <td><img src="../art/screenshots/radar-picker-ui1470-code129-api34.png" alt="Fire TV UI 1.47.0 Choosing a radar region"><br>Choosing a radar region</td>
+    <td><img src="../art/screenshots/radar-northwest-ui1470-code129-api34.png" alt="Fire TV UI 1.47.0 Pacific Northwest map and local file time"><br>Pacific Northwest map and local file time</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1470-code129-provenance.json) include APK and image hashes. See [Weather Radar](configuration.md#weather-radar) and the [upgrade guide](releases/v1.47.0.md).
+
+## Historical stable 1.46.0 interface
+
 Fire TV UI 1.46.0 (code 128) on Google TV API 34 at 1920x1080. The screenshots show a sample round and the two tile sizes.
 
 <table>

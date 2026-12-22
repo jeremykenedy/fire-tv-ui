@@ -1,0 +1,26 @@
+{
+  "version": "1.47.0",
+  "versionCode": 129,
+  "apkSha256": "c2f7b507b4160abf559f224817c544fe867271121fac6a096da6ed5735d3e77a",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "c15be7c0ea24e2d5624e3965c3bc3a06e386f0ce",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.46.0 installation. Maps from NOAA National Weather Service reflect the capture time.",
+  "images": [
+    {
+      "file": "art/screenshots/radar-home-ui1470-code129-api34.png",
+      "sha256": "59b7a45fb5a2aa51cfa8e595861e45d5b635155e021b30dcde84ec8c797b2091",
+      "caption": "Two regions on Home"
+    },
+    {
+      "file": "art/screenshots/radar-picker-ui1470-code129-api34.png",
+      "sha256": "62c8506b36a5a22845b8fbb8b23cecd9da0c3587f98936fcc31c966d5941db9d",
+      "caption": "Choosing a radar region"
+    },
+    {
+      "file": "art/screenshots/radar-northwest-ui1470-code129-api34.png",
+      "sha256": "52c48b534aa6fbc6f10eebf045fb0e243752dac62a217e7566ea1eaa42ddc2c7",
+      "caption": "Pacific Northwest map and local file time"
+    }
+  ]
+}

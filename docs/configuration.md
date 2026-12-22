@@ -193,6 +193,16 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
 
+## Weather Radar
+
+Enable **Settings > UI settings > Widgets**, then choose **Add Widget > Weather Radar**. Select either size. Open the tile, select **Choose a region** and pick a map. Use **Change region** to switch. Each tile keeps its selection on the TV.
+
+The launcher requests the selected [NOAA National Weather Service map](https://radar.weather.gov/ridge/standard/) without asking for your precise location. The original map shows the observation time in UTC. The tile shows when the service updated the image file in the TV’s local time. These times can differ.
+
+Open the tile to see the larger map and choose **Refresh** for an immediate check. Automatic checks run every five minutes while visible. If a request fails, the launcher labels a recent in-memory copy **Saved**. The tile checks the file age each minute and hides files at least 30 minutes old. **Unavailable** means there is no usable map.
+
+The widget shows a static image. Follow local alerts for warnings. See the [National Weather Service usage policy](https://www.weather.gov/disclaimer).
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
