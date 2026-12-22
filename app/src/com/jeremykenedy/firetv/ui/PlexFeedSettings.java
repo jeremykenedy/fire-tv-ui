@@ -8,11 +8,12 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 final class PlexFeedSettings {
-    static final String[] KEYS = {"continue", "movies", "episodes", "playing", "history"};
+    static final String[] KEYS = {"continue", "movies", "episodes", "recent", "playing", "history"};
     static final String[] LABELS = {
         "Continue Watching",
         "New movies",
         "New TV episodes",
+        "Recently Added",
         "Currently playing",
         "Recently watched"
     };

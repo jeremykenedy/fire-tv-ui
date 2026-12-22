@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class PlexCards {
-    private static final String RECENT = "fire-tv-ui-plex-recent";
-
     private PlexCards() {}
 
     static int publish(
@@ -100,13 +98,6 @@ final class PlexCards {
                                                     false);
                                     }
                                 }
-                                replace(
-                                        context,
-                                        RECENT,
-                                        "Plex Recently Added",
-                                        java.util.Collections.<ContentValues>emptyList(),
-                                        changes,
-                                        false);
                                 if (!changes.isEmpty())
                                     context.getContentResolver()
                                             .applyBatch(TvContract.AUTHORITY, changes);

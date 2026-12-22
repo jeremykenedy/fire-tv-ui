@@ -42,6 +42,23 @@ public final class PlexFeedDataTest {
                 requests.get(0).equals("/hubs/continueWatching?count=8"),
                 "Continue Watching must not pretend to support another account via an undocumented"
                         + " parameter.");
+        PlexFeedSettings recent = new PlexFeedSettings(
+                new LinkedHashSet<>(Arrays.asList("recent")), Collections.<String>emptySet(), 4);
+        List<PlexFeedData.Feed> combined = PlexFeedData.read(
+                (path, count) -> {
+                    check(path.equals("/library/recentlyAdded") && count == 4,
+                            "Only the selected combined feed should be requested.");
+                    return new JSONObject("{\"MediaContainer\":{\"Metadata\":["
+                            + "{\"ratingKey\":1,\"type\":\"episode\",\"title\":\"Pilot\"},"
+                            + "{\"ratingKey\":2,\"type\":\"movie\",\"title\":\"Movie\"}]}}");
+                },
+                PlexFeedSettings.parse(recent.json()));
+        check(combined.size() == 1 && combined.get(0).source.equals("fire-tv-ui-plex-recent")
+                        && combined.get(0).title.equals("Plex Recently Added")
+                        && combined.get(0).items.size() == 2
+                        && combined.get(0).items.get(0).type.equals("episode")
+                        && combined.get(0).items.get(1).type.equals("movie"),
+                "Recently Added should retain the original channel and mixed server order.");
         JSONObject sessions =
                 new JSONObject(
                         "{\"MediaContainer\":{\"Metadata\":[{\"ratingKey\":\"1\",\"type\":\"movie\",\"title\":\"Other\",\"User\":{\"id\":\"8\",\"title\":\"Other"

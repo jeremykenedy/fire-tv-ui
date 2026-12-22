@@ -43,7 +43,7 @@ final class PlexFeedData {
         }
         if (source != null && source.matches("fire-tv-ui-plex-profile-[0-9a-f]{64}"))
             return "Plex Home Continue Watching";
-        return "fire-tv-ui-plex-recent".equals(source) ? "Plex Recently Added" : null;
+        return null;
     }
 
     static List<Feed> read(Reader reader, PlexFeedSettings options) throws Exception {
@@ -59,6 +59,7 @@ final class PlexFeedData {
             String type = null;
             int page = limit;
             if ("continue".equals(key)) path = "/hubs/continueWatching?count=" + limit;
+            else if ("recent".equals(key)) path = "/library/recentlyAdded";
             else if ("movies".equals(key)) {
                 path = "/library/all?type=1&sort=addedAt:desc";
                 type = "movie";
