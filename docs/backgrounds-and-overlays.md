@@ -6,6 +6,14 @@ Each layer has its own choice of effect, still or animated mode, speed, density 
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
 
+## Reduce motion
+
+Open **Settings > Theme and wallpaper > Backgrounds and overlays** and select **Reduce motion**. Both decorative layers hold still, supported settings panels skip their transitions and app focus changes immediately. Select it again to resume your saved choices. A layer already set to Still stays still.
+
+While the switch is on, each layer hides its motion and speed controls. **UI settings > Layout and focus** shows which settings are paused. Changes to the saved transition and app focus speed take effect when you turn Reduce motion off. The switch starts off and travels with launcher backups. Applying an appearance preset leaves it alone.
+
+This setting does not pause video wallpapers, featured content, Android system dialogs or other apps.
+
 ## Appearance presets
 
 Choose **Appearance presets** for an optional coordinated background and app focus border. The details screen describes the change before **Apply**.

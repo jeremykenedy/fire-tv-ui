@@ -1,0 +1,26 @@
+{
+  "version": "1.26.0",
+  "versionCode": 97,
+  "apkSha256": "99b709a3611d0b8475d0d1fa7acb07faefe8e75736200557003482295a921947",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ba5d90a97f010f8761d5c66e4ac58d031bcf035f",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.25.6 installation. Reduce motion is enabled. The last image uses 1.5 system font scale.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1260-code97-api34.png",
+      "sha256": "b875ec80c278ba41ed4e1569fcc810318eb2788160980b86350c7b7c0f4c038d",
+      "caption": "Home with Firefly drift and Quiet particles paused"
+    },
+    {
+      "file": "art/screenshots/motion-ui1260-code97-api34.png",
+      "sha256": "98f0fe01beac2b517a16ae566bffb7c4fe0bcecc0eeeb1c54c47ae2fbb86ea50",
+      "caption": "Reduce motion enabled"
+    },
+    {
+      "file": "art/screenshots/large-text-ui1260-code97-api34.png",
+      "sha256": "0ab449fc5257c48d0ce6e8d36cd17f31dd88fa4e5b275acf237669a7c399421d",
+      "caption": "Reduce motion at 150% system text size"
+    }
+  ]
+}

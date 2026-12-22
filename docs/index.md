@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.26.0 Reduce motion](releases/v1.26.0.md)
+
 - [Fire TV UI 1.25.6 screensaver update checks](releases/v1.25.6.md)
 
 - [Fire TV UI 1.25.5 setup and backup fix](releases/v1.25.5.md)

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.26.0 (code 97) on Google TV API 34 at 1920x1080. The same switch is shown at normal and enlarged system text sizes.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1260-code97-api34.png" alt="Fire TV UI 1.26.0 Home with Firefly drift and Quiet particles paused"><br>Home with Firefly drift and Quiet particles paused</td>
+    <td><img src="../art/screenshots/motion-ui1260-code97-api34.png" alt="Fire TV UI 1.26.0 Reduce motion enabled"><br>Reduce motion enabled</td>
+    <td><img src="../art/screenshots/large-text-ui1260-code97-api34.png" alt="Fire TV UI 1.26.0 Reduce motion at 150% system text size"><br>Reduce motion at 150% system text size</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1260-code97-provenance.json) include APK and image hashes. See [Reduce motion](backgrounds-and-overlays.md#reduce-motion) and the [upgrade guide](releases/v1.26.0.md).
+
+## Historical stable 1.25.6 interface
+
 Fire TV UI 1.25.6 (code 96) on Google TV API 34 at 1920x1080. The catalog explains why a download is unavailable. Updates shows the installed and published versions of Snoozy.
 
 <table>
