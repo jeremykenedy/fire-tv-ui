@@ -54,6 +54,7 @@ public final class UpdatesActivity extends CardActivity {
         String publishedAppVersion;
         boolean checked;
         boolean checking;
+        boolean limited;
         TextView heading;
         TextView detail;
         TextView action;
@@ -185,7 +186,8 @@ public final class UpdatesActivity extends CardActivity {
                 PackageInfo installed = getPackageManager().getPackageInfo(app.pkg, 0);
                 String available = app.published == null ? "Not checked"
                         : app.publishedAppVersion == null ? app.published.tag : app.publishedAppVersion;
-                if (app.checked && app.published == null) available = "Check unavailable";
+                if (app.sourceRepo == null) available = "No publisher source";
+                else if (app.checked && app.published == null) available = "Check unavailable";
                 if (app.checking) available = "Checking...";
                 app.detail.setText("Installed: " + installed.versionName + "   Available: " + available
                         + "\n" + app.message);
@@ -224,9 +226,16 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private String checkSummary() {
-        int updates = 0, unavailable = 0;
+        int checked = 0, updates = 0, unavailable = 0, noSource = 0;
+        boolean limited = false;
         for (Row app : apps) {
+            if (app.sourceRepo == null) {
+                noSource++;
+                continue;
+            }
             if (!app.checked) continue;
+            checked++;
+            limited |= app.limited;
             if (app.published == null) {
                 unavailable++;
                 continue;
@@ -238,8 +247,27 @@ public final class UpdatesActivity extends CardActivity {
                 if (order == null || order > 0) updates++;
             } catch (PackageManager.NameNotFoundException ignored) { }
         }
-        return "Check finished. " + updates + " update(s) to review, " + unavailable
-                + " unavailable check(s). Select an app below. Release checks are reused for six hours; Retry check checks that app again.";
+        return summary(checked, updates, unavailable, noSource, limited);
+    }
+
+    static String summary(int checked, int updates, int unavailable, int noSource, boolean limited) {
+        String text = checked == unavailable ? "No checks completed."
+                : updates == 0 ? "No updates found in completed checks."
+                : updates == 1 ? "1 update to review." : updates + " updates to review.";
+        if (unavailable > 0) text += unavailable == 1 ? " 1 check unavailable." : " " + unavailable + " checks unavailable.";
+        if (noSource > 0) text += noSource == 1 ? " 1 app has no source." : " " + noSource + " apps have no source.";
+        if (limited) return text + " GitHub paused requests. Try again later.";
+        return unavailable > 0 ? text + " Select Retry check on the affected app." : text;
+    }
+
+    static String failureMessage(Exception failure) {
+        if (failure instanceof java.net.UnknownHostException || failure instanceof java.net.ConnectException
+                || failure instanceof java.net.SocketTimeoutException) {
+            return "Could not reach the publisher. Check your connection and select Retry check.";
+        }
+        String reason = failure.getMessage();
+        return reason == null || reason.trim().isEmpty() ? "Check unavailable. Try again later."
+                : "Check unavailable: " + reason;
     }
 
     private void checkUpdates() {
@@ -252,7 +280,7 @@ public final class UpdatesActivity extends CardActivity {
             return;
         }
         busy = true;
-        resetCheck(apps, retry);
+        final int total = resetCheck(apps, retry);
         status.setText(retry == null ? "Checking installed apps..." : "Checking " + retry.name + "...");
         progress.setIndeterminate(true);
         progress.setVisibility(View.VISIBLE);
@@ -263,19 +291,17 @@ public final class UpdatesActivity extends CardActivity {
                 boolean rateLimited = false;
                 int checkedCount = 0;
                 for (final Row app : apps) {
-                    if (retry != null && retry != app) continue;
+                    if (app.sourceRepo == null || (retry != null && retry != app)) continue;
                     if (Thread.currentThread().isInterrupted()) {
                         return;
                     }
                     ScreensaverCatalog.Entry found = null;
                     boolean local = false;
+                    boolean limited = false;
                     Long apkCode = null;
                     String apkName = null;
                     String message;
                     try {
-                        if (app.sourceRepo == null) {
-                            throw new IllegalStateException("No reviewed release source. Use the app publisher or TV system updates.");
-                        }
                         try {
                             JSONObject cached = retry == app ? null : cached(app);
                             if (cached != null) {
@@ -283,7 +309,7 @@ public final class UpdatesActivity extends CardActivity {
                                 message = checkedMessage(found, cached.getLong("checked_at"), app.apkVersioned) + " (cached)";
                             } else {
                                 if (rateLimited) {
-                                    throw new IllegalStateException("Not checked: GitHub rate limit paused remaining requests.");
+                                    throw new ReleaseUpdates.RateLimitException();
                                 }
                                 found = app.apkVersioned && !getPackageName().equals(app.pkg)
                                     ? ReleaseUpdates.latestContainingAsset(app.name, app.pkg,
@@ -315,8 +341,9 @@ public final class UpdatesActivity extends CardActivity {
                     } catch (Exception failed) {
                         found = null;
                         local = false;
-                        rateLimited |= failed instanceof ReleaseUpdates.RateLimitException;
-                        message = "Check unavailable: " + failed.getMessage();
+                        limited = failed instanceof ReleaseUpdates.RateLimitException;
+                        rateLimited |= limited;
+                        message = failureMessage(failed);
                         if (app.bundled == null && getPackageName().equals(app.pkg)
                                 && failed instanceof ReleaseUpdates.AccessUnavailableException) {
                             message = "Published release inaccessible. Use Toolkit on an authenticated computer to check and send a private UI update, then check here again.";
@@ -327,6 +354,7 @@ public final class UpdatesActivity extends CardActivity {
                     final boolean staged = local;
                     final ScreensaverCatalog.Entry release = found;
                     final String result = message;
+                    final boolean paused = limited;
                     final int completed = ++checkedCount;
                     runOnUiThread(new Runnable() {
                         @Override
@@ -334,7 +362,8 @@ public final class UpdatesActivity extends CardActivity {
                             if (!isFinishing() && !isDestroyed()) {
                                 app.checking = false;
                                 app.checked = true;
-                                status.setText("Checked " + completed + " of " + (retry == null ? apps.size() : 1) + " apps: " + app.name);
+                                app.limited = paused;
+                                status.setText("Checked " + completed + " of " + total + " - " + app.name);
                                 app.published = release;
                                 app.publishedCode = release == null ? null : checkedCode;
                                 app.publishedAppVersion = release == null ? null : checkedName;
@@ -361,9 +390,12 @@ public final class UpdatesActivity extends CardActivity {
         });
     }
 
-    private static void resetCheck(List<Row> apps, Row retry) {
+    private static int resetCheck(List<Row> apps, Row retry) {
+        int count = 0;
         for (Row app : apps) {
-            if (retry != null && retry != app) continue;
+            if (app.sourceRepo == null || (retry != null && retry != app)) continue;
+            count++;
+            app.limited = false;
             app.checking = true;
             app.checked = false;
             app.published = null;
@@ -372,6 +404,7 @@ public final class UpdatesActivity extends CardActivity {
             app.staged = false;
             app.message = "Checking published release...";
         }
+        return count;
     }
 
     private String checkedMessage(ScreensaverCatalog.Entry release, long checkedAt, boolean repositoryTag) {

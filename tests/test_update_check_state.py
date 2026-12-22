@@ -26,7 +26,7 @@ class UpdateCheckStateChecks(unittest.TestCase):
             color = folder / 'android/graphics/Color.java'
             color.parent.mkdir(parents=True)
             color.write_text('package android.graphics; public class Color {public static final int WHITE=-1; public static int rgb(int r,int g,int b){return 0xff000000|(r<<16)|(g<<8)|b;}}')
-            subprocess.run(['javac', '-cp', str(classes) + os.pathsep + str(jar),
+            subprocess.run(['javac', '-cp', os.pathsep.join(map(str, (classes, jar, android))),
                             '-d', str(folder), str(color),
                             str(ROOT / 'tests/UpdateCheckStateTest.java')], check=True)
             subprocess.run(['java', '-cp', os.pathsep.join(map(str, (folder, classes, jar, android))),

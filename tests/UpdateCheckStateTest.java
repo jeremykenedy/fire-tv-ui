@@ -45,7 +45,20 @@ public final class UpdateCheckStateTest {
                 && Boolean.TRUE.equals(get(rows.get(0), "checked")) && Boolean.FALSE.equals(get(rows.get(0), "checking")), "Retry changed another cached row");
         check(get(rows.get(1), "publishedCode").equals(123L) && get(rows.get(1), "publishedAppVersion").equals("1.2.3")
                 && Boolean.TRUE.equals(get(rows.get(1), "staged")) && get(rows.get(1), "message").equals("Matches checked release"), "Retry changed another matched row");
-        reset.invoke(null, rows, null);
+        Object system = constructor.newInstance("Colors", "android.colors", null);
+        rows.add(system);
+        set(rows.get(0), "limited", true);
+        check(reset.invoke(null, rows, null).equals(3), "A system app was counted as a network request");
+        check(get(system, "checking").equals(false), "No-source row changed to Checking");
+        rows.remove(system);
+        check(get(rows.get(0), "limited").equals(false), "Retry retained a rate limit");
+        check(UpdatesActivity.summary(1, 0, 0, 1, false).equals("No updates found in completed checks. 1 app has no source."),
+                "An unsupported app should not prompt a retry");
+        check(UpdatesActivity.summary(2, 1, 1, 0, true).contains("GitHub paused requests"), "Missing rate limit notice");
+        check(UpdatesActivity.summary(2, 0, 2, 0, false).startsWith("No checks completed."), "Offline scan reported success");
+        check(UpdatesActivity.failureMessage(new java.net.UnknownHostException()).contains("Retry check"), "No connection recovery");
+        check(UpdatesActivity.failureMessage(new IllegalStateException("Checksum mismatch")).contains("Checksum mismatch"),
+                "Release verification failures must remain visible");
         for (Object target : rows) cleared(target);
         System.out.println("Actual update check state clears stale results and preserves other retry rows.");
     }
