@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.50.4 App menu focus](releases/v1.50.4.md)
+
 - [Fire TV UI 1.50.3 Backup recovery](releases/v1.50.3.md)
 
 - [Fire TV UI 1.50.2 Updates](releases/v1.50.2.md)

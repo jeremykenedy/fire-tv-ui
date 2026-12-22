@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.50.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.3) | [Upgrade guide](docs/releases/v1.50.3.md)
+[Download Fire TV UI 1.50.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.4) | [Upgrade guide](docs/releases/v1.50.4.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -113,7 +113,7 @@ The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR
 
 Open **Settings > Updates > Shared icons** to restore missing files. If prompted, choose **Allow icon file access**, select **Fire TV UI** in Android settings and press Back after granting access. Existing images stay unchanged. The release icon ZIP and standalone icon script remain available; see the [icon guide](docs/icons.md).
 
-Long press the app or input tile, choose **Change Icon**, then select an image. For LTvLauncher, use **Set Custom Banner** on an app. See the [icon guide](docs/icons.md) for the full catalog and standalone installation.
+Hold Select on an app or input tile. Choose **Change Icon** to pick an image, or **Cancel** to leave the tile unchanged. For LTvLauncher, use **Set Custom Banner** on an app. See the [icon guide](docs/icons.md) for the full catalog and standalone installation.
 
 ## Configuration
 
@@ -185,9 +185,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Restore confirmation with the TV backup filename in Fire TV UI 1.50.3 on Google TV](art/screenshots/backup-confirm-ui1503-code135-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Cancel selected at 150% text in Fire TV UI 1.50.4 on Google TV](art/screenshots/app-menu-cancel-ui1504-code136-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Backup recovery in Fire TV UI 1.50.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [App menu focus in Fire TV UI 1.50.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

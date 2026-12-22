@@ -1,0 +1,26 @@
+{
+  "version": "1.50.4",
+  "versionCode": 136,
+  "apkSha256": "47cb94f3b4f292b6a319ec36c7005d1dc783ab8ba96736d3f29e73026284d26d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "429251fa58c06a0d006c24d322813d078b53c34d",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.3 installation. These captures show the app menu opened by holding Select on the Settings tile.",
+  "images": [
+    {
+      "file": "art/screenshots/app-menu-cancel-ui1504-code136-api34.png",
+      "sha256": "e6744e2fb196d54fe0d4360ea6b49b8d033f42985f6efb640e7cf2f92bd7e30e",
+      "caption": "Cancel selected at 150% text"
+    },
+    {
+      "file": "art/screenshots/app-menu-theme-ui1504-code136-api34.png",
+      "sha256": "2e77505e10583464dcf6ab15d7ef5759e8abedb750df089fd452bf71194d73c6",
+      "caption": "Focus moved up to Use theme icon"
+    },
+    {
+      "file": "art/screenshots/app-menu-large-ui1504-code136-api34.png",
+      "sha256": "96d61498923ef632658c336ba1d426f161195c419566b21e618f7801f643c991",
+      "caption": "Cancel selected at 200% text"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ Each release also includes `fire-tv-ui-icons-VERSION.zip`. Extract its `Icons` d
 
 ## Choose an icon
 
+To leave the app menu without changing the tile, press Back or move down to **Cancel** and press Select. When selected, **Cancel** has a white background and black text.
+
 In Fire TV UI, long press the app or input tile you want to change and choose **Change Icon**. **Choose icon** opens Channel icons for recognized service apps and the 48 original HD logos for other tiles. Use **Category** to select a brand, an available installed icon pack, or the separate **Personal images (browse device)** collection. Screenshots and downloads do not appear in the built-in catalog. Personal images has Older and Newer page controls so images remain reachable in larger collections.
 
 

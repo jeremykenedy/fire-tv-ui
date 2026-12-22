@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.4 (code 136) on Google TV API 34 at 1920x1080. These captures show the app menu opened by holding Select on the Settings tile.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-menu-cancel-ui1504-code136-api34.png" alt="Fire TV UI 1.50.4 Cancel selected at 150% text"><br>Cancel selected at 150% text</td>
+    <td><img src="../art/screenshots/app-menu-theme-ui1504-code136-api34.png" alt="Fire TV UI 1.50.4 Focus moved up to Use theme icon"><br>Focus moved up to Use theme icon</td>
+    <td><img src="../art/screenshots/app-menu-large-ui1504-code136-api34.png" alt="Fire TV UI 1.50.4 Cancel selected at 200% text"><br>Cancel selected at 200% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1504-code136-provenance.json) include APK and image hashes. See [App menu](icons.md#choose-an-icon) and the [upgrade guide](releases/v1.50.4.md).
+
+## Historical stable 1.50.3 interface
+
 Fire TV UI 1.50.3 (code 135) on Google TV API 34 at 1920x1080. The first and last captures use 150% text.
 
 <table>
