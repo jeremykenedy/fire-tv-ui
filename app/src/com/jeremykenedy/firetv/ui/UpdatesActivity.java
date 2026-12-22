@@ -465,7 +465,7 @@ public final class UpdatesActivity extends CardActivity {
     private void checkUpdates(final Row retry) {
         if (busy) return;
         busy = true;
-        final boolean refresh = retry != null && (retry.checked || getPackageName().equals(retry.pkg));
+        final boolean recheck = retry != null && retry.checked;
         final int total = resetCheck(apps, retry);
         status.setText("Checking " + (retry == null ? apps.get(0).name : retry.name) + "...");
         progress.setIndeterminate(false);
@@ -499,7 +499,9 @@ public final class UpdatesActivity extends CardActivity {
                     try {
                         try {
                             JSONObject cached = cached(app);
-                            boolean history = app.apkVersioned && !getPackageName().equals(app.pkg);
+                            boolean launcher = getPackageName().equals(app.pkg);
+                            boolean refresh = launcher || recheck;
+                            boolean history = app.apkVersioned && !launcher;
                             if (!rateLimited && (cached == null || refresh)) {
                                 try {
                                     found = latest(app, history);
