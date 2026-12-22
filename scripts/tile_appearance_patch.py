@@ -72,6 +72,15 @@ def patch_cancel_focus(text):
 def patch_tile_appearance(class_paths):
     menu = class_paths['LA3/a;']
     text = menu.read_text()
+    # The dialog rebuilds on a font change. Rerun its initial focus request with the new configuration.
+    text = replace_once(text,
+        '    invoke-static {v9, v11, v12, v14, v5}, LN/d;->f(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ln4/e;LN/p;)V',
+        '    sget-object v0, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->a:LN/y;\n'
+        '    invoke-virtual {v5, v0}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v0\n'
+        '    filled-new-array {v9, v11, v12, v0}, [Ljava/lang/Object;\n'
+        '    move-result-object v0\n'
+        '    invoke-static {v0, v14, v5}, LN/d;->h([Ljava/lang/Object;Ln4/e;LN/p;)V')
     anchor = ('    move-object/from16 v12, p11\n\n'
               '    invoke-direct/range {v10 .. v15}, LQ3/d1;-><init>(Ljava/lang/String;Ln4/a;ZZI)V\n\n'
               '    invoke-virtual {v1, v10}, Ld4/b;->add(Ljava/lang/Object;)Z\n')

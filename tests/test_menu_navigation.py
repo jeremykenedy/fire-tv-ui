@@ -40,6 +40,28 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIn('com.jeremykenedy.firetv.ui/.MainActivity',
                       self.adb('shell', 'dumpsys', 'activity', 'activities'))
 
+    def test_back_from_resized_help_keeps_settings(self):
+        if self.adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
+            self.skipTest('Text size changes are limited to the emulator')
+        scale = self.adb('shell', 'settings', 'get', 'system', 'font_scale').strip()
+        try:
+            self.adb('shell', 'settings', 'put', 'system', 'font_scale', '1.0')
+            self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+            self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+            self.tap('Preferences')
+            self.tap('Help')
+            self.adb('shell', 'settings', 'put', 'system', 'font_scale', '1.5')
+            self.assertTrue(any(n.get('text') == 'App focus' for n in self.screen().iter('node')))
+            self.adb('shell', 'input', 'keyevent', '4')
+            self.assertTrue(any(n.get('text') == 'Help' for n in self.screen().iter('node')))
+            self.adb('shell', 'input', 'keyevent', '4')
+            self.assert_home()
+        finally:
+            if scale == 'null':
+                self.adb('shell', 'settings', 'delete', 'system', 'font_scale')
+            else:
+                self.adb('shell', 'settings', 'put', 'system', 'font_scale', scale)
+
     def test_remote_menu_dismissal_and_home(self):
         self.adb('shell', 'am', 'start', '-a', 'android.intent.action.MAIN',
                  '-c', 'android.intent.category.HOME',

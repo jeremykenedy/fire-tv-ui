@@ -1174,6 +1174,10 @@ def patch_manifest(decoded):
     root = tree.getroot()
     app = root.find('application')
     app.set(ANDROID + 'label', CONFIG['name'])
+    # Compose resizes the launcher in place so returning from Help keeps the Settings stack.
+    main = next(activity for activity in app.findall('activity')
+                if activity.get(ANDROID + 'name') == CONFIG['package'] + '.MainActivity')
+    main.set(ANDROID + 'configChanges', 'fontScale')
     for permission in ['android.permission.WRITE_SECURE_SETTINGS', 'android.permission.QUERY_ALL_PACKAGES',
                        'android.permission.MANAGE_EXTERNAL_STORAGE', 'android.permission.PACKAGE_USAGE_STATS',
                        'android.permission.REQUEST_INSTALL_PACKAGES', 'android.permission.REQUEST_DELETE_PACKAGES',
