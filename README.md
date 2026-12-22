@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.50.6](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.6) | [Upgrade guide](docs/releases/v1.50.6.md)
+[Download Fire TV UI 1.50.7](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.7) | [Upgrade guide](docs/releases/v1.50.7.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -50,6 +50,8 @@
 Download the signed APK and its checksum. Follow the [installation guide](docs/installation.md) for a new TV. To update an existing installation, back up your settings and use **Settings > Updates > Check for updates**.
 
 ## Quick Start
+
+TV listings are optional. You can decline access and still use Home.
 
 Open **Fire TV UI**, choose **Yes** or **No** on the welcome screen, and use the preferences icon in the top bar to open Settings.
 
@@ -185,9 +187,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Welcome screen at 150% text in Fire TV UI 1.50.6 on Google TV](art/screenshots/welcome-large-ui1506-code138-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Home after declining TV listings in Fire TV UI 1.50.7 on Google TV](art/screenshots/home-no-listings-ui1507-code139-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Welcome screen in Fire TV UI 1.50.6](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home without TV listings in Fire TV UI 1.50.7](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

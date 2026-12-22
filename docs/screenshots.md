@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.7 (code 139) on Google TV API 34 at 1920x1080. The emulator kept its previous TV listings denial during the upgrade.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-no-listings-ui1507-code139-api34.png" alt="Fire TV UI 1.50.7 Home after declining TV listings"><br>Home after declining TV listings</td>
+    <td><img src="../art/screenshots/preferences-no-listings-ui1507-code139-api34.png" alt="Fire TV UI 1.50.7 Preferences after restarting the launcher"><br>Preferences after restarting the launcher</td>
+    <td><img src="../art/screenshots/settings-no-listings-ui1507-code139-api34.png" alt="Fire TV UI 1.50.7 Settings with TV listings disabled"><br>Settings with TV listings disabled</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1507-code139-provenance.json) include APK and image hashes. See [First installation](installation.md#first-installation) and the [upgrade guide](releases/v1.50.7.md).
+
+## Historical stable 1.50.6 interface
+
 Fire TV UI 1.50.6 (code 138) on Google TV API 34 at 1920x1080. The emulator was upgraded while the welcome notice was pending.
 
 <table>

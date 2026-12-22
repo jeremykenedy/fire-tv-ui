@@ -1,0 +1,26 @@
+{
+  "version": "1.50.7",
+  "versionCode": 139,
+  "apkSha256": "9592c06a8a092e00e78235894308b30a8e4696a53ac99b66591ef27e0aaf4d7b",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "4098a7c0d66f19ec62993f0fc9be62b5989fa794",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.6 installation. The emulator kept its previous TV listings denial during the upgrade.",
+  "images": [
+    {
+      "file": "art/screenshots/home-no-listings-ui1507-code139-api34.png",
+      "sha256": "b5c38f44175f5cec2fbe5aa159d4d76bd5e6a1baded4544a00956a889e33844e",
+      "caption": "Home after declining TV listings"
+    },
+    {
+      "file": "art/screenshots/preferences-no-listings-ui1507-code139-api34.png",
+      "sha256": "7608a3f9da3a8c9cb91b0a217cb57a0a002f4f1476d75349c4eb67ceda5d9578",
+      "caption": "Preferences after restarting the launcher"
+    },
+    {
+      "file": "art/screenshots/settings-no-listings-ui1507-code139-api34.png",
+      "sha256": "1a83ebafd70bb230722bb88b19f9b06ba4a1646ac67e4a53351d84f102bfe66c",
+      "caption": "Settings with TV listings disabled"
+    }
+  ]
+}
