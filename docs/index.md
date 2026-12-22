@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.1 Launcher update checks](releases/v1.51.1.md)
+
 - [Fire TV UI 1.51.0 Help shortcuts](releases/v1.51.0.md)
 
 - [Fire TV UI 1.50.7 Home without TV listings](releases/v1.50.7.md)

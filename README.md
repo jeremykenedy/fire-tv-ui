@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.0) | [Upgrade guide](docs/releases/v1.51.0.md)
+[Download Fire TV UI 1.51.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.1) | [Upgrade guide](docs/releases/v1.51.1.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -101,7 +101,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | Check one app or all apps. Keep your selection and completed results when text size changes. | [Updates](docs/updates.md) |
+| App updates | Full scans and individual launcher checks request fresh Fire TV UI release information. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
@@ -187,9 +187,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Help for Updates in Fire TV UI 1.51.0 on Google TV](art/screenshots/help-updates-ui1510-code140-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Full scan with a fresh launcher check in Fire TV UI 1.51.1 on Google TV](art/screenshots/updates-full-ui1511-code141-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Help shortcuts in Fire TV UI 1.51.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Launcher update checks in Fire TV UI 1.51.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

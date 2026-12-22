@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.1 (code 141) on Google TV API 34 at 1920x1080. The test build was newer than the published 1.51.0 release during capture.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-full-ui1511-code141-api34.png" alt="Fire TV UI 1.51.1 Full scan with a fresh launcher check"><br>Full scan with a fresh launcher check</td>
+    <td><img src="../art/screenshots/updates-version-ui1511-code141-api34.png" alt="Fire TV UI 1.51.1 Launcher release details after the full scan"><br>Launcher release details after the full scan</td>
+    <td><img src="../art/screenshots/updates-recheck-ui1511-code141-api34.png" alt="Fire TV UI 1.51.1 Individual check with the other results preserved"><br>Individual check with the other results preserved</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1511-code141-provenance.json) include APK and image hashes. See [Using the remote](updates.md#using-the-remote) and the [upgrade guide](releases/v1.51.1.md).
+
+## Historical stable 1.51.0 interface
+
 Fire TV UI 1.51.0 (code 140) on Google TV API 34 at 1920x1080. Press Right to open the setting, then Back to return to the same topic. The final example uses 200% text.
 
 <table>

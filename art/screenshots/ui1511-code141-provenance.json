@@ -1,0 +1,26 @@
+{
+  "version": "1.51.1",
+  "versionCode": 141,
+  "apkSha256": "2b5a12ee958b52c232c05e682031480789494398f2ba9d3a6feb0e844fd04b37",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "5f487c6194753818b3fe535a0646501734905f77",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.0 installation. The test build was newer than the published 1.51.0 release during capture.",
+  "images": [
+    {
+      "file": "art/screenshots/updates-full-ui1511-code141-api34.png",
+      "sha256": "c22d33c7bc8a0d3c8c98e52f161732c6a7f8163a0845640a306244582e3686ff",
+      "caption": "Full scan with a fresh launcher check"
+    },
+    {
+      "file": "art/screenshots/updates-version-ui1511-code141-api34.png",
+      "sha256": "a36f542dd5cc0f71f28d3a14c6fdfe71d616898b0686cf3ff56fa5d15d349fb5",
+      "caption": "Launcher release details after the full scan"
+    },
+    {
+      "file": "art/screenshots/updates-recheck-ui1511-code141-api34.png",
+      "sha256": "847d71242349fe7a2084aa377f5383e812968808279649ab4b6489fe405730f2",
+      "caption": "Individual check with the other results preserved"
+    }
+  ]
+}
