@@ -18,6 +18,7 @@ public class ValueAnimator {
             'android/content/SharedPreferences.java': '''package android.content;
 public class SharedPreferences {
  public final java.util.Map<String,Object> values=new java.util.HashMap<>();
+ public boolean getBoolean(String k,boolean d){return (Boolean)values.getOrDefault(k,d);}
  public boolean commitResult=true;
  public int commits;
  public java.util.Map<String,?> getAll(){return values;}
@@ -103,6 +104,12 @@ public final class MenuMotionTest {
  public static void main(String[] args){
   for(boolean enabled:new boolean[]{true,false}){
    ValueAnimator.enabled=enabled;
+   for(boolean opening:new boolean[]{true,false}){
+    Activity reduced=activity("slide");
+    reduced.preferences.values.put(MenuMotionOptions.REDUCED,true);
+    MenuMotion.apply(reduced,opening);expect(reduced,0,0);
+    check("Short slide".equals(MenuMotion.label(reduced)),"Reduce motion lost the saved transition");
+   }
    for(Object style:new Object[]{null,"default","unknown",17,true,java.util.Collections.emptyList()}){
     for(boolean opening:new boolean[]{true,false}){
      Activity target=activity(style);ValueAnimator.queries=0;

@@ -1,6 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
 final class MenuMotionOptions {
+    static final String REDUCED = "reduce_motion";
     static final String SETTING = "menu_transition_style";
     static final String[] VALUES = {"default", "none", "fade", "slide"};
     static final String[] LABELS = {"Default", "None", "Fade", "Short slide"};

@@ -11,7 +11,7 @@ class IconFocusChecks(unittest.TestCase):
         stubs = {
             'android/content/SharedPreferences.java': '''package android.content;
 public interface SharedPreferences {
- java.util.Map<String,?> getAll(); String getString(String key,String fallback); int getInt(String key,int fallback); Editor edit();
+ java.util.Map<String,?> getAll(); String getString(String key,String fallback); int getInt(String key,int fallback); boolean getBoolean(String key,boolean fallback); Editor edit();
  interface Editor { Editor putString(String key,String value); Editor putInt(String key,int value); Editor putBoolean(String key,boolean value); Editor remove(String key); boolean commit(); }
 }''',
             'android/content/Context.java': '''package android.content;
@@ -31,6 +31,7 @@ public class DeviceSettings {
  public static SharedPreferences prefs(Context context){return new SharedPreferences(){
  public Map<String,?> getAll(){return new HashMap<>(values);}
  public String getString(String k,String d){return (String)values.getOrDefault(k,d);}
+ public boolean getBoolean(String k,boolean d){return (Boolean)values.getOrDefault(k,d);}
  public int getInt(String k,int d){return (Integer)values.getOrDefault(k,d);}
  public Editor edit(){return new Editor(){
  Map<String,Object> pending=new HashMap<>();
@@ -131,6 +132,9 @@ public class IconFocusTest {
  check(!DeviceSettings.values.containsKey(IconFocus.DURATION),"Reading Fast does not persist a default");
  for(int duration:new int[]{120,180,300}){
   IconFocus.setDuration(context,duration);
+  DeviceSettings.values.put(MenuMotionOptions.REDUCED,true);
+  check(IconFocus.duration()==0&&IconFocus.duration(context)==duration,"Reduce motion skips animation and retains speed");
+  DeviceSettings.values.remove(MenuMotionOptions.REDUCED);
   check(IconFocus.duration()==duration,"Selected focus duration reaches rendering");
  }
  IconFocus.setDuration(context,120);
@@ -168,6 +172,7 @@ public class IconFocusTest {
                 path.write_text(content)
                 files.append(str(path))
             subprocess.run(['javac', '-d', folder, *files,
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/MenuMotionOptions.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/IconFocus.java')], check=True)
             subprocess.run(['java', '-cp', folder,
                             'com.jeremykenedy.firetv.ui.IconFocusTest'], check=True)

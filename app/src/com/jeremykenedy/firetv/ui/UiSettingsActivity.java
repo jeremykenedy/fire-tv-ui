@@ -66,11 +66,11 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, maximumRows);
         refreshColumns();
         body.addView(text("Choose how settings pages open and close. Default keeps the current behavior.", 16, MUTED));
-        transitions = button("Settings transitions: " + MenuMotion.label(this), new View.OnClickListener() {
+        transitions = button(transitionLabel(), new View.OnClickListener() {
             @Override public void onClick(View view) {
                 MenuMotion.choose(UiSettingsActivity.this, new Runnable() {
                     @Override public void run() {
-                        transitions.setText("Settings transitions: " + MenuMotion.label(UiSettingsActivity.this));
+                        transitions.setText(transitionLabel());
                         transitions.requestFocus();
                     }
                 });
@@ -101,6 +101,15 @@ public final class UiSettingsActivity extends CardActivity {
         addFocusSizes(body);
         refreshFocus();
         restoreFocus(state, columns);
+    }
+
+    private String transitionLabel() {
+        return "Settings transitions: " + MenuMotion.label(this) + motionStatus();
+    }
+
+    private String motionStatus() {
+        return DeviceSettings.prefs(this).getBoolean(MenuMotionOptions.REDUCED, false)
+                ? " (paused by Reduce motion)" : "";
     }
 
     private void restoreFocus(Bundle state, View fallback) {
@@ -276,7 +285,7 @@ public final class UiSettingsActivity extends CardActivity {
                 ? "Default" : shadow == 28 ? "Large" : shadow == 38 ? "Extra large" : shadow + " dp"));
         int duration = IconFocus.duration(this), opacity = IconFocus.borderOpacity(this);
         focusSpeed.setText("App focus speed: " + (duration == IconFocus.FAST_MS ? "Fast (Default)"
-                : duration == IconFocus.NORMAL_MS ? "Normal" : "Slow"));
+                : duration == IconFocus.NORMAL_MS ? "Normal" : "Slow") + motionStatus());
         borderOpacity.setText("Focused border opacity: " + (opacity == 0 ? "Off" : opacity + "%")
                 + (DeviceSettings.prefs(this).contains(IconFocus.BORDER_OPACITY) ? "" : " (Default)"));
     }

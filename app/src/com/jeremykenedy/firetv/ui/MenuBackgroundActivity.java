@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MenuBackgroundActivity extends CardActivity {
-    private TextView style, motion, speed, intensity, brightness, palette;
+    private TextView reduceMotion, style, motion, speed, intensity, brightness, palette;
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;
     private LinearLayout body;
@@ -41,6 +41,16 @@ public final class MenuBackgroundActivity extends CardActivity {
         });
         presets.setTag("appearance_presets");
         addButton(body, presets);
+        reduceMotion = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                SharedPreferences prefs = DeviceSettings.prefs(MenuBackgroundActivity.this);
+                boolean reduced = prefs.getBoolean(MenuMotionOptions.REDUCED, false);
+                commit(prefs.edit().putBoolean(MenuMotionOptions.REDUCED, !reduced));
+            }
+        });
+        reduceMotion.setTag(MenuMotionOptions.REDUCED);
+        addButton(body, reduceMotion);
+        body.addView(text("Pause backgrounds and overlays, skip settings transitions and make app focus instant. Turn off to resume your saved choices.", 16, MUTED));
         TextView holidays = button("Holiday themes", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseHoliday(); }
         });
@@ -232,6 +242,7 @@ public final class MenuBackgroundActivity extends CardActivity {
     private void refresh() {
         refreshMenuBackground(); preview.refresh(); overlayPreview.refresh();
         SharedPreferences prefs = DeviceSettings.prefs(this);
+        reduceMotion.setText("Reduce motion: " + (prefs.getBoolean(MenuMotionOptions.REDUCED, false) ? "On" : "Off"));
         int baseStyle = MenuBackgroundOptions.style(prefs.getString(MenuBackgroundOptions.STYLE, "off"));
         int overlayStyle = MenuBackgroundOptions.style(prefs.getString(MenuBackgroundOptions.OVERLAY, "off"));
         style.setText("Background: " + MenuBackgroundOptions.LABELS[baseStyle]);
@@ -242,11 +253,12 @@ public final class MenuBackgroundActivity extends CardActivity {
 
     private void refreshLayer(SharedPreferences prefs, int selected, boolean overlayLayer, TextView motion,
             TextView speed, TextView density, TextView level, TextView colors) {
+        boolean reduced = prefs.getBoolean(MenuMotionOptions.REDUCED, false);
         boolean frozen = prefs.getBoolean(overlayLayer ? MenuBackgroundOptions.OVERLAY_FROZEN : MenuBackgroundOptions.FROZEN, false);
         boolean movable = MenuBackgroundOptions.animated(selected);
-        motion.setVisibility(movable ? View.VISIBLE : View.GONE);
+        motion.setVisibility(movable && !reduced ? View.VISIBLE : View.GONE);
         motion.setText("Motion: " + (frozen || !movable ? "Still" : "Animated"));
-        speed.setVisibility(movable && !frozen ? View.VISIBLE : View.GONE);
+        speed.setVisibility(movable && !reduced && !frozen ? View.VISIBLE : View.GONE);
         density.setVisibility(selected == 0 ? View.GONE : View.VISIBLE);
         level.setVisibility(selected == 0 ? View.GONE : View.VISIBLE);
         colors.setVisibility(selected == 0 ? View.GONE : View.VISIBLE);

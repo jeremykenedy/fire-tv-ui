@@ -239,9 +239,9 @@ public final class BackupStore {
                     && (!(value instanceof String) || !java.util.Arrays.asList(MenuBackgroundOptions.STYLES).contains(value))) {
                 throw new JSONException("Invalid menu overlay.");
             }
-            if ((MenuBackgroundOptions.FROZEN.equals(key) || MenuBackgroundOptions.OVERLAY_FROZEN.equals(key))
+            if ((MenuMotionOptions.REDUCED.equals(key) || MenuBackgroundOptions.FROZEN.equals(key) || MenuBackgroundOptions.OVERLAY_FROZEN.equals(key))
                     && !(value instanceof Boolean)) {
-                throw new JSONException("Invalid background or overlay motion choice.");
+                throw new JSONException("Invalid motion choice.");
             }
             if (MenuBackgroundOptions.OVERLAY_SPEED.equals(key)
                     && (!(value instanceof Integer) || MenuBackgroundOptions.speed((Integer) value) != (Integer) value)) {

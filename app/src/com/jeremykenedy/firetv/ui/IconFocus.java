@@ -78,7 +78,8 @@ public final class IconFocus {
     }
 
     public static int duration() {
-        return duration(preferences);
+        SharedPreferences prefs = preferences;
+        return prefs != null && prefs.getBoolean(MenuMotionOptions.REDUCED, false) ? 0 : duration(prefs);
     }
 
     private static int duration(SharedPreferences prefs) {

@@ -96,6 +96,7 @@
   "icon_focus_duration_ms": "Int",
   "icon_focus_border_opacity": "Int",
   "featured_feed_rotation_seconds": "StringSet",
+  "reduce_motion": "Boolean",
   "menu_animation_frozen": "Boolean",
   "menu_background_palette": "String",
   "menu_overlay": "String",

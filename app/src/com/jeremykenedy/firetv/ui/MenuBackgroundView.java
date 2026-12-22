@@ -120,7 +120,8 @@ public final class MenuBackgroundView extends View {
                 ? MenuBackgroundOptions.OVERLAY_INTENSITY : MenuBackgroundOptions.INTENSITY, 50));
         brightness = overlay ? 100 : MenuBackgroundOptions.level(prefs.getInt(MenuBackgroundOptions.BRIGHTNESS, 50));
         opacity = MenuBackgroundOptions.level(prefs.getInt(MenuBackgroundOptions.OVERLAY_OPACITY, 50));
-        frozen = prefs.getBoolean(overlay ? MenuBackgroundOptions.OVERLAY_FROZEN : MenuBackgroundOptions.FROZEN, false);
+        frozen = prefs.getBoolean(MenuMotionOptions.REDUCED, false)
+                || prefs.getBoolean(overlay ? MenuBackgroundOptions.OVERLAY_FROZEN : MenuBackgroundOptions.FROZEN, false);
         phase = frozen ? 0 : clock.phase();
         String nextPalette = prefs.getString(overlay ? MenuBackgroundOptions.OVERLAY_PALETTE : MenuBackgroundOptions.PALETTE, "");
         if (!paletteId.equals(nextPalette)) {

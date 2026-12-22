@@ -40,7 +40,8 @@ public final class MenuMotion {
 
     @SuppressWarnings("deprecation")
     static void apply(Activity activity, boolean opening) {
-        String value = style(activity);
+        String value = DeviceSettings.prefs(activity).getBoolean(MenuMotionOptions.REDUCED, false)
+                ? "none" : style(activity);
         if ("default".equals(value)) return;
         if ("none".equals(value) || !ValueAnimator.areAnimatorsEnabled()) {
             activity.overridePendingTransition(0, 0);
