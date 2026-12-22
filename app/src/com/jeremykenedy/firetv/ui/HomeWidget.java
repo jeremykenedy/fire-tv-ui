@@ -30,6 +30,7 @@ abstract class HomeWidget extends LinearLayout {
             case "AirQuality":
             case "Hourly": screen = HourlyActivity.class; break;
             case "Agenda": screen = AgendaActivity.class; break;
+            case "Trivia": screen = TriviaActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
@@ -61,6 +62,7 @@ abstract class HomeWidget extends LinearLayout {
             return new HourlyView(context, id, type.equals("AirQuality"));
         }
         if (type.equals("Agenda")) return new AgendaView(context, id);
+        if (type.equals("Trivia")) return new TriviaView(context);
         return new NowPlayingView(context);
     }
 
