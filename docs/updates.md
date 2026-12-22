@@ -29,6 +29,8 @@ Press Back to return to the same button. If you allowed access, the launcher add
 
 ## Reading the results
 
+Fire TV UI compares the installed launcher file against the published size and SHA-256. If both match, it skips the APK download. Otherwise it downloads and checks the published file. **Release details** shows the published file size even when the check skipped the download.
+
 The summary counts apps without a reviewed source separately. They stay visible while the launcher checks other apps. Use their publisher or TV system settings for updates.
 
 If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses API requests, the launcher can use the latest public release page for apps that publish their APK there. It checks the asset name, size and published checksum before offering the update. An unavailable or conflicting checksum blocks the update.

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.2 (code 142) on Google TV API 34 at 1920x1080. The test installation used 1.51.2 while the published APK was 1.51.1. This exercises the full download path.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/launcher-check-ui1512-code142-api34.png" alt="Fire TV UI 1.51.2 Check this app selected on the launcher row"><br>Check this app selected on the launcher row</td>
+    <td><img src="../art/screenshots/launcher-newer-ui1512-code142-api34.png" alt="Fire TV UI 1.51.2 Newer installed launcher with Check again selected"><br>Newer installed launcher with Check again selected</td>
+    <td><img src="../art/screenshots/launcher-details-ui1512-code142-api34.png" alt="Fire TV UI 1.51.2 Release details and published checksum"><br>Release details and published checksum</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1512-code142-provenance.json) include APK and image hashes. See [Reading the results](updates.md#reading-the-results) and the [upgrade guide](releases/v1.51.2.md).
+
+## Historical stable 1.51.1 interface
+
 Fire TV UI 1.51.1 (code 141) on Google TV API 34 at 1920x1080. The test build was newer than the published 1.51.0 release during capture.
 
 <table>
