@@ -1,0 +1,11 @@
+<resources>
+    <style name="LagoonPanels">
+        <item name="android:colorAccent">#81EDDA</item>
+        <item name="android:alertDialogTheme">@style/LagoonDialog</item>
+    </style>
+    <style name="LagoonDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#81EDDA</item>
+        <item name="android:windowBackground">@drawable/lagoon_dialog</item>
+        <item name="android:textColorPrimary">#F4FAFC</item>
+    </style>
+</resources>

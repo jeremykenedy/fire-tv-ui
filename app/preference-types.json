@@ -12,6 +12,7 @@
   "channel_visibility": "String",
   "code": "Int",
   "color_": "Int",
+  "color_settings_focus_argb": "Int",
   "country": "String",
   "current_score": "Int",
   "custom_gradient": "String",

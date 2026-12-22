@@ -22,7 +22,6 @@ import java.text.DateFormat;
 import java.util.Date;
 
 public final class BackupActivity extends CardActivity {
-    private static final int ACCENT = Color.WHITE;
     private TextView status;
 
     public static void open(Context context) {
@@ -37,7 +36,7 @@ public final class BackupActivity extends CardActivity {
         LinearLayout root = card;
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(24), dp(20), dp(24), dp(20));
-        TextView title = text("Backup and restore", 28, Color.WHITE);
+        TextView title = text("Backup and restore", 28, focusColor());
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding(0, dp(6), 0, dp(8));
         root.addView(title);
@@ -175,10 +174,10 @@ public final class BackupActivity extends CardActivity {
     private void style(TextView view, boolean focused) {
         GradientDrawable background = new GradientDrawable();
         background.setCornerRadius(dp(8));
-        background.setColor(focused ? Color.WHITE : Color.argb(28, 255, 255, 255));
+        background.setColor(focused ? focusColor() : Color.argb(28, 255, 255, 255));
         view.setTextColor(focused ? Color.rgb(35, 35, 35) : Color.WHITE);
         if (focused) {
-            background.setStroke(dp(2), ACCENT);
+            background.setStroke(dp(2), focusColor());
         }
         view.setBackground(background);
     }

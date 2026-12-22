@@ -1060,6 +1060,8 @@ def patch(decoded):
     for path in (decoded / 'res').glob('drawable-*/full.png'):
         shutil.copy(ROOT / 'art/tv-banner.png', path)
     shutil.copy(ROOT / 'art/icon.png', decoded / 'res/drawable/play.png')
+    for resource in ('values/lagoon.xml', 'drawable/lagoon_dialog.xml'):
+        shutil.copy(ROOT / 'app/res' / resource, decoded / 'res' / resource)
     # Compiled profiles refer to the original dex layout.
     shutil.rmtree(decoded / 'assets/dexopt', ignore_errors=True)
     shutil.copytree(ROOT / 'app/previews', decoded / 'assets/screensaver-previews', dirs_exist_ok=True)

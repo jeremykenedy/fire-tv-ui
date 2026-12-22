@@ -17,6 +17,7 @@ import android.widget.TextView;
 /** Shared TV card, focus treatment, and error presentation. */
 public abstract class CardActivity extends Activity {
     protected LinearLayout card;
+    private boolean lagoon;
     private MenuBackgroundView menuBackground, menuOverlay;
     protected static final int INK = Color.WHITE;
     protected static final int MUTED = Color.rgb(207, 207, 207);
@@ -24,6 +25,11 @@ public abstract class CardActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        lagoon = lagoonSelected();
+        if (lagoon) {
+            int theme = getResources().getIdentifier("LagoonPanels", "style", getPackageName());
+            if (theme != 0) getTheme().applyStyle(theme, true);
+        }
         getWindow().setBackgroundDrawable(new ColorDrawable(0xff232323));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -62,15 +68,29 @@ public abstract class CardActivity extends Activity {
         super.onPause();
     }
 
+    protected boolean lagoonSelected() {
+        return DeviceSettings.prefs(this).getInt(AppearancePresets.PANEL_FOCUS, Color.WHITE) == AppearancePresets.LAGOON;
+    }
+
+    protected int focusColor() {
+        return lagoon ? AppearancePresets.LAGOON : Color.WHITE;
+    }
+
     protected void refreshMenuBackground() {
         menuBackground.refresh();
         menuOverlay.refresh();
-        card.setBackground(background(MenuBackgroundView.enabled(this)
-                ? Color.argb(220, 28, 31, 42) : Color.rgb(59, 59, 59), 16));
+        if (lagoon) {
+            GradientDrawable panel = background(0xf30b1c29, 16);
+            panel.setStroke(dp(1), 0xff2a4855);
+            card.setBackground(panel);
+        } else {
+            card.setBackground(background(MenuBackgroundView.enabled(this)
+                    ? Color.argb(220, 28, 31, 42) : Color.rgb(59, 59, 59), 16));
+        }
     }
 
     protected void title(String value) {
-        TextView heading = text(value, 28, INK);
+        TextView heading = text(value, 28, focusColor());
         heading.setTypeface(null, Typeface.BOLD);
         heading.setPadding(0, 0, 0, dp(8));
         card.addView(heading);
@@ -99,7 +119,7 @@ public abstract class CardActivity extends Activity {
             @Override
             public void onFocusChange(View view, boolean focused) {
                 button.setTextColor(focused ? Color.rgb(35, 35, 35) : INK);
-                button.setBackground(background(focused ? Color.WHITE
+                button.setBackground(background(focused ? focusColor()
                         : Color.argb(28, 255, 255, 255), 8));
             }
         });

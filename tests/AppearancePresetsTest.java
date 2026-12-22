@@ -39,6 +39,13 @@ public class AppearancePresetsTest {
             check(owner.get("icon_focus_border_opacity").equals(90), "Preset focus must be visible");
             check(store.list().size() == 1 && store.list().get(0).getString("id").equals(saved), "Preset overwrote a named setup");
         }
+        SavedSetupSettings.apply(context.prefs, AppearancePresets.values(4));
+        check(owner.get("icon_focus_border").equals(owner.get("color_settings_focus_argb")), "Lagoon focus colors differ");
+        String lagoon = store.save("Lagoon", null);
+        store.apply(saved, true);
+        check(!owner.containsKey("color_settings_focus_argb"), "Older setup retained Lagoon panels");
+        store.apply(lagoon, true);
+        check(owner.get("color_settings_focus_argb").equals(0xff81edda), "Saved setup lost Lagoon focus");
         Map<String, Object> before = new LinkedHashMap<>(owner);
         context.prefs.failures = 1;
         try {

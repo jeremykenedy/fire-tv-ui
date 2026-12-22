@@ -201,9 +201,11 @@ public final class MenuBackgroundActivity extends CardActivity {
                                 }).setPositiveButton("Apply", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) {
                                         try {
+                                            boolean lagoon = lagoonSelected();
                                             SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this), AppearancePresets.values(choice));
-                                            refresh();
                                             control.requestFocus();
+                                            if (lagoon != lagoonSelected()) recreate();
+                                            else refresh();
                                         } catch (java.io.IOException failed) { error(failed); }
                                     }
                                 }).show();
