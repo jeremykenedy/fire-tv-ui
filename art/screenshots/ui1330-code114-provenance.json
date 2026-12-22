@@ -1,0 +1,26 @@
+{
+  "version": "1.33.0",
+  "versionCode": 114,
+  "apkSha256": "632dd55b71caec75dfe4ea41ef9da9aaf385358bce414f9994a522f174e5b909",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "002656f944a20d490e4eaa02389be4fdafefd1ff",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.32.0 installation. Each clock uses the time zone selected for that tile.",
+  "images": [
+    {
+      "file": "art/screenshots/world-clock-ui1330-code114-api34.png",
+      "sha256": "08e1b3afe5964fc33af412d286f029409737fd95bbcdbeabe61b4ed22758cd1b",
+      "caption": "Kiritimati and Tokyo on different dates"
+    },
+    {
+      "file": "art/screenshots/world-clock-setup-ui1330-code114-api34.png",
+      "sha256": "bb5a3820194a67169d2950662d80346f2d83651b12968fe0b5cbbb069f3d9052",
+      "caption": "City shortcuts and region browser"
+    },
+    {
+      "file": "art/screenshots/world-clock-pacific-ui1330-code114-api34.png",
+      "sha256": "db88617df98f8aeed927b32c4922c4ea12d3a9600434999bb986c2f60666ef7d",
+      "caption": "Selecting Kiritimati from the Pacific region"
+    }
+  ]
+}

@@ -75,6 +75,12 @@ Use Up and Down to choose a date or time field. Left and Right move backward or 
 
 Each countdown updates while Home is in use. It shows **Time reached** when the event arrives. It does not wake the TV or play a sound. Select a saved countdown to change it. **Clear countdown** deletes its local details. Hold Select to remove the tile. Portable backups exclude event details.
 
+## World Clock
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > World Clock** and select **Add** or **Add Small**. Select the new clock and pick a shortcut, or choose **Browse by region** and select a region and city. The picker shows the current UTC offset. Select a clock again to change the city. Back cancels. Hold Select to replace or remove the tile.
+
+Add a separate clock for each time zone. The date and time follow the TV’s clock, 12-hour or 24-hour preference and installed time zone rules. The launcher leaves the TV’s system time zone unchanged. If a saved zone becomes unavailable, select another city. City choices stay on this TV and are excluded from portable backups.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

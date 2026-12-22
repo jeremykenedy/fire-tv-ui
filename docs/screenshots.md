@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.33.0 (code 114) on Google TV API 34 at 1920x1080. Each clock uses the time zone selected for that tile.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/world-clock-ui1330-code114-api34.png" alt="Fire TV UI 1.33.0 Kiritimati and Tokyo on different dates"><br>Kiritimati and Tokyo on different dates</td>
+    <td><img src="../art/screenshots/world-clock-setup-ui1330-code114-api34.png" alt="Fire TV UI 1.33.0 City shortcuts and region browser"><br>City shortcuts and region browser</td>
+    <td><img src="../art/screenshots/world-clock-pacific-ui1330-code114-api34.png" alt="Fire TV UI 1.33.0 Selecting Kiritimati from the Pacific region"><br>Selecting Kiritimati from the Pacific region</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1330-code114-provenance.json) include APK and image hashes. See [World Clock](configuration.md#world-clock) and the [upgrade guide](releases/v1.33.0.md).
+
+## Historical stable 1.32.0 interface
+
 Fire TV UI 1.32.0 (code 113) on Google TV API 34 at 1920x1080. The event labels and dates are examples.
 
 <table>
