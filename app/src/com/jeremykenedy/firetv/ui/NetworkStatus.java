@@ -18,7 +18,17 @@ final class NetworkStatus {
     final String details;
     final boolean ethernet;
 
+    final String transport, address;
+    final boolean vpn;
+
     private NetworkStatus(String details, boolean ethernet) {
+        this(details, ethernet, "Unavailable", "Select for details", false);
+    }
+
+    private NetworkStatus(String details, boolean ethernet, String transport, String address, boolean vpn) {
+        this.transport = transport;
+        this.address = address;
+        this.vpn = vpn;
         this.details = details;
         this.ethernet = ethernet;
     }
@@ -33,6 +43,8 @@ final class NetworkStatus {
                     && activeCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
             List<String> connections = new ArrayList<>();
             boolean ethernet = false;
+            String transport = null;
+            String addressText = "No local address";
             for (Network network : manager.getAllNetworks()) {
                 NetworkCapabilities capabilities = manager.getNetworkCapabilities(network);
                 NetworkInfo info = manager.getNetworkInfo(network);
@@ -45,13 +57,20 @@ final class NetworkStatus {
                 if (properties == null) continue;
                 ethernet |= wired;
                 String title = wired ? "Ethernet" : "Wi-Fi";
+                boolean useForWidget = transport == null || network.equals(active);
+                if (useForWidget) transport = title;
+                String ipv4 = null;
                 title += network.equals(active) ? " (current connection)" : " (connected)";
                 Set<String> addresses = new LinkedHashSet<>();
                 for (LinkAddress address : properties.getLinkAddresses()) {
                     InetAddress ip = address.getAddress();
                     if (ip != null && !ip.isLoopbackAddress() && !ip.isAnyLocalAddress()) {
+                        if (ipv4 == null && ip instanceof java.net.Inet4Address) ipv4 = ip.getHostAddress();
                         addresses.add(ip.getHostAddress() + "/" + address.getPrefixLength());
                     }
+                }
+                if (useForWidget) {
+                    addressText = ipv4 != null ? ipv4 : addresses.isEmpty() ? "IP not reported" : "Select for IPv6";
                 }
                 Set<String> gateways = new LinkedHashSet<>();
                 for (RouteInfo route : properties.getRoutes()) {
@@ -68,7 +87,8 @@ final class NetworkStatus {
             String details = connections.isEmpty() ? "No connected Wi-Fi or Ethernet network was reported."
                     : String.join("\n\n", connections);
             if (vpn) details = "A VPN is active. Local network details are shown below; these are not the VPN address.\n\n" + details;
-            return new NetworkStatus(details, ethernet);
+            return new NetworkStatus(details, ethernet, transport == null ? "No Wi-Fi or LAN" : transport,
+                    addressText, vpn);
         } catch (SecurityException unavailable) {
             return new NetworkStatus("Android did not allow access to network details. Open TV network settings to view them.", false);
         } catch (RuntimeException unavailable) {

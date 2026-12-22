@@ -107,7 +107,8 @@ def patch_home_widgets(paths):
     # Append after Year Progress so saved widget names and existing ordinal dispatch stay intact.
     widgets = [('NowPlaying', 'Now Playing'), ('Countdown', 'Countdown'), ('WorldClock', 'World Clock'),
                ('PhotoFrame', 'Photo Frame'),
-               ('TvAudio', 'TV and Audio')]
+               ('TvAudio', 'TV and Audio'),
+               ('Network', 'Network Status')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')

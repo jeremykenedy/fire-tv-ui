@@ -20,6 +20,7 @@ abstract class HomeWidget extends LinearLayout {
             case "WorldClock": screen = WorldClockActivity.class; break;
             case "PhotoFrame": screen = PhotoFrameActivity.class; break;
             case "TvAudio": screen = TvAudioActivity.class; break;
+            case "Network": screen = NetworkSettingsActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
@@ -30,6 +31,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("WorldClock")) return new WorldClockView(context, id);
         if (type.equals("PhotoFrame")) return new PhotoFrameView(context, id);
         if (type.equals("TvAudio")) return new TvAudioView(context);
+        if (type.equals("Network")) return new NetworkView(context);
         return new NowPlayingView(context);
     }
 

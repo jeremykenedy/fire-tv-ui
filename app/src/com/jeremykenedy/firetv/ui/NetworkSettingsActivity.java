@@ -12,12 +12,13 @@ public final class NetworkSettingsActivity extends CardActivity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        title("Network and IP");
+        boolean widget = getIntent().hasExtra("widget");
+        title(widget ? "Network Status" : "Network and IP");
         LinearLayout body = scrollBody();
         TextView configure = button("Configure IP in TV settings", new View.OnClickListener() {
             @Override public void onClick(View view) { openNetworkSettings(); }
         });
-        addButton(body, configure);
+        if (!widget) addButton(body, configure);
         addButton(body, button("Refresh network details", new View.OnClickListener() {
             @Override public void onClick(View view) { refresh(); }
         }));
@@ -25,6 +26,13 @@ public final class NetworkSettingsActivity extends CardActivity {
         details.setPadding(0, dp(16), 0, dp(16));
         details.setLineSpacing(dp(3), 1);
         body.addView(details);
+        if (widget) {
+            addButton(body, button("Back to Home", new View.OnClickListener() {
+                @Override public void onClick(View view) { finish(); }
+            }));
+            body.getChildAt(0).requestFocus();
+            return;
+        }
         TextView help = text("For a fixed address, reserve this TV's IP in your router, or choose Static in the TV's network settings if available. "
                 + "To return to automatic addressing, choose Automatic or DHCP there. "
                 + "Fire TV UI shows the current connection; it does not change your router or network configuration.", 16, MUTED);
