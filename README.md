@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.25.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.2) | [Upgrade guide](docs/releases/v1.25.2.md)
+[Download Fire TV UI 1.25.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.3) | [Upgrade guide](docs/releases/v1.25.3.md)
 
-[![Fire TV UI 1.25.2 Home after installation on Google TV](art/screenshots/home-ui1252-code92-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.25.3 Home after upgrading on Google TV](art/screenshots/home-ui1253-code93-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -68,7 +68,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Saved setups | Save named appearances and layouts, then switch back with optional icon restoration. | [Saved setups](docs/saved-setups.md) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
-| Remote app buttons | Choose an app for supported physical shortcuts received by Home. | [Remote buttons](docs/device-controls.md#remote-buttons) |
+| Remote app buttons | Test a shortcut, choose an app to open from Home or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
 | Screensavers | Select, preview, configure and install reviewed screensaver releases. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
@@ -158,7 +158,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and app focus controls in Fire TV UI 1.25.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home and remote shortcuts in Fire TV UI 1.25.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

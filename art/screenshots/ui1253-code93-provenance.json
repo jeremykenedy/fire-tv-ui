@@ -1,0 +1,26 @@
+{
+  "version": "1.25.3",
+  "versionCode": 93,
+  "apkSha256": "58d459a531535b391e6a0b9aeae0fb19611240a2a0ca77e2507ff8ad334a4402",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "c8cec65cadc35ac9d2f2c6c6bd46dc41dac9aa2b",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.25.2 installation. Lab TV Remote is a simulated Google Reference RCU.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1253-code93-api34.png",
+      "sha256": "58db3851cb43b5aa7f7fe506614e4e2eaec04bcb9fb4f43133e651575191a269",
+      "caption": "Home after upgrading"
+    },
+    {
+      "file": "art/screenshots/shortcut-test-ui1253-code93-api34.png",
+      "sha256": "b30c2cddb029163e449799696f76377ce2414b76720568f2fb2b9e4a5f6dff31",
+      "caption": "Test a button with a simulated remote"
+    },
+    {
+      "file": "art/screenshots/remote-buttons-ui1253-code93-api34.png",
+      "sha256": "d3fdc8ca57776940920697c129f689d0da2e1ef44f88242d3553a2549d6efc48",
+      "caption": "Two saved shortcuts after restarting"
+    }
+  ]
+}

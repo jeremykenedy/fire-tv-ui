@@ -1,6 +1,6 @@
 # Build and source layout
 
-Fire TV UI 1.25.2 (code 92) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
+Fire TV UI 1.25.3 (code 93) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
 
 ## Build requirements
 
@@ -12,13 +12,17 @@ python3 scripts/build.py --unsigned
 bash scripts/test.sh
 ```
 
-The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.2) for installation.
+The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.3) for installation.
 
 ## Signing
 
 Running `python3 scripts/build.py` without `--unsigned` signs the APK. Set `FIRE_TV_UI_KEYSTORE`, `FIRE_TV_UI_PASSWORD_FILE` and `FIRE_TV_UI_KEY_ALIAS` to use an existing key. If the default key is missing and no keystore is specified, the script generates a local key. An update must use the same certificate as the installed app. Keep keys and passwords outside the repository.
 
 ## Reproduce a published build
+
+For 1.25.3, use the [tagged source](https://github.com/jeremykenedy/fire-tv-ui/tree/v1.25.3) and the build commands above. The historical maintenance recipes cover versions through 1.25.2.
+
+### Historical maintenance builds
 
 Use a checkout with full Git history and a new output directory. The maintenance recipe verifies the pinned source tree, builds the unsigned APK, runs checks and records hashes in `build-provenance.json`.
 

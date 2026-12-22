@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.25.3 (code 93) on Google TV API 34 at 1920x1080. Lab TV Remote simulates the Google Reference remote. The last screen shows the apps assigned to its two shortcuts.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1253-code93-api34.png" alt="Fire TV UI 1.25.3 Home after upgrading"><br>Home after upgrading</td>
+    <td><img src="../art/screenshots/shortcut-test-ui1253-code93-api34.png" alt="Fire TV UI 1.25.3 Test a button with a simulated remote"><br>Test a button with a simulated remote</td>
+    <td><img src="../art/screenshots/remote-buttons-ui1253-code93-api34.png" alt="Fire TV UI 1.25.3 Two saved shortcuts after restarting"><br>Two saved shortcuts after restarting</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1253-code93-provenance.json) include the signed APK and image hashes. See the [remote button guide](device-controls.md#remote-buttons) for supported keys and [release notes](releases/v1.25.3.md#verification-and-limits) for test limits.
+
+## Historical stable 1.25.2 interface
+
 Unmodified native captures from production-signed Fire TV UI 1.25.2/code 92 on Google TV API 34 at 1920x1080. Your installed apps and saved choices determine your Home. The larger-text capture shows border opacity still selected after Android reloads the screen.
 
 <table>
