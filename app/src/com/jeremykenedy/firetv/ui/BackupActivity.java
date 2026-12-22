@@ -1,13 +1,11 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,6 +21,7 @@ import java.util.Date;
 
 public final class BackupActivity extends CardActivity {
     private TextView status;
+    private int focusedAction;
 
     public static void open(Context context) {
         context.startActivity(new Intent(context, BackupActivity.class));
@@ -31,15 +30,8 @@ public final class BackupActivity extends CardActivity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-        LinearLayout root = card;
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(24), dp(20), dp(24), dp(20));
-        TextView title = text("Backup and restore", 28, focusColor());
-        title.setTypeface(null, Typeface.BOLD);
-        title.setPadding(0, dp(6), 0, dp(8));
-        root.addView(title);
+        title("Backup and restore");
+        LinearLayout root = scrollBody();
         TextView description = text("Your backup stays in TV Downloads after uninstalling or reinstalling Fire TV UI.",
                 17, Color.rgb(193, 201, 214));
         root.addView(description);
@@ -54,7 +46,16 @@ public final class BackupActivity extends CardActivity {
                 14, Color.rgb(151, 164, 183));
         hint.setPadding(0, dp(20), 0, 0);
         root.addView(hint);
-        root.getChildAt(3).requestFocus();
+        int action = state == null ? 0 : state.getInt("backup_action");
+        View selected = root.findViewWithTag(action);
+        if (selected == null) selected = root.findViewWithTag(0);
+        selected.requestFocus();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        state.putInt("backup_action", focusedAction);
+        super.onSaveInstanceState(state);
     }
 
     @Override
@@ -65,6 +66,8 @@ public final class BackupActivity extends CardActivity {
 
     private TextView button(String label, final int action) {
         TextView button = text(label, 20, Color.WHITE);
+        button.setTag(action);
+        button.setMinHeight(dp(52));
         button.setGravity(Gravity.CENTER_VERTICAL);
         button.setPadding(dp(18), dp(12), dp(18), dp(12));
         button.setFocusable(true);
@@ -74,6 +77,7 @@ public final class BackupActivity extends CardActivity {
         button.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View view, boolean focused) {
+                if (focused) focusedAction = action;
                 style((TextView) view, focused);
             }
         });
@@ -89,7 +93,7 @@ public final class BackupActivity extends CardActivity {
                 }
             }
         });
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(52));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.bottomMargin = dp(6);
         button.setLayoutParams(params);
         return button;
