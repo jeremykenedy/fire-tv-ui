@@ -54,7 +54,9 @@ System Watch Next, Android preview channels and app recommendation notifications
 
 Connect your server in Plex setup and approve the displayed code at plex.tv/link. Credentials are encrypted in device storage and excluded from portable backups. Existing connections can recheck their approved registration without requesting another code.
 
-Feeds and users provides Continue Watching, New movies, New TV episodes, Currently playing and Recently watched. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. Other users' Continue Watching opens a separate Plex Home profile picker: select an authorized profile to add its own feed, or remove it later. Protected profiles require their own PIN. Each profile uses a separately authorized server credential; activity history is never presented as another user's Continue Watching. The server's permissions determine which sessions and history are available.
+Open **Library feeds and activity users**. The default feeds are Continue Watching, New movies and New TV episodes. For a single feed in server order, turn **Recently Added** on and switch off New movies and New TV episodes. Keeping all three can show a title twice. Return to **Refresh my library cards**, then reload Home.
+
+Currently playing and Recently watched are optional. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. Other users' Continue Watching opens a separate Plex Home profile picker: select an authorized profile to add its own feed, or remove it later. Protected profiles require their own PIN. Each profile uses a separately authorized server credential; activity history is never presented as another user's Continue Watching. The server's permissions determine which sessions and history are available.
 
 Choose a requested card count per feed. The combined cache limits the effective total to 24 cards. Disabling a feed removes its cards after the next successful update. A failed request preserves the prior working connection.
 

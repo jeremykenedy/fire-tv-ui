@@ -1,0 +1,26 @@
+{
+  "version": "1.28.0",
+  "versionCode": 102,
+  "apkSha256": "7d412c9846ae2f1109538ada871b9e3c29220940d0078124f2a559f752180b67",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "9dbb278e4216a67b831ded5f80257e29d14186ca",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.27.2 installation. The sample server responses contain fictional titles without artwork.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1280-code102-api34.png",
+      "sha256": "625a78f34abbc7b0ef2d78578b2332f30956606534df782ac08903a766244a57",
+      "caption": "Home with two sample Plex feeds"
+    },
+    {
+      "file": "art/screenshots/defaults-ui1280-code102-api34.png",
+      "sha256": "ce3ca4ccdb55259bd68229e796a9c8172d7eb9f97ac686febb277002e9e6f332",
+      "caption": "Default library feeds after upgrading"
+    },
+    {
+      "file": "art/screenshots/recent-ui1280-code102-api34.png",
+      "sha256": "cc4ea84502c1ec83966fcf12bf95e28dffc8c14ad4d7a595ceab571790453fb3",
+      "caption": "Recently Added enabled with the separate feeds off"
+    }
+  ]
+}

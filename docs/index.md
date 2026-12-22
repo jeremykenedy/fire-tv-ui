@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.28.0 Plex Recently Added](releases/v1.28.0.md)
+
 - [Fire TV UI 1.27.2 update check recovery](releases/v1.27.2.md)
 
 - [Fire TV UI 1.27.1 vector icon clarity](releases/v1.27.1.md)

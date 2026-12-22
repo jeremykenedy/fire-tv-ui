@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.0 (code 102) on Google TV API 34 at 1920x1080. The sample server responses contain fictional titles without artwork.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1280-code102-api34.png" alt="Fire TV UI 1.28.0 Home with two sample Plex feeds"><br>Home with two sample Plex feeds</td>
+    <td><img src="../art/screenshots/defaults-ui1280-code102-api34.png" alt="Fire TV UI 1.28.0 Default library feeds after upgrading"><br>Default library feeds after upgrading</td>
+    <td><img src="../art/screenshots/recent-ui1280-code102-api34.png" alt="Fire TV UI 1.28.0 Recently Added enabled with the separate feeds off"><br>Recently Added enabled with the separate feeds off</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1280-code102-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.28.0.md).
+
+## Historical stable 1.27.2 interface
+
 Fire TV UI 1.27.2 (code 101) on Google TV API 34 at 1920x1080. The second capture shows a connection timeout. The third shows the same app after retry, when 1.27.1 was still the latest public release.
 
 <table>
