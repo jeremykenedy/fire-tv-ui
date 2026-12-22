@@ -25,6 +25,7 @@ abstract class HomeWidget extends LinearLayout {
             case "QuickActions": screen = QuickActionsActivity.class; break;
             case "SunMoon": screen = SunMoonActivity.class; break;
             case "Horoscope": screen = HoroscopeActivity.class; break;
+            case "Notes": screen = NotesActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
@@ -40,6 +41,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("QuickActions")) return new QuickActionsView(context, id);
         if (type.equals("SunMoon")) return new SunMoonView(context, id);
         if (type.equals("Horoscope")) return new HoroscopeView(context, id);
+        if (type.equals("Notes")) return new NotesView(context);
         return new NowPlayingView(context);
     }
 
