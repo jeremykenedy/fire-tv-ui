@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.25.6 screensaver update checks](releases/v1.25.6.md)
+
 - [Fire TV UI 1.25.5 setup and backup fix](releases/v1.25.5.md)
 
 - [Fire TV UI 1.25.4 All Apps focus fix and upgrade guide](releases/v1.25.4.md)

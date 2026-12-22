@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.25.6 (code 96) on Google TV API 34 at 1920x1080. The catalog explains why a download is unavailable. Updates shows the installed and published versions of Snoozy.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1256-code96-api34.png" alt="Fire TV UI 1.25.6 Home after a fresh installation"><br>Home after a fresh installation</td>
+    <td><img src="../art/screenshots/catalog-ui1256-code96-api34.png" alt="Fire TV UI 1.25.6 A withheld screensaver download"><br>A withheld screensaver download</td>
+    <td><img src="../art/screenshots/updates-ui1256-code96-api34.png" alt="Fire TV UI 1.25.6 Snoozy matches its mirrored release"><br>Snoozy matches its mirrored release</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1256-code96-provenance.json) include APK and image hashes. See [update checks](updates.md) and the [upgrade guide](releases/v1.25.6.md).
+
+## Historical stable 1.25.5 interface
+
 Fire TV UI 1.25.5 (code 95) on Google TV API 34 at 1920x1080. The welcome notice still appears on a new installation when a backup has already been imported.
 
 <table>

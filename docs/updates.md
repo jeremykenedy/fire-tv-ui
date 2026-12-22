@@ -8,7 +8,13 @@ OwnTV releases use the exact TV artifact name `OwnTV-{tag}.apk`, with the checke
 
 Choose **Install update** to download and verify the APK. Fire TV UI checks its byte count, SHA-256, expected package, installed signing certificate and higher Android version code before opening the normal Android installation confirmation. Replacement installs retain the existing app's data. A cancelled or rejected install does not remove the current app. The TV may require you to allow installation from Fire TV UI through its normal settings screen.
 
-The APK bundles the 32 shared icon images. The Updates screen reports icon access and missing files, and offers Add missing icon files. After storage access is granted, installation and retry copy only missing files and index them for image pickers. Existing files, including custom replacements, are preserved. The release ZIP and repository installer remain available; see [icons](icons.md).
+The APK bundles the 48 shared icon images. The Updates screen reports icon access and missing files, and offers Add missing icon files. After storage access is granted, installation and retry copy only missing files and index them for image pickers. Existing files, including custom replacements, are preserved. The release ZIP and repository installer remain available; see [icons](icons.md).
+
+## Screensaver releases
+
+Starting in 1.25.6, a catalog tag such as `mirror-v1.0` can trigger an APK download during the check. Fire TV UI verifies the file, package and signing certificate and reads the Android version code. If the codes match, the row says **Matches checked release** and offers no reinstall. Checking alone never installs the file.
+
+Google Play Protect blocked the AndroSaver mirror and Aquarium Live 1.0.3 during Google TV testing. The catalog and updater withhold those two specific APKs by checksum. Installed copies stay in place. Different builds remain eligible for the usual checks.
 
 ## Home Redirect releases
 
@@ -30,7 +36,7 @@ The metadata expires after six hours. APK bytes are checked again immediately be
 
 ## Platform limits
 
-An upstream app without a published checksum cannot receive an automatically verified update through this screen. Its installed version remains visible and its check explains the missing verification. Unknown version names require APK verification; they are not classified as current. Android may reject an otherwise valid APK for device compatibility or policy reasons.
+An upstream app without a published checksum cannot receive an automatically verified update through this screen. Its installed version remains visible and its check explains the missing verification. If the version cannot be compared, the app requires APK verification before it can report a match. Android may reject an otherwise valid APK for device compatibility or policy reasons.
 
 Fire OS can interrupt accessibility Home routing during an APK update. From 1.11.0/code 69, the package-replacement receiver and settings repair rebind enabled Home routing while preserving the values and presence of all four saved Home choices: enabled preference, startup, Home override and improved detection. Earlier builds could normalize the latter three choices during repair. Explicitly enabling or disabling Home still applies the ordinary startup and routing choices. Earlier signed in-place updates preserved the current layout and protection state. The current release's public self-check is verified separately from completing a normal Android replacement confirmation.
 

@@ -1,0 +1,26 @@
+{
+  "version": "1.25.6",
+  "versionCode": 96,
+  "apkSha256": "fe49e6d33a582eed5c08cad0f3dd1e02b1cbd3bef9027537f59dd4101dbbd481",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "9d54318a279555afdfa8e9cf03d6f4279cc07955",
+  "capture": "Unmodified emulator captures from a fresh installation for Home and the catalog, and an upgraded installation for Updates.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1256-code96-api34.png",
+      "sha256": "aa53497c14eb2d5a4c7127dd6d918cc47ad414619ef220d434796c0c9cfebefa",
+      "caption": "Home after a fresh installation"
+    },
+    {
+      "file": "art/screenshots/catalog-ui1256-code96-api34.png",
+      "sha256": "1f54693a63a8e4f166496c43b637fdb703d2113bb5ea3e6548070562c01d5a50",
+      "caption": "A withheld screensaver download"
+    },
+    {
+      "file": "art/screenshots/updates-ui1256-code96-api34.png",
+      "sha256": "b4ea138e55dc89103db7291714961337c07b97011897affbfab4b14070c5bee7",
+      "caption": "Snoozy matches its mirrored release"
+    }
+  ]
+}
