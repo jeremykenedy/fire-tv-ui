@@ -1,0 +1,26 @@
+{
+  "version": "1.39.0",
+  "versionCode": 120,
+  "apkSha256": "63c96721bdb81163a295a705c3f7f3cba88fcc69f8ea70e57638915b6d6fb273",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "43e4f6771f9c620db00c1ee26e87fe02ee6d1e6a",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.38.0 installation. These offline examples use reference coordinates for two selected cities.",
+  "images": [
+    {
+      "file": "art/screenshots/sun-moon-ui1390-code120-api34.png",
+      "sha256": "7633a72ed5218923deb732c8e9cde56740eec8f2f804456520595391c4cb2d23",
+      "caption": "Longyearbyen and London on Home"
+    },
+    {
+      "file": "art/screenshots/sun-moon-city-ui1390-code120-api34.png",
+      "sha256": "9e8281e695e67d765abbd4887c398c4c9f08086e2711a8cfc4a98f50dcd58b04",
+      "caption": "Choosing a location in Europe"
+    },
+    {
+      "file": "art/screenshots/sun-moon-details-ui1390-code120-api34.png",
+      "sha256": "861051f3840ae1208a0170c68036d46ea437fcdce3699bff445ab5782db5f93e",
+      "caption": "Local date, daylight and estimated moon phase"
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.39.0 (code 120) on Google TV API 34 at 1920x1080. These offline examples use reference coordinates for two selected cities.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/sun-moon-ui1390-code120-api34.png" alt="Fire TV UI 1.39.0 Longyearbyen and London on Home"><br>Longyearbyen and London on Home</td>
+    <td><img src="../art/screenshots/sun-moon-city-ui1390-code120-api34.png" alt="Fire TV UI 1.39.0 Choosing a location in Europe"><br>Choosing a location in Europe</td>
+    <td><img src="../art/screenshots/sun-moon-details-ui1390-code120-api34.png" alt="Fire TV UI 1.39.0 Local date, daylight and estimated moon phase"><br>Local date, daylight and estimated moon phase</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1390-code120-provenance.json) include APK and image hashes. See [Sun and Moon](configuration.md#sun-and-moon) and the [upgrade guide](releases/v1.39.0.md).
+
+## Historical stable 1.38.0 interface
+
 Fire TV UI 1.38.0 (code 119) on Google TV API 34 at 1920x1080. Available apps and settings vary by device.
 
 <table>

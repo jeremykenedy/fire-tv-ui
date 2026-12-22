@@ -117,6 +117,14 @@ Select the saved app or setting in the shortcut list to open it. The choices dep
 
 Each tile has a separate list stored on this TV. Portable backups exclude these choices. Quick Actions leaves physical remote buttons and the Home button unchanged.
 
+## Sun and Moon
+
+Enable **Settings > UI settings > Widgets**. Choose **Add Widget > Sun and Moon** on Home, select either size, then select the tile. Select **Choose a city** and pick a region and city. The reference locations come from the public-domain [IANA time zone table](https://data.iana.org/time-zones/tzdb/zone.tab). Available cities depend on the TV’s time zone support. Each tile saves its own selection locally. The widget makes no network requests and does not read the TV’s location.
+
+Daylight times use the selected city’s local date and 24-hour clock. The [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) estimate sunrise and sunset for a level horizon. Elevation, terrain and weather can shift the actual times. Uncertainty increases at high latitudes. The widget can also show **Polar day** or **Polar night**.
+
+The moon label is the nearest of eight phases on an average 29.53-day cycle, anchored to the [June 2026 new moon](https://aa.usno.navy.mil/calculated/moon/phases?year=2026). It can change earlier or later than an observed phase. Use a local almanac for precise event times.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
