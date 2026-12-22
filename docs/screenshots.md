@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.6 (code 108) on Google TV API 34 at 1920x1080. Empty test packages represent the installed apps. The launcher checked published metadata without installing either blocked release.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/blocked-app-ui1286-code108-api34.png" alt="Fire TV UI 1.28.6 AndroSaver with Why blocked focused"><br>AndroSaver with Why blocked focused</td>
+    <td><img src="../art/screenshots/blocked-release-ui1286-code108-api34.png" alt="Fire TV UI 1.28.6 The blocked release and the option to check again"><br>The blocked release and the option to check again</td>
+    <td><img src="../art/screenshots/blocked-summary-ui1286-code108-api34.png" alt="Fire TV UI 1.28.6 Two blocked releases counted separately"><br>Two blocked releases counted separately</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1286-code108-provenance.json) include APK and image hashes. See [Blocked releases](updates.md#blocked-releases) and the [upgrade guide](releases/v1.28.6.md).
+
+## Historical stable 1.28.5 interface
+
 Fire TV UI 1.28.5 (code 107) on Google TV API 34 at 1920x1080. The individual check found Aerial Views 1.9.1 while GitHub limited API requests. The next check used the saved result.
 
 <table>

@@ -29,7 +29,11 @@ The summary counts apps without a reviewed source separately. They stay visible 
 
 If no checks complete, the summary says so. A connection failure offers **Retry check** on the affected row. Check the connection first. Retry requests a fresh result for that app only. If GitHub pauses API requests, the launcher can use the latest public release page for apps that publish their APK there. It checks the asset name, size and published checksum before offering the update. An unavailable or conflicting checksum blocks the update.
 
-Home Redirect needs a search through older Toolkit releases. During an API pause it can use a recent cached result. If none is available, try again after the pause. A Play Protect warning is separate from a network failure. The launcher keeps those specific releases blocked.
+Home Redirect needs a search through older Toolkit releases. During an API pause it can use a recent cached result. If none is available, try again after the pause. A Play Protect warning has a separate result.
+
+## Blocked releases
+
+Select **Why blocked?** for the affected release. The warning concerns a published file and does not assess your installed copy. **Check again** looks for a different release. If the publisher still offers the same blocked file, Fire TV UI keeps installation unavailable. **Close** returns to the same app without changing anything.
 
 ## Choosing a release
 

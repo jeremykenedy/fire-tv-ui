@@ -1,0 +1,26 @@
+{
+  "version": "1.28.6",
+  "versionCode": 108,
+  "apkSha256": "abfdcaac0325604d9f80edc1dbd85ef09505c973fadb24cb7ca3997f4a99d0df",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "0c4e1f322fb15980ab0cc06f2c1456cb516137ee",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.5 installation. Empty test packages represent the installed apps. The launcher checked published metadata without installing either blocked release.",
+  "images": [
+    {
+      "file": "art/screenshots/blocked-app-ui1286-code108-api34.png",
+      "sha256": "a3af51a0c60202dd6421b778df97f3c41f9fc1382a43e836c16545860f2c7a50",
+      "caption": "AndroSaver with Why blocked focused"
+    },
+    {
+      "file": "art/screenshots/blocked-release-ui1286-code108-api34.png",
+      "sha256": "cf4a8684e1f15d09e1a3729c893d1ca27062ebd943d386276d4be527f4d776a6",
+      "caption": "The blocked release and the option to check again"
+    },
+    {
+      "file": "art/screenshots/blocked-summary-ui1286-code108-api34.png",
+      "sha256": "79f3492bb42561aaef046713bf4ecd313f84b9885822447b42f091ab009ce6fe",
+      "caption": "Two blocked releases counted separately"
+    }
+  ]
+}
