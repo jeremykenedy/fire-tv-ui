@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.48.0 (code 130) on Google TV API 34 at 1920x1080. Match data from [OpenLigaDB](https://www.openligadb.de/) under [ODbL 1.0](https://www.openligadb.de/en/license) reflects the capture time.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/score-home-ui1480-code130-api34.png" alt="Fire TV UI 1.48.0 Two soccer competitions on Home"><br>Two soccer competitions on Home</td>
+    <td><img src="../art/screenshots/score-choices-ui1480-code130-api34.png" alt="Fire TV UI 1.48.0 Choosing a soccer competition"><br>Choosing a soccer competition</td>
+    <td><img src="../art/screenshots/score-results-ui1480-code130-api34.png" alt="Fire TV UI 1.48.0 Final scores and the last check time"><br>Final scores and the last check time</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1480-code130-provenance.json) include APK and image hashes. See [Sports Scoreboard](configuration.md#sports-scoreboard) and the [upgrade guide](releases/v1.48.0.md).
+
+## Historical stable 1.47.0 interface
+
 Fire TV UI 1.47.0 (code 129) on Google TV API 34 at 1920x1080. Maps from NOAA National Weather Service reflect the capture time.
 
 <table>

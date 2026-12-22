@@ -203,6 +203,16 @@ Open the tile to see the larger map and choose **Refresh** for an immediate chec
 
 The widget shows a static image. Follow local alerts for warnings. See the [National Weather Service usage policy](https://www.weather.gov/disclaimer).
 
+## Sports Scoreboard
+
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Sports Scoreboard**. Open the tile, select **Choose a league** and pick a soccer competition. **Change league** changes only that tile. OpenLigaDB receives your competition choice. The TV keeps the selection and cached scores locally.
+
+Supported competitions include the Premier League, Champions League, Bundesliga, 2. Bundesliga, 3. Liga and Women’s Bundesliga. Home shows a recent final for the current matchday or a fixture if there are no finals. The detail screen shows results first and remaining fixtures in kickoff order. Use **Next matches** and **First matches** to page through them. Dates and kickoff times use the TV time zone.
+
+Scores can be delayed. **Result pending** means kickoff has passed and the source has yet to supply a confirmed final. **Checked** shows the last successful check. Each league shares a local cache across tiles. Checks run about every eight hours while visible. Failed requests use **Saved** results when available. Retries start after an hour and double up to 24 hours.
+
+Data from [OpenLigaDB](https://www.openligadb.de/), licensed under [ODbL 1.0](https://www.openligadb.de/en/license). The community maintains match data. See the [API terms](https://www.openligadb.de/en/terms-of-use) for availability and request limits.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

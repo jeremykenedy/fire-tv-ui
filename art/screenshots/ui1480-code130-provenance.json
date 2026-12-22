@@ -1,0 +1,26 @@
+{
+  "version": "1.48.0",
+  "versionCode": 130,
+  "apkSha256": "d804940722244aaacfff53e7260fef45e4a7ae86981abb25fd48ee55900b0846",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "11d5c47f5844bab3143d6bf8984774cd6d492c49",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.47.0 installation. Match data from [OpenLigaDB](https://www.openligadb.de/) under [ODbL 1.0](https://www.openligadb.de/en/license) reflects the capture time.",
+  "images": [
+    {
+      "file": "art/screenshots/score-home-ui1480-code130-api34.png",
+      "sha256": "ae6873d83d7e53c9b79c77fef18b47c1a0018392835ba46f013ba0203cb58f15",
+      "caption": "Two soccer competitions on Home"
+    },
+    {
+      "file": "art/screenshots/score-choices-ui1480-code130-api34.png",
+      "sha256": "34830294a94718dc5170c8b9ab1d23cec4625308d9be796d356ab2b990887199",
+      "caption": "Choosing a soccer competition"
+    },
+    {
+      "file": "art/screenshots/score-results-ui1480-code130-api34.png",
+      "sha256": "c89e021d96893e604f05b0f7242f30e838ecf8b5e98fd24aab2bd0b87704a6fc",
+      "caption": "Final scores and the last check time"
+    }
+  ]
+}
