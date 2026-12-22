@@ -1,0 +1,52 @@
+package com.jeremykenedy.firetv.ui;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+abstract class HomeWidget extends LinearLayout {
+    final TextView status, title, detail;
+
+    static void open(Context context, String type, String id) {
+        Class<?> screen = type.equals("Countdown") ? CountdownActivity.class : NowPlayingActivity.class;
+        context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
+    }
+
+    static View create(Context context, String type, String id) {
+        if (type.equals("Countdown")) return new CountdownView(context, id);
+        return new NowPlayingView(context);
+    }
+
+    HomeWidget(Context context) {
+        super(context);
+        setOrientation(VERTICAL);
+        setGravity(Gravity.CENTER_VERTICAL);
+        int padding = Math.round(10 * getResources().getDisplayMetrics().density);
+        setPadding(padding, padding / 2, padding, padding / 2);
+        setMinimumWidth(padding * 10);
+        GradientDrawable panel = new GradientDrawable();
+        panel.setColor(0xff142434);
+        panel.setCornerRadius(padding * 2);
+        setBackground(panel);
+        status = line(14, 0xff89e8da);
+        title = line(19, Color.WHITE);
+        title.setTypeface(null, Typeface.BOLD);
+        detail = line(15, 0xffdce6ed);
+    }
+
+    private TextView line(int size, int color) {
+        TextView label = new TextView(getContext());
+        label.setTextSize(size);
+        label.setTextColor(color);
+        label.setSingleLine();
+        label.setEllipsize(TextUtils.TruncateAt.END);
+        addView(label, new LayoutParams(-1, -2));
+        return label;
+    }
+}

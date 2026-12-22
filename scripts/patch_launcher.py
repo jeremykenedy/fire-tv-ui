@@ -103,42 +103,50 @@ def replace_method(text, signature, replacement):
     return text
 
 
-def patch_now_playing(paths):
+def patch_home_widgets(paths):
     # Append after Year Progress so saved widget names and existing ordinal dispatch stay intact.
+    widgets = [('NowPlaying', 'Now Playing'), ('Countdown', 'Countdown')]
     types = paths['LQ3/b9;']
-    text = replace_once(types.read_text(), '.field public static final synthetic x:',
-        '.field public static final enum nowPlaying:LQ3/b9;\n\n.field public static final synthetic x:')
-    text = replace_once(text, '    .locals 23', '    .locals 25')
-    types.write_text(replace_once(text, '    filled-new-array/range {v1 .. v21}, [LQ3/b9;', """
-    move-object/16 v23, v1
-    move-object/16 v24, v2
-    new-instance v0, LQ3/b9;
-    const-string v1, "NowPlaying"
-    const/16 v2, 0x15
-    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-    sput-object v0, LQ3/b9;->nowPlaying:LQ3/b9;
-    move-object/from16 v1, v23
-    move-object/from16 v2, v24
-    move-object/16 v22, v0
-    filled-new-array/range {v1 .. v22}, [LQ3/b9;"""))
+    last = 21 + len(widgets)
+    text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
+    init = [f'    move-object/16 v{last+1}, v1', f'    move-object/16 v{last+2}, v2']
+    dispatch = []
+    for ordinal, (key, label) in enumerate(widgets, 21):
+        field = key[0].lower() + key[1:] + ':LQ3/b9;'
+        anchor = '.field public static final synthetic x:'
+        text = replace_once(text, anchor, f'.field public static final enum {field}\n\n' + anchor)
+        init.extend(['    new-instance v0, LQ3/b9;', f'    const-string v1, "{key}"',
+            f'    const/16 v2, {ordinal}',
+            '    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V',
+            f'    sput-object v0, LQ3/b9;->{field}', f'    move-object/16 v{ordinal+1}, v0'])
+        dispatch.extend([f'    sget-object v6, LQ3/b9;->{field}', '    if-eq v5, v6, :home_widget'])
+    init.extend([f'    move-object/from16 v1, v{last+1}', f'    move-object/from16 v2, v{last+2}',
+        f'    filled-new-array/range {{v1 .. v{last}}}, [LQ3/b9;'])
+    types.write_text(replace_once(text, '    filled-new-array/range {v1 .. v21}, [LQ3/b9;', '\n'.join(init)))
 
     renderer = paths['LQ3/ya;']
     text = renderer.read_text()
-    for name, result in [('K(LQ3/b9;)Ljava/lang/Integer;', 'const/4 p0, 0x0'),
-                         ('L(LQ3/b9;)Ljava/lang/String;', 'const-string p0, "Now Playing"')]:
+    for name in ['K(LQ3/b9;)Ljava/lang/Integer;', 'L(LQ3/b9;)Ljava/lang/String;']:
         start = text.index('.method public static final ' + name)
         end = text.index('.end method', start)
+        switches = ['        :pswitch_0']
+        results = []
+        for key, label in widgets:
+            switches.append('        :widget_' + key)
+            result = 'const/4 p0, 0x0' if name.startswith('K') else f'const-string p0, "{label}"'
+            results.extend(['    :widget_' + key, '    ' + result, '    return-object p0'])
         method = replace_once(text[start:end], '        :pswitch_0\n    .end packed-switch',
-            '        :pswitch_0\n        :now_playing\n    .end packed-switch')
-        text = text[:start] + method + '\n    :now_playing\n    ' + result + '\n    return-object p0\n' + text[end:]
+            '\n'.join(switches) + '\n    .end packed-switch')
+        text = text[:start] + method + '\n'.join(results) + '\n' + text[end:]
     marker = '    sget-object v6, LQ3/b9;->g:LQ3/b9;\n\n    if-ne v5, v6, :cond_3a'
-    text = replace_once(text, marker, """    sget-object v6, LQ3/b9;->nowPlaying:LQ3/b9;
-    if-ne v5, v6, :original_widget
+    text = replace_once(text, marker, '\n'.join(dispatch) + """
+    goto :original_widget
+    :home_widget
     invoke-static {v7, v1, v2}, Landroidx/compose/foundation/d;->b(LZ/o;Lw/j;I)LZ/o;
     move-result-object v7
     invoke-static {v4}, LQ3/ya;->A(LN/Z;)Z
     move-result v2
-    if-eqz v2, :show_now_playing
+    if-eqz v2, :draw_home_widget
     const/high16 v2, 0x41200000
     invoke-static {v2}, LC/e;->b(F)LC/d;
     move-result-object v2
@@ -148,8 +156,9 @@ def patch_now_playing(paths):
     invoke-static {v7, v5, v3, v4, v2}, Lm1/b;->e(LZ/o;FJLC/d;)LZ/o;
     move-result-object v7
 
-    :show_now_playing
-    invoke-static {v7, v10, v12}, Lcom/jeremykenedy/firetv/ui/NowPlayingTile;->draw(LZ/o;Ln4/a;LN/p;)V
+    :draw_home_widget
+    move-object/from16 v6, p0
+    invoke-static {v7, v10, v12, v6}, Lcom/jeremykenedy/firetv/ui/HomeWidgetTile;->draw(LZ/o;Ln4/a;LN/p;LQ3/Z8;)V
     goto/16 :finish_widget
 
     :original_widget
@@ -171,7 +180,7 @@ def patch(decoded):
     patch_icon_focus(class_paths)
     patch_featured_card_size(class_paths)
     patch_widget_contrast(class_paths)
-    patch_now_playing(class_paths)
+    patch_home_widgets(class_paths)
     patch_builtin_icon_packs(class_paths)
     patch_launcher_grid(class_paths)
     patch_tile_appearance(class_paths)
@@ -1053,7 +1062,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/UiSettingsRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/UiSettingsAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/HelpAction.smali', destination)
-    shutil.copy(ROOT / 'app/smali/NowPlayingTile.smali', destination)
+    shutil.copy(ROOT / 'app/smali/HomeWidgetTile.smali', destination)
     shutil.copy(ROOT / 'app/smali/UpdatesAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/BackupAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SystemControlsAction.smali', destination)
@@ -1192,7 +1201,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',
