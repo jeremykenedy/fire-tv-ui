@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.38.0 (code 119) on Google TV API 34 at 1920x1080. Available apps and settings vary by device.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/quick-actions-ui1380-code119-api34.png" alt="Fire TV UI 1.38.0 A group of three shortcuts on Home"><br>A group of three shortcuts on Home</td>
+    <td><img src="../art/screenshots/quick-actions-list-ui1380-code119-api34.png" alt="Fire TV UI 1.38.0 An app and two TV settings"><br>An app and two TV settings</td>
+    <td><img src="../art/screenshots/quick-actions-choices-ui1380-code119-api34.png" alt="Fire TV UI 1.38.0 Choosing a supported TV setting"><br>Choosing a supported TV setting</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1380-code119-provenance.json) include APK and image hashes. See [Quick Actions](configuration.md#quick-actions) and the [upgrade guide](releases/v1.38.0.md).
+
+## Historical stable 1.37.0 interface
+
 Fire TV UI 1.37.0 (code 118) on Google TV API 34 at 1920x1080. These are local widget timers. System sleep settings are separate.
 
 <table>

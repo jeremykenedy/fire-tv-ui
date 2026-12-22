@@ -1,0 +1,26 @@
+{
+  "version": "1.38.0",
+  "versionCode": 119,
+  "apkSha256": "d7669a70526e74767c3b584a2728a93519d9882f15955f4622e3f1fdfd316c83",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "037c434990ddcd7d8884049b30111fe4ed230475",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.37.0 installation. Available apps and settings vary by device.",
+  "images": [
+    {
+      "file": "art/screenshots/quick-actions-ui1380-code119-api34.png",
+      "sha256": "9fbca09f3655573922963562f898385a8672f3890486fe829947f8eaee50e66a",
+      "caption": "A group of three shortcuts on Home"
+    },
+    {
+      "file": "art/screenshots/quick-actions-list-ui1380-code119-api34.png",
+      "sha256": "0107e1ab0a676a9a313633a634e8ea07f7b2dd4f91353d9f2b3f846511148f5d",
+      "caption": "An app and two TV settings"
+    },
+    {
+      "file": "art/screenshots/quick-actions-choices-ui1380-code119-api34.png",
+      "sha256": "6279514f08bcb8ed62cccbf55af9e8f1edbf8112844de4ed6c402c7d907b0270",
+      "caption": "Choosing a supported TV setting"
+    }
+  ]
+}

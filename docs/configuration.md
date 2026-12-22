@@ -109,6 +109,14 @@ Select a running timer to pause or reset it. Resume continues from the remaining
 
 **Sound** switches between **Silent** and **Chime**. The optional chime uses media volume when the timer finishes on Home or in its panel. The timer counts elapsed time during standby. It does not wake the TV, play an alarm in another app or sound later when you return. The Timer widget is separate from the TV sleep timer.
 
+## Quick Actions
+
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app** or **Add TV setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.
+
+Select the saved app or setting in the shortcut list to open it. The choices depend on the TV and installed apps. **Remove shortcut** removes one entry, including an unavailable target. It leaves the app installed. Hold Select on Home to replace or remove the widget.
+
+Each tile has a separate list stored on this TV. Portable backups exclude these choices. Quick Actions leaves physical remote buttons and the Home button unchanged.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.
