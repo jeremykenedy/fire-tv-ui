@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.5 (code 145) on Google TV API 34 at 1920x1080. The installed apps on this emulator determine which shortcuts and updates appear.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-fresh-ui1515-code145-api34.png" alt="Fire TV UI 1.51.5 Aerial Views update with Install update selected"><br>Aerial Views update with Install update selected</td>
+    <td><img src="../art/screenshots/updates-release-ui1515-code145-api34.png" alt="Fire TV UI 1.51.5 Release details with check time and checksum"><br>Release details with check time and checksum</td>
+    <td><img src="../art/screenshots/home-ui1515-code145-api34.png" alt="Fire TV UI 1.51.5 Home on the Google TV test device"><br>Home on the Google TV test device</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1515-code145-provenance.json) include APK and image hashes. See [Using the remote](updates.md#using-the-remote) and the [upgrade guide](releases/v1.51.5.md).
+
+## Historical stable 1.51.4 interface
+
 Fire TV UI 1.51.4 (code 144) on Google TV API 34 at 1920x1080. We delayed the emulator network to trigger a timeout and then restored it for the retry. The launcher under test was newer than the published version.
 
 <table>

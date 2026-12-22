@@ -15,7 +15,7 @@ The list keeps the selected app, result and action in view when a check finishes
 
 Changing the TV text size keeps completed results and the selected control on this screen. If the change interrupts a check, select **Check this app** again. Leaving Updates or restarting the app clears the on-screen results.
 
-Choose **Check this app** to check one app without waiting for the rest of the list. Both a full scan and an individual Fire TV UI check request current launcher metadata. Other apps can reuse a verified result for up to six hours. Cached rows show the original check time. **Check again** and **Retry check** request fresh results. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
+Choose **Check this app** to check one app without waiting for the rest of the list. Individual checks request current release information, even if you just reopened Updates. A full scan always refreshes Fire TV UI and can reuse a verified result for other apps for up to six hours. Cached rows show the original check time. **Check again** and **Retry check** request fresh results. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
 

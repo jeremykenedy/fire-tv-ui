@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.4) | [Upgrade guide](docs/releases/v1.51.4.md)
+[Download Fire TV UI 1.51.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.5) | [Upgrade guide](docs/releases/v1.51.5.md)
 
-[![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.51.5 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui1515-code145-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Original Home layout on Fire TV, captured in 1.4.1. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.51.5. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -102,7 +102,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | See which app needs a retry. Launcher checks skip identical APK downloads. | [Updates](docs/updates.md) |
+| App updates | Check one app for a fresh result or scan all installed apps with a known source. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
@@ -188,9 +188,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Successful launcher retry with another update available in Fire TV UI 1.51.4 on Google TV](art/screenshots/updates-recovered-ui1514-code144-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Aerial Views update with Install update selected in Fire TV UI 1.51.5 on Google TV](art/screenshots/updates-fresh-ui1515-code145-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Individual check results in Fire TV UI 1.51.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Individual app refresh in Fire TV UI 1.51.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

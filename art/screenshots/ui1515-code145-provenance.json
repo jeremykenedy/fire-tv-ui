@@ -1,0 +1,26 @@
+{
+  "version": "1.51.5",
+  "versionCode": 145,
+  "apkSha256": "a39a121853d790eda9bbdda236a896174327ae25dc8797327849487b74f2e4d0",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "c12ecf322146a9fbf9db290af32d2932da4b651d",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.4 installation. The installed apps on this emulator determine which shortcuts and updates appear.",
+  "images": [
+    {
+      "file": "art/screenshots/updates-fresh-ui1515-code145-api34.png",
+      "sha256": "b3630863b2bd5cd0745f505a9a127c352b8801fec86a14e909cb02df953f2290",
+      "caption": "Aerial Views update with Install update selected"
+    },
+    {
+      "file": "art/screenshots/updates-release-ui1515-code145-api34.png",
+      "sha256": "cb334e71d0f5d35d4f016f9dc9817bdfbbba731ce27237a6e2f80c4cb118f5f1",
+      "caption": "Release details with check time and checksum"
+    },
+    {
+      "file": "art/screenshots/home-ui1515-code145-api34.png",
+      "sha256": "c51b794d28e334fb006edd293989980066defa6a4d4f8189ca5d44ea7a440e7e",
+      "caption": "Home on the Google TV test device"
+    }
+  ]
+}
