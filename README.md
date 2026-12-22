@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.50.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.5) | [Upgrade guide](docs/releases/v1.50.5.md)
+[Download Fire TV UI 1.50.6](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.50.6) | [Upgrade guide](docs/releases/v1.50.6.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Hulu, Prime Video and Live TV](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -51,7 +51,7 @@ Download the signed APK and its checksum. Follow the [installation guide](docs/i
 
 ## Quick Start
 
-Open **Fire TV UI**, accept the accessibility disclosure if you want Home routing, and use the preferences icon in the top bar to open Settings.
+Open **Fire TV UI**, choose **Yes** or **No** on the welcome screen, and use the preferences icon in the top bar to open Settings.
 
 Press **Back** or **Menu** to dismiss the Settings panel. **Home** returns to the launcher with the panel closed when Home routing is enabled.
 
@@ -185,9 +185,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Appearance help at 150% text in Fire TV UI 1.50.5 on Google TV](art/screenshots/help-resize-ui1505-code137-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Welcome screen at 150% text in Fire TV UI 1.50.6 on Google TV](art/screenshots/welcome-large-ui1506-code138-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Help navigation in Fire TV UI 1.50.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Welcome screen in Fire TV UI 1.50.6](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

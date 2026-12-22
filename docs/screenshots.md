@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.6 (code 138) on Google TV API 34 at 1920x1080. The emulator was upgraded while the welcome notice was pending.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/welcome-large-ui1506-code138-api34.png" alt="Fire TV UI 1.50.6 Welcome screen at 150% text"><br>Welcome screen at 150% text</td>
+    <td><img src="../art/screenshots/welcome-yes-ui1506-code138-api34.png" alt="Fire TV UI 1.50.6 Yes selected at 200% text"><br>Yes selected at 200% text</td>
+    <td><img src="../art/screenshots/welcome-no-ui1506-code138-api34.png" alt="Fire TV UI 1.50.6 No selected at 200% text"><br>No selected at 200% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1506-code138-provenance.json) include APK and image hashes. See [First installation](installation.md#first-installation) and the [upgrade guide](releases/v1.50.6.md).
+
+## Historical stable 1.50.5 interface
+
 Fire TV UI 1.50.5 (code 137) on Google TV API 34 at 1920x1080. The first two captures show the same Help visit before and after pressing Back.
 
 <table>

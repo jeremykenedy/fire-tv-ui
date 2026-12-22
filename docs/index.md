@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.50.6 Welcome screen](releases/v1.50.6.md)
+
 - [Fire TV UI 1.50.5 Help navigation](releases/v1.50.5.md)
 
 - [Fire TV UI 1.50.4 App menu focus](releases/v1.50.4.md)

@@ -1,0 +1,26 @@
+{
+  "version": "1.50.6",
+  "versionCode": 138,
+  "apkSha256": "3e4d24f3897f0b0d5b1fb46d376c21a2f40a41dbc22e36ba9a5e44037982b766",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "841f4bc15923d3ab007d2cbc6116a45b098eb116",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.5 installation. The emulator was upgraded while the welcome notice was pending.",
+  "images": [
+    {
+      "file": "art/screenshots/welcome-large-ui1506-code138-api34.png",
+      "sha256": "3a3e373df1fbdaa0ee831093497293ba3f05dae569ff813411d191e28125864e",
+      "caption": "Welcome screen at 150% text"
+    },
+    {
+      "file": "art/screenshots/welcome-yes-ui1506-code138-api34.png",
+      "sha256": "9559598840ebe2400c335428771ed37b26a6e13a054384c82c325eed92353a4a",
+      "caption": "Yes selected at 200% text"
+    },
+    {
+      "file": "art/screenshots/welcome-no-ui1506-code138-api34.png",
+      "sha256": "624e036ca12eda264426d11eb150c049be69ddedb8518fb1d5601c9869734a46",
+      "caption": "No selected at 200% text"
+    }
+  ]
+}
