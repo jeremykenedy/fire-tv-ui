@@ -16,7 +16,7 @@ public final class UpdateCheckStateTest {
         if (!value) throw new AssertionError(message);
     }
     static void cleared(Object target) throws Exception {
-        for (String key : new String[]{"published", "publishedCode", "publishedAppVersion"})
+        for (String key : new String[]{"published", "publishedCode", "publishedAppVersion", "blockedTag"})
             check(get(target, key) == null, "Stale " + key);
         check(Boolean.TRUE.equals(get(target, "checking")), "Missing checking state");
         check(Boolean.FALSE.equals(get(target, "checked")) && Boolean.FALSE.equals(get(target, "staged")), "Stale completion state");
@@ -39,6 +39,7 @@ public final class UpdateCheckStateTest {
             set(target, "staged", true); set(target, "checked", true);
             set(target, "message", message); set(target, "sourceRepo", "jeremykenedy/example"); rows.add(target);
         }
+        set(rows.get(2), "blockedTag", "v1.2.3");
         Method reset = UpdatesActivity.class.getDeclaredMethod("resetCheck", List.class, row); reset.setAccessible(true);
         reset.invoke(null, rows, rows.get(2)); cleared(rows.get(2));
         check(get(rows.get(0), "published") == release && get(rows.get(0), "message").equals("Checked release (cached)")
@@ -52,10 +53,16 @@ public final class UpdateCheckStateTest {
         check(get(system, "checking").equals(false), "No-source row changed to Checking");
         rows.remove(system);
         check(get(rows.get(0), "limited").equals(false), "Retry retained a rate limit");
-        check(UpdatesActivity.summary(1, 0, 0, 1, false).equals("No updates found in completed checks. 1 app has no source."),
+        check(UpdatesActivity.summary(1, 0, 0, 1, 0, false).equals("No updates found in completed checks. 1 app has no source."),
                 "An unsupported app should not prompt a retry");
-        check(UpdatesActivity.summary(2, 1, 1, 0, true).contains("GitHub paused requests"), "Missing rate limit notice");
-        check(UpdatesActivity.summary(2, 0, 2, 0, false).startsWith("No checks completed."), "Offline scan reported success");
+        check(UpdatesActivity.summary(2, 1, 1, 0, 0, true).contains("GitHub paused requests"), "Missing rate limit notice");
+        check(UpdatesActivity.summary(2, 0, 2, 0, 0, false).startsWith("No checks completed."), "Offline scan reported success");
+        String blocked = UpdatesActivity.summary(41, 0, 0, 3, 2, false);
+        check(blocked.contains("2 releases blocked") && !blocked.contains("Retry") && !blocked.contains("unavailable"),
+                "A blocked release looked like a failed connection");
+        String mixed = UpdatesActivity.summary(3, 1, 1, 0, 1, false);
+        check(mixed.contains("1 release blocked") && mixed.contains("1 check unavailable") && mixed.contains("Retry"),
+                "Network failures were hidden by a blocked release");
         check(UpdatesActivity.failureMessage(new java.net.UnknownHostException()).contains("Retry check"), "No connection recovery");
         check(UpdatesActivity.failureMessage(new IllegalStateException("Checksum mismatch")).contains("Checksum mismatch"),
                 "Release verification failures must remain visible");

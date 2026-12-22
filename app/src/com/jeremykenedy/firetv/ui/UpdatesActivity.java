@@ -1,5 +1,6 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -62,6 +63,7 @@ public final class UpdatesActivity extends CardActivity {
         boolean checking;
         boolean limited;
         String cachedAt;
+        String blockedTag;
         boolean canInstall;
         TextView detail;
         TextView action;
@@ -214,6 +216,10 @@ public final class UpdatesActivity extends CardActivity {
                     return;
                 }
                 if (app.checking || (busy && scan == null)) return;
+                if (app.blockedTag != null) {
+                    explainBlock(app);
+                    return;
+                }
                 if (scan != null) stopScan();
                 if (app.canInstall) install(app);
                 else checkUpdates(app);
@@ -236,6 +242,20 @@ public final class UpdatesActivity extends CardActivity {
         details.leftMargin = dp(8);
         line.addView(app.verification, details);
         addNavigation(app.action, app.verification);
+    }
+
+    private void explainBlock(final Row app) {
+        new AlertDialog.Builder(this).setTitle(app.name + "  |  Release blocked")
+                .setMessage("Fire TV UI blocked release " + app.blockedTag + " after a Play Protect warning. "
+                        + "This applies to the published file. Your installed app has not changed. "
+                        + "Check again to look for a different release.")
+                .setNegativeButton("Close", null)
+                .setPositiveButton("Check again", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (scan != null) stopScan();
+                        checkUpdates(app);
+                    }
+                }).show();
     }
 
     private static String actionLabel(boolean checked, boolean checking, String version, Integer order) {
@@ -264,7 +284,10 @@ public final class UpdatesActivity extends CardActivity {
                     info += "   No publisher source";
                     label = "How to update";
                 } else if (app.checking) info += "   Checking...";
-                else if (app.published != null) {
+                else if (app.blockedTag != null) {
+                    info += "\nRelease blocked after a Play Protect warning.";
+                    label = "Why blocked?";
+                } else if (app.published != null) {
                     if (app.canInstall) info += "   " + PackageStorage.size(app.published.bytes);
                     else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
                     if (app.cachedAt != null) info += " (cached " + app.cachedAt + ")";
@@ -289,7 +312,7 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private String checkSummary() {
-        int checked = 0, updates = 0, unavailable = 0, noSource = 0;
+        int checked = 0, updates = 0, unavailable = 0, noSource = 0, blocked = 0;
         boolean limited = false;
         for (Row app : apps) {
             if (app.sourceRepo == null) {
@@ -299,19 +322,25 @@ public final class UpdatesActivity extends CardActivity {
             if (!app.checked) continue;
             checked++;
             limited |= app.limited;
+            if (app.blockedTag != null) {
+                blocked++;
+                continue;
+            }
             if (app.published == null) {
                 unavailable++;
                 continue;
             }
             if (app.canInstall) updates++;
         }
-        return summary(checked, updates, unavailable, noSource, limited);
+        return summary(checked, updates, unavailable, noSource, blocked, limited);
     }
 
-    static String summary(int checked, int updates, int unavailable, int noSource, boolean limited) {
+    static String summary(int checked, int updates, int unavailable, int noSource, int blocked, boolean limited) {
         String text = checked == unavailable ? "No checks completed."
+                : checked == blocked + unavailable ? "No installable updates."
                 : updates == 0 ? "No updates found in completed checks."
                 : updates == 1 ? "1 update to review." : updates + " updates to review.";
+        if (blocked > 0) text += blocked == 1 ? " 1 release blocked." : " " + blocked + " releases blocked.";
         if (unavailable > 0) text += unavailable == 1 ? " 1 check unavailable." : " " + unavailable + " checks unavailable.";
         if (noSource > 0) text += noSource == 1 ? " 1 app has no source." : " " + noSource + " apps have no source.";
         if (limited) return text + " GitHub paused requests. Try again later.";
@@ -375,6 +404,7 @@ public final class UpdatesActivity extends CardActivity {
                     boolean local = false;
                     boolean limited = false;
                     String cachedTime = null;
+                    String blockedTag = null;
                     Long apkCode = null;
                     String apkName = null;
                     String message;
@@ -421,6 +451,7 @@ public final class UpdatesActivity extends CardActivity {
                                     ? "Unknown" : inspected.versionName;
                         }
                     } catch (Exception failed) {
+                        if (found != null && found.blocked()) blockedTag = found.tag;
                         cachedTime = null;
                         found = null;
                         local = false;
@@ -439,6 +470,7 @@ public final class UpdatesActivity extends CardActivity {
                     final String result = message;
                     final boolean paused = limited;
                     final String fromCache = cachedTime;
+                    final String blocked = blockedTag;
                     final int completed = ++checkedCount;
                     runOnUiThread(new Runnable() {
                         @Override
@@ -449,6 +481,7 @@ public final class UpdatesActivity extends CardActivity {
                                 app.checked = true;
                                 app.limited = paused;
                                 app.cachedAt = fromCache;
+                                app.blockedTag = blocked;
                                 app.published = release;
                                 app.publishedCode = release == null ? null : checkedCode;
                                 app.publishedAppVersion = release == null ? null : checkedName;
@@ -466,7 +499,9 @@ public final class UpdatesActivity extends CardActivity {
                             scan = null;
                             busy = false;
                             progress.setVisibility(View.INVISIBLE);
-                            if (retry != null && retry.published != null) {
+                            if (retry != null && retry.blockedTag != null) {
+                                status.setText(retry.name + "  |  Release " + retry.blockedTag + " blocked after a Play Protect warning.");
+                            } else if (retry != null && retry.published != null) {
                                 String result = retry.canInstall ? "Update available" : "No update needed";
                                 status.setText(retry.name + "  |  " + result + (retry.cachedAt == null ? "."
                                         : ". Using the result from " + retry.cachedAt + "."));
@@ -487,6 +522,7 @@ public final class UpdatesActivity extends CardActivity {
             count++;
             app.limited = false;
             app.cachedAt = null;
+            app.blockedTag = null;
             app.checking = true;
             app.checked = false;
             app.published = null;
