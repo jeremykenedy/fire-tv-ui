@@ -11,7 +11,15 @@
 | Backup/Restore | Save or restore the persistent TV backup, or restore a backup sent by the CLI. |
 | Startup and protection | Enable or disable startup and Home routing; protect settings and block Amazon updates. |
 | About | View the app name, version, credits, and privacy information. |
-| Help | Read the feature guide and screensaver setup instructions. |
+| Help | Browse illustrated topics and software credits. |
+
+## Help
+
+Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to Settings.
+
+Examples are stored on the TV and work offline. They show sample settings and results from the 1.x launcher. A pictured button, countdown or release number is part of the example. To make a change, leave Help and open the setting named in the instructions.
+
+Choose **Credits** for software notices. The screensaver media notices are in **Advanced**.
 
 ## Layout and focus
 

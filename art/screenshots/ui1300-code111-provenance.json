@@ -1,0 +1,26 @@
+{
+  "version": "1.30.0",
+  "versionCode": 111,
+  "apkSha256": "7ed9826f3e5ebaaa51b12ea1e85b098c77d4dd29d69515e48977e2d53239250e",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "10a041f39b42e413940a258fea9292927fadc5f7",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.29.1 installation. Help includes examples from earlier 1.x versions. The version and results inside the Updates example are sample data.",
+  "images": [
+    {
+      "file": "art/screenshots/help-topics-ui1300-code111-api34.png",
+      "sha256": "30833db9fae0878e56fc9e4649a6e519b0a0a7bdcd5a9ceadce8e1695c170229",
+      "caption": "Browse topics with Up and Down"
+    },
+    {
+      "file": "art/screenshots/help-shortcuts-ui1300-code111-api34.png",
+      "sha256": "636ec9f6ad92bb00df053d11fa9ec1322c2ef2151d1df30dfb1b1a5c11d62b7f",
+      "caption": "Test a printed app button"
+    },
+    {
+      "file": "art/screenshots/help-enlarged-ui1300-code111-api34.png",
+      "sha256": "0e1cadb31777a15f8cc60f8dd940cf01a5e5e5153bdc5ed00bce2ff1c8e822ea",
+      "caption": "An enlarged example of checking one app"
+    }
+  ]
+}

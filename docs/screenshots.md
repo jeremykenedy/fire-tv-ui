@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.30.0 (code 111) on Google TV API 34 at 1920x1080. Help includes examples from earlier 1.x versions. The version and results inside the Updates example are sample data.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/help-topics-ui1300-code111-api34.png" alt="Fire TV UI 1.30.0 Browse topics with Up and Down"><br>Browse topics with Up and Down</td>
+    <td><img src="../art/screenshots/help-shortcuts-ui1300-code111-api34.png" alt="Fire TV UI 1.30.0 Test a printed app button"><br>Test a printed app button</td>
+    <td><img src="../art/screenshots/help-enlarged-ui1300-code111-api34.png" alt="Fire TV UI 1.30.0 An enlarged example of checking one app"><br>An enlarged example of checking one app</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1300-code111-provenance.json) include APK and image hashes. See [Help](configuration.md#help) and the [upgrade guide](releases/v1.30.0.md).
+
+## Historical stable 1.29.1 interface
+
 Fire TV UI 1.29.1 (code 110) on Google TV API 34 at 1920x1080. At 150% system text, the selected row stays visible after a check and when moving back up the list. Empty test packages represent AndroSaver and Aquarium Live.
 
 <table>
