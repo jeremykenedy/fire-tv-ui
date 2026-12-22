@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import time
 import unittest
@@ -23,11 +24,12 @@ class UpdatesRemoteChecks(unittest.TestCase):
             xml = subprocess.check_output(
                 ['adb', '-s', SERIAL, 'exec-out', 'uiautomator', 'dump', '/dev/tty'],
                 text=True, timeout=20).split('</hierarchy>')[0]
-            node = ET.fromstring(xml + '</hierarchy>').find('.//node[@focused="true"]')
+            root = ET.fromstring(xml + '</hierarchy>')
+            node = root.find('.//node[@focused="true"]')
             value = (node.get('content-desc') or node.get('text')) if node is not None else ''
             if value.startswith(expected) or time.monotonic() >= deadline:
                 self.assertTrue(value.startswith(expected), (expected, value))
-                return
+                return root
             time.sleep(0.3)
 
     def test_icon_retry_and_aerial_install_focus(self):
@@ -55,3 +57,16 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.focused('Aerial Views: Install update')
         self.keys(22, 21)
         self.focused('Aerial Views: Install update')
+
+        if self.shell('pm', 'path', 'com.androsaver'):
+            self.keys(20)
+            self.focused('AndroSaver: Check this app')
+            self.keys(23)
+            root = self.focused('AndroSaver: Why blocked?')
+            viewport = root.find('.//node[@class="android.widget.ScrollView"]')
+            summary = viewport.find('.//node[@text="AndroSaver"]/..')
+            self.assertIsNotNone(summary)
+            top, bottom = map(int, re.findall(r',(\d+)\]', viewport.get('bounds')))
+            start, end = map(int, re.findall(r',(\d+)\]', summary.get('bounds')))
+            self.assertGreater(start, top, 'App name is cut off')
+            self.assertLess(end, bottom, 'Check result is cut off')

@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -12,6 +13,7 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.ProgressBar;
@@ -100,6 +102,11 @@ public final class UpdatesActivity extends CardActivity {
         progress.setVisibility(View.INVISIBLE);
         card.addView(progress, new LinearLayout.LayoutParams(-1, dp(8)));
         rows = scrollBody();
+        rows.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                revealFocusedRow();
+            }
+        });
         LinearLayout icons = actionRow();
         iconStatus = rowSummary(icons, "Shared icons");
         iconAction = button("Add missing icon files", new View.OnClickListener() {
@@ -183,6 +190,15 @@ public final class UpdatesActivity extends CardActivity {
         return detail;
     }
 
+    private void revealFocusedRow() {
+        View row = rows.getFocusedChild();
+        if (row == null) return;
+        // Results can wrap after focus has moved. Keep the action visible even on very short screens.
+        View viewport = (View) rows.getParent();
+        View target = row.getHeight() <= viewport.getHeight() ? row : row.findFocus();
+        if (target != null) target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
+    }
+
     private void addNavigation(final View primary, final View details) {
         final int index = primaryActions.size();
         primaryActions.add(primary);
@@ -197,7 +213,7 @@ public final class UpdatesActivity extends CardActivity {
                     int next = index + (code == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1);
                     if (next >= 0 && next < primaryActions.size()) target = primaryActions.get(next);
                 } else return false;
-                if (target != null && target.isShown()) target.requestFocus();
+                if (target != null && target.isShown() && target.requestFocus()) revealFocusedRow();
                 return true;
             }
         };
