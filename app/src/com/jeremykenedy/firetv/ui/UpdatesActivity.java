@@ -37,6 +37,7 @@ public final class UpdatesActivity extends CardActivity {
     private final List<Row> apps = new ArrayList<>();
     private LinearLayout rows;
     private TextView status;
+    private String summaryPackage;
     private TextView check;
     private ProgressBar progress;
     private final List<View> primaryActions = new ArrayList<>();
@@ -179,21 +180,23 @@ public final class UpdatesActivity extends CardActivity {
                 apps.add(app);
             }
         }
-        Row restored = null;
+        boolean restored = false;
+        Row individual = null;
         Object previous = getLastNonConfigurationInstance();
         if (previous instanceof Row[]) {
             for (Row saved : (Row[]) previous) {
                 for (Row app : apps) {
                     if (app.pkg.equals(saved.pkg) && saved.sourceRepo.equals(app.sourceRepo)) {
                         app.copyResult(saved);
-                        restored = app;
+                        restored = true;
+                        if (state != null && app.pkg.equals(state.getString("summaryPackage"))) individual = app;
                         break;
                     }
                 }
             }
         }
         render();
-        if (restored != null) showSummary(((Row[]) previous).length == 1 ? restored : null);
+        if (restored) showSummary(individual);
         View target = check;
         if (state != null) {
             if (state.getBoolean("icons")) target = iconAction;
@@ -209,6 +212,7 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
+        state.putString("summaryPackage", summaryPackage);
         state.putBoolean("icons", iconAction.hasFocus());
         for (Row app : apps) {
             if (app.action.hasFocus() || app.verification.hasFocus()) {
@@ -390,13 +394,20 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private void showSummary(Row retry) {
-        if (retry != null && retry.blockedTag != null) {
+        summaryPackage = retry == null ? null : retry.pkg;
+        if (retry == null) {
+            status.setText(checkSummary());
+        } else if (retry.blockedTag != null) {
             status.setText(retry.name + "  |  Release " + retry.blockedTag + " blocked after a Play Protect warning.");
-        } else if (retry != null && retry.published != null) {
+        } else if (retry.published != null) {
             String result = retry.canInstall ? "Update available" : "No update needed";
             status.setText(retry.name + "  |  " + result + (retry.cachedAt == null ? "."
                     : ". Using the result from " + retry.cachedAt + "."));
-        } else status.setText(checkSummary());
+        } else {
+            String result = retry.limited ? "GitHub paused checks. Try again later."
+                    : "Check failed. Select Retry check.";
+            status.setText(retry.name + "  |  " + result);
+        }
     }
 
     private String checkSummary() {
@@ -465,6 +476,7 @@ public final class UpdatesActivity extends CardActivity {
     private void checkUpdates(final Row retry) {
         if (busy) return;
         busy = true;
+        summaryPackage = null;
         final boolean recheck = retry != null && retry.checked;
         final int total = resetCheck(apps, retry);
         status.setText("Checking " + (retry == null ? apps.get(0).name : retry.name) + "...");

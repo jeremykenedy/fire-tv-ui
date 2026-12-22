@@ -45,7 +45,9 @@ class UpdatesRemoteChecks(unittest.TestCase):
 
     def test_launcher_result_survives_text_size_change(self):
         self.open_updates()
-        self.keys(20, 20, 23)
+        self.keys(20, 20, 20, 23)
+        self.focused('Aerial Views: Install update')
+        self.keys(19, 23)
         self.focused('Fire TV UI: Check again')
         self.keys(22)
         self.focused('Fire TV UI release details')
