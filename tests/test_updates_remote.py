@@ -43,6 +43,18 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.keys(23)
         self.focused('Check for updates')
 
+    def test_individual_check_refreshes_a_recent_result(self):
+        self.open_updates()
+        for attempt in range(2):
+            if attempt:
+                self.keys(4)
+                self.keys(23)
+                self.focused('Check for updates')
+            self.keys(20, 20, 20, 23)
+            root = self.focused('Aerial Views: Install update')
+            self.assertTrue(any(n.get('text') == 'Aerial Views  |  Update available.'
+                                for n in root.iter('node')))
+
     def test_launcher_result_survives_text_size_change(self):
         self.open_updates()
         self.keys(20, 20, 20, 23)
