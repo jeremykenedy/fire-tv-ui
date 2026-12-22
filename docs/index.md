@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.29.0 high contrast preset](releases/v1.29.0.md)
+
 - [Fire TV UI 1.28.6 blocked releases](releases/v1.28.6.md)
 
 - [Fire TV UI 1.28.5 individual app checks](releases/v1.28.5.md)

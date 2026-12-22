@@ -24,11 +24,16 @@ Choose **Appearance presets** for an optional coordinated background and app foc
 | Cinematic | Still midnight blue with a warm white border |
 | Soft ambient | Slow, sparse flowing silk with a pale blue border |
 | Lagoon | Still forest dusk with a seafoam border and matching settings highlights |
+| High contrast | Still graphite with a solid yellow border and black settings panels |
 | Default | Your wallpaper, no overlay and the original app focus style |
 
-**Lagoon** pairs the Home focus border with seafoam headings and selected buttons in native settings panels. Its dark blue panels and dialogs use rounded corners and a thin outline. The original Home side menu, Android system prompts and other apps keep their own colors. Select another preset to return to standard panel colors.
+**Lagoon** pairs the Home focus border with seafoam headings and selected buttons in native settings panels. Its dark blue panels and dialogs use rounded corners and a thin outline.
 
-Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. The three still backgrounds never animate. App border opacity is 90% for all four coordinated presets.
+**High contrast** uses black settings panels with white text and a white outline. The selected button has black text on yellow. The Home focus border uses full opacity.
+
+The Home side menu, Android system prompts and other apps keep their own colors. Choose Default, Restrained dark, Cinematic or Soft ambient to return to standard panel colors.
+
+Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. Still backgrounds never animate. Restrained dark, Cinematic, Soft ambient and Lagoon use 90% border opacity.
 
 **Default** resets only the background and focus fields managed by presets. It does not recover a previous custom appearance. Use **Save current setup first** to create a named setup through the existing [Saved setups](saved-setups.md) screen, then apply that setup when you want to return to it. Applying a preset does not overwrite saved setups.
 

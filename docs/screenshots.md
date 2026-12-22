@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.29.0 (code 109) on Google TV API 34 at 1920x1080. The first two screens show High contrast. The third shows the confirmation before applying it with enlarged system text.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/contrast-panel-ui1290-code109-api34.png" alt="Fire TV UI 1.29.0 Yellow focus on the black settings panel"><br>Yellow focus on the black settings panel</td>
+    <td><img src="../art/screenshots/contrast-picker-ui1290-code109-api34.png" alt="Fire TV UI 1.29.0 High contrast in the preset list"><br>High contrast in the preset list</td>
+    <td><img src="../art/screenshots/contrast-large-ui1290-code109-api34.png" alt="Fire TV UI 1.29.0 Confirming the change at 150% text size"><br>Confirming the change at 150% text size</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1290-code109-provenance.json) include APK and image hashes. See [Appearance presets](backgrounds-and-overlays.md#appearance-presets) and the [upgrade guide](releases/v1.29.0.md).
+
+## Historical stable 1.28.6 interface
+
 Fire TV UI 1.28.6 (code 108) on Google TV API 34 at 1920x1080. Empty test packages represent the installed apps. The launcher checked published metadata without installing either blocked release.
 
 <table>
@@ -76,7 +90,6 @@ Fire TV UI 1.28.1 (code 103) on Google TV API 34 at 1920x1080. These captures sh
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/home-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Home after setup"><br>Home after setup</td>
     <td><img src="../art/screenshots/settings-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Launcher settings"><br>Launcher settings</td>
     <td><img src="../art/screenshots/layout-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Apps, widgets and layout controls"><br>Apps, widgets and layout controls</td>
   </tr>

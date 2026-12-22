@@ -1,0 +1,26 @@
+{
+  "version": "1.29.0",
+  "versionCode": 109,
+  "apkSha256": "c05b4e873b183e0abbea8c018c9913d9e1c47cd48788bf455cbaeee96f03ecb4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7026f4fecb5c13c85dc06acaa711b5a43c4ebe62",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.6 installation. The first two screens show High contrast. The third shows the confirmation before applying it with enlarged system text.",
+  "images": [
+    {
+      "file": "art/screenshots/contrast-panel-ui1290-code109-api34.png",
+      "sha256": "f759aa572599c5f76c81b5c101fde2b558cb6ee3ae134033f127c0de6706951c",
+      "caption": "Yellow focus on the black settings panel"
+    },
+    {
+      "file": "art/screenshots/contrast-picker-ui1290-code109-api34.png",
+      "sha256": "ca668758adb0c101cb21cba59912a70b98ad8d6b7c2350389746d58c20eb10dd",
+      "caption": "High contrast in the preset list"
+    },
+    {
+      "file": "art/screenshots/contrast-large-ui1290-code109-api34.png",
+      "sha256": "693efb46b1f5ca752166dd21c03caa2a9bf00c665ef4333c4f45c68f37008c38",
+      "caption": "Confirming the change at 150% text size"
+    }
+  ]
+}
