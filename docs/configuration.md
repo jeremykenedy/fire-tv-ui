@@ -155,6 +155,16 @@ When **Weather**, **Clock and Weather** or **LCD Weather Clock** has no location
 
 Press Back to dismiss the keyboard and again to cancel. The tile stays available for setup. To change an existing location, hold Select and choose the weather widget and size again. Status bar weather is configured separately.
 
+## Hourly Forecast
+
+Enable **Settings > UI settings > Widgets**, then choose **Add Widget > Hourly Forecast** on Home. Select either size. Open the tile, choose **Choose a city**, enter at least two characters, dismiss the keyboard and select **Search**. Pick the region and country that match your city.
+
+The tile shows the next hour in the city’s local time. Select **Next hours** for later temperatures and precipitation probabilities, then **First hours** to return. The detail view shows up to twelve upcoming hours in groups of three. Each tile starts in Fahrenheit. Switch units or change cities on the detail screen. These choices are separate from status bar weather and portable settings exports.
+
+The widget checks for fresh data hourly while visible. If a refresh fails, **Saved** identifies the previous forecast. Past hours drop out. Automatic retries wait ten minutes. **Refresh** retries immediately.
+
+[Open-Meteo](https://open-meteo.com/en/docs) receives the city search and the selected coordinates. It provides the forecasts and uses [GeoNames](https://www.geonames.org/) for [city search](https://open-meteo.com/en/docs/geocoding-api). The launcher rounds temperatures, converts units and displays times in the selected city’s time zone. Data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free service](https://open-meteo.com/en/terms) is for noncommercial use and has request limits.
+
 ## Widget text
 
 Widget text using its default color chooses light or dark text against the widget surface and visible background. A full menu background is considered independently of the underlying wallpaper theme; an overlay keeps the wallpaper as its base. Selecting a custom text color keeps that explicit choice. Text opacity remains independent, including when no custom color is saved, and survives closing and reopening the app.

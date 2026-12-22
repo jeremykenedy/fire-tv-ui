@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.43.0 (code 125) on Google TV API 34 at 1920x1080. The two examples use real readings captured during testing.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/hourly-home-ui1430-code125-api34.png" alt="Fire TV UI 1.43.0 Two cities with independent temperature units"><br>Two cities with independent temperature units</td>
+    <td><img src="../art/screenshots/hourly-search-ui1430-code125-api34.png" alt="Fire TV UI 1.43.0 Choosing Portland by region and country"><br>Choosing Portland by region and country</td>
+    <td><img src="../art/screenshots/hourly-detail-ui1430-code125-api34.png" alt="Fire TV UI 1.43.0 Temperature and chance of precipitation in local time"><br>Temperature and chance of precipitation in local time</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1430-code125-provenance.json) include APK and image hashes. See [Hourly Forecast](configuration.md#hourly-forecast) and the [upgrade guide](releases/v1.43.0.md).
+
+## Historical stable 1.42.1 interface
+
 Fire TV UI 1.42.1 (code 124) on Google TV API 34 at 1920x1080. The sample weather reading was captured during testing.
 
 <table>

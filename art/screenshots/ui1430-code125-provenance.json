@@ -1,0 +1,26 @@
+{
+  "version": "1.43.0",
+  "versionCode": 125,
+  "apkSha256": "ac305c626177eea112330fc7523b3463a1f84e76a4c1355f4b7918528573e9c4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "68bce6b23cc587b6ae7198dbf6b1a1220f0bab56",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.42.1 installation. The two examples use real readings captured during testing.",
+  "images": [
+    {
+      "file": "art/screenshots/hourly-home-ui1430-code125-api34.png",
+      "sha256": "b7ec75f50cccf55de5652dabb6d2562938ec6d3f519a7f5beec9e311d7a687ef",
+      "caption": "Two cities with independent temperature units"
+    },
+    {
+      "file": "art/screenshots/hourly-search-ui1430-code125-api34.png",
+      "sha256": "d43de4890f56856838530393f4681cf76497414e417e6d39f59265d6d4b6fd43",
+      "caption": "Choosing Portland by region and country"
+    },
+    {
+      "file": "art/screenshots/hourly-detail-ui1430-code125-api34.png",
+      "sha256": "09887016ef6673a35da119bc9c108b5db33d360b51884f485e908d9d20443739",
+      "caption": "Temperature and chance of precipitation in local time"
+    }
+  ]
+}
