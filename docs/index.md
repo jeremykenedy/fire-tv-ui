@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.50.2 Updates](releases/v1.50.2.md)
+
 - [Fire TV UI 1.50.1 Backup and restore](releases/v1.50.1.md)
 
 - [Fire TV UI 1.50.0 On This Day widget](releases/v1.50.0.md)

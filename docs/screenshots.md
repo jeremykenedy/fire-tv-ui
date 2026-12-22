@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.50.2 (code 134) on Google TV API 34 at 1920x1080. The installed test build was one patch ahead of the published release during this check.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-launcher-ui1502-code134-api34.png" alt="Fire TV UI 1.50.2 Individual Fire TV UI check"><br>Individual Fire TV UI check</td>
+    <td><img src="../art/screenshots/updates-details-ui1502-code134-api34.png" alt="Fire TV UI 1.50.2 Release details selected at 150% text"><br>Release details selected at 150% text</td>
+    <td><img src="../art/screenshots/updates-icons-ui1502-code134-api34.png" alt="Fire TV UI 1.50.2 Shared icons selected after returning to 100% text"><br>Shared icons selected after returning to 100% text</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1502-code134-provenance.json) include APK and image hashes. See [Using the remote](updates.md#using-the-remote) and the [upgrade guide](releases/v1.50.2.md).
+
+## Historical stable 1.50.1 interface
+
 Fire TV UI 1.50.1 (code 133) on Google TV API 34 at 1920x1080. The last capture shows the selected action after Android recreated the screen at 150% text.
 
 <table>

@@ -1,0 +1,26 @@
+{
+  "version": "1.50.2",
+  "versionCode": 134,
+  "apkSha256": "3730d4e5f132fdcb75df12ba23ac731cb9cf2d9d411a5067146d8e0ca96bbac9",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7c5061f5c4097ef2982e8ac90a578b9d31362f4e",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.50.1 installation. The installed test build was one patch ahead of the published release during this check.",
+  "images": [
+    {
+      "file": "art/screenshots/updates-launcher-ui1502-code134-api34.png",
+      "sha256": "93513e56c2b3922784ff303e78e811a928e53b0cf59b0f2b1599aa74bae23359",
+      "caption": "Individual Fire TV UI check"
+    },
+    {
+      "file": "art/screenshots/updates-details-ui1502-code134-api34.png",
+      "sha256": "e5d4d316c18bfec84be19d9f29788e8a40acdf6439b51f479a17ce180e2e3424",
+      "caption": "Release details selected at 150% text"
+    },
+    {
+      "file": "art/screenshots/updates-icons-ui1502-code134-api34.png",
+      "sha256": "55f4b5d01a54f89ace01bad6d0145e4831cbb96c2a6e8bdc3e13bef0e2ebb5e8",
+      "caption": "Shared icons selected after returning to 100% text"
+    }
+  ]
+}
