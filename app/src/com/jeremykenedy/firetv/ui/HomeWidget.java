@@ -27,11 +27,14 @@ abstract class HomeWidget extends LinearLayout {
             case "Horoscope": screen = HoroscopeActivity.class; break;
             case "Notes": screen = NotesActivity.class; break;
             case "Inspiration": screen = InspirationActivity.class; break;
+            case "AirQuality":
             case "Hourly": screen = HourlyActivity.class; break;
             case "Agenda": screen = AgendaActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
-        context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
+        android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
+        if (type.equals("AirQuality")) intent.putExtra("airQuality", true);
+        context.startActivity(intent);
     }
 
     static View create(Context context, String type, String id) {
@@ -54,7 +57,9 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("Horoscope")) return new HoroscopeView(context, id);
         if (type.equals("Notes")) return new NotesView(context);
         if (type.equals("Inspiration")) return new InspirationView(context);
-        if (type.equals("Hourly")) return new HourlyView(context, id);
+        if (type.equals("Hourly") || type.equals("AirQuality")) {
+            return new HourlyView(context, id, type.equals("AirQuality"));
+        }
         if (type.equals("Agenda")) return new AgendaView(context, id);
         return new NowPlayingView(context);
     }

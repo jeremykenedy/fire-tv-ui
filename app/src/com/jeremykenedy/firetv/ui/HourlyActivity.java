@@ -22,8 +22,8 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         super.onCreate(state);
         String id = getIntent().getStringExtra("widget");
         if (id == null) { finish(); return; }
-        store = new HourlyStore(this, id);
-        title("Hourly Forecast");
+        store = new HourlyStore(this, id, getIntent().getBooleanExtra("airQuality", false));
+        title(store.airQuality ? "Air Quality and UV" : "Hourly Forecast");
         LinearLayout body = scrollBody();
         place = text("", 19, INK);
         body.addView(place);
@@ -32,7 +32,9 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         readings = text("", 18, INK);
         readings.setPadding(0, dp(6), 0, dp(4));
         body.addView(readings);
-        body.addView(text("Forecast by Open-Meteo    Locations by GeoNames    CC BY 4.0", 14, MUTED));
+        body.addView(text(store.airQuality
+                ? "CAMS ENSEMBLE and CAMS Global via Open-Meteo    GeoNames    CC BY 4.0"
+                : "Forecast by Open-Meteo    Locations by GeoNames    CC BY 4.0", 14, MUTED));
         page = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 offset += 3;
@@ -92,14 +94,20 @@ public final class HourlyActivity extends CardActivity implements Runnable {
 
     private void render() {
         HourlyForecast.City city = store.city();
-        List<HourlyForecast.Hour> hours = store.hours();
-        if (offset >= hours.size()) offset = 0;
-        page.setVisibility(hours.size() > 3 ? View.VISIBLE : View.GONE);
         search.setText(city == null ? "Choose a city" : "Change city");
         units.setText(store.fahrenheit() ? "Switch to Celsius" : "Switch to Fahrenheit");
         refresh.setVisibility(city == null ? View.GONE : View.VISIBLE);
         refresh.setEnabled(!loading);
         refresh.setText(loading ? "Updating..." : "Refresh");
+        if (store.airQuality) {
+            page.setVisibility(View.GONE);
+            units.setVisibility(View.GONE);
+            renderAir(city);
+            return;
+        }
+        List<HourlyForecast.Hour> hours = store.hours();
+        if (offset >= hours.size()) offset = 0;
+        page.setVisibility(hours.size() > 3 ? View.VISIBLE : View.GONE);
         if (city == null) {
             place.setText("Choose a city to see the next 12 hours in local time.");
             message.setText("City searches and the selected city’s coordinates go to Open-Meteo.");
@@ -122,6 +130,25 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         }
         readings.setText(lines);
         page.setText(offset + 3 < hours.size() ? "Next hours" : "First hours");
+    }
+
+    private void renderAir(HourlyForecast.City city) {
+        if (city == null) {
+            place.setText("Choose a city for air quality, UV and seasonal pollen estimates.");
+            message.setText("City searches and the selected city’s coordinates go to Open-Meteo.");
+            readings.setText("Pollen coverage is limited to Europe during pollen season.");
+            return;
+        }
+        place.setText(city.label);
+        AirQuality air = store.air();
+        if (air == null) {
+            message.setText(loading ? "Updating..." : "Air data unavailable. Check the connection and select Refresh.");
+            readings.setText("");
+            return;
+        }
+        String stamp = HourlyForecast.TIME.format(air.time.atZone(city.zone));
+        message.setText((loading ? "Updating...  " : "") + (store.saved(air) ? "Saved estimate for " : "Estimate for ") + stamp);
+        readings.setText(air.details());
     }
 
     private void askCity() {

@@ -110,7 +110,7 @@ final class HourlyForecast {
         return hours;
     }
 
-    private static JSONObject fetch(String url) throws Exception {
+    static JSONObject fetch(String url) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(7000);
         connection.setReadTimeout(10000);

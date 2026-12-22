@@ -14,6 +14,10 @@ class HourlyForecastChecks(unittest.TestCase):
             runtime = str(json_runtime())
             subprocess.run(['javac', '-cp', runtime, '-d', folder,
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HourlyForecast.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AirQuality.java'),
+                            str(ROOT / 'tests/AirQualityTest.java'),
                             str(ROOT / 'tests/HourlyForecastTest.java')], check=True)
             subprocess.run(['java', '-cp', folder + ':' + runtime,
                             'com.jeremykenedy.firetv.ui.HourlyForecastTest'], check=True)
+            subprocess.run(['java', '-cp', folder + ':' + runtime,
+                            'com.jeremykenedy.firetv.ui.AirQualityTest'], check=True)

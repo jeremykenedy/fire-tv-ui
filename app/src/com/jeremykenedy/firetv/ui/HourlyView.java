@@ -8,9 +8,9 @@ final class HourlyView extends StatusWidget {
     private final HourlyStore store;
     private boolean loading;
 
-    HourlyView(Context context, String id) {
+    HourlyView(Context context, String id, boolean airQuality) {
         super(context, 60000);
-        store = new HourlyStore(context, id);
+        store = new HourlyStore(context, id, airQuality);
         render();
     }
 
@@ -27,19 +27,37 @@ final class HourlyView extends StatusWidget {
         render();
     }
 
+    private void unavailable() {
+        title.setText(loading || store.due() ? "Updating..." : "Unavailable");
+        detail.setText("Select for details");
+    }
+
     private void render() {
         HourlyForecast.City city = store.city();
         if (city == null) {
-            status.setText("Hourly Forecast");
+            status.setText(store.airQuality ? "Air Quality and UV" : "Hourly Forecast");
             title.setText("Choose a city");
             detail.setText("Select to set up");
             return;
         }
-        List<HourlyForecast.Hour> hours = store.hours();
         status.setText(city.name);
+        if (store.airQuality) {
+            AirQuality reading = store.air();
+            if (reading == null) {
+                unavailable();
+                return;
+            }
+            status.setText((store.saved(reading) ? "Saved " : "")
+                    + reading.time.atZone(city.zone).format(DateTimeFormatter.ofPattern("HH:mm")) + "   " + city.name);
+            title.setTextSize(16);
+            title.setText(reading.summary());
+            detail.setTextSize(12);
+            detail.setText("CAMS ENSEMBLE / Open-Meteo");
+            return;
+        }
+        List<HourlyForecast.Hour> hours = store.hours();
         if (hours.isEmpty()) {
-            title.setText(loading || store.due() ? "Updating..." : "Unavailable");
-            detail.setText("Select for details");
+            unavailable();
             return;
         }
         HourlyForecast.Hour next = hours.get(0);

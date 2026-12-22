@@ -14,8 +14,11 @@ final class HourlyStore {
     private final SharedPreferences prefs;
     private final String id;
 
-    HourlyStore(Context context, String id) {
-        prefs = context.getSharedPreferences("hourly", Context.MODE_PRIVATE);
+    final boolean airQuality;
+
+    HourlyStore(Context context, String id, boolean airQuality) {
+        this.airQuality = airQuality;
+        prefs = context.getSharedPreferences(airQuality ? "air_quality" : "hourly", Context.MODE_PRIVATE);
         this.id = id + "/";
     }
 
@@ -52,7 +55,11 @@ final class HourlyStore {
 
     boolean due() {
         long age = System.currentTimeMillis() - prefs.getLong(id + "failed", 0);
-        return stale() && (age < 0 || age >= 600000);
+        if (age >= 0 && age < 600000) return false;
+        if (stale()) return true;
+        if (!airQuality) return false;
+        AirQuality reading = air();
+        return reading == null || saved(reading);
     }
 
     List<HourlyForecast.Hour> hours() {
@@ -65,6 +72,19 @@ final class HourlyStore {
         return Collections.emptyList();
     }
 
+    AirQuality air() {
+        try {
+            String cached = prefs.getString(id + "forecast", null);
+            return cached == null ? null : AirQuality.read(new JSONObject(cached), Instant.now());
+        } catch (Exception invalid) {
+            return null;
+        }
+    }
+
+    boolean saved(AirQuality reading) {
+        return stale() || !reading.time.plusSeconds(3600).isAfter(Instant.now());
+    }
+
     void refresh(final boolean force, final Runnable complete) {
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         final String selected = prefs.getString(id + "city", null);
@@ -73,14 +93,21 @@ final class HourlyStore {
                 JSONObject forecast = null;
                 try {
                     if (selected != null && (force || due())) {
-                        JSONObject result = HourlyForecast.query(new HourlyForecast.City(new JSONObject(selected)));
-                        if (!HourlyForecast.upcoming(result, Instant.now()).isEmpty()) forecast = result;
+                        HourlyForecast.City city = new HourlyForecast.City(new JSONObject(selected));
+                        if (airQuality) {
+                            JSONObject result = AirQuality.query(city);
+                            AirQuality reading = AirQuality.read(result, Instant.now());
+                            if (reading != null && reading.time.plusSeconds(3600).isAfter(Instant.now())) forecast = result;
+                        } else {
+                            JSONObject result = HourlyForecast.query(city);
+                            if (!HourlyForecast.upcoming(result, Instant.now()).isEmpty()) forecast = result;
+                        }
                     } else {
                         main.post(complete);
                         return;
                     }
                 } catch (Exception unavailable) {
-                    // Retain upcoming hours from the last successful response for this city.
+                    // Retain valid readings from the last successful response for this city.
                 }
                 final JSONObject result = forecast;
                 main.post(new Runnable() {

@@ -115,7 +115,8 @@ def patch_home_widgets(paths):
                ('Notes', 'Notes and Lists'),
                ('Inspiration', 'Daily Inspiration'),
                ('Hourly', 'Hourly Forecast'),
-               ('Agenda', 'Calendar Agenda')]
+               ('Agenda', 'Calendar Agenda'),
+               ('AirQuality', 'Air Quality and UV')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
