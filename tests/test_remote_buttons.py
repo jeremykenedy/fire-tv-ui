@@ -44,7 +44,7 @@ public class InputDevice {public int id=9,vendor=100,product=200;public boolean 
 ''',
             'android/view/KeyEvent.java': '''package android.view;
 public class KeyEvent {
- public static final int KEYCODE_VIDEO_APP_1=289,KEYCODE_FEATURED_APP_4=300,FLAG_FROM_SYSTEM=8,ACTION_DOWN=0,ACTION_UP=1;
+ public static final int KEYCODE_BUTTON_3=190,KEYCODE_BUTTON_4=191,KEYCODE_VIDEO_APP_1=289,KEYCODE_FEATURED_APP_4=300,FLAG_FROM_SYSTEM=8,ACTION_DOWN=0,ACTION_UP=1;
  public int code,action,repeat,flags=8;public long time=10;public boolean canceled;public InputDevice device;
  public KeyEvent(InputDevice d,int c,int a){device=d;code=c;action=a;}public int getKeyCode(){return code;}public int getAction(){return action;}public int getDeviceId(){return device==null?-1:device.id;}public int getFlags(){return flags;}public InputDevice getDevice(){return device;}public int getRepeatCount(){return repeat;}public long getDownTime(){return time;}public boolean isCanceled(){return canceled;}
 }''',
@@ -63,6 +63,23 @@ public class RemoteButtonsTest {
  for(int code:new int[]{3,4,19,20,21,22,23,24,25,26,79,82,84,85,164,177,219,231,288,301,308}){
   KeyEvent key=new KeyEvent(a,code,0);check(RemoteButtons.received(key)==null,"Protected key was learned: "+code);check(!dispatch.dispatch(context,key,true),"Protected key consumed: "+code);
  }
+ InputDevice reference=new InputDevice();reference.vendor=0x0957;reference.product=0x0031;
+ for(int code:new int[]{190,191}){
+  KeyEvent start=new KeyEvent(reference,code,0),end=new KeyEvent(reference,code,1);
+  RemoteButtons.Button shortcut=RemoteButtons.received(start);
+  check(shortcut!=null,"Reference remote shortcut ignored: "+code);
+  check(!dispatch.dispatch(context,start,true),"Unmapped shortcut swallowed");
+  RemoteButtons.save(context,shortcut,"Shortcut "+code,code==190?"app.one":"app.two");
+  check(dispatch.dispatch(context,start,true)&&dispatch.dispatch(context,end,true),"Mapped shortcut not handled");
+  for(int[] ids:new int[][]{{100,49},{2391,200},{100,200}}){
+   InputDevice pad=new InputDevice();pad.vendor=ids[0];pad.product=ids[1];
+   KeyEvent key=new KeyEvent(pad,code,0);
+   check(RemoteButtons.received(key)==null&&!dispatch.dispatch(context,key,true),"Controller button intercepted");
+  }
+ }
+ check(context.launched.equals(Arrays.asList("app.one","app.two")),"Wrong shortcut targets");
+ check(RemoteButtons.received(new KeyEvent(reference,192,0))==null,"Unidentified shortcut learned");
+ RemoteButtons.restoreAll(context);context.launched.clear();
  check(RemoteButtons.received(event(null,0))==null,"Missing hardware accepted");
  a.virtual=true;check(RemoteButtons.received(down)==null,"Software device accepted");a.virtual=false;
  a.id=-1;check(RemoteButtons.received(down)==null,"Injected device ID accepted");a.id=9;
@@ -115,7 +132,7 @@ public class RemoteButtonsTest {
         dispatch = main.split('.method public final dispatchKeyEvent(', 1)[1].split('.end method', 1)[0]
         self.assertIn('    .locals 3', dispatch)
         hook, original = dispatch.split('    :remote_buttons_pass', 1)
-        for gate in ('RemoteButtons;->eligible(I)Z', '->hasWindowFocus()Z',
+        for gate in ('RemoteButtons;->eligible(Landroid/view/KeyEvent;)Z', '->hasWindowFocus()Z',
                      'T3;->M()Z', 'T3;->m0:LN/g0;', 'T3;->K0:LN/g0;'):
             self.assertIn(gate, hook)
         self.assertIn('RemoteButtons;->dispatch(Landroid/content/Context;Landroid/view/KeyEvent;Z)Z', hook)

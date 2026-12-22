@@ -15,9 +15,7 @@ def patch_remote_buttons(class_paths):
     text = once(text, '# instance fields',
                 '# instance fields\n.field private remoteButtons:Lcom/jeremykenedy/firetv/ui/RemoteButtons;\n')
     anchor = '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I'
-    text = once(text, anchor, '''    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
-    move-result v0
-    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/RemoteButtons;->eligible(I)Z
+    text = once(text, anchor, '''    invoke-static {p1}, Lcom/jeremykenedy/firetv/ui/RemoteButtons;->eligible(Landroid/view/KeyEvent;)Z
     move-result v0
     if-eqz v0, :remote_buttons_pass
     const/4 v2, 0x0

@@ -38,12 +38,28 @@ public final class RemoteButtons {
     private long downTime;
     private Intent launch;
 
-    public static boolean eligible(int code) {
+    private static boolean standardShortcut(int code) {
         return code >= KeyEvent.KEYCODE_VIDEO_APP_1 && code <= KeyEvent.KEYCODE_FEATURED_APP_4;
     }
 
+    private static boolean referenceShortcut(int code) {
+        // Android TV's Google Reference RCU layout labels these keys YouTube and Netflix.
+        return code == KeyEvent.KEYCODE_BUTTON_3 || code == KeyEvent.KEYCODE_BUTTON_4;
+    }
+
+    private static boolean supported(int code, int vendor, int product) {
+        return standardShortcut(code) || (referenceShortcut(code) && vendor == 0x0957 && product == 0x0031);
+    }
+
+    public static boolean eligible(KeyEvent event) {
+        int code = event.getKeyCode();
+        if (!referenceShortcut(code)) return standardShortcut(code);
+        InputDevice device = event.getDevice();
+        return device != null && supported(code, device.getVendorId(), device.getProductId());
+    }
+
     public static Button received(KeyEvent event) {
-        if (event == null || !eligible(event.getKeyCode()) || event.getDeviceId() <= 0
+        if (event == null || !eligible(event) || event.getDeviceId() <= 0
                 || (event.getFlags() & KeyEvent.FLAG_FROM_SYSTEM) == 0) return null;
         InputDevice device = event.getDevice();
         if (device == null || device.isVirtual() || device.getDescriptor() == null
@@ -83,7 +99,7 @@ public final class RemoteButtons {
                         prefs.getInt(id + "product", 0), prefs.getInt(id + "code", 0));
                 button.label = prefs.getString(id + "label", "App shortcut");
                 button.app = (String) entry.getValue();
-                if (eligible(button.code) && !button.descriptor.isEmpty()) result.add(button);
+                if (supported(button.code, button.vendor, button.product) && !button.descriptor.isEmpty()) result.add(button);
             } catch (ClassCastException invalid) {
                 // Leave invalid stored entries untouched and unavailable for dispatch.
             }
@@ -109,7 +125,7 @@ public final class RemoteButtons {
         String name = label == null ? "" : label.trim();
         if (name.isEmpty() || name.length() > 40 || hasControlCharacter(name))
             throw new IllegalArgumentException("Enter a button name from 1 to 40 characters.");
-        if (button == null || !eligible(button.code) || button.descriptor.isEmpty()
+        if (button == null || !supported(button.code, button.vendor, button.product) || button.descriptor.isEmpty()
                 || launchIntent(context, app) == null)
             throw new IllegalArgumentException("Choose an installed app that can open.");
         SharedPreferences preferences = prefs(context);

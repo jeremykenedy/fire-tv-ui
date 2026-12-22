@@ -80,7 +80,7 @@ public final class RemoteButtonsActivity extends CardActivity {
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
-        if ((!learning && !testing) || !RemoteButtons.eligible(event.getKeyCode())) return super.dispatchKeyEvent(event);
+        if ((!learning && !testing) || !RemoteButtons.eligible(event)) return super.dispatchKeyEvent(event);
         RemoteButtons.Button button = RemoteButtons.received(event);
         if (button == null) {
             status.setText("This button could not be identified safely. Nothing changed.");

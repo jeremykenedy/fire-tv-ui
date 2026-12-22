@@ -12,7 +12,9 @@ Choose **Test a button**, then press it within 15 seconds. If the original app o
 
 Select a saved button to choose another app or **Restore factory**. **Restore all** removes only the launcher's button mappings. Both leave original apps and other settings in place; verify the original button action afterward. Mappings are local to that remote/device and are outside portable backups and named appearance setups. Power, volume, voice, Home and navigation buttons are not repurposed.
 
-Native menu, cancellation, app selection and scoped-reset checks passed with synthetic button fixtures. Physical capture, factory-action cancellation and restored hardware behavior still require device-specific testing. Android TV emulator input is not proof that a branded Fire TV remote is supported.
+The launcher recognizes Android app shortcut keys. On the Google Reference RCU (vendor 0957, product 0031), it also recognizes the YouTube and Netflix buttons when Android delivers them as BUTTON_3 and BUTTON_4. Those button numbers on other controllers remain unchanged.
+
+Tests with a simulated remote on Android TV verified learning, launch from Home, persistence after restart and both reset options. Physical Fire TV button delivery, suppression of the original app and restoration of the factory action remain unverified.
 
 ## Screensavers
 
