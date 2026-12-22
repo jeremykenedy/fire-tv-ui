@@ -12,6 +12,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -332,8 +333,10 @@ public final class IconPickerActivity extends CardActivity {
             if (value.string == null || !value.string.toString().endsWith(".xml")) throw new java.io.IOException("This artwork cannot be read.");
             Drawable drawable = entry.resources.getDrawable(entry.drawable, getTheme());
             int width = Math.max(1, drawable.getIntrinsicWidth()), height = Math.max(1, drawable.getIntrinsicHeight());
-            float scale = Math.min(1f, 512f / Math.max(width, height));
-            Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int)(width * scale)), Math.max(1, (int)(height * scale)), Bitmap.Config.ARGB_8888);
+            float scale = 512f / Math.max(width, height);
+            if (!(drawable instanceof VectorDrawable)) scale = Math.min(1f, scale);
+            Bitmap bitmap = Bitmap.createBitmap(Math.max(1, Math.round(width * scale)),
+                    Math.max(1, Math.round(height * scale)), Bitmap.Config.ARGB_8888);
             drawable.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight()); drawable.draw(new Canvas(bitmap)); return bitmap;
         }
         BitmapFactory.Options options = new BitmapFactory.Options(); options.inJustDecodeBounds = true;
