@@ -13,6 +13,10 @@
 | About | View the app name, version, credits, and privacy information. |
 | Help | Browse illustrated topics and software credits. |
 
+## App Manager
+
+Open **Settings > UI settings > Apps**. Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save** and press Select to keep the changes. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
+
 ## Help
 
 Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to the Help row in Settings. Changing the TV text size keeps your topic and the Settings menu open.

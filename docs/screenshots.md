@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.3 (code 143) on Google TV API 34 at 1920x1080. The example starts with Play Store hidden. Back discards the edits and leaves Apps selected.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-manager-edit-ui1513-code143-api34.png" alt="Fire TV UI 1.51.3 Editing the Hide Cards checkmark"><br>Editing the Hide Cards checkmark</td>
+    <td><img src="../art/screenshots/app-manager-back-ui1513-code143-api34.png" alt="Fire TV UI 1.51.3 Apps selected after pressing Back"><br>Apps selected after pressing Back</td>
+    <td><img src="../art/screenshots/app-manager-reopen-ui1513-code143-api34.png" alt="Fire TV UI 1.51.3 Original checkmarks after reopening Apps"><br>Original checkmarks after reopening Apps</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1513-code143-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.51.3.md).
+
+## Historical stable 1.51.2 interface
+
 Fire TV UI 1.51.2 (code 142) on Google TV API 34 at 1920x1080. The test installation used 1.51.2 while the published APK was 1.51.1. This exercises the full download path.
 
 <table>

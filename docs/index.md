@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.3 App Manager navigation](releases/v1.51.3.md)
+
 - [Fire TV UI 1.51.2 Launcher verification](releases/v1.51.2.md)
 
 - [Fire TV UI 1.51.1 Launcher update checks](releases/v1.51.1.md)

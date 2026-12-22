@@ -1,0 +1,26 @@
+{
+  "version": "1.51.3",
+  "versionCode": 143,
+  "apkSha256": "de546fb91e2608e4d7f66bc9d7f6e3ef3063776ae9c4a46aa42763375443c969",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "61f2477378aa92dac4fdac0de8ccc7fb458c2b96",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.2 installation. The example starts with Play Store hidden. Back discards the edits and leaves Apps selected.",
+  "images": [
+    {
+      "file": "art/screenshots/app-manager-edit-ui1513-code143-api34.png",
+      "sha256": "b0d418cedafd3659ffbdd923bc8555e186f7a1e0ff9586fffc559107f8f93fd0",
+      "caption": "Editing the Hide Cards checkmark"
+    },
+    {
+      "file": "art/screenshots/app-manager-back-ui1513-code143-api34.png",
+      "sha256": "71f3efd604be3a8159d5634ccf4d9018f6def1275d11179554c32aab15881eb0",
+      "caption": "Apps selected after pressing Back"
+    },
+    {
+      "file": "art/screenshots/app-manager-reopen-ui1513-code143-api34.png",
+      "sha256": "4e07f91279b799e096c6ed9c5643f19446e75a7fa5997d80faa52f21595affe8",
+      "caption": "Original checkmarks after reopening Apps"
+    }
+  ]
+}
