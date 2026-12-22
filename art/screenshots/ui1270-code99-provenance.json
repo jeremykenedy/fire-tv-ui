@@ -1,0 +1,26 @@
+{
+  "version": "1.27.0",
+  "versionCode": 99,
+  "apkSha256": "399702a763f021f277c5b2a674cbe523404c86c3170c790ec16047843cb692f2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "030bf8b3890682cf76ea32a9054b96a24282d6b0",
+  "capture": "Unmodified emulator captures with the optional Lagoon preset. The settings view has Reduce motion enabled.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1270-code99-api34.png",
+      "sha256": "ed2497a2b2c2c1341e868788383a5f280d1b9c860e6a7322b9ed01dfe9e4d34e",
+      "caption": "Home with the Lagoon app border"
+    },
+    {
+      "file": "art/screenshots/lagoon-ui1270-code99-api34.png",
+      "sha256": "f65a7aeb690cec11bb3acdc523182254d14dffe7684858bc80f0070b9cd93fd5",
+      "caption": "Lagoon settings with Reduce motion"
+    },
+    {
+      "file": "art/screenshots/dialog-ui1270-code99-api34.png",
+      "sha256": "467dcc359e866d63102879eaccbd55f67a58ace948324dd4919a6d84bcf1b495",
+      "caption": "Lagoon preset details"
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.27.0 (code 99) on Google TV API 34 at 1920x1080. Lagoon is optional. Installing the update keeps your current appearance.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1270-code99-api34.png" alt="Fire TV UI 1.27.0 Home with the Lagoon app border"><br>Home with the Lagoon app border</td>
+    <td><img src="../art/screenshots/lagoon-ui1270-code99-api34.png" alt="Fire TV UI 1.27.0 Lagoon settings with Reduce motion"><br>Lagoon settings with Reduce motion</td>
+    <td><img src="../art/screenshots/dialog-ui1270-code99-api34.png" alt="Fire TV UI 1.27.0 Lagoon preset details"><br>Lagoon preset details</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1270-code99-provenance.json) include APK and image hashes. See [Appearance presets](backgrounds-and-overlays.md#appearance-presets) and the [upgrade guide](releases/v1.27.0.md).
+
+## Historical stable 1.26.1 interface
+
 Fire TV UI 1.26.1 (code 98) on Google TV API 34 at 1920x1080. Left and Right stop at the first and last actions on the same screensaver.
 
 <table>

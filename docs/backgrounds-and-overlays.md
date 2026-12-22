@@ -23,9 +23,12 @@ Choose **Appearance presets** for an optional coordinated background and app foc
 | Restrained dark | Still warm graphite with a white border |
 | Cinematic | Still midnight blue with a warm white border |
 | Soft ambient | Slow, sparse flowing silk with a pale blue border |
+| Lagoon | Still forest dusk with a seafoam border and matching settings highlights |
 | Default | Your wallpaper, no overlay and the original app focus style |
 
-Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice; the two still backgrounds never animate. App border opacity is 90% for the three coordinated presets.
+**Lagoon** pairs the Home focus border with seafoam headings and selected buttons in native settings panels. Its dark blue panels and dialogs use rounded corners and a thin outline. The original Home side menu, Android system prompts and other apps keep their own colors. Select another preset to return to standard panel colors.
+
+Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. The three still backgrounds never animate. App border opacity is 90% for all four coordinated presets.
 
 **Default** resets only the background and focus fields managed by presets. It does not recover a previous custom appearance. Use **Save current setup first** to create a named setup through the existing [Saved setups](saved-setups.md) screen, then apply that setup when you want to return to it. Applying a preset does not overwrite saved setups.
 

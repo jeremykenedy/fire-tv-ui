@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.26.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.26.1) | [Upgrade guide](docs/releases/v1.26.1.md)
+[Download Fire TV UI 1.27.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.27.0) | [Upgrade guide](docs/releases/v1.27.0.md)
 
-[![Fire TV UI 1.26.1 Home after upgrading on Google TV](art/screenshots/home-ui1261-code98-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.27.0 Home with the optional Lagoon preset on Google TV](art/screenshots/home-ui1270-code99-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -65,7 +65,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Featured cards | Show shared app recommendations, hide one service or title, and choose card size and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Reduce motion | Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
-| Appearance presets | Apply an optional coordinated background and app focus border. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
+| Appearance presets | Choose a background and focus border. Lagoon also coordinates settings panels and dialogs. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
 | Saved setups | Save named appearances and layouts, then switch back with optional icon restoration. | [Saved setups](docs/saved-setups.md) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
@@ -159,7 +159,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and screensaver remote navigation in Fire TV UI 1.26.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Lagoon on Home and in settings in Fire TV UI 1.27.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
