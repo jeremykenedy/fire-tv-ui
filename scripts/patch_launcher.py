@@ -103,6 +103,61 @@ def replace_method(text, signature, replacement):
     return text
 
 
+def patch_now_playing(paths):
+    # Append after Year Progress so saved widget names and existing ordinal dispatch stay intact.
+    types = paths['LQ3/b9;']
+    text = replace_once(types.read_text(), '.field public static final synthetic x:',
+        '.field public static final enum nowPlaying:LQ3/b9;\n\n.field public static final synthetic x:')
+    text = replace_once(text, '    .locals 23', '    .locals 25')
+    types.write_text(replace_once(text, '    filled-new-array/range {v1 .. v21}, [LQ3/b9;', """
+    move-object/16 v23, v1
+    move-object/16 v24, v2
+    new-instance v0, LQ3/b9;
+    const-string v1, "NowPlaying"
+    const/16 v2, 0x15
+    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    sput-object v0, LQ3/b9;->nowPlaying:LQ3/b9;
+    move-object/from16 v1, v23
+    move-object/from16 v2, v24
+    move-object/16 v22, v0
+    filled-new-array/range {v1 .. v22}, [LQ3/b9;"""))
+
+    renderer = paths['LQ3/ya;']
+    text = renderer.read_text()
+    for name, result in [('K(LQ3/b9;)Ljava/lang/Integer;', 'const/4 p0, 0x0'),
+                         ('L(LQ3/b9;)Ljava/lang/String;', 'const-string p0, "Now Playing"')]:
+        start = text.index('.method public static final ' + name)
+        end = text.index('.end method', start)
+        method = replace_once(text[start:end], '        :pswitch_0\n    .end packed-switch',
+            '        :pswitch_0\n        :now_playing\n    .end packed-switch')
+        text = text[:start] + method + '\n    :now_playing\n    ' + result + '\n    return-object p0\n' + text[end:]
+    marker = '    sget-object v6, LQ3/b9;->g:LQ3/b9;\n\n    if-ne v5, v6, :cond_3a'
+    text = replace_once(text, marker, """    sget-object v6, LQ3/b9;->nowPlaying:LQ3/b9;
+    if-ne v5, v6, :original_widget
+    invoke-static {v7, v1, v2}, Landroidx/compose/foundation/d;->b(LZ/o;Lw/j;I)LZ/o;
+    move-result-object v7
+    invoke-static {v4}, LQ3/ya;->A(LN/Z;)Z
+    move-result v2
+    if-eqz v2, :show_now_playing
+    const/high16 v2, 0x41200000
+    invoke-static {v2}, LC/e;->b(F)LC/d;
+    move-result-object v2
+    invoke-static {}, Lg0/M;->t()J
+    move-result-wide v3
+    const/high16 v5, 0x40400000
+    invoke-static {v7, v5, v3, v4, v2}, Lm1/b;->e(LZ/o;FJLC/d;)LZ/o;
+    move-result-object v7
+
+    :show_now_playing
+    invoke-static {v7, v10, v12}, Lcom/jeremykenedy/firetv/ui/NowPlayingTile;->draw(LZ/o;Ln4/a;LN/p;)V
+    goto/16 :finish_widget
+
+    :original_widget
+""" + marker)
+    end = '    invoke-virtual {v12}, LN/p;->s()V\n\n    invoke-virtual {v12}, LN/p;->t()LN/o0;\n\n    move-result-object v1\n\n    if-eqz v1, :cond_9a'
+    renderer.write_text(replace_once(text, end, '    :finish_widget\n' + end))
+
+
 def patch(decoded):
     class_paths = classes(decoded)
     menu_rows = class_paths['LA3/a;']
@@ -116,6 +171,7 @@ def patch(decoded):
     patch_icon_focus(class_paths)
     patch_featured_card_size(class_paths)
     patch_widget_contrast(class_paths)
+    patch_now_playing(class_paths)
     patch_builtin_icon_packs(class_paths)
     patch_launcher_grid(class_paths)
     patch_tile_appearance(class_paths)
@@ -997,6 +1053,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/UiSettingsRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/UiSettingsAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/HelpAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/NowPlayingTile.smali', destination)
     shutil.copy(ROOT / 'app/smali/UpdatesAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/BackupAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SystemControlsAction.smali', destination)
@@ -1135,7 +1192,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',
