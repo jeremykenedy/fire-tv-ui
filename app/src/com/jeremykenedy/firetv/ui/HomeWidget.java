@@ -22,6 +22,7 @@ abstract class HomeWidget extends LinearLayout {
             case "TvAudio": screen = TvAudioActivity.class; break;
             case "Network": screen = NetworkSettingsActivity.class; break;
             case "Timer": screen = WidgetTimerActivity.class; break;
+            case "QuickActions": screen = QuickActionsActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         context.startActivity(new android.content.Intent(context, screen).putExtra("widget", id));
@@ -34,6 +35,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("TvAudio")) return new TvAudioView(context);
         if (type.equals("Network")) return new NetworkView(context);
         if (type.equals("Timer")) return new WidgetTimerView(context, id);
+        if (type.equals("QuickActions")) return new QuickActionsView(context, id);
         return new NowPlayingView(context);
     }
 

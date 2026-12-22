@@ -1,0 +1,85 @@
+package com.jeremykenedy.firetv.ui;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.provider.Settings;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+final class QuickActions {
+    private final SharedPreferences prefs;
+    private final String id;
+    private final Context context;
+    private final Map<String, String> settings = new LinkedHashMap<>();
+
+    QuickActions(Context context, String id) {
+        this.context = context;
+        this.id = id;
+        prefs = context.getSharedPreferences("quick_actions", Context.MODE_PRIVATE);
+        settings.put(Settings.ACTION_SETTINGS, "TV settings");
+        settings.put(Settings.ACTION_WIFI_SETTINGS, "Network settings");
+        settings.put(Settings.ACTION_BLUETOOTH_SETTINGS, "Bluetooth settings");
+        settings.put(Settings.ACTION_SOUND_SETTINGS, "Sound settings");
+        settings.put(Settings.ACTION_DISPLAY_SETTINGS, "Display settings");
+        settings.put(Settings.ACTION_ACCESSIBILITY_SETTINGS, "Accessibility settings");
+        settings.put(Settings.ACTION_APPLICATION_SETTINGS, "App settings");
+    }
+
+    List<String> selected() {
+        String value = prefs.getString(id, "");
+        if (value.isEmpty()) return new ArrayList<>();
+        return new ArrayList<>(Arrays.asList(value.split("\n")));
+    }
+
+    void save(List<String> actions) {
+        prefs.edit().putString(id, TextUtils.join("\n", actions)).apply();
+    }
+
+    String label(String key) {
+        if (settings.containsKey(key)) return settings.get(key);
+        PackageManager pm = context.getPackageManager();
+        try {
+            return pm.getApplicationLabel(pm.getApplicationInfo(key, 0)).toString();
+        } catch (PackageManager.NameNotFoundException missing) {
+            return key;
+        }
+    }
+
+    Intent resolve(String key) {
+        Intent intent = settings.containsKey(key) ? new Intent(key) : RemoteButtons.launchIntent(context, key);
+        if (intent == null) return null;
+        ResolveInfo match = context.getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
+        ActivityInfo info = match == null ? null : match.activityInfo;
+        if (info == null || !info.enabled || !info.exported || info.applicationInfo == null
+                || !info.applicationInfo.enabled || context.getPackageName().equals(info.packageName)
+                || (info.permission != null && context.checkSelfPermission(info.permission)
+                != PackageManager.PERMISSION_GRANTED)) return null;
+        return intent;
+    }
+
+    List<String> choices(boolean apps) {
+        List<String> choices = new ArrayList<>();
+        if (apps) {
+            for (String category : new String[]{Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
+                Intent query = new Intent(Intent.ACTION_MAIN).addCategory(category);
+                for (ResolveInfo item : context.getPackageManager().queryIntentActivities(query, 0)) {
+                    if (item.activityInfo == null) continue;
+                    String pkg = item.activityInfo.packageName;
+                    if (!choices.contains(pkg) && !settings.containsKey(pkg) && resolve(pkg) != null) choices.add(pkg);
+                }
+            }
+        } else {
+            for (String key : settings.keySet()) if (resolve(key) != null) choices.add(key);
+        }
+        choices.removeAll(selected());
+        return choices;
+    }
+}
