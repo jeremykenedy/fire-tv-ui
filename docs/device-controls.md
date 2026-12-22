@@ -6,11 +6,15 @@ Back and Menu dismiss the launcher's Settings panel without moving the app grid 
 
 ## Remote buttons
 
-Open **Settings > Remote controls > Remote buttons** to choose an app for a supported physical app shortcut. Mappings apply while Fire TV UI Home has focus and its menus are closed. They do not remap buttons inside other apps or provide system-wide interception. Some TVs handle branded buttons before the launcher can receive them.
+Open **Settings > Remote & Boot Controls > Remote buttons** to choose an app for a supported physical app shortcut. Mappings apply while Fire TV UI Home has focus and its menus are closed. They do not remap buttons inside other apps or provide system-wide interception. Some TVs handle branded buttons before the launcher can receive them.
 
-Choose **Test a button**, then press it within 15 seconds. If the original app opens or no supported button is detected, no mapping was captured. Try another button or remote. **Learn a button** asks for the printed button name and a launchable app after a supported press is detected. Confirm with the physical remote that the selected app opens once and the original app does not also launch. Back cancels learning or testing.
+1. Select **Test a button**. During the 15-second countdown, press and release a printed app button. Test shows the saved app or tells you the shortcut is available to assign.
+2. Choose **Learn a button**, press the shortcut again, enter its printed name and choose an installed app. The menu confirms the assignment.
+3. Close the menus and press the button from Home. Check that only your chosen app opens.
 
-Select a saved button to choose another app or **Restore factory**. **Restore all** removes only the launcher's button mappings. Both leave original apps and other settings in place; verify the original button action afterward. Mappings are local to that remote/device and are outside portable backups and named appearance setups. Power, volume, voice, Home and navigation buttons are not repurposed.
+**Cancel** and Back return to the action you selected. If the original app opens or the countdown runs out, try a different button. Listening stops without changing your shortcuts.
+
+Select a saved button to choose another app or **Restore factory**. **Restore all** appears after you save a shortcut and removes only the launcher's button mappings. Both leave original apps and other settings in place; verify the original button action afterward. Mappings are local to that remote/device and are outside portable backups and named appearance setups. Power, volume, voice, Home and navigation buttons are not repurposed.
 
 The launcher recognizes Android app shortcut keys. On the Google Reference RCU (vendor 0957, product 0031), it also recognizes the YouTube and Netflix buttons when Android delivers them as BUTTON_3 and BUTTON_4. Those button numbers on other controllers remain unchanged.
 

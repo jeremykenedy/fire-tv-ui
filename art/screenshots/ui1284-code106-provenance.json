@@ -1,0 +1,26 @@
+{
+  "version": "1.28.4",
+  "versionCode": 106,
+  "apkSha256": "87911dee5bae82619e8b1ed714ac7bcc6f42cae2b8382f6fe107ed5cfa9e863b",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "4bc87c9276dd768af0464d6765fb80c9f55dc7f4",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.28.3 installation. A simulated Google Reference remote supplied the Netflix button. The TV must pass the shortcut to the launcher.",
+  "images": [
+    {
+      "file": "art/screenshots/learn-shortcut-ui1284-code106-api34.png",
+      "sha256": "fc2b6ffd66ee9318c4828fbe98254984da4843636a72ec8dcdd0ebb1e7658d61",
+      "caption": "Learn a button with the countdown running"
+    },
+    {
+      "file": "art/screenshots/choose-shortcut-ui1284-code106-api34.png",
+      "sha256": "d106b4ce86a92aa5f97862ada8d0cb3401a3c9dac711221f7ded4ad5633c0603",
+      "caption": "Choosing an app for the Netflix button"
+    },
+    {
+      "file": "art/screenshots/test-shortcut-ui1284-code106-api34.png",
+      "sha256": "bd16d3da5aa2ae4ccec71eec03b686fe19259c2cca0cc059bc0d586581e0b187",
+      "caption": "Test confirms that Netflix opens Live TV"
+    }
+  ]
+}

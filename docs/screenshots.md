@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.4 (code 106) on Google TV API 34 at 1920x1080. A simulated Google Reference remote supplied the Netflix button. The TV must pass the shortcut to the launcher.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/learn-shortcut-ui1284-code106-api34.png" alt="Fire TV UI 1.28.4 Learn a button with the countdown running"><br>Learn a button with the countdown running</td>
+    <td><img src="../art/screenshots/choose-shortcut-ui1284-code106-api34.png" alt="Fire TV UI 1.28.4 Choosing an app for the Netflix button"><br>Choosing an app for the Netflix button</td>
+    <td><img src="../art/screenshots/test-shortcut-ui1284-code106-api34.png" alt="Fire TV UI 1.28.4 Test confirms that Netflix opens Live TV"><br>Test confirms that Netflix opens Live TV</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1284-code106-provenance.json) include APK and image hashes. See [Remote buttons](device-controls.md#remote-buttons) and the [upgrade guide](releases/v1.28.4.md).
+
+## Historical stable 1.28.3 interface
+
 Fire TV UI 1.28.3 (code 105) on Google TV API 34 at 1920x1080. The first two screens show what happens when you allow file access for Fire TV UI and return to Updates.
 
 <table>
