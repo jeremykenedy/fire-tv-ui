@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.28.1 (code 103) on Google TV API 34 at 1920x1080. Fictional accounts and titles demonstrate how to filter shared activity.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Home with Plex activity for two sample viewers"><br>Home with Plex activity for two sample viewers</td>
+    <td><img src="../art/screenshots/picker-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 Two separate accounts named Sam"><br>Two separate accounts named Sam</td>
+    <td><img src="../art/screenshots/selected-ui1281-code103-api34.png" alt="Fire TV UI 1.28.1 A saved selection after reopening the picker"><br>A saved selection after reopening the picker</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1281-code103-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.28.1.md).
+
+## Historical stable 1.28.0 interface
+
 Fire TV UI 1.28.0 (code 102) on Google TV API 34 at 1920x1080. The sample server responses contain fictional titles without artwork.
 
 <table>

@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.28.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.0) | [Upgrade guide](docs/releases/v1.28.0.md)
+[Download Fire TV UI 1.28.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.28.1) | [Upgrade guide](docs/releases/v1.28.1.md)
 
-[![Fire TV UI 1.28.0 Home with two sample Plex feeds on Google TV](art/screenshots/home-ui1280-code102-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.28.1 Home with Plex activity for two sample viewers on Google TV](art/screenshots/home-ui1281-code103-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -62,7 +62,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Feature | What it does | Guide |
 | --- | --- | --- |
 | Home layout | Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
-| Featured cards | Show shared recommendations and personal Plex feeds. Choose combined Recently Added or separate movie and episode cards. Hide titles and adjust card size and timers. | [Featured cards](docs/featured-cards.md) |
+| Featured cards | Show shared recommendations and personal Plex feeds. Choose combined or separate new releases and filter Plex activity by viewer. Hide titles and adjust card size and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Reduce motion | Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Choose a background and focus border. Lagoon also coordinates settings panels and dialogs. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
@@ -161,7 +161,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and Plex feed choices in Fire TV UI 1.28.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Plex activity filters in Fire TV UI 1.28.1](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

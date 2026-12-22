@@ -56,7 +56,9 @@ Connect your server in Plex setup and approve the displayed code at plex.tv/link
 
 Open **Library feeds and activity users**. The default feeds are Continue Watching, New movies and New TV episodes. For a single feed in server order, turn **Recently Added** on and switch off New movies and New TV episodes. Keeping all three can show a title twice. Return to **Refresh my library cards**, then reload Home.
 
-Currently playing and Recently watched are optional. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. Other users' Continue Watching opens a separate Plex Home profile picker: select an authorized profile to add its own feed, or remove it later. Protected profiles require their own PIN. Each profile uses a separately authorized server credential; activity history is never presented as another user's Continue Watching. The server's permissions determine which sessions and history are available.
+Currently playing and Recently watched are optional. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. If names match, **Activity users** shows a number beside each name. Check one or more users, choose **Save selection**, then refresh the library cards. Choose **All available** to clear the filter. When selected viewers share the same name and title, their numbers appear on the activity card.
+
+Other users' Continue Watching opens a separate Plex Home profile picker: select an authorized profile to add its own feed, or remove it later. Protected profiles require their own PIN. Each profile uses a separately authorized server credential; activity history is never presented as another user's Continue Watching. The server's permissions determine which sessions and history are available.
 
 Choose a requested card count per feed. The combined cache limits the effective total to 24 cards. Disabling a feed removes its cards after the next successful update. A failed request preserves the prior working connection.
 
