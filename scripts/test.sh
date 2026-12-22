@@ -30,6 +30,8 @@ javac -encoding UTF-8 -d .build/tests \
   tests/TriviaTest.java \
   app/src/com/jeremykenedy/firetv/ui/RadarRegion.java \
   tests/RadarRegionTest.java \
+  app/src/com/jeremykenedy/firetv/ui/Orbit.java \
+  tests/OrbitTest.java \
   tests/InspirationTest.java \
   app/src/com/jeremykenedy/firetv/ui/GuardReport.java \
   app/src/com/jeremykenedy/firetv/ui/SettingsFocusReturn.java \
@@ -54,6 +56,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.TimerStateTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.SunMoonTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.HoroscopeTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.InspirationTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.OrbitTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RadarRegionTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TriviaTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.AgendaEntryTest
