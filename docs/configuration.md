@@ -19,6 +19,8 @@ Open **UI settings > Layout and focus**. Apps per row offers presets and a custo
 
 Focus style offers Default, Border only, and Color and border. Choose a preset color or enter a six-digit RGB hex color for the fill and border. Default preserves the existing focus behavior while correcting a low-contrast focused background behind transparent icon-pack artwork. The artwork itself is not recolored. Border only leaves the resting tile background visible.
 
+Enable **UI settings > Favorites > All Apps button** to put the drawer shortcut on Home. Its built-in grid switches to a contrasting tint when the focus color would hide it. Your saved fill and border stay in place. The shortcut uses the same focus style as your other apps.
+
 ### App hover and focus
 
 Open **UI settings > App Icons > App hover and focus**. The same controls remain in **Layout and focus**. **App focus growth** offers Default (18%), Off, 6%, 12%, 24% and 30%. Off removes enlargement while keeping the other focus styling. **App focus shadow** offers Off, Default (18 dp), Large (28 dp) and Extra large (38 dp). Existing installations keep their current choices; without an override, growth and shadow retain the original 18% and 18 dp behavior. A saved disabled shadow stays disabled until you change it.

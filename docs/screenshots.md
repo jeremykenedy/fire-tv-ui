@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.25.4 (code 94) on Google TV API 34 at 1920x1080. All three examples show the same selected All Apps shortcut. The grid changes color against the white highlight.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-ui1254-code94-api34.png" alt="Fire TV UI 1.25.4 All Apps with default focus"><br>All Apps with default focus</td>
+    <td><img src="../art/screenshots/all-apps-border-ui1254-code94-api34.png" alt="Fire TV UI 1.25.4 Border only"><br>Border only</td>
+    <td><img src="../art/screenshots/all-apps-fill-ui1254-code94-api34.png" alt="Fire TV UI 1.25.4 Color and border"><br>Color and border</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1254-code94-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.25.4.md).
+
+## Historical stable 1.25.3 interface
+
 Fire TV UI 1.25.3 (code 93) on Google TV API 34 at 1920x1080. Lab TV Remote simulates the Google Reference remote. The last screen shows the apps assigned to its two shortcuts.
 
 <table>

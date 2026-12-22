@@ -18,9 +18,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.25.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.3) | [Upgrade guide](docs/releases/v1.25.3.md)
+[Download Fire TV UI 1.25.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.25.4) | [Upgrade guide](docs/releases/v1.25.4.md)
 
-[![Fire TV UI 1.25.3 Home after upgrading on Google TV](art/screenshots/home-ui1253-code93-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.25.4 All Apps in focus on Google TV](art/screenshots/home-ui1254-code94-api34.png)](docs/screenshots.md#current-stable-interface)
 
 ## Table of Contents
 
@@ -158,7 +158,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-See [Home and remote shortcuts in Fire TV UI 1.25.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [All Apps with each focus style in Fire TV UI 1.25.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

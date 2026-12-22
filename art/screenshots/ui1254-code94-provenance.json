@@ -1,0 +1,26 @@
+{
+  "version": "1.25.4",
+  "versionCode": 94,
+  "apkSha256": "fa9d79dd19009d0b4ec3f451362b3e218528aeace98902670c166413ff46197a",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "c02c95f946543431e18e3b49499969bf90b4b592",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.25.3 installation with All Apps enabled in Favorites.",
+  "images": [
+    {
+      "file": "art/screenshots/home-ui1254-code94-api34.png",
+      "sha256": "800dc4fc1c7c9d3eb4ba4fe9b924ec949dad1569aa8b24a29f6fdfe2eead86c3",
+      "caption": "All Apps with default focus"
+    },
+    {
+      "file": "art/screenshots/all-apps-border-ui1254-code94-api34.png",
+      "sha256": "1d57df6b1a005910d6c92abab56224b3a38ddb1649ffd7c3db4429e41e904c08",
+      "caption": "Border only"
+    },
+    {
+      "file": "art/screenshots/all-apps-fill-ui1254-code94-api34.png",
+      "sha256": "7a7aedcb226a2e9720049d096e81056ed114fc6d4b949c37eb75d2ab2940f7dd",
+      "caption": "Color and border"
+    }
+  ]
+}
