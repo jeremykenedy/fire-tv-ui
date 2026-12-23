@@ -1,0 +1,26 @@
+{
+  "version": "1.72.3",
+  "versionCode": 196,
+  "apkSha256": "94648cae27b0272115d38c4d7bbb469a15f28ea9015d3409594509e875e23a57",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "62d408b24085aed8430c48f64ba19684d08254a2",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.2 installation. The Settings panel uses 200% system text in both examples. Home shows the restored system text size.",
+  "images": [
+    {
+      "file": "art/screenshots/settings-last-ui1723-code196-api34.png",
+      "sha256": "72d0c97499d2f1e3523e66edeb2151bfdde9fbfc5f62cb2dfbe32d788e010fd5",
+      "caption": "Settings with Network and IP in focus at 200% text"
+    },
+    {
+      "file": "art/screenshots/settings-updates-ui1723-code196-api34.png",
+      "sha256": "a8638f5e5e10d3570bf606fe5c6e6bc505aa67a0eda6f6fbb239043c6c81fc99",
+      "caption": "Updates one row above Network and IP"
+    },
+    {
+      "file": "art/screenshots/home-ui1723-code196-api34.png",
+      "sha256": "b76ca0e1ff5466d7d0455ce137988d0d87e363a6a5a7737c8d16f36b5062ca1e",
+      "caption": "Home with Settings, YouTube and Play Store"
+    }
+  ]
+}

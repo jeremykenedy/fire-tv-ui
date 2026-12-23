@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.3 (code 196) on Google TV API 34 at 1920x1080. The Settings panel uses 200% system text in both examples. Home shows the restored system text size.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/settings-last-ui1723-code196-api34.png" alt="Fire TV UI 1.72.3 Settings with Network and IP in focus at 200% text"><br>Settings with Network and IP in focus at 200% text</td>
+    <td><img src="../art/screenshots/settings-updates-ui1723-code196-api34.png" alt="Fire TV UI 1.72.3 Updates one row above Network and IP"><br>Updates one row above Network and IP</td>
+    <td><img src="../art/screenshots/home-ui1723-code196-api34.png" alt="Fire TV UI 1.72.3 Home with Settings, YouTube and Play Store"><br>Home with Settings, YouTube and Play Store</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1723-code196-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.72.3.md).
+
+## Historical stable 1.72.2 interface
+
 Fire TV UI 1.72.2 (code 195) on Google TV API 34 at 1920x1080. The app menu captures use 200% system text. Home shows the original text size after the test.
 
 <table>
