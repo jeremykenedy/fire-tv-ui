@@ -1,0 +1,26 @@
+{
+  "version": "1.63.0",
+  "versionCode": 171,
+  "apkSha256": "c5d4e21a64a93bff791f5e60daa6fb0bb9ae84890a19d2011fa063fc60136ae2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "dbecaaaf434bf69107c97d589bb5c2766d093a9e",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.62.0 installation. The emulator ran the Android audio track with host audio disabled. A separate local test app requested audio focus.",
+  "images": [
+    {
+      "file": "art/screenshots/ambient-audio-ui1630-code171-api34.png",
+      "sha256": "eb655b76b6e8d362bcc4a15d1fdae9dfc3ea35d739e10fb2fa2a9264289ac279",
+      "caption": "Rolling surf with a one-minute stop timer"
+    },
+    {
+      "file": "art/screenshots/ambient-focus-ui1630-code171-api34.png",
+      "sha256": "f45cc2a682e256b685c159bc2a60beea4836d4529f1012ad06037943c3cfccde",
+      "caption": "Ambient audio stopped when another app took audio focus"
+    },
+    {
+      "file": "art/screenshots/home-ui1630-code171-api34.png",
+      "sha256": "ce0fb39dfb2732cd2c543ad082f924885612775695d63bef9ef5f674ad4aefab",
+      "caption": "Home with Ambient audio and Breathing break"
+    }
+  ]
+}

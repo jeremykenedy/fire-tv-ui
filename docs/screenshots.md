@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.63.0 (code 171) on Google TV API 34 at 1920x1080. The emulator ran the Android audio track with host audio disabled. A separate local test app requested audio focus.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/ambient-audio-ui1630-code171-api34.png" alt="Fire TV UI 1.63.0 Rolling surf with a one-minute stop timer"><br>Rolling surf with a one-minute stop timer</td>
+    <td><img src="../art/screenshots/ambient-focus-ui1630-code171-api34.png" alt="Fire TV UI 1.63.0 Ambient audio stopped when another app took audio focus"><br>Ambient audio stopped when another app took audio focus</td>
+    <td><img src="../art/screenshots/home-ui1630-code171-api34.png" alt="Fire TV UI 1.63.0 Home with Ambient audio and Breathing break"><br>Home with Ambient audio and Breathing break</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1630-code171-provenance.json) include APK and image hashes. See [Ambient audio](configuration.md#ambient-audio) and the [upgrade guide](releases/v1.63.0.md).
+
+## Historical stable 1.62.0 interface
+
 Fire TV UI 1.62.0 (code 170) on Google TV API 34 at 1920x1080. The circle stays still by default. The two examples show optional animation and the reduced motion setting.
 
 <table>

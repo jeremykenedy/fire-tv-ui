@@ -173,6 +173,18 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Ambient audio
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Ambient audio** and select either size. Open the tile and press **Play** to start. The TV generates the sounds locally. No recordings, accounts or network access are needed.
+
+Use Up and Down to select a control, then Left and Right to change it.
+
+- **Sound** switches between Soft noise, Low wind and Rolling surf.
+- **Sound volume** starts at 20% and changes in 5% steps. Setting it to zero mutes the sound while the timer keeps running. The remote volume buttons still control your normal TV or receiver volume.
+- **Stop after** starts at 15 minutes. Choose 1, 5, 15, 30 or 60 minutes. Changing the interval restarts the countdown.
+
+Choose **Stop** or leave the screen to end playback. The timer also stops playback when it expires. If another app takes audio focus, the sound stays off until you press **Play** again. Opening a new session restores the defaults.
+
 ## Breathing break
 
 Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Breathing break**. Both widget sizes open the same controls. Press **Start** to begin a silent, one-minute countdown. The text alternates between **Breathe in** and **Breathe out** every three seconds.

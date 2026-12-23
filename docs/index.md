@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.63.0 Ambient audio](releases/v1.63.0.md)
+
 - [Fire TV UI 1.62.0 Breathing break](releases/v1.62.0.md)
 
 - [Fire TV UI 1.61.0 Daily puzzle](releases/v1.61.0.md)
