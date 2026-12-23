@@ -26,6 +26,16 @@ def patch_mixed_home(paths):
     widget_path = paths['LQ3/ya;']
     text = widget_path.read_text()
     original = method(text, 'w')
+    # Both the normal row and the mixed columns use this spacing for stacked widgets.
+    anchor = '    invoke-virtual {v12, v14}, LN/p;->X(I)LN/p;'
+    spaced = once(original, anchor, anchor + '\n    invoke-static {}, ' + package + 'FeaturedCardSizeRevision;->observe()V')
+    spaced = once(spaced, '    const/16 v0, 0x10\n\n    int-to-float v0, v0',
+                  '    invoke-static {}, ' + package + 'FeaturedCardSize;->widgetSpacing()F\n    move-result v0')
+    for register, args in (('v15', 'v7, v8, v12, v15'), ('v8', 'v9, v15, v12, v8')):
+        layout = '    const/4 ' + register + ', 0x6\n\n    invoke-static {' + args + '}'
+        spaced = once(spaced, layout, layout.replace('0x6', '0x0'))
+    text = once(text, original, spaced)
+    original = spaced
     signature = original.splitlines()[0]
     column = original.replace(' final w(', ' final draw(', 1)
     column = once(column, 'LN/p;I)V\n', 'LN/p;II)V\n')

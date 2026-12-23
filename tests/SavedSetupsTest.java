@@ -182,13 +182,16 @@ public class SavedSetupsTest {
         check(c.prefs.values.equals(unchanged),"invalid snapshot leaves all preferences unchanged");
         Context sizes = new Context(new File(args[0], "card-size-data"));
         sizes.prefs.values.put("widgets_config", "independent");
+        sizes.prefs.values.put(FeaturedCardSize.WIDGET_GAP, 24);
         sizes.prefs.values.put(FeaturedCardSize.WIDTH, 600);
         sizes.prefs.values.put(FeaturedCardSize.HEIGHT, 300);
         SavedSetupStore sizeStore = new SavedSetupStore(sizes);
         String large = sizeStore.save("Large cards", null);
         sizes.prefs.values.remove(FeaturedCardSize.WIDTH);sizes.prefs.values.remove(FeaturedCardSize.HEIGHT);
+        sizes.prefs.values.remove(FeaturedCardSize.WIDGET_GAP);
         String defaultCards = sizeStore.save("Default cards", null);
         sizeStore.apply(large, true);
+        check(Integer.valueOf(24).equals(sizes.prefs.values.get(FeaturedCardSize.WIDGET_GAP)), "setup restores wide widget spacing");
         check(sizes.prefs.values.get(FeaturedCardSize.WIDTH).equals(600) && sizes.prefs.values.get(FeaturedCardSize.HEIGHT).equals(300), "setup restores paired custom size");
         JSONObject older = new JSONObject().put("keys", new JSONArray().put("apps_per_row"))
                 .put("values", new JSONObject().put("apps_per_row", 7));

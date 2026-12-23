@@ -168,6 +168,10 @@ public final class BackupStore {
         if (data.length() == 0) {
             throw new JSONException("This backup contains no settings.");
         }
+        if (data.has(FeaturedCardSize.WIDGET_GAP)) {
+            Object gap = data.get(FeaturedCardSize.WIDGET_GAP);
+            if (!gap.equals(FeaturedCardSize.spacing(gap))) throw new JSONException("Invalid widget spacing.");
+        }
         Object cardWidth = data.has(FeaturedCardSize.WIDTH) ? data.get(FeaturedCardSize.WIDTH) : null;
         Object cardHeight = data.has(FeaturedCardSize.HEIGHT) ? data.get(FeaturedCardSize.HEIGHT) : null;
         if (!FeaturedCardSize.valid(cardWidth, cardHeight)) throw new JSONException("Invalid channel card size.");

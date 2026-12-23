@@ -84,6 +84,11 @@ public final class FeedOrderActivity extends CardActivity {
                 }
             }));
         }
+        addButton(body, button(spacingLabel(), new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) {
+                chooseSpacing((TextView) view);
+            }
+        }));
         if (focusKey == null && !resetFocus) mode.requestFocus();
         if (feeds.isEmpty()) body.addView(text("No card feeds have been published yet.", 18, MUTED));
         for (int i = 0; i < feeds.size(); i++) {
@@ -128,6 +133,33 @@ public final class FeedOrderActivity extends CardActivity {
         });
         addButton(body, reset);
         if (resetFocus) reset.requestFocus();
+    }
+
+    private static final String[] SPACING = {"Compact (8 dp)", "Default (16 dp)", "Wide (24 dp)"};
+
+    private int spacingIndex() {
+        Object gap = DeviceSettings.prefs(this).getAll().get(FeaturedCardSize.WIDGET_GAP);
+        return FeaturedCardSize.spacing(gap) / 8 - 1;
+    }
+
+    private String spacingLabel() {
+        return "Widget spacing: " + SPACING[spacingIndex()];
+    }
+
+    private void chooseSpacing(final TextView button) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Widget spacing")
+                .setSingleChoiceItems(SPACING, spacingIndex(), new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        try {
+                            FeaturedCardSize.saveSpacing(FeedOrderActivity.this, (which + 1) * 8);
+                            changed = true;
+                            button.setText(spacingLabel());
+                            button.requestFocus();
+                        } catch (RuntimeException unavailable) { error(unavailable); }
+                    }
+                }).show();
     }
 
     private String reserveLabel() {

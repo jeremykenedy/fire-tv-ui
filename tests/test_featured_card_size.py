@@ -67,6 +67,15 @@ public class FeaturedCardSizeTest {
  check(FeaturedCardSize.width(400)==400&&FeaturedCardSize.height(210)==210,"incomplete pair falls back together");
  DeviceSettings.values.put(FeaturedCardSize.HEIGHT,"300");FeaturedCardSize.configure(c);
  check(FeaturedCardSize.width(400)==400,"wrong type fails safely");
+ check(FeaturedCardSize.widgetSpacing()==16,"original spacing");
+ FeaturedCardSize.saveSpacing(c,8);
+ check(FeaturedCardSize.configure(c)&&FeaturedCardSize.widgetSpacing()==8,"compact spacing reaches the row");
+ DeviceSettings.fail=true;
+ try{FeaturedCardSize.saveSpacing(c,24);throw new AssertionError("failed spacing write accepted");}
+ catch(IllegalStateException expected){}
+ check(!FeaturedCardSize.configure(c)&&FeaturedCardSize.widgetSpacing()==8,"failed write preserves compact spacing");
+ DeviceSettings.values.put(FeaturedCardSize.WIDGET_GAP,-3);
+ check(FeaturedCardSize.configure(c)&&FeaturedCardSize.widgetSpacing()==16,"invalid spacing uses original gap");
  System.out.println("Featured card size behavior passed");
  }}'''
         }

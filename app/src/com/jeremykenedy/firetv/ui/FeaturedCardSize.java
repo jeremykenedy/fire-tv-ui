@@ -11,6 +11,8 @@ public final class FeaturedCardSize {
     static final String FIT = "featured_artwork_fit";
     public static final String[] LABELS = {"Default", "Compact", "Standard", "Large", "Custom size"};
     private static final int[][] PRESETS = {{0, 0}, {320, 168}, {400, 210}, {480, 252}};
+    static final String WIDGET_GAP = "widget_spacing_dp";
+    private static volatile int widgetGap = 16;
     private static volatile int width;
     private static volatile int height;
     private static boolean fit = true;
@@ -29,11 +31,30 @@ public final class FeaturedCardSize {
         int nextWidth = valid(w, h) && w != null ? (Integer) w : 0;
         int nextHeight = valid(w, h) && h != null ? (Integer) h : 0;
         boolean nextFit = !Boolean.FALSE.equals(values.get(FIT));
-        boolean changed = width != nextWidth || height != nextHeight || fit != nextFit;
+        int nextGap = spacing(values.get(WIDGET_GAP));
+        boolean changed = width != nextWidth || height != nextHeight || fit != nextFit || widgetGap != nextGap;
+        widgetGap = nextGap;
         fit = nextFit;
         width = nextWidth;
         height = nextHeight;
         return changed;
+    }
+
+    public static float widgetSpacing() { return widgetGap; }
+
+    static int spacing(Object value) {
+        return Integer.valueOf(8).equals(value) || Integer.valueOf(24).equals(value) ? (Integer) value : 16;
+    }
+
+    static void saveSpacing(Context context, int gap) {
+        if (spacing(gap) != gap) throw new IllegalArgumentException("Choose a supported widget spacing.");
+        SharedPreferences prefs = DeviceSettings.prefs(context);
+        Object old = prefs.getAll().get(WIDGET_GAP);
+        if (prefs.edit().putInt(WIDGET_GAP, gap).commit()
+                && Integer.valueOf(gap).equals(prefs.getAll().get(WIDGET_GAP))) return;
+        if (old instanceof Integer) prefs.edit().putInt(WIDGET_GAP, (Integer) old).commit();
+        else prefs.edit().remove(WIDGET_GAP).commit();
+        throw new IllegalStateException("The widget spacing could not be saved. Please try again.");
     }
 
     public static float width(float original) { return width == 0 ? original : width; }
