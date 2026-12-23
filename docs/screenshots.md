@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.68.0 (code 176) on Google TV API 34 at 1920x1080. Sample TV provided six titles for genre discovery. The GitHub widget shows a feed headline.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/genre-collections-ui1680-code176-api34.png" alt="Fire TV UI 1.68.0 Genre collections and current match counts"><br>Genre collections and current match counts</td>
+    <td><img src="../art/screenshots/genre-exclusions-ui1680-code176-api34.png" alt="Fire TV UI 1.68.0 Comedy excluded and Drama included"><br>Comedy excluded and Drama included</td>
+    <td><img src="../art/screenshots/home-ui1680-code176-api34.png" alt="Fire TV UI 1.68.0 Home with What to Watch and Calendar Agenda"><br>Home with What to Watch and Calendar Agenda</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1680-code176-provenance.json) include APK and image hashes. See [What to Watch](configuration.md#what-to-watch) and the [upgrade guide](releases/v1.68.0.md).
+
+## Historical stable 1.67.0 interface
+
 Fire TV UI 1.67.0 (code 175) on Google TV API 34 at 1920x1080. A test app supplied the ratings. The GitHub widget shows a feed headline.
 
 <table>

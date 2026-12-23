@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.68.0 Genre discovery](releases/v1.68.0.md)
+
 - [Fire TV UI 1.67.0 Rating details](releases/v1.67.0.md)
 
 - [Fire TV UI 1.66.0 What to Watch picks](releases/v1.66.0.md)

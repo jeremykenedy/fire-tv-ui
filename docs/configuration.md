@@ -278,7 +278,9 @@ Choices stay on this TV until removed. Tonight stores a fingerprint of the selec
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What to Watch**. Select the tile to browse movies and shows from Watch Next. If featured cards are off, enable them in UI settings. A TV or app that does not share Watch Next entries may have no titles to display.
 
 - Open **Filters**. Press Select on each setting to cycle through the options. Choices stay on this TV. Use **Show matches** or Back to return.
-- Include one or more genres to match any of them. Excluding a genre removes a title even if it also has an included genre.
+- Choose **Browse genres** to see the number of current matches in each genre. Pick a genre to explore it. Press Back or select **All matches** to leave the collection. Browsing leaves your saved choices in place. Changing a filter ends the temporary selection.
+- Under **Filters**, select a genre to cycle through include, exclude and any. Choose **Match any included genre** for Comedy or Drama, for example. Switch to **Match all included genres** to require both. An excluded genre always removes the title. The mode appears when there are at least two genres to choose from.
+- Only titles with genre information appear in collections. A title can appear in multiple collections. Hidden titles stay out of the counts.
 - Set a maximum runtime, minimum rating or minimum vote count. A title must supply the relevant information to pass a limit. **Clear filters** removes all limits.
 - Turn on **Require a rating** to skip **Rating unavailable** entries while keeping zero scores. A minimum score or vote count also excludes titles missing that information.
 - Open a title to see the publishing app and rating. Four out of five stars counts as 80%. Thumbs ratings show both vote counts and the positive share, rounded down to one decimal place. Star and percentage ratings have no vote count here. The launcher does not guess who rated a title.

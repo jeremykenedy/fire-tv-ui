@@ -1,0 +1,26 @@
+{
+  "version": "1.68.0",
+  "versionCode": 176,
+  "apkSha256": "c50ee112f6d285b1948f981bb110ca9cb190e04f5de91ad737194eb2d800dcff",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "6af2532fc3d861c2576c1f3af2bbcd3d9bde3d1f",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.67.0 installation. Sample TV provided six titles for genre discovery. The GitHub widget shows a feed headline.",
+  "images": [
+    {
+      "file": "art/screenshots/genre-collections-ui1680-code176-api34.png",
+      "sha256": "8e2616fd7379ff34f617cbc337590b842c7bd888655b98093834c64aeafa8839",
+      "caption": "Genre collections and current match counts"
+    },
+    {
+      "file": "art/screenshots/genre-exclusions-ui1680-code176-api34.png",
+      "sha256": "9d7a2b8eab7633f7c8acf3a60e08fc5361262d505a19e69d78f8fb14390284a7",
+      "caption": "Comedy excluded and Drama included"
+    },
+    {
+      "file": "art/screenshots/home-ui1680-code176-api34.png",
+      "sha256": "159e8a6930cf33b8d3b27879abbf23eb13c492712c156beeb3cd9528a531bf23",
+      "caption": "Home with What to Watch and Calendar Agenda"
+    }
+  ]
+}
