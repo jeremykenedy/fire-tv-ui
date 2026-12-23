@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.17 (code 157) on Google TV API 34 at 1920x1080. Both source reports show the same TV with YouTube installed. Neither example grants notification access.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/recommendation-permission-ui15117-code157-api34.png" alt="Fire TV UI 1.51.17 App recommendations enabled with notification access still needed"><br>App recommendations enabled with notification access still needed</td>
+    <td><img src="../art/screenshots/recommendations-off-ui15117-code157-api34.png" alt="Fire TV UI 1.51.17 App recommendations switched off above the provider list"><br>App recommendations switched off above the provider list</td>
+    <td><img src="../art/screenshots/home-ui15117-code157-api34.png" alt="Fire TV UI 1.51.17 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15117-code157-provenance.json) include APK and image hashes. See [App recommendations](featured-cards.md#app-recommendations) and the [upgrade guide](releases/v1.51.17.md).
+
+## Historical stable 1.51.16 interface
+
 Fire TV UI 1.51.16 (code 156) on Google TV API 34 at 1920x1080. The test device has notification access off. The setup page shows how to enable it and refresh recommendations.
 
 <table>

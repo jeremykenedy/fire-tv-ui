@@ -42,6 +42,15 @@ See the [current native screenshots](screenshots.md#current-stable-interface) fo
 
 ## App recommendations
 
+Open **Featured card setup > Source details and refresh**. The **App recommendation cards** button above the app list shows the current status. Select it to review setup. Press Back to refresh the report.
+
+| Status | What it means |
+| --- | --- |
+| Off | The launcher is not importing recommendations from notifications. |
+| Notification access needed | The option is on. Use **Manage notification access** if you want to allow it. |
+| Waiting for connection | Access is allowed. Refresh after Android connects the listener. |
+| Connected | The launcher can receive shared recommendations. An app may still have no cards. |
+
 App recommendation cards are optional and require Android notification access. Enable the option and open Manage notification access to grant it explicitly. The launcher accepts recommendation notifications from supported installed apps, including Plex, Netflix, Tubi, Prime Video, Live TV, Fire IPTV, OwnTV, OpenIPTV, Spotify, Luna, Sling, AirPlay, News, Hulu, Amazon Music and YouTube. A listed app may publish no recommendations on a particular TV.
 
 Cards use the app's original action. If the app changes that action, renames the title or withdraws the recommendation, choose **App recommendation setup > Refresh app recommendations**, then **Reload home cards**. The provider decides whether a valid action opens a movie, a profile picker or its own Home screen.

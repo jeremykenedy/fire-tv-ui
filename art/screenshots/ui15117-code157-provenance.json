@@ -1,0 +1,26 @@
+{
+  "version": "1.51.17",
+  "versionCode": 157,
+  "apkSha256": "d83f7a7bb459a2273bff51c1f33d3aa68a63104022d06e36d9b6a1d929e6d5c4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "196c3b76e4a02516aa531295c40bce540d047170",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.16 installation. Both source reports show the same TV with YouTube installed. Neither example grants notification access.",
+  "images": [
+    {
+      "file": "art/screenshots/recommendation-permission-ui15117-code157-api34.png",
+      "sha256": "df6e59e45a09bc4cc7e5066a2f1e30bf5ff7e09b4e4020a9d0855c8ef3dcd19b",
+      "caption": "App recommendations enabled with notification access still needed"
+    },
+    {
+      "file": "art/screenshots/recommendations-off-ui15117-code157-api34.png",
+      "sha256": "26cdaf5656c81a1c2560ed1a28f20f0d519a597bdfc0a0454d8baad04580ebbc",
+      "caption": "App recommendations switched off above the provider list"
+    },
+    {
+      "file": "art/screenshots/home-ui15117-code157-api34.png",
+      "sha256": "a4e8fad7037374c78ca5e24044307ee384a09a8adefa95c110ca3bc7b61fd376",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}
