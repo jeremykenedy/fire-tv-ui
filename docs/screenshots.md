@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.73.3 (code 202) on Google TV API 34 at 1920x1080. Reduce motion keeps the selected menu row the same width as its neighbors.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/steady-selection-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 UI settings with Layout and focus highlighted without zoom"><br>UI settings with Layout and focus highlighted without zoom</td>
+    <td><img src="../art/screenshots/motion-switch-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 Reduce motion enabled in Backgrounds and overlays"><br>Reduce motion enabled in Backgrounds and overlays</td>
+    <td><img src="../art/screenshots/home-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 Home after restoring the original motion setting"><br>Home after restoring the original motion setting</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1733-code202-provenance.json) include APK and image hashes. See [Reduce motion](backgrounds-and-overlays.md#reduce-motion) and the [upgrade guide](releases/v1.73.3.md).
+
+## Historical stable 1.73.2 interface
+
 Fire TV UI 1.73.2 (code 201) on Google TV API 34 at 1920x1080. The Settings menu uses the High contrast preset. UI settings is shown at 200% text.
 
 <table>

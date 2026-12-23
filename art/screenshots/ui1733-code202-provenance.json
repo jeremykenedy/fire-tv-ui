@@ -1,0 +1,26 @@
+{
+  "version": "1.73.3",
+  "versionCode": 202,
+  "apkSha256": "ccd9a7fc2f50353ae2a1a13924006b90da5f02caa553ae615a26b0eade06a2be",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "258c1c560ca5845d3ddd0ebb68a9cb309dec045a",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.73.2 installation. Reduce motion keeps the selected menu row the same width as its neighbors.",
+  "images": [
+    {
+      "file": "art/screenshots/steady-selection-ui1733-code202-api34.png",
+      "sha256": "1334a08e3d1acd1d9d67d3b25f93a6c86267aa3050514dcf69515f15c9a17875",
+      "caption": "UI settings with Layout and focus highlighted without zoom"
+    },
+    {
+      "file": "art/screenshots/motion-switch-ui1733-code202-api34.png",
+      "sha256": "116fe666c83a1fcf38a5410e27a8f62b624cfef8506d46d24e83fdc5da7ec9a2",
+      "caption": "Reduce motion enabled in Backgrounds and overlays"
+    },
+    {
+      "file": "art/screenshots/home-ui1733-code202-api34.png",
+      "sha256": "8fbeb77b35cbf2135664ab30b7b2bd14574ee39ce7307206a6ebf9d66b6c566f",
+      "caption": "Home after restoring the original motion setting"
+    }
+  ]
+}
