@@ -1,7 +1,9 @@
 package com.jeremykenedy.firetv.ui;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 final class WatchFilters {
@@ -18,6 +20,32 @@ final class WatchFilters {
         if (votes > 0 && (score == null || score.votes < votes)) return false;
         return Collections.disjoint(exclude, genres)
                 && (include.isEmpty() || !Collections.disjoint(include, genres));
+    }
+
+    static final class Likes {
+        private final Map<String, Integer> weights = new HashMap<>();
+
+        void add(Set<String> genres) {
+            for (String genre : genres) {
+                Integer count = weights.get(genre);
+                weights.put(genre, count == null ? 1 : count + 1);
+            }
+        }
+
+        int rank(Set<String> genres) {
+            int rank = 0;
+            for (String genre : genres) {
+                Integer count = weights.get(genre);
+                if (count != null) rank += count;
+            }
+            return rank;
+        }
+
+        Set<String> shared(Set<String> genres) {
+            Set<String> shared = new java.util.TreeSet<>(genres);
+            shared.retainAll(weights.keySet());
+            return shared;
+        }
     }
 
     static final class Score {

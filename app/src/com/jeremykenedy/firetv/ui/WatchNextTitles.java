@@ -66,7 +66,7 @@ final class WatchNextTitles {
     }
 
     static final class Item {
-        final String key, source, title, route;
+        final String key, source, title, route, identity;
         final boolean movie;
         final long duration;
         final Set<String> genres = new TreeSet<>();
@@ -77,6 +77,8 @@ final class WatchNextTitles {
             source = row.getString(1);
             title = row.getString(2);
             route = row.getString(5);
+            // Keep titles and potentially temporary provider URLs out of saved preferences.
+            identity = FeaturedCardRules.key(key, true, title.length() + ":" + title + route, "");
             movie = row.getInt(6) == 0;
             for (String genre : TvContract.Programs.Genres.decode(row.getString(7))) {
                 if (TvContract.Programs.Genres.isCanonical(genre)) {

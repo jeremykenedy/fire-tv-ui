@@ -10,6 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -18,6 +20,8 @@ public final class WhatToWatchActivity extends CardActivity {
     private static final String[] TYPES = {"Movies and shows", "Movies", "Shows"};
     private static final int PAGE = 12;
     private final WatchFilters filters = new WatchFilters();
+    private final Set<String> liked = new HashSet<>();
+    private WatchFilters.Likes likes;
     private SharedPreferences prefs;
     private WatchNextTitles feed;
     private LinearLayout body;
@@ -37,6 +41,7 @@ public final class WhatToWatchActivity extends CardActivity {
         card.addView(heading);
         body = scrollBody();
         prefs = getSharedPreferences("what_to_watch", MODE_PRIVATE);
+        liked.addAll(prefs.getStringSet("liked", Collections.<String>emptySet()));
         filters.type = prefs.getInt("type", 0);
         filters.minutes = prefs.getInt("minutes", 0);
         filters.rating = prefs.getInt("rating", 0);
@@ -98,6 +103,22 @@ public final class WhatToWatchActivity extends CardActivity {
                 if (tonight.contains(item) && canOpen(item)) matches.add(item);
             } else if (filters.matches(item.source, item.movie, item.duration, item.genres, item.score)) matches.add(item);
         }
+        if (!savedOnly && !liked.isEmpty()) {
+            likes = new WatchFilters.Likes();
+            for (WatchNextTitles.Item item : feed.items) {
+                if (liked.contains(item.identity)) likes.add(item.genres);
+            }
+            Collections.sort(matches, new Comparator<WatchNextTitles.Item>() {
+                @Override public int compare(WatchNextTitles.Item a, WatchNextTitles.Item b) {
+                    return Integer.compare(rank(b), rank(a));
+                }
+            });
+            if (returnKey != null) {
+                for (int i = 0; i < matches.size(); i++) {
+                    if (matches.get(i).key.equals(returnKey)) offset = i / PAGE * PAGE;
+                }
+            }
+        }
         if (offset >= matches.size()) offset = 0;
         if (savedOnly) {
             if (tonight.size() == 0) note("Choose a title in What to Watch and select Save to Tonight.");
@@ -134,7 +155,7 @@ public final class WhatToWatchActivity extends CardActivity {
         TextView focus = savedOnly ? switchList : filterButton;
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
-            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source)),
+            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source)) + reason(item),
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { details(item); }
                     });
@@ -171,6 +192,21 @@ public final class WhatToWatchActivity extends CardActivity {
         focus.requestFocus();
     }
 
+    private int rank(WatchNextTitles.Item item) {
+        return liked.contains(item.identity) ? 0 : likes.rank(item.genres);
+    }
+
+    private String reason(WatchNextTitles.Item item) {
+        if (savedOnly || liked.isEmpty()) return "";
+        if (liked.contains(item.identity)) return "\nLiked on this TV";
+        Set<String> shared = likes.shared(item.genres);
+        return shared.isEmpty() ? "" : "\nGenres you liked: " + android.text.TextUtils.join(", ", shared);
+    }
+
+    private void saveLikes() {
+        prefs.edit().putStringSet("liked", new HashSet<>(liked)).apply();
+    }
+
     private void page(String label, final int step) {
         addButton(body, button(label, new View.OnClickListener() {
             @Override public void onClick(View v) { offset += step; results(); }
@@ -190,7 +226,7 @@ public final class WhatToWatchActivity extends CardActivity {
         body.addView(text(item.title, 22, INK));
         note(item.description(app));
         note(savedOnly ? "You saved this title from " + app + ". Playback depends on the app."
-                : app + " shared this title with Watch Next. It matches your current filters.");
+                : app + " shared this title with Watch Next. It matches your current filters." + reason(item));
         boolean canOpen = canOpen(item);
         TextView first = null;
         if (canOpen) {
@@ -213,6 +249,18 @@ public final class WhatToWatchActivity extends CardActivity {
                         }
                     }));
         }
+        if (!savedOnly && (!item.genres.isEmpty() || liked.contains(item.identity))) {
+            addButton(body, button(liked.contains(item.identity) ? "Remove like" : "Like for similar picks",
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            if (!liked.remove(item.identity)) liked.add(item.identity);
+                            saveLikes();
+                            returnKey = null;
+                            offset = 0;
+                            results();
+                        }
+                    }));
+        }
         TextView back = button(savedOnly ? "Back to Tonight" : "Back to matches", new View.OnClickListener() {
             @Override public void onClick(View v) { results(); }
         });
@@ -221,6 +269,7 @@ public final class WhatToWatchActivity extends CardActivity {
             @Override public void onClick(View v) {
                 try {
                     HiddenCards.hide(WhatToWatchActivity.this, item.key);
+                    if (liked.remove(item.identity)) saveLikes();
                     load(null);
                 } catch (Exception failure) { error(failure); }
             }
@@ -279,6 +328,16 @@ public final class WhatToWatchActivity extends CardActivity {
                 settings();
             }
         }));
+        if (!liked.isEmpty()) {
+            addButton(body, button("Clear likes on this TV", new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    liked.clear();
+                    saveLikes();
+                    offset = 0;
+                    settings();
+                }
+            }));
+        }
         Set<String> genres = new TreeSet<>();
         for (WatchNextTitles.Item item : feed.items) genres.addAll(item.genres);
         genres.addAll(filters.include);

@@ -15,19 +15,14 @@ final class Tonight {
         saved = new HashSet<>(prefs.getStringSet("tonight", Collections.<String>emptySet()));
     }
 
-    private String identity(WatchNextTitles.Item item) {
-        // Do not store a title or a provider URL, which may contain a temporary token.
-        return FeaturedCardRules.key(item.key, true, item.title.length() + ":" + item.title + item.route, "");
-    }
-
     int size() { return saved.size(); }
 
     boolean contains(WatchNextTitles.Item item) {
-        return saved.contains(identity(item));
+        return saved.contains(item.identity);
     }
 
     void toggle(WatchNextTitles.Item item) {
-        String key = identity(item);
+        String key = item.identity;
         if (!saved.remove(key)) saved.add(key);
         prefs.edit().putStringSet("tonight", new HashSet<>(saved)).apply();
     }

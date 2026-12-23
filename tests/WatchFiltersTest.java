@@ -42,6 +42,14 @@ public final class WatchFiltersTest {
                 || Score.parse(1, "0,0") != null || Score.parse(1, "99999999999999,1") != null
                 || Score.parse(2, "101") != null || Score.parse(-1, "99") != null)
             throw new AssertionError("Bad source rating");
+        WatchFilters.Likes likes = new WatchFilters.Likes();
+        genres.add("Drama");
+        likes.add(genres);
+        likes.add(java.util.Collections.singleton("Drama"));
+        Set<String> mixed = new HashSet<>(Arrays.asList("Drama", "Travel"));
+        if (likes.rank(genres) != 3 || likes.rank(mixed) != 2 || likes.rank(java.util.Collections.singleton("Travel")) != 0
+                || !likes.shared(mixed).equals(java.util.Collections.singleton("Drama")) || mixed.size() != 2)
+            throw new AssertionError("Rank by shared genres and explain only the matching genres");
         System.out.println("What to Watch genre, source, runtime, review score and vote checks passed.");
     }
 }
