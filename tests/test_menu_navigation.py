@@ -38,6 +38,9 @@ class MenuNavigationChecks(unittest.TestCase):
 
     def assert_home(self):
         screen = self.screen()
+        # UI Automator can return an empty tree as Home replaces the icon picker.
+        if not any(node.get('text') or node.get('content-desc') for node in screen.iter('node')):
+            screen = self.screen()
         self.assertFalse(any(node.get('text') == 'Settings' for node in screen.iter('node')))
         self.assertTrue(any(node.get('content-desc') == 'Preferences'
                             for node in screen.iter('node')))
