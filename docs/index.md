@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.90.0 Startup status and older Home choices](releases/v1.90.0.md)
+
 - [Fire TV UI 1.89.0 Check saved Plex access by profile](releases/v1.89.0.md)
 
 - [Fire TV UI 1.88.0 Backups with wallpaper and custom icons](releases/v1.88.0.md)

@@ -44,6 +44,10 @@ Settings > Screensavers is the dedicated area. UI settings > Layout and focus co
 
 ## Startup and protection
 
+Select **Check startup status** to compare your saved choice with the Home redirect and remote control services enabled on the TV. The report also shows the Home key detection choice, settings protection and permission to write secure settings. Reading the report changes nothing. Choose **Open Accessibility** to review the system settings. Press Back to return.
+
+If an older setup has no combined Home preference, an explicit Off for either startup or Home keeps the combined control off. The original individual settings stay saved. To change both together, use the startup and Home button on this page.
+
 On Google TV and other Android TV devices, this page shows the shared Home and settings protection choices. Amazon update controls, their VPN status and the Fire OS debugging instructions appear only on devices that report Fire TV hardware. A saved Amazon update preference remains inactive on other devices. Fire TV UI updates are separate.
 
 Startup and Home routing defaults to On in the app code. Its saved choice is authoritative, included in backups, and reapplied independently of general settings protection. Enabling adds two accessibility services while preserving unrelated services. Disable saves Off, removes them, and disables startup. Fire OS retains its protected Amazon launcher; Home routing opens Fire TV UI when Amazon Home appears and leaves Amazon Settings reachable. Android TV launcher activities are also supported.
