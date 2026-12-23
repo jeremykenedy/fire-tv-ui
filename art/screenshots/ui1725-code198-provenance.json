@@ -1,0 +1,26 @@
+{
+  "version": "1.72.5",
+  "versionCode": 198,
+  "apkSha256": "5d83c5c827dd0d7a33449fb1ccbc5f84b9aaf08aad38d1e1335111ad23acd155",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "0c81404ed58a175318522d6a3ba1ef2c1c883a16",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.4 installation. The column picker marks the active preset. The App Manager example shows a pending change before Save.",
+  "images": [
+    {
+      "file": "art/screenshots/grid-choice-ui1725-code198-api34.png",
+      "sha256": "a77d36ae5d2dd8b8babca5fadfdac1438b246f1e81454f93af5e2e92f3c91804",
+      "caption": "Apps per row with the current preset selected"
+    },
+    {
+      "file": "art/screenshots/manager-choice-ui1725-code198-api34.png",
+      "sha256": "c33cfd947519a47d8be3e58cf915aed704806d61ed89377d1e6778d16146d8bd",
+      "caption": "App Manager with YouTube selected for hiding"
+    },
+    {
+      "file": "art/screenshots/home-ui1725-code198-api34.png",
+      "sha256": "594808d8788c281fa998e2cd4942657407688383cf47389274bf8fea1ddc6386",
+      "caption": "Home after showing YouTube again"
+    }
+  ]
+}

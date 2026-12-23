@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.5 (code 198) on Google TV API 34 at 1920x1080. The column picker marks the active preset. The App Manager example shows a pending change before Save.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/grid-choice-ui1725-code198-api34.png" alt="Fire TV UI 1.72.5 Apps per row with the current preset selected"><br>Apps per row with the current preset selected</td>
+    <td><img src="../art/screenshots/manager-choice-ui1725-code198-api34.png" alt="Fire TV UI 1.72.5 App Manager with YouTube selected for hiding"><br>App Manager with YouTube selected for hiding</td>
+    <td><img src="../art/screenshots/home-ui1725-code198-api34.png" alt="Fire TV UI 1.72.5 Home after showing YouTube again"><br>Home after showing YouTube again</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1725-code198-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.72.5.md).
+
+## Historical stable 1.72.4 interface
+
 Fire TV UI 1.72.4 (code 197) on Google TV API 34 at 1920x1080. Eight temporary setups were used to check a scrolled list. The example shows the sixth entry after reopening Saved setups.
 
 <table>

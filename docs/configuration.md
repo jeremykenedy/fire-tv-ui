@@ -25,6 +25,8 @@ Open **Settings > UI settings > Apps**. If the launcher is still finding install
 
 Saving keeps the visibility and icon choices of inputs and apps missing from the list. For example, you can hide an app while a receiver is disconnected without losing the receiver’s saved settings.
 
+If Save fails, dismiss the message. Your checkmarks stay in App Manager. Select Save again to retry or press Back to discard pending changes. If the launcher cannot confirm the previous setting, check your choices after reopening the app.
+
 App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
 
 Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save**. When the button turns light with dark text, press Select to keep the changes. Press Up to return to the app list without saving. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
@@ -63,7 +65,7 @@ Home groups launcher shortcuts from the same app package into one tile. When an 
 
 An order already overwritten by an older build needs a backup or a new move.
 
-Open **UI settings > Layout and focus**. Apps per row offers presets and a custom whole number from 3 to 12. Auto/default uses five columns. Existing saved values remain unchanged until you choose a new value. Changing columns preserves app order. Vertical scrolling remains the default. Choose Horizontal to scroll apps sideways, then select Auto (one row) or a maximum of one to six rows. In horizontal mode, Visible apps per row controls tile size; additional apps remain reachable by scrolling. Large tiles can also require vertical scrolling; remote focus brings the selected app into view. Changing direction or maximum rows rebuilds Home once when returning from settings. Your app order, favorites and existing All apps button choice are preserved.
+Open **UI settings > Layout and focus**. Apps per row offers presets and a custom whole number from 3 to 12. Auto/default uses five columns. The picker marks the current choice. If saving the column count, scrolling direction or row limit fails, dismiss the message and select the pending choice again to retry. Back cancels the edit. Existing saved values remain unchanged until you choose a new value. Changing columns preserves app order. Vertical scrolling remains the default. Choose Horizontal to scroll apps sideways, then select Auto (one row) or a maximum of one to six rows. In horizontal mode, Visible apps per row controls tile size; additional apps remain reachable by scrolling. Large tiles can also require vertical scrolling; remote focus brings the selected app into view. Changing direction or maximum rows rebuilds Home once when returning from settings. Your app order, favorites and existing All apps button choice are preserved.
 
 Focus style offers Default, Border only, and Color and border. Choose a preset color or enter a six-digit RGB hex color for the fill and border. Default preserves the existing focus behavior while correcting a low-contrast focused background behind transparent icon-pack artwork. The artwork itself is not recolored. Border only leaves the resting tile background visible.
 

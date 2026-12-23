@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.72.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.72.4) | [Upgrade guide](docs/releases/v1.72.4.md)
+[Download Fire TV UI 1.72.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.72.5) | [Upgrade guide](docs/releases/v1.72.5.md)
 
-[![Fire TV UI 1.72.4 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1724-code197-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.72.5 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1725-code198-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.72.4. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.72.5. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -66,7 +66,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Feature | What it does | Guide |
 | --- | --- | --- |
 | Illustrated Help | Press Left to read instructions, Select to enlarge an example or Right to open linked settings. | [Help](docs/configuration.md#help) |
-| App Manager | Hide apps and cards separately. Saving keeps visibility and icon choices for unavailable TV inputs. | [App Manager](docs/configuration.md#app-manager) |
+| App Manager | Hide apps and cards separately. Retry a failed save without reentering changes. Saving keeps visibility and icon choices for unavailable TV inputs. | [App Manager](docs/configuration.md#app-manager) |
 | Settings | The heading stays visible while you scroll. The highlighted row has room to expand at the top and bottom. | [Configuration](docs/configuration.md) |
 | App artwork | Apps without a TV banner show an icon and name. Blank names fall back to the application or package name. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | App PINs | Hold Select on an app and scroll down to **App PIN** to require four digits when opening its tile. The lock applies only in the launcher and stays on this device. | [PIN setup](docs/configuration.md#layout-and-focus) |
@@ -205,9 +205,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Sixth setup still selected after reopening the list in Fire TV UI 1.72.4 on Google TV](art/screenshots/setup-return-ui1724-code197-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Apps per row with the current preset selected in Fire TV UI 1.72.5 on Google TV](art/screenshots/grid-choice-ui1725-code198-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Returning to Saved setups in Fire TV UI 1.72.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Retrying app and layout saves in Fire TV UI 1.72.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
