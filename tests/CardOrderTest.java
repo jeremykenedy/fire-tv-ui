@@ -14,6 +14,14 @@ public final class CardOrderTest {
   check(CardOrderRules.ordered(Arrays.asList(one,newItem),saved,feed).equals(Arrays.asList(one,newItem)));
   saved=CardOrderRules.move(saved,feed,published,two,1);
   check(CardOrderRules.ordered(published,saved,feed).equals(published));
+  List<String> partial=Arrays.asList(one,three,newItem);
+  saved=CardOrderRules.move(saved,feed,partial,one,1);
+  check(CardOrderRules.ordered(partial,saved,feed).equals(Arrays.asList(three,one,newItem)));
+  List<String> restored=Arrays.asList(newItem,three,one,two);
+  check(CardOrderRules.ordered(restored,saved,feed).equals(Arrays.asList(three,two,one,newItem)));
+  saved=CardOrderRules.move(saved,feed,Arrays.asList(newItem,three),newItem,-1);
+  check(CardOrderRules.ordered(restored,saved,feed).equals(Arrays.asList(newItem,two,one,three)));
+  check(saved.containsAll(untouched));
   for(String record:saved)check(CardOrderRules.valid(record)&&!record.contains("intent"));
   check(!CardOrderRules.valid(feed+":9999:"+one));
   try{CardOrderRules.move(saved,feed,published,newItem,-1);throw new AssertionError();}catch(IllegalArgumentException expected){}

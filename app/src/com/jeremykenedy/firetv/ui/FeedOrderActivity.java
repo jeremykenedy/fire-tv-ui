@@ -51,7 +51,7 @@ public final class FeedOrderActivity extends CardActivity {
         body.removeAllViews();
         final boolean mixed = HomeContentOrder.enabled(this);
         body.addView(text(mixed ? "Move widget columns and channel cards into one shared order. A column keeps one large widget or two small widgets. Use the existing widget controls to change individual widgets. Unavailable feeds keep their saved positions."
-                : "Move Plex, IPTV and other feed cards left or right on Home. This is separate from ordering the items inside a feed. Hidden sources keep their position.", 18, MUTED));
+                : "Move channel cards left or right on Home. Missing feeds keep their places when you move other cards. Reset top-level order clears all saved feed positions.", 18, MUTED));
         TextView mode = button("Show widgets and cards together: " + (mixed ? "On" : "Off"), new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View view) {
                 try {

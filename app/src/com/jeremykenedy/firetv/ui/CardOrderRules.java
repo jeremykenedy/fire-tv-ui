@@ -3,6 +3,7 @@ package com.jeremykenedy.firetv.ui;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -45,13 +46,23 @@ final class CardOrderRules {
         int from = order.indexOf(item);
         if (from < 0) throw new IllegalArgumentException("This card is no longer available.");
         int to = Math.max(0, Math.min(order.size() - 1, from + direction));
-        Collections.swap(order, from, to);
-        Set<String> result = new HashSet<>(saved);
-        for (String record : saved) if (record.startsWith(feed + ":")) result.remove(record);
-        if (result.size() + order.size() > LIMIT)
+        Set<String> result = new HashSet<>();
+        List<String> records = new ArrayList<>();
+        for (String record : saved) {
+            if (!record.startsWith(feed + ":")) result.add(record);
+            else if (valid(record)) records.add(record);
+        }
+        // Ranks are zero-padded. Keep missing slots and swap only the two visible neighbors.
+        Collections.sort(records);
+        Set<String> keys = new LinkedHashSet<>();
+        for (String record : records) keys.add(record.substring(record.lastIndexOf(':') + 1));
+        keys.addAll(order);
+        if (result.size() + keys.size() > LIMIT)
             throw new IllegalStateException("There are too many saved card positions.");
-        for (int i = 0; i < order.size(); i++)
-            result.add(feed + ":" + String.format(java.util.Locale.ROOT, "%04d", i) + ":" + order.get(i));
+        List<String> positions = new ArrayList<>(keys);
+        Collections.swap(positions, positions.indexOf(item), positions.indexOf(order.get(to)));
+        for (int i = 0; i < positions.size(); i++)
+            result.add(feed + ":" + String.format(java.util.Locale.ROOT, "%04d", i) + ":" + positions.get(i));
         return result;
     }
 }
