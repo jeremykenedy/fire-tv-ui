@@ -25,7 +25,7 @@ public class ContentResolver { public java.io.InputStream openInputStream(androi
 import java.util.*;
 public class Context {
  public final java.io.File files; public final Prefs prefs=new Prefs(); public Context(java.io.File f){files=f;files.mkdirs();}
- public java.io.File getFilesDir(){return files;} public ContentResolver getContentResolver(){return new ContentResolver();}
+ public java.io.File getCacheDir(){return files;} public java.io.File getFilesDir(){return files;} public ContentResolver getContentResolver(){return new ContentResolver();}
  public static class Prefs implements SharedPreferences {
   public final Map<String,Object> values=new LinkedHashMap<>(); public int failures;
   public Map<String,?> getAll(){return new LinkedHashMap<>(values);}
@@ -41,6 +41,30 @@ public class Context {
 }''',
             'android/net/Uri.java': '''package android.net;
 public class Uri { final java.net.URI value; private Uri(String s){value=java.net.URI.create(s);} public static Uri parse(String s){return new Uri(s);} public static Uri fromFile(java.io.File f){return new Uri(f.toURI().toString());} public String getPath(){return value.getPath();} public String getScheme(){return value.getScheme();} public String toString(){return value.toString();} }''',
+            'android/graphics/Bitmap.java': 'package android.graphics; public class Bitmap {public void recycle(){}}',
+            'android/graphics/BitmapFactory.java': '''package android.graphics;
+public class BitmapFactory {
+ public static class Options {public boolean inJustDecodeBounds;public int inSampleSize,outWidth,outHeight;}
+ public static Bitmap decodeFile(String path, Options opts) throws java.io.IOException {
+  java.awt.image.BufferedImage image=javax.imageio.ImageIO.read(new java.io.File(path));
+  if(image==null)return null;
+  opts.outWidth=image.getWidth();opts.outHeight=image.getHeight();
+  return opts.inJustDecodeBounds?null:new Bitmap();
+ }
+}''',
+            'com/jeremykenedy/firetv/ui/BackupStore.java': '''package com.jeremykenedy.firetv.ui;
+import org.json.JSONObject;
+class BackupStore {
+ static final int MAX_BYTES=8388608;
+ static java.io.File folder;
+ static java.io.File file(boolean incoming){return new java.io.File(folder,"backup.txt");}
+ static JSONObject portableSettings(android.content.Context c){return new JSONObject(c.prefs.values);}
+ static void apply(android.content.Context c,String data) throws Exception {
+  JSONObject value=new JSONObject(data);
+  c.prefs.values.clear();
+  for(java.util.Iterator<String> it=value.keys();it.hasNext();){String k=it.next();c.prefs.values.put(k,value.get(k));}
+ }
+}''',
             'android/util/AtomicFile.java': '''package android.util;
 public class AtomicFile {
  final java.io.File file,temp; public static boolean failNext;
@@ -65,6 +89,7 @@ final class DeviceSettings {static android.content.SharedPreferences prefs(andro
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupSettings.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AppearancePresets.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupStore.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/ImageBackup.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardTiming.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardSize.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardRules.java'),

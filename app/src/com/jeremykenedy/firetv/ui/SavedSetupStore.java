@@ -13,8 +13,8 @@ import java.util.*;
 final class SavedSetupStore {
     static final int MAX_SETUPS = 24;
     private static final int MAX_JSON = 4 * 1024 * 1024;
-    private static final long MAX_ASSETS = 96L * 1024 * 1024;
-    private static final Object LOCK = new Object();
+    static final long MAX_ASSETS = 96L * 1024 * 1024;
+    static final Object LOCK = new Object();
     private final Context context;
     private final File directory;
     private final AtomicFile file;
@@ -269,6 +269,16 @@ final class SavedSetupStore {
             }
         }
         return result;
+    }
+
+    void pruneUnusedImages() {
+        synchronized (LOCK) {
+            try {
+                prune(read());
+            } catch (Exception ignored) {
+                // Leave saved images intact if the list of setups is unavailable.
+            }
+        }
     }
 
     private void prune(JSONObject data) {

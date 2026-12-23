@@ -28,7 +28,7 @@ public final class BackupStore {
     public static final String BACKUP_NAME = "fire-tv-ui-backup.txt";
     public static final String IMPORT_NAME = "fire-tv-ui-import.txt";
     private static final String NOTICE_SHOWN = "accessibility_consent_shown";
-    private static final int MAX_BYTES = 8 * 1024 * 1024;
+    static final int MAX_BYTES = 8 * 1024 * 1024;
 
     private BackupStore() {
     }
@@ -42,8 +42,7 @@ public final class BackupStore {
         return Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager();
     }
 
-    public static void save(Context context) throws IOException, JSONException {
-        requireAccess();
+    static JSONObject portableSettings(Context context) throws JSONException {
         JSONObject data = new JSONObject();
         for (Map.Entry<String, ?> entry : preferences(context).getAll().entrySet()) {
             if (isPortable(entry.getKey())) {
@@ -52,6 +51,12 @@ public final class BackupStore {
                         ? new JSONArray((Set<?>) value) : value);
             }
         }
+        return data;
+    }
+
+    public static void save(Context context) throws IOException, JSONException {
+        requireAccess();
+        JSONObject data = portableSettings(context);
         File target = file(false);
         File parent = target.getParentFile();
         if (!parent.isDirectory() && !parent.mkdirs()) {
@@ -159,7 +164,7 @@ public final class BackupStore {
         return new String(result.toByteArray(), StandardCharsets.UTF_8);
     }
 
-    private static void apply(Context context, String contents) throws JSONException, IOException {
+    static void apply(Context context, String contents) throws JSONException, IOException {
         apply(context, contents, true);
     }
 

@@ -24,6 +24,8 @@ import java.util.Date;
 public final class BackupActivity extends CardActivity {
     private TextView status;
     private int focusedAction;
+    private static final java.util.concurrent.atomic.AtomicBoolean copying =
+            new java.util.concurrent.atomic.AtomicBoolean();
 
     public static void open(Context context) {
         context.startActivity(new Intent(context, BackupActivity.class));
@@ -44,6 +46,8 @@ public final class BackupActivity extends CardActivity {
         root.addView(button("Restore saved TV backup", 1));
         root.addView(button("Restore backup sent from computer", 2));
         root.addView(button("Allow TV backup access", 3));
+        root.addView(button("Save settings with pictures", 4));
+        root.addView(button("Restore settings with pictures", 5));
         TextView hint = text("The Fire TV CLI can retrieve this backup or send one to the TV. Press Back to return.",
                 14, Color.rgb(151, 164, 183));
         hint.setPadding(0, dp(20), 0, 0);
@@ -86,7 +90,11 @@ public final class BackupActivity extends CardActivity {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (action == 0) {
+                if (copying.get()) {
+                    message("Backup in progress", "Wait for the pictures to finish copying.");
+                } else if (action >= 4) {
+                    confirmPictures(action == 5);
+                } else if (action == 0) {
                     save();
                 } else if (action == 3) {
                     allowAccess();
@@ -99,6 +107,72 @@ public final class BackupActivity extends CardActivity {
         params.bottomMargin = dp(6);
         button.setLayoutParams(params);
         return button;
+    }
+
+    private void confirmPictures(boolean restore) {
+        if (!BackupStore.hasAccess() || (Build.VERSION.SDK_INT < 30 && checkSelfPermission(
+                restore ? Manifest.permission.READ_EXTERNAL_STORAGE : Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED)) {
+            message("Backup access needed", "Choose Allow TV backup access, then try again.");
+            return;
+        }
+        String location = "TV Downloads / " + ImageBackup.NAME;
+        String prompt = restore ? "Replace your layout and settings with the pictures and settings from "
+                + location + "? Only restore a file you trust."
+                : "Save settings, wallpaper and custom icons to " + location
+                + "? This replaces the previous ZIP. Keep it private. Videos are excluded.";
+        new AlertDialog.Builder(this).setTitle(restore ? "Restore pictures and settings?" : "Save pictures and settings?")
+                .setMessage(prompt).setNegativeButton("Cancel", null)
+                .setPositiveButton(restore ? "Restore" : "Save", new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                        copyPictures(restore);
+                    }
+                }).show();
+    }
+
+    private void copyPictures(boolean restore) {
+        if (!copying.compareAndSet(false, true)) return;
+        final android.app.Dialog progress = new AlertDialog.Builder(this)
+                .setMessage(restore ? "Checking pictures and restoring settings..." : "Saving pictures and settings...")
+                .setCancelable(false).show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                ImageBackup backup = new ImageBackup(getApplicationContext());
+                try {
+                    int count = restore ? 0 : backup.save();
+                    if (restore) backup.restore();
+                    complete(null, count);
+                } catch (Exception error) {
+                    complete(error, 0);
+                }
+            }
+
+            private void complete(Exception error, int count) {
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        copying.set(false);
+                        if (isFinishing() || isDestroyed()) return;
+                        progress.dismiss();
+                        if (error != null) pictureFailure(error);
+                        else if (restore) reopenHome();
+                        else message("Backup saved", "Settings and pictures saved to TV Downloads / "
+                                + ImageBackup.NAME + ". The ZIP contains " + count + (count == 1 ? " picture." : " pictures."));
+                    }
+                });
+            }
+        }, "backup-pictures").start();
+    }
+
+    private void pictureFailure(Exception error) {
+        if (error instanceof FileNotFoundException || error instanceof SecurityException) {
+            message("Backup could not be completed",
+                    "Check backup access and choose any missing wallpaper or icons again. Your previous ZIP is unchanged.");
+        } else if (error instanceof java.util.zip.ZipException || error instanceof org.json.JSONException) {
+            message("Backup could not be completed",
+                    "This picture backup is damaged or incomplete. Copy the original ZIP to TV Downloads and try again.");
+        } else {
+            failure(error);
+        }
     }
 
     private void save() {
@@ -142,6 +216,10 @@ public final class BackupActivity extends CardActivity {
             restoreFailure(incoming, error);
             return;
         }
+        reopenHome();
+    }
+
+    private void reopenHome() {
         try {
             Intent main = getPackageManager().getLaunchIntentForPackage(getPackageName());
             if (main == null) {

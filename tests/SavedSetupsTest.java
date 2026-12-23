@@ -16,7 +16,42 @@ public class SavedSetupsTest {
     private static void rejects(Work work, String label) throws Exception {
         checks++; try {work.run();} catch (Exception expected) {return;} throw new AssertionError(label);
     }
+    private static void portablePictures(File folder) throws Exception {
+        Context context = new Context(folder);
+        BackupStore.folder = folder;
+        File source = new File(folder, "source.png");
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(12, 9, 1), "png", source);
+        byte[] original = Files.readAllBytes(source.toPath());
+        String uri = Uri.fromFile(source).toString();
+        context.prefs.values.put("custom_wallpaper_uri", uri);
+        context.prefs.values.put("app_visibility", new JSONObject()
+                .put("movie", new JSONObject().put("customIconUri", uri)).toString());
+        ImageBackup archive = new ImageBackup(context);
+        check(archive.save() == 1, "Deduplicate a shared picture");
+        Files.delete(source.toPath());
+        rejects(archive::save, "Missing source must preserve previous archive");
+        context.prefs.values.clear();
+        archive.restore();
+        Map<String, ?> restored = context.prefs.getAll();
+        String wallpaper = (String) restored.get("custom_wallpaper_uri");
+        String icon = new JSONObject((String) restored.get("app_visibility"))
+                .getJSONObject("movie").getString("customIconUri");
+        check(icon.equals(wallpaper) && !uri.equals(icon) && Arrays.equals(original,
+                Files.readAllBytes(new File(Uri.parse(icon).getPath()).toPath())), "Restore private copy");
+        File zip = new File(folder, ImageBackup.NAME);
+        try (java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(new java.io.FileOutputStream(zip))) {
+            out.putNextEntry(new java.util.zip.ZipEntry("settings.json"));
+            out.write(new JSONObject().put("custom_wallpaper_uri", "images/1").toString().getBytes());
+            out.putNextEntry(new java.util.zip.ZipEntry("images/0"));
+            out.write(original);
+        }
+        rejects(archive::restore, "Reject missing referenced image");
+        check(restored.equals(context.prefs.getAll())
+                && new File(folder, "saved-setups").list().length == 1, "Failed import leaves no partial files");
+    }
+
     public static void main(String[] args) throws Exception {
+        portablePictures(new File(args[0], "pictures"));
         Context c = new Context(new File(args[0], "data"));
         c.prefs.values.put("icon_focus_growth", 30);
         c.prefs.values.put("icon_focus_shadow_size", 38);
