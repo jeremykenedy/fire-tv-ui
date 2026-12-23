@@ -23,6 +23,8 @@ See [Home button on Fire TV](installation.md#home-button-on-fire-tv) for device 
 
 Open **Settings > UI settings > Apps**. If the launcher is still finding installed apps, wait for the list or press Back to leave. When the list appears, focus starts on the first **Hide** checkbox. If Android returns no apps, press Back to return to settings. Save is available only with a populated list.
 
+Saving keeps the visibility and icon choices of inputs and apps missing from the list. For example, you can hide an app while a receiver is disconnected without losing the receiver’s saved settings.
+
 App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
 
 Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save**. When the button turns light with dark text, press Select to keep the changes. Press Up to return to the app list without saving. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.8 App Manager and unavailable inputs](releases/v1.71.8.md)
+
 - [Fire TV UI 1.71.7 Returning apps](releases/v1.71.7.md)
 
 - [Fire TV UI 1.71.6 Moving apps and folders](releases/v1.71.6.md)

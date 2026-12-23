@@ -1,0 +1,26 @@
+{
+  "version": "1.71.8",
+  "versionCode": 190,
+  "apkSha256": "dac7997100094d8a448330d3d4f38f0b43610a7c26f543e7d3e7db2c2e79ca93",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "be164ae88dc4b8e49835248d59bb572e0b66f55c",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.7 installation. The same Google TV emulator shows the app before saving, after hiding and after restoring it. HDMI entries were in the saved layout only.",
+  "images": [
+    {
+      "file": "art/screenshots/hide-app-ui1718-code190-api34.png",
+      "sha256": "c33cfd947519a47d8be3e58cf915aed704806d61ed89377d1e6778d16146d8bd",
+      "caption": "YouTube selected for hiding in App Manager"
+    },
+    {
+      "file": "art/screenshots/hidden-app-ui1718-code190-api34.png",
+      "sha256": "d963f325b9f339f5cc83cd5a6106b4e253055bbbc203baa8d35bfa3ac67a97fd",
+      "caption": "Home after hiding YouTube"
+    },
+    {
+      "file": "art/screenshots/home-ui1718-code190-api34.png",
+      "sha256": "a12271418c1c984185b7c82b39d731320907be29c7d638e6de049dd348be345c",
+      "caption": "Home after showing YouTube again"
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.8 (code 190) on Google TV API 34 at 1920x1080. The same Google TV emulator shows the app before saving, after hiding and after restoring it. HDMI entries were in the saved layout only.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/hide-app-ui1718-code190-api34.png" alt="Fire TV UI 1.71.8 YouTube selected for hiding in App Manager"><br>YouTube selected for hiding in App Manager</td>
+    <td><img src="../art/screenshots/hidden-app-ui1718-code190-api34.png" alt="Fire TV UI 1.71.8 Home after hiding YouTube"><br>Home after hiding YouTube</td>
+    <td><img src="../art/screenshots/home-ui1718-code190-api34.png" alt="Fire TV UI 1.71.8 Home after showing YouTube again"><br>Home after showing YouTube again</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1718-code190-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.71.8.md).
+
+## Historical stable 1.71.7 interface
+
 Fire TV UI 1.71.7 (code 189) on Google TV API 34 at 1920x1080. Tools contains Settings. The sample app has one TV shortcut and a second launcher entry. The emulator has no HDMI ports.
 
 <table>
