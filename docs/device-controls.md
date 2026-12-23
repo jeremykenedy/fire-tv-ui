@@ -110,6 +110,14 @@ adb -s DESTINATION_TV_IP:5555 shell am broadcast --include-stopped-packages -n c
 
 Restore replaces validated launcher preferences. The import file remains separate from the canonical backup. Backups can contain private widget, weather or other user-entered values; keep transferred files private. Android permissions, VPN consent, external media and other apps' settings are not included. Recheck the selected screensaver, timers and Home routing on the destination. Do not uninstall or overwrite a source backup until the destination is verified.
 
+## Restore a layout from another room
+
+Open **Settings > Backup/Restore > Manage TV backups**. Pick a saved TV backup, a text backup sent from a computer or **Restore settings with pictures**. Choose **Layout only** in the prompt to apply the Home presentation choices in the backup. Press Back to cancel.
+
+- App order, grid size, folders, styles, card settings and widgets can change. A picture ZIP can also supply a still wallpaper and custom app icons. Text backups still need accessible media.
+- This TV keeps its input names, input icons and input visibility. Startup, protection, text size and reduced motion stay local. The launcher makes no requests to change the TV’s network assignment, media volume or HDMI hardware settings during layout import.
+- Use **Restore** to apply all portable settings, including the other TV’s input names. Use only trusted backups. CLI restore commands continue to use full restore.
+
 ## Backups with pictures
 
 1. Open **Settings > Backup/Restore > Manage TV backups**. Choose **Allow TV backup access** if needed.
