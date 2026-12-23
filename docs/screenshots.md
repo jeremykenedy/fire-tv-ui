@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.6 (code 188) on Google TV API 34 at 1920x1080. Media contains YouTube. These captures show remote moves on a Google TV emulator without physical inputs.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/move-folder-ui1716-code188-api34.png" alt="Fire TV UI 1.71.6 Move Folder selected for Media"><br>Move Folder selected for Media</td>
+    <td><img src="../art/screenshots/folder-first-ui1716-code188-api34.png" alt="Fire TV UI 1.71.6 Media in the first position after restarting Home"><br>Media in the first position after restarting Home</td>
+    <td><img src="../art/screenshots/home-ui1716-code188-api34.png" alt="Fire TV UI 1.71.6 Home with Google Play moved ahead of Media and Settings"><br>Home with Google Play moved ahead of Media and Settings</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1716-code188-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.71.6.md).
+
+## Historical stable 1.71.5 interface
+
 Fire TV UI 1.71.5 (code 187) on Google TV API 34 at 1920x1080. The signed upgrade included an intermediate test build. The two Home layouts show distinct saved orders on the same emulator.
 
 <table>

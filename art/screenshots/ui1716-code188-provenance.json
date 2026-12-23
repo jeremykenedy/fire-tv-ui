@@ -1,0 +1,26 @@
+{
+  "version": "1.71.6",
+  "versionCode": 188,
+  "apkSha256": "4de98ee96b44a25d1e3450a2f99acd7cc3e85dc7d4f5468828db8617219a2adb",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "81408e095d72d74c2c558cd9c731484dff806d71",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.5 installation. Media contains YouTube. These captures show remote moves on a Google TV emulator without physical inputs.",
+  "images": [
+    {
+      "file": "art/screenshots/move-folder-ui1716-code188-api34.png",
+      "sha256": "15db094707bb1351093f55c75c06c5503a4ab36751bb3cd841b726a468115458",
+      "caption": "Move Folder selected for Media"
+    },
+    {
+      "file": "art/screenshots/folder-first-ui1716-code188-api34.png",
+      "sha256": "7b2bd62dc73e9a76c394e94356646a276ee1b1c186f1ed5489bd634931022118",
+      "caption": "Media in the first position after restarting Home"
+    },
+    {
+      "file": "art/screenshots/home-ui1716-code188-api34.png",
+      "sha256": "95aa5c6033546a3b5bfa5fae14645d61c8a97456f656f99b175b650b468ac54c",
+      "caption": "Home with Google Play moved ahead of Media and Settings"
+    }
+  ]
+}
