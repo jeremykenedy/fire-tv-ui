@@ -35,6 +35,7 @@ abstract class HomeWidget extends LinearLayout {
             case "Scoreboard": screen = ScoreboardActivity.class; break;
             case "Astronomy": screen = AstronomyActivity.class; break;
             case "History": screen = HistoryActivity.class; break;
+            case "DailyWord": screen = DailyWordActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
@@ -71,6 +72,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("Scoreboard")) return new ScoreboardView(context, id);
         if (type.equals("Astronomy")) return new AstronomyView(context);
         if (type.equals("History")) return new HistoryView(context);
+        if (type.equals("DailyWord")) return new DailyWordView(context);
         return new NowPlayingView(context);
     }
 
