@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.74.1 Status bar shortcuts](releases/v1.74.1.md)
+
 - [Fire TV UI 1.74.0 Status bar weather and clock](releases/v1.74.0.md)
 
 - [Fire TV UI 1.73.3 Reduced motion in Settings](releases/v1.73.3.md)

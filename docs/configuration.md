@@ -361,6 +361,14 @@ Select the tile to read today’s prompt. **Show yesterday** opens the previous 
 
 The widget cycles through 31 original prompts using the TV’s local date. Both sizes follow the same schedule. It works offline without an account. If the day is off, check the TV’s date and time zone.
 
+## Status bar shortcuts
+
+Move up to the status bar on Home. Select the network icon for network settings, the gear for TV settings or the sliders for launcher preferences.
+
+To use the quick panel, turn on **Settings > UI settings > Status Bar > Minimal status bar**. Return to Home, move up to the clock and press Select. Use the directional pad to choose a shortcut. Press Back to dismiss the panel. To restore the full bar, open **Preferences > UI settings > Status Bar** and turn off **Minimal status bar**.
+
+Some TVs only offer a general settings screen for Network, Sound, Accessibility or Display. Google Home requires a compatible app on the TV. If a shortcut has no available destination, the launcher displays a message.
+
 ## Status bar weather and clock
 
 Open **Settings > UI settings > Status Bar**. Toggle **Use 24-hour clock** to change the time format. The clock follows the TV time zone.
