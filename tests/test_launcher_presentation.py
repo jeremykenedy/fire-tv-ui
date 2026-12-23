@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel; public boolean allApps, reduced; public boolean getBoolean(String key,boolean fallback){return key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             activity.write_text('package android.app; public class Activity { public int recreates; public void recreate(){recreates++;} }')
@@ -143,6 +143,12 @@ public class LauncherLayoutTest {
   if(LauncherLayout.multipleHomeRows())throw new AssertionError("Vertical placement changed");
   prefs.textSize=150;LauncherLayout.resumed(home);LauncherLayout.resumed(home);
   if(home.recreates!=4)throw new AssertionError("Text size should refresh Home once");
+  prefs.reduced=true;
+  if(LauncherLayout.settingsScale()!=1f || LauncherLayout.settingsDuration()!=0)
+    throw new AssertionError("Reduced motion still animates the settings selection");
+  prefs.reduced=false;
+  if(LauncherLayout.settingsScale()!=1.05f || LauncherLayout.settingsDuration()!=150)
+    throw new AssertionError("Settings focus animation did not resume");
   prefs.panel=AppearancePresets.HIGH_CONTRAST;LauncherLayout.resumed(home);
   if(home.recreates!=5 || LauncherLayout.settingsFocus()!=0xffffe45c || LauncherLayout.settingsBackground()!=0xff000000L || LauncherLayout.settingsLabelAlpha(.8f)!=1f)
     throw new AssertionError("High contrast missing in Settings");
@@ -154,5 +160,8 @@ public class LauncherLayoutTest {
   prefs.rows=7;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Excess row fallback");
  }
 }''')
-            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(settings), str(check), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AppearancePresets.java'), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/LauncherText.java'), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/LauncherLayout.java')], check=True)
+            source = ROOT / 'app/src/com/jeremykenedy/firetv/ui'
+            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(settings), str(check),
+                            str(source / 'AppearancePresets.java'), str(source / 'LauncherText.java'),
+                            str(source / 'MenuMotionOptions.java'), str(source / 'LauncherLayout.java')], check=True)
             subprocess.run(['java', '-cp', temp, 'com.jeremykenedy.firetv.ui.LauncherLayoutTest'], check=True)

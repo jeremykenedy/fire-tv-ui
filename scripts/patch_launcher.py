@@ -18,7 +18,7 @@ from menu_motion_patch import patch_menu_motion
 from tile_appearance_patch import patch_tile_appearance
 from card_controls_patch import patch_card_controls
 from featured_artwork_patch import patch_featured_artwork
-from settings_focus_patch import patch_settings_focus, pin_settings_heading, patch_side_menu_colors
+from settings_focus_patch import patch_settings_focus, pin_settings_heading, patch_side_menu_colors, patch_settings_motion
 from remote_buttons_patch import patch_remote_buttons
 from mixed_home_patch import patch_mixed_home
 
@@ -432,6 +432,7 @@ def patch(decoded):
         '    invoke-static {v0, v8, v11}, Landroidx/compose/foundation/layout/d;->h(LZ/o;FF)LZ/o;'))
     patch_settings_focus(class_paths)
     patch_side_menu_colors(class_paths)
+    patch_settings_motion(class_paths)
     patch_icon_focus(class_paths)
     patch_featured_card_size(class_paths)
     patch_widget_contrast(class_paths)

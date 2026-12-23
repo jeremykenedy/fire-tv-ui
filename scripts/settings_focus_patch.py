@@ -94,3 +94,19 @@ def patch_side_menu_colors(paths):
                             f'    invoke-static {{{alpha}}}, {layout}->settingsLabelAlpha(F)F\n'
                             f'    move-result {alpha}\n')
         path.write_text(text)
+
+
+def patch_settings_motion(paths):
+    layout = 'Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+    # Main menu, accessibility, submenu and gradient rows each animate focus.
+    for name, rows in (('LQ3/M7;', [(12, 13), (6, 9)]), ('LA3/a;', [(9, 11), (20, 14)])):
+        path = paths[name]
+        text = path.read_text()
+        for scale, duration in rows:
+            text = replace_once(text, f'    const v{scale}, 0x3f866666    # 1.05f',
+                                f'    invoke-static {{}}, {layout}->settingsScale()F\n'
+                                f'    move-result v{scale}')
+            text = replace_once(text, f'    const/16 v{duration}, 0x96\n',
+                                f'    invoke-static {{}}, {layout}->settingsDuration()I\n'
+                                f'    move-result v{duration}\n')
+        path.write_text(text)

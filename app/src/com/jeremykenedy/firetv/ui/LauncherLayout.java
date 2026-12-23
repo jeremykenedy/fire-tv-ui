@@ -98,6 +98,18 @@ public final class LauncherLayout {
                 + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + highContrast();
     }
 
+    private static boolean reducedMotion() {
+        return current != null && current.getBoolean(MenuMotionOptions.REDUCED, false);
+    }
+
+    public static float settingsScale() {
+        return reducedMotion() ? 1f : 1.05f;
+    }
+
+    public static int settingsDuration() {
+        return reducedMotion() ? 0 : 150;
+    }
+
     private static boolean highContrast() {
         return current != null && current.getInt(AppearancePresets.PANEL_FOCUS, 0) == AppearancePresets.HIGH_CONTRAST;
     }
