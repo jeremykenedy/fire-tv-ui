@@ -11,6 +11,13 @@ final class CardSourceStatus {
         return sources == 1 ? "1 source found" : sources + " sources found";
     }
 
+    static String recommendations(boolean enabled, boolean access, boolean connected) {
+        if (!enabled) return "App recommendation cards (Off)";
+        if (!access) return "App recommendation cards (Notification access needed)";
+        if (!connected) return "App recommendation cards (Waiting for connection)";
+        return "App recommendation cards (Connected)";
+    }
+
     static String app(boolean installed, int cards, boolean failed) {
         if (!installed) return "Not installed on this TV";
         if (failed) return "Installed; card availability could not be read";

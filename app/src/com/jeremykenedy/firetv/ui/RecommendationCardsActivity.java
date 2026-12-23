@@ -1,7 +1,5 @@
 package com.jeremykenedy.firetv.ui;
 
-import android.app.NotificationManager;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -84,12 +82,7 @@ public final class RecommendationCardsActivity extends CardActivity {
 
     private void refresh() {
         if (report == null) return;
-        boolean access;
-        if (android.os.Build.VERSION.SDK_INT >= 27) {
-            NotificationManager manager = getSystemService(NotificationManager.class);
-            access = manager != null && manager.isNotificationListenerAccessGranted(
-                    new ComponentName(this, RecommendationService.class));
-        } else access = false;
+        boolean access = RecommendationService.hasAccess(this);
         toggle.setText(RecommendationService.enabled(this) ? "App recommendation cards: ON" : "App recommendation cards: OFF");
         report.setText("\nNotification access: " + (access ? "allowed" : "not allowed")
                 + "\n" + RecommendationService.status() + "\n");

@@ -2,6 +2,7 @@ package com.jeremykenedy.firetv.ui;
 
 import android.app.ActivityOptions;
 import android.app.Notification;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.ContentProviderOperation;
@@ -56,6 +57,17 @@ public final class RecommendationService extends NotificationListenerService {
             throw new IllegalStateException("The recommendation setting could not be saved.");
         }
         refresh(context);
+    }
+
+    static boolean hasAccess(Context context) {
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        return manager != null && manager.isNotificationListenerAccessGranted(
+                new ComponentName(context, RecommendationService.class));
+    }
+
+    static boolean isConnected() {
+        RecommendationService service = connected;
+        return service != null && service.active;
     }
 
     static String status() { return status; }

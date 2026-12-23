@@ -13,6 +13,7 @@ import java.util.Map;
 
 public final class CardSourcesActivity extends CardActivity {
     private TextView report;
+    private TextView recommendations;
     private TextView refresh;
     private int generation;
 
@@ -21,6 +22,12 @@ public final class CardSourcesActivity extends CardActivity {
         super.onCreate(state);
         title("Featured card sources");
         LinearLayout body = scrollBody();
+        recommendations = button("App recommendation cards", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(CardSourcesActivity.this, RecommendationCardsActivity.class));
+            }
+        });
+        addButton(body, recommendations);
         report = text("Reading card sources...", 18, INK);
         body.addView(report);
         body.addView(
@@ -72,24 +79,19 @@ public final class CardSourcesActivity extends CardActivity {
                                                 CardSourcesActivity.this, PlexCardsActivity.class));
                             }
                         }));
-        addButton(
-                body,
-                button(
-                        "App recommendation cards",
-                        new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-                                startActivity(
-                                        new Intent(
-                                                CardSourcesActivity.this,
-                                                RecommendationCardsActivity.class));
-                            }
-                        }));
-        refresh.requestFocus();
+        recommendations.requestFocus();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         readSources();
     }
 
     private void readSources() {
+        recommendations.setText(CardSourceStatus.recommendations(
+                RecommendationService.enabled(this), RecommendationService.hasAccess(this),
+                RecommendationService.isConnected()));
         final int request = ++generation;
         refresh.setClickable(false);
         report.setText("Reading card sources...");

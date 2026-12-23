@@ -2,6 +2,14 @@ package com.jeremykenedy.firetv.ui;
 
 public final class CardSourceStatusTest {
     public static void main(String[] args) {
+        check(CardSourceStatus.recommendations(false, true, true).contains("Off"),
+                "Notification permission alone must not imply that cards are enabled.");
+        check(CardSourceStatus.recommendations(true, false, false).contains("access needed"),
+                "A missing grant should lead to notification access setup.");
+        check(CardSourceStatus.recommendations(true, true, false).contains("Waiting"),
+                "An allowed listener may still be disconnected.");
+        check(CardSourceStatus.recommendations(true, true, true).contains("Connected"),
+                "A connected listener is independent of how many cards it received.");
         check(CardSourceStatus.refreshResult(0, 0).contains("No published cards"), "Empty scan");
         check(CardSourceStatus.refreshResult(1, 0).equals("1 source found"), "One publisher");
         check(CardSourceStatus.refreshResult(3, 0).equals("3 sources found"), "Multiple publishers");
