@@ -319,7 +319,8 @@ def patch_home_widgets(paths):
                ('DailyWord', 'Word of the Day'),
                ('WhatToWatch', 'What to Watch'),
                ('DailyArt', 'Daily Art'),
-               ('Tonight', 'Tonight watchlist')]
+               ('Tonight', 'Tonight watchlist'),
+               ('Slideshow', 'Household slideshow')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')

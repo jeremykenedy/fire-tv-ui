@@ -18,6 +18,7 @@ abstract class HomeWidget extends LinearLayout {
         switch (type) {
             case "Countdown": screen = CountdownActivity.class; break;
             case "WorldClock": screen = WorldClockActivity.class; break;
+            case "Slideshow":
             case "PhotoFrame": screen = PhotoFrameActivity.class; break;
             case "TvAudio": screen = TvAudioActivity.class; break;
             case "Network": screen = NetworkSettingsActivity.class; break;
@@ -44,6 +45,7 @@ abstract class HomeWidget extends LinearLayout {
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
         if (type.equals("AirQuality")) intent.putExtra("airQuality", true);
         if (type.equals("Tonight")) intent.putExtra("tonight", true);
+        if (type.equals("Slideshow")) intent.putExtra("slideshow", true);
         context.startActivity(intent);
     }
 
@@ -86,6 +88,7 @@ abstract class HomeWidget extends LinearLayout {
         }
         if (type.equals("DailyArt")) return new DailyArtView(context);
         if (type.equals("Tonight")) return new TonightView(context);
+        if (type.equals("Slideshow")) return new SlideshowView(context, id);
         return new NowPlayingView(context);
     }
 

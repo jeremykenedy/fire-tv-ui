@@ -24,6 +24,8 @@ public final class PhotoFrameActivity extends CardActivity {
     private SharedPreferences prefs;
     private TextView message;
     private boolean loading;
+    private Slideshow slides;
+    private TextView visibility, interval, clear;
 
     private static final class Photo {
         final long number;
@@ -40,19 +42,21 @@ public final class PhotoFrameActivity extends CardActivity {
         id = getIntent().getStringExtra("widget");
         if (id == null) { finish(); return; }
         prefs = getSharedPreferences("photo_frames", MODE_PRIVATE);
-        title("Photo Frame");
+        if (getIntent().getBooleanExtra("slideshow", false)) slides = new Slideshow(this, id);
+        title(slides == null ? "Photo Frame" : "Household slideshow");
         LinearLayout body = scrollBody();
         message = text("Pick a local photo to show everyone who uses this TV. Android may grant access to your whole photo library.", 17, MUTED);
         message.setPadding(0, 0, 0, dp(12));
         body.addView(message);
-        TextView choose = button("Choose a photo", new View.OnClickListener() {
+        TextView choose = button(slides == null ? "Choose a photo" : "Add or remove a photo", new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (PhotoFrame.allowed(PhotoFrameActivity.this)) browse();
                 else requestPermissions(PhotoFrame.permissions(), 1);
             }
         });
         addButton(body, choose);
-        if (prefs.contains(id)) addButton(body, button("Clear photo", new View.OnClickListener() {
+        if (slides != null) slideshowControls(body);
+        else if (prefs.contains(id)) addButton(body, button("Clear photo", new View.OnClickListener() {
             @Override public void onClick(View v) {
                 prefs.edit().remove(id).apply();
                 finish();
@@ -69,6 +73,49 @@ public final class PhotoFrameActivity extends CardActivity {
             }
         }));
         choose.requestFocus();
+    }
+
+    private void slideshowControls(LinearLayout body) {
+        visibility = button("", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                slides.toggleHidden();
+                summary();
+            }
+        });
+        addButton(body, visibility);
+        interval = button("", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                slides.nextInterval();
+                summary();
+            }
+        });
+        addButton(body, interval);
+        clear = button("Clear slideshow", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                AlertDialog prompt = new AlertDialog.Builder(PhotoFrameActivity.this)
+                        .setTitle("Remove all photos from this slideshow?")
+                        .setMessage("The files stay on this TV.")
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Clear", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface dialog, int which) {
+                                slides.clear();
+                                finish();
+                            }
+                        }).show();
+                prompt.getButton(DialogInterface.BUTTON_NEGATIVE).requestFocus();
+            }
+        });
+        addButton(body, clear);
+        summary();
+    }
+
+    private void summary() {
+        message.setText(slides.size() + " selected. " + (slides.hidden() ? "Photos are hidden on Home."
+                : "Everyone using this TV can see the selected photos on Home.")
+                + " Android may grant access to your whole photo library.");
+        visibility.setText(slides.hidden() ? "Show photos on Home" : "Hide photos on Home");
+        interval.setText("Change every " + slides.seconds() + " seconds");
+        clear.setVisibility(slides.size() > 0 ? View.VISIBLE : View.GONE);
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
@@ -105,7 +152,8 @@ public final class PhotoFrameActivity extends CardActivity {
                             message.setText("No accessible photos. Check photo access or add an image to Pictures.");
                             return;
                         }
-                        message.setText("Preview a photo before showing it on Home.");
+                        if (slides != null) summary();
+                        else message.setText("Preview a photo before showing it on Home.");
                         final String[] names = albums.keySet().toArray(new String[0]);
                         new AlertDialog.Builder(PhotoFrameActivity.this).setTitle("Albums").setItems(names,
                                 new DialogInterface.OnClickListener() {
@@ -133,6 +181,7 @@ public final class PhotoFrameActivity extends CardActivity {
         PhotoFrame.WORKER.execute(new Runnable() {
             @Override public void run() {
                 final Bitmap bitmap = PhotoFrame.load(PhotoFrameActivity.this, photo.number);
+                final String digest = slides != null && bitmap != null ? Slideshow.fingerprint(bitmap) : null;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         loading = false;
@@ -141,19 +190,28 @@ public final class PhotoFrameActivity extends CardActivity {
                             message.setText("Cannot open this image. Check access or choose a different photo.");
                             return;
                         }
-                        message.setText("Choose a photo to change this frame.");
+                        if (slides != null) summary();
+                        else message.setText("Choose a photo to change this frame.");
+                        String action = slides == null ? "Use photo" : slides.includes(photo.number)
+                                ? "Remove from slideshow" : "Add to slideshow";
                         ImageView image = new ImageView(PhotoFrameActivity.this);
                         image.setAdjustViewBounds(true);
                         image.setMaxHeight(dp(220));
                         image.setImageBitmap(bitmap);
-                        new AlertDialog.Builder(PhotoFrameActivity.this).setTitle(photo.name).setView(image)
+                        AlertDialog prompt = new AlertDialog.Builder(PhotoFrameActivity.this).setTitle(photo.name).setView(image)
                                 .setNegativeButton("Cancel", null)
-                                .setPositiveButton("Use photo", new DialogInterface.OnClickListener() {
+                                .setPositiveButton(action, new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) {
+                                        if (slides != null) {
+                                            slides.toggle(photo.number, digest);
+                                            summary();
+                                            return;
+                                        }
                                         prefs.edit().putLong(id, photo.number).apply();
                                         finish();
                                     }
                                 }).show();
+                        if (slides != null) prompt.getButton(DialogInterface.BUTTON_NEGATIVE).requestFocus();
                     }
                 });
             }
