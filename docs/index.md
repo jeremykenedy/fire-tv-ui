@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.9 App Manager Save focus](releases/v1.51.9.md)
+
 - [Fire TV UI 1.51.8 App visibility checkmarks](releases/v1.51.8.md)
 
 - [Fire TV UI 1.51.7 App Manager at 200% text](releases/v1.51.7.md)

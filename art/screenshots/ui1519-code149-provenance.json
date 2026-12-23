@@ -1,0 +1,26 @@
+{
+  "version": "1.51.9",
+  "versionCode": 149,
+  "apkSha256": "564df8e355fd901561f7d94ca6d529b08da28aaf72128b9cec3a6f33fc2209a4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "d2104d90aa4e7d9c224aab586e9e218618de39e7",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.8 installation. Save has a light background only when it has focus. The apps on Home depend on the device.",
+  "images": [
+    {
+      "file": "art/screenshots/app-manager-save-focus-ui1519-code149-api34.png",
+      "sha256": "528c9158ffb413fecc257922cd32603d815fec8b7ae939f55e7ba11d176e74d4",
+      "caption": "Save highlighted after moving down through the app list"
+    },
+    {
+      "file": "art/screenshots/app-manager-list-focus-ui1519-code149-api34.png",
+      "sha256": "13c845014f2b58e9f1111a6b864ca9cc7a5087cbd76a3a14a726f4faf85710de",
+      "caption": "Focus back on the app list at 200% text"
+    },
+    {
+      "file": "art/screenshots/home-ui1519-code149-api34.png",
+      "sha256": "4a67dfc7085616e188dc0fa1d20842504fb3357cd5ca7037f6ee3ca53f031a6c",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

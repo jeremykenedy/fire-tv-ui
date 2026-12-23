@@ -19,7 +19,7 @@ Open **Settings > UI settings > Apps**. If the launcher is still finding install
 
 App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#current-stable-interface).
 
-Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save** and press Select to keep the changes. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
+Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save**. When the button turns light with dark text, press Select to keep the changes. Press Up to return to the app list without saving. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
 
 ## Help
 

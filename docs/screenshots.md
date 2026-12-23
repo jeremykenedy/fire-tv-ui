@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.9 (code 149) on Google TV API 34 at 1920x1080. Save has a light background only when it has focus. The apps on Home depend on the device.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-manager-save-focus-ui1519-code149-api34.png" alt="Fire TV UI 1.51.9 Save highlighted after moving down through the app list"><br>Save highlighted after moving down through the app list</td>
+    <td><img src="../art/screenshots/app-manager-list-focus-ui1519-code149-api34.png" alt="Fire TV UI 1.51.9 Focus back on the app list at 200% text"><br>Focus back on the app list at 200% text</td>
+    <td><img src="../art/screenshots/home-ui1519-code149-api34.png" alt="Fire TV UI 1.51.9 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1519-code149-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.51.9.md).
+
+## Historical stable 1.51.8 interface
+
 Fire TV UI 1.51.8 (code 148) on Google TV API 34 at 1920x1080. The example shows pending visibility changes before saving. The apps on Home depend on the device.
 
 <table>
