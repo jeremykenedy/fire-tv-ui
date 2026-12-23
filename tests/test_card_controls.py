@@ -78,6 +78,7 @@ public class HiddenCards {
  public static int paused;public static void pause(){paused++;}public static void resume(){paused--;}public static void changed(){}
 }''',
             'com/jeremykenedy/firetv/ui/FeedOrder.java': '''package com.jeremykenedy.firetv.ui;public class FeedOrder {
+ static String channelName(android.content.Context c,String s,long id){return id==7?"Movies":null;}
  static String appName(android.content.Context c,String s){return "Player";}static String key(android.content.Context c,String s,long f){return s+f;}
 }''',
             'com/jeremykenedy/firetv/ui/FeaturedGroups.java': '''package com.jeremykenedy.firetv.ui;public class FeaturedGroups {static void move(String f,int d){}}''',

@@ -50,7 +50,18 @@ public final class CardControlsTest {
                 .put("com.other.app", new JSONObject().put("hideWatchNext", false));
         String encoded = original.toString();
         context.prefs.values.put("app_visibility", encoded); context.prefs.values.put("other-setting", "keep");
+        FeaturedCardMenu.show(context, source, originalIntent, 7, key, "Title", open);
+        AlertDialog.last.choose("Hide this feed");
+        String state = (String) context.prefs.values.get("channel_visibility");
+        JSONObject feed = new JSONObject(state).optJSONObject("7");
+        check(source.equals(feed.get("packageName")) && Boolean.TRUE.equals(feed.get("isHidden"))
+                && "Movies".equals(feed.get("displayName")) && encoded.equals(context.prefs.values.get("app_visibility")),
+                "Hiding one channel leaves its app alone.");
+        FeaturedCardMenu.show(context, source, originalIntent, -1, key, "Watch Next", open);
+        check(!Arrays.asList(AlertDialog.last.options).contains("Hide this feed"), "Watch Next has no channel.");
+        AlertDialog.last.choose("Cancel");
         FeaturedCardMenu.hideSource(context, source);
+        check(state.equals(context.prefs.values.get("channel_visibility")), "App settings leave channel choices intact.");
         JSONObject changed = new JSONObject((String) context.prefs.values.get("app_visibility"));
         check(Boolean.TRUE.equals(changed.optJSONObject(source).get("hideWatchNext")), "Whole source hide writes the existing Boolean choice.");
         check(Boolean.FALSE.equals(changed.optJSONObject(source).get("showIcon")) && "keep".equals(changed.optJSONObject(source).get("custom"))

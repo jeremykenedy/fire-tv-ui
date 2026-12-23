@@ -3,6 +3,7 @@ package com.jeremykenedy.firetv.ui;
 import android.content.Context;
 import android.database.Cursor;
 import android.media.tv.TvContract;
+import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -34,13 +35,48 @@ public final class FeedOrder {
         Set<String> saved = saved(context);
         List<String> positions = CardOrderRules.ordered(keys, saved, GROUP);
         current = new ArrayList<>(positions);
-        if (saved.isEmpty()) { result.addAll(cards); return result; }
-        for (String position : positions)
+        Set<String> hidden = hiddenFeeds(context);
+        if (saved.isEmpty()) {
+            for (int i = 0; i < cards.size(); i++)
+                if (!hidden.contains(keys.get(i))) result.add(cards.get(i));
+            return result;
+        }
+        for (String position : positions) {
+            if (hidden.contains(position)) continue;
             for (int i = 0; i < cards.size(); i++)
                 if (position.equals(keys.get(i))) result.add(cards.get(i));
+        }
         for (int i = 0; i < cards.size(); i++)
             if (keys.get(i) == null) result.add(cards.get(i));
         return result;
+    }
+
+    static String channelName(Context context, String source, long id) {
+        try (Cursor row = context.getContentResolver().query(TvContract.buildChannelUri(id),
+                new String[]{"package_name", "display_name"}, null, null, null)) {
+            if (row != null && row.moveToFirst() && source.equals(row.getString(0)))
+                return row.getString(1);
+        } catch (Exception unavailable) { return null; }
+        return null;
+    }
+
+    private static Set<String> hiddenFeeds(Context context) {
+        Set<String> hidden = new HashSet<>();
+        try {
+            JSONObject channels = new JSONObject(DeviceSettings.prefs(context)
+                    .getString("channel_visibility", "{}"));
+            java.util.Iterator<String> ids = channels.keys();
+            while (ids.hasNext()) {
+                String id = ids.next();
+                JSONObject channel = channels.optJSONObject(id);
+                if (channel == null || !channel.optBoolean("isHidden")) continue;
+                long number = channel.optLong("channelId", -1);
+                if (number < 0 || !Long.toString(number).equals(id)) continue;
+                String key = FeaturedGroups.feedKey(channel.optString("packageName"), number);
+                if (key != null) hidden.add(key);
+            }
+        } catch (RuntimeException | org.json.JSONException invalid) { return Collections.emptySet(); }
+        return hidden;
     }
 
     static List<Feed> read(Context context) {

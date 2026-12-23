@@ -39,6 +39,7 @@ public final class FeaturedCardMenu {
         List<String> choices = new ArrayList<>();
         if (open != null) choices.add("Open");
         if (card != null) choices.add("Hide this title");
+        if (feed >= 0 && validSource(source)) choices.add("Hide this feed");
         if (sourceOption != null) choices.add(sourceOption);
         if (card != null) {
             choices.add("Next title in this feed");
@@ -67,12 +68,13 @@ public final class FeaturedCardMenu {
                                     open.run();
                                     return;
                                 }
-                                if (action.equals(sourceOption)) {
+                                if (action.equals("Hide this feed") || action.equals(sourceOption)) {
                                     try {
-                                        hideSource(context, original);
+                                        if (action.equals("Hide this feed")) hideFeed(context, source, feed);
+                                        else hideSource(context, original);
                                         reload(context);
                                     } catch (IllegalStateException error) {
-                                        new AlertDialog.Builder(context).setTitle("App cards could not be hidden")
+                                        new AlertDialog.Builder(context).setTitle("Cards could not be hidden")
                                                 .setMessage(error.getMessage()).setPositiveButton("OK", null).show();
                                     }
                                     return;
@@ -118,28 +120,41 @@ public final class FeaturedCardMenu {
 
     static void hideSource(Context context, String source) {
         if (!validSource(source)) throw new IllegalStateException("This app's cards are unavailable.");
+        hide(context, "app_visibility", source, -1, null);
+    }
+
+    private static void hideFeed(Context context, String source, long channel) {
+        String name = FeedOrder.channelName(context, source, channel);
+        if (name == null) throw new IllegalStateException("This feed is no longer available.");
+        hide(context, "channel_visibility", source, channel, name);
+    }
+
+    private static void hide(Context context, String setting, String source, long channel, String name) {
         SharedPreferences preferences = DeviceSettings.prefs(context);
-        Object previous = preferences.getAll().get("app_visibility");
+        Object previous = preferences.getAll().get(setting);
         if (previous != null && !(previous instanceof String))
             throw new IllegalStateException("The app card settings could not be read. Existing settings were kept.");
         final String updated;
         try {
             JSONObject all = new JSONObject(previous == null ? "{}" : (String) previous);
-            JSONObject app = all.optJSONObject(source);
-            if (all.has(source) && app == null) throw new IllegalStateException();
-            if (app == null) app = new JSONObject();
-            app.put("hideWatchNext", true);
-            all.put(source, app);
+            String key = channel < 0 ? source : Long.toString(channel);
+            JSONObject entry = all.optJSONObject(key);
+            if (all.has(key) && entry == null) throw new IllegalStateException();
+            if (entry == null) entry = new JSONObject();
+            if (channel < 0) entry.put("hideWatchNext", true);
+            else entry.put("channelId", channel).put("displayName", name)
+                    .put("packageName", source).put("isHidden", true);
+            all.put(key, entry);
             updated = all.toString();
         } catch (Exception invalid) {
             throw new IllegalStateException("The app card settings could not be read. Existing settings were kept.", invalid);
         }
-        if (preferences.edit().putString("app_visibility", updated).commit()
-                && updated.equals(preferences.getAll().get("app_visibility"))) return;
+        if (preferences.edit().putString(setting, updated).commit()
+                && updated.equals(preferences.getAll().get(setting))) return;
         SharedPreferences.Editor rollback = preferences.edit();
-        if (previous == null) rollback.remove("app_visibility");
-        else rollback.putString("app_visibility", (String) previous);
-        if (!rollback.commit() || !java.util.Objects.equals(previous, preferences.getAll().get("app_visibility")))
+        if (previous == null) rollback.remove(setting);
+        else rollback.putString(setting, (String) previous);
+        if (!rollback.commit() || !java.util.Objects.equals(previous, preferences.getAll().get(setting)))
             throw new IllegalStateException("The app card settings could not be recovered. Please try again.");
         throw new IllegalStateException("The app card setting could not be saved. Existing settings were kept.");
     }
