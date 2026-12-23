@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.91.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.91.0) | [Upgrade guide](docs/releases/v1.91.0.md)
+[Download Fire TV UI 1.92.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.92.0) | [Upgrade guide](docs/releases/v1.92.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -122,7 +122,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Dashboard rotation | Choose feeds per dashboard. Return to your manual layout and resume a daily schedule or interval rotation. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
-| Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
+| Remote app buttons | Assign an app directly from Test. Pick the printed button name, rename a shortcut or restore its original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
 | Screensavers | Move across a screensaver’s actions with Left and Right. Use Up and Down to change rows. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
