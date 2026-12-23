@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.10 Recovering a hidden folder](releases/v1.71.10.md)
+
 - [Fire TV UI 1.71.9 Folder previews](releases/v1.71.9.md)
 
 - [Fire TV UI 1.71.8 App Manager and unavailable inputs](releases/v1.71.8.md)

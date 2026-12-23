@@ -1,0 +1,26 @@
+{
+  "version": "1.71.10",
+  "versionCode": 192,
+  "apkSha256": "fb11dfbf0fdbbda12272d0483492d51161999750e18d6ec6d0ede80c39e082c6",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "4aba2ab56d4e2a42dc96a0778e0dabb4aca259c4",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.9 installation. The signed upgrade included one intermediate build. The Media folder returned when the two Hide checkmarks were cleared and saved.",
+  "images": [
+    {
+      "file": "art/screenshots/hidden-members-ui17110-code192-api34.png",
+      "sha256": "a8b97c3276d76129d3960ea9f9670e49cd55a7306508a00dd6ee072092885d20",
+      "caption": "App Manager with both Media apps hidden"
+    },
+    {
+      "file": "art/screenshots/folder-members-ui17110-code192-api34.png",
+      "sha256": "ecc0edb96bf87d049438eecbb2af8cf3eeab2241f3b7397e638684e6dbb3f98e",
+      "caption": "The restored folder with Google Play first"
+    },
+    {
+      "file": "art/screenshots/home-ui17110-code192-api34.png",
+      "sha256": "949ef741a32dc1907a70ca4fe475a44bd2a8a3bf1136948ee85821d2f312ac04",
+      "caption": "Home with Media restored beside Settings"
+    }
+  ]
+}

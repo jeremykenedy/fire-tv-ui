@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.10 (code 192) on Google TV API 34 at 1920x1080. The signed upgrade included one intermediate build. The Media folder returned when the two Hide checkmarks were cleared and saved.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/hidden-members-ui17110-code192-api34.png" alt="Fire TV UI 1.71.10 App Manager with both Media apps hidden"><br>App Manager with both Media apps hidden</td>
+    <td><img src="../art/screenshots/folder-members-ui17110-code192-api34.png" alt="Fire TV UI 1.71.10 The restored folder with Google Play first"><br>The restored folder with Google Play first</td>
+    <td><img src="../art/screenshots/home-ui17110-code192-api34.png" alt="Fire TV UI 1.71.10 Home with Media restored beside Settings"><br>Home with Media restored beside Settings</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui17110-code192-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.71.10.md).
+
+## Historical stable 1.71.9 interface
+
 Fire TV UI 1.71.9 (code 191) on Google TV API 34 at 1920x1080. These captures show one app inside Media and two inside Utilities. The signed upgrade included two intermediate test builds.
 
 <table>
