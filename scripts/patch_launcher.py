@@ -1073,6 +1073,19 @@ def patch(decoded):
 
     settings = class_paths["LQ3/M7;"]
     text = settings.read_text()
+    text = replace_once(text,
+        '    if-eqz v0, :cond_1b5\n\n    const-string v1, "Remove weather"\n\n'
+        '    goto :goto_134\n\n    :cond_1b5\n    const-string v1, "Weather"\n\n    :goto_134',
+        '    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/StatusWeather;->label(Ljava/lang/String;)Ljava/lang/String;\n'
+        '    move-result-object v1')
+    weather = 'Lcom/jeremykenedy/firetv/ui/StatusWeatherAction;'
+    text = replace_once(text,
+        '    new-instance v3, LQ3/U0;\n\n    move-object/from16 v14, p26\n\n'
+        '    move-object/from16 v2, p27\n\n    const/16 v5, 0x9\n\n'
+        '    invoke-direct {v3, v0, v2, v14, v5}, LQ3/U0;-><init>(Ljava/lang/Object;Lb4/c;Ljava/lang/Object;I)V',
+        f'    new-instance v3, {weather}\n    move-object/from16 v14, p26\n'
+        '    move-object/from16 v2, p27\n'
+        f'    invoke-direct {{v3, v0, v14, v2}}, {weather}-><init>(Ljava/lang/String;Ln4/a;Ln4/a;)V')
     text = replace_once(text, '    const-string v0, "Appearance"',
         '    const-string v0, "UI settings"')
     text = replace_once(text, '    filled-new-array/range {v49 .. v55}, [Ljava/lang/String;',
@@ -1387,6 +1400,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/HelpAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/HomeWidgetTile.smali', destination)
     shutil.copy(ROOT / 'app/smali/UpdatesAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/StatusWeatherAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/BackupAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SystemControlsAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/AdvancedAction.smali', destination)
