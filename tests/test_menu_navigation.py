@@ -40,7 +40,7 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIn('com.jeremykenedy.firetv.ui/.MainActivity',
                       self.adb('shell', 'dumpsys', 'activity', 'activities'))
 
-    def test_back_closes_app_manager_before_ui_settings(self):
+    def open_app_manager(self):
         self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
         self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
         self.tap('Preferences')
@@ -54,6 +54,33 @@ class MenuNavigationChecks(unittest.TestCase):
             self.assertLess(time.monotonic(), deadline, 'App discovery did not finish')
             panel = self.screen()
         self.assertTrue(any(n.get('text') == 'Save' for n in panel.iter('node')))
+        return panel
+
+    def test_app_manager_large_text(self):
+        if self.adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
+            self.skipTest('Text size changes are limited to the emulator')
+        scale = self.adb('shell', 'settings', 'get', 'system', 'font_scale').strip()
+        try:
+            self.adb('shell', 'settings', 'put', 'system', 'font_scale', '2.0')
+            panel = self.open_app_manager()
+
+            def height(label):
+                node = panel.find(f".//node[@text='{label}']")
+                self.assertIsNotNone(node, label)
+                _, top, _, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
+                return bottom - top
+
+            self.assertEqual(height('Icon'), height('App'))
+            self.assertEqual(height('Settings'), height('App'))
+            self.assertGreaterEqual(height('Pick'), height('Save'))
+        finally:
+            if scale == 'null':
+                self.adb('shell', 'settings', 'delete', 'system', 'font_scale')
+            else:
+                self.adb('shell', 'settings', 'put', 'system', 'font_scale', scale)
+
+    def test_back_closes_app_manager_before_ui_settings(self):
+        self.open_app_manager()
         self.adb('shell', 'input', 'keyevent', '23')
         self.assertTrue(any(n.get('text') == 'App Manager' for n in self.screen().iter('node')))
         self.adb('shell', 'input', 'keyevent', '4')

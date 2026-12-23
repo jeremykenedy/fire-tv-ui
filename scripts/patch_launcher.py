@@ -48,6 +48,29 @@ def patch_app_discovery(text):
 
 
 def patch_app_manager(text):
+    # Give Icon and Settings room at large text sizes. The first two headers share a width.
+    start = text.index('.method public static final k(Ljava/util/List;ZLjava/util/Map;')
+    end = text.index('.end method', start)
+    header = text[start:end]
+    for old, new in ((120, 96), (50, 80), (100, 128)):
+        width = f'    const/16 v5, {old:#x}\n\n    int-to-float v5, v5'
+        header = replace_once(header, width, width.replace(f'{old:#x}', f'{new:#x}'))
+    # The optional diamond shares the Icon width. Reserve space only when it is shown.
+    diamond = '    const-string v5, "\\u25c6"\n\n    goto :goto_11\n\n    :cond_24\n    const-string v5, ""'
+    header = replace_once(header, diamond,
+        '    const-string v5, "\\u25c6"\n'
+        '    const/16 v1, 0x30\n'
+        '    int-to-float v1, v1\n'
+        '    goto :goto_11\n\n    :cond_24\n    const-string v5, ""\n'
+        '    const/4 v1, 0x0')
+    text = text[:start] + header + text[end:]
+    # Let the Pick label grow past its normal 32 dp height.
+    height = ('    const/16 v9, 0x20\n\n    int-to-float v9, v9\n\n'
+              '    invoke-static {v0, v9}, Landroidx/compose/foundation/layout/d;->g(LZ/o;F)LZ/o;')
+    text = replace_once(text, height,
+        '    const/16 v9, 0x20\n\n    int-to-float v9, v9\n\n'
+        '    const/high16 v15, 0x7fc00000\n'
+        '    invoke-static {v0, v9, v15}, Landroidx/compose/foundation/layout/d;->h(LZ/o;FF)LZ/o;')
     # Home also requests focus when the first app arrives. Leave it with the open editor.
     request = '    new-instance v0, LQ3/h1;'
     text = replace_once(text, request,
