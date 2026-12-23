@@ -78,6 +78,11 @@ public class LauncherLayoutTest {
   java.util.Map<String,Boolean> edited=java.util.Map.of("app.one",false,"app.two",true);
   if(!LauncherLayout.updatedVisibility(saved,edited).equals(java.util.Map.of("tvinput_name:HDMI 1",true,"app.one",false,"app.two",true)))
     throw new AssertionError("App Manager lost a disconnected input or ignored a visibility change");
+  java.util.List<String> mixed=java.util.List.of("app.one","folder://media","tvinput_name:HDMI 1","app.one");
+  if(!LauncherLayout.removeFromFolder(mixed,"folder://media","app.one",true).equals(java.util.List.of("folder://media","app.one","tvinput_name:HDMI 1")))
+    throw new AssertionError("Removed member should appear once beside the folder");
+  if(!LauncherLayout.removeFromFolder(mixed,"folder://media","app.one",false).equals(java.util.List.of("app.one","tvinput_name:HDMI 1")))
+    throw new AssertionError("Last member should replace the empty folder");
   for(int i=3;i<=12;i++) if(LauncherLayout.parseColumns(" "+i+" ")!=i) throw new AssertionError();
   String[] invalid={"", "0", "1", "2", "13", "-3", "2.5", "abc", "999999999999999"};
   for(String value:invalid){try{LauncherLayout.parseColumns(value);throw new AssertionError(value);}catch(IllegalArgumentException expected){}}

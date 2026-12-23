@@ -62,7 +62,54 @@ def patch_folder_tile(text):
 ''' + end + after
 
 
+def patch_folder_focus(paths):
+    # The folder recreates its focus requesters when the visible member count changes.
+    dialog = paths['LA3/a;']
+    text = once(dialog.read_text(),
+                '    invoke-static {v9, v12, v5}, LN/d;->e(LN/p;Ljava/lang/Object;Ln4/e;)V',
+                '    invoke-static {v9, v6, v5}, LN/d;->e(LN/p;Ljava/lang/Object;Ln4/e;)V')
+    create = '    invoke-direct {v5, v6, v13}, LQ3/D1;-><init>(Ljava/util/List;Lf4/c;)V'
+    dialog.write_text(once(text, create, create + """
+    invoke-interface {v14}, Ljava/util/List;->isEmpty()Z
+    move-result v13
+    if-eqz v13, :folder_has_members
+    iput-object v15, v5, LQ3/D1;->dismiss:Ln4/a;
+    :folder_has_members"""))
+
+    # Run the normal dismiss callback after composition if the final tile disappeared.
+    effect = paths['LQ3/D1;']
+    text = once(effect.read_text(), '.field public k:I', '.field public k:I\n.field public dismiss:Ln4/a;')
+    text = once(text, '    return-object p2', """    iget-object v0, p0, LQ3/D1;->dismiss:Ln4/a;
+    iput-object v0, p2, LQ3/D1;->dismiss:Ln4/a;
+    return-object p2""")
+    resume = '    iget-object p1, p0, LQ3/D1;->l:Ljava/util/List;'
+    effect.write_text(once(text, resume, """    iget-object v0, p0, LQ3/D1;->dismiss:Ln4/a;
+    if-eqz v0, :focus_member
+    invoke-interface {v0}, Ln4/a;->a()Ljava/lang/Object;
+    goto :cond_3
+
+    :focus_member
+""" + resume))
+
+
+def patch_folder_removal(text):
+    action = method(text, 'J')
+    # The original handler already checks whether the open folder still has members.
+    changed = once(action, '    :cond_38\n    const/4 v14, 0x0',
+                   '    :cond_38\n    const/4 v11, 0x0\n    const/4 v14, 0x0')
+    changed = once(changed, '    if-eqz v0, :cond_3a\n\n    goto :goto_1c',
+                   '    if-eqz v0, :cond_3a\n    const/4 v11, 0x1\n    goto :goto_1c')
+    start = changed.index('    invoke-interface {v5, v0}, Ljava/util/List;->indexOf', changed.index('    :goto_1c'))
+    end = changed.index('    invoke-virtual {v9, v14}, LQ3/X3;->b', start)
+    changed = changed[:start] + (
+        '    invoke-static {v5, v0, v1, v11}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+        '->removeFromFolder(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Z)Ljava/util/List;\n'
+        '    move-result-object v14\n\n') + changed[end:]
+    return once(text, action, changed)
+
+
 def patch_launcher_grid(paths):
+    patch_folder_focus(paths)
     folders = paths['LQ3/A2;']
     folders.write_text(patch_folder_tile(folders.read_text()))
 
@@ -95,7 +142,7 @@ def patch_launcher_grid(paths):
 
     grid = paths['LQ3/M7;']
     move = '    invoke-virtual {p0, v4}, LQ3/T3;->P(Ljava/util/List;)V'
-    grid.write_text(once(grid.read_text(), move,
+    grid.write_text(once(patch_folder_removal(grid.read_text()), move,
                          '    invoke-static {p1, v4}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
                          '->movedOrder(Landroid/content/SharedPreferences;Ljava/util/List;)Ljava/util/ArrayList;\n'
                          '    move-result-object v4\n\n' + move))

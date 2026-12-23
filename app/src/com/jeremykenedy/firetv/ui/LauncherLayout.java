@@ -31,6 +31,20 @@ public final class LauncherLayout {
         return result;
     }
 
+    public static List<String> removeFromFolder(List<String> saved, String folder, String app, boolean keepFolder) {
+        List<String> result = uniqueOrder(saved);
+        result.remove(app);
+        int index = result.indexOf(folder);
+        if (index < 0) {
+            result.add(app);
+        } else if (keepFolder) {
+            result.add(index + 1, app);
+        } else {
+            result.set(index, app);
+        }
+        return result;
+    }
+
     public static String savedOrder(SharedPreferences preferences) {
         String saved = preferences.getString("display_order", "");
         return saved.isEmpty() ? preferences.getString("app_order", "") : saved;
