@@ -7,8 +7,11 @@ final class CustomFeedView extends StatusWidget {
     private final CustomFeed feed;
     private boolean loading;
 
-    CustomFeedView(Context context, String id) {
+    private final boolean counts;
+
+    CustomFeedView(Context context, String id, boolean counts) {
         super(context, 60000);
+        this.counts = counts;
         feed = new CustomFeed(context, id);
         show();
     }
@@ -16,6 +19,12 @@ final class CustomFeedView extends StatusWidget {
     private void show() {
         String host = FeedHeadlines.host(feed.address());
         JSONArray entries = feed.items();
+        if (counts) {
+            status.setText("Custom feed");
+            title.setText(entries.length() + (entries.length() == 1 ? " title" : " titles"));
+            detail.setText("Select to open");
+            return;
+        }
         status.setText(host == null ? "Custom feed" : host);
         title.setText(host == null ? "Choose a feed" : entries.length() > 0 ? entries.optString(0)
                 : loading ? "Checking..." : "Unavailable");

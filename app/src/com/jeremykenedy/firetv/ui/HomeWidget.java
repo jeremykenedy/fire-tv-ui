@@ -56,6 +56,11 @@ abstract class HomeWidget extends LinearLayout {
     }
 
     static View create(Context context, String type, String id) {
+        if (WidgetPrivacy.personal(type)) return new WidgetPrivacy(context, type, id);
+        return content(context, type, id);
+    }
+
+    static View content(Context context, String type, String id) {
         if (type.equals("Weather") || type.equals("ClockAndWeather") || type.equals("LcdWeatherClock")) {
             HomeWidget prompt = new HomeWidget(context) {};
             prompt.status.setText(type.equals("Weather") ? "Weather"
@@ -64,7 +69,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
-        if (type.equals("CustomFeed")) return new CustomFeedView(context, id);
+        if (type.equals("CustomFeed")) return new CustomFeedView(context, id, false);
         if (type.equals("Ambient")) {
             HomeWidget prompt = new HomeWidget(context) {};
             prompt.status.setText("Offline sounds");
@@ -81,7 +86,7 @@ abstract class HomeWidget extends LinearLayout {
         }
         if (type.equals("DailyPuzzle")) return new DailyPuzzleView(context);
         if (type.equals("Recipe")) return new RecipeView(context);
-        if (type.equals("Reminders")) return new RemindersView(context);
+        if (type.equals("Reminders")) return new RemindersView(context, false);
         if (type.equals("Countdown")) return new CountdownView(context, id);
         if (type.equals("WorldClock")) return new WorldClockView(context, id);
         if (type.equals("PhotoFrame")) return new PhotoFrameView(context, id);
@@ -96,7 +101,7 @@ abstract class HomeWidget extends LinearLayout {
         if (type.equals("Hourly") || type.equals("AirQuality")) {
             return new HourlyView(context, id, type.equals("AirQuality"));
         }
-        if (type.equals("Agenda")) return new AgendaView(context, id);
+        if (type.equals("Agenda")) return new AgendaView(context, id, false);
         if (type.equals("Trivia")) return new TriviaView(context);
         if (type.equals("Radar")) return new RadarView(context, id);
         if (type.equals("Scoreboard")) return new ScoreboardView(context, id);

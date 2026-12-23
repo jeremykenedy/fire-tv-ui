@@ -6,8 +6,11 @@ final class AgendaView extends StatusWidget {
     private final Agenda agenda;
     private int request;
 
-    AgendaView(Context context, String id) {
+    private final boolean counts;
+
+    AgendaView(Context context, String id, boolean counts) {
         super(context, 60000);
+        this.counts = counts;
         agenda = new Agenda(context, id);
         status.setText("Calendar Agenda");
         title.setText("Checking...");
@@ -22,8 +25,13 @@ final class AgendaView extends StatusWidget {
                     @Override public void run() {
                         if (request != current || !isAttachedToWindow() || !hasWindowFocus()) return;
                         boolean access = agenda.allowed();
-                        title.setText(access ? schedule.message : "Access off");
                         int count = schedule.entries.size();
+                        if (counts && access && count > 0) {
+                            title.setText(count + (count == 1 ? " event" : " events"));
+                            detail.setText("Next 7 days");
+                            return;
+                        }
+                        title.setText(access ? schedule.message : "Access off");
                         detail.setText(!access || count == 0 ? "Select to open"
                                 : count + (count == 1 ? " event" : " events") + " in 7 days");
                     }

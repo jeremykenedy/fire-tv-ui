@@ -112,7 +112,7 @@ public final class HomeContentOrder {
         return result;
     }
 
-    private static String widgetName(String type) {
+    static String widgetName(String type) {
         if ("ClockWeather".equals(type)) return "Clock and Weather";
         if ("DailyWord".equals(type)) return "Word of the Day";
         if ("WhatToWatch".equals(type)) return "What to Watch";

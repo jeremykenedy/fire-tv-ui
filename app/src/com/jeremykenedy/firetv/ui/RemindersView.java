@@ -7,7 +7,12 @@ import java.time.ZonedDateTime;
 import org.json.JSONException;
 
 final class RemindersView extends MinuteWidget {
-    RemindersView(Context context) { super(context); }
+    private final boolean counts;
+
+    RemindersView(Context context, boolean counts) {
+        super(context);
+        this.counts = counts;
+    }
 
     @Override boolean update(Instant instant) {
         status.setText("Reminders");
@@ -23,6 +28,11 @@ final class RemindersView extends MinuteWidget {
                 title.setText("Add reminder");
                 detail.setText("Select to set up");
                 return false;
+            }
+            if (counts) {
+                title.setText(due + " due");
+                detail.setText("Select to open");
+                return true;
             }
             status.setText(due > 0 ? due + " due" : "Up next");
             title.setText(next.name);

@@ -68,6 +68,12 @@ public final class UiSettingsActivity extends CardActivity {
         maximumRows.setTag(LauncherLayout.MAX_ROWS);
         addButton(body, direction);
         addButton(body, maximumRows);
+        TextView privacy = button(WidgetPrivacy.label(this), new View.OnClickListener() {
+            @Override public void onClick(View v) { WidgetPrivacy.choose(UiSettingsActivity.this, (TextView) v); }
+        });
+        privacy.setTag("widget_privacy");
+        addButton(body, privacy);
+        body.addView(text("Limit calendar, reminder, feed, photo and other personal details on Home. Anyone can still open a widget. This choice stays on this TV.", 16, MUTED));
         refreshColumns();
         body.addView(text("Choose how settings pages open and close. Default keeps the current behavior.", 16, MUTED));
         transitions = button(transitionLabel(), new View.OnClickListener() {
