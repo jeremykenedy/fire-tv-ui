@@ -111,7 +111,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                     choices[i] = labels[order[i]];
                     if (order[i] == selected) current = i;
                 }
-                new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(title)
+                AlertDialog picker = new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(title + " (Left/Right to page)")
                         .setSingleChoiceItems(choices, current, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         if (commit(DeviceSettings.prefs(MenuBackgroundActivity.this).edit().putString(key, values[order[which]]))) {
@@ -119,6 +119,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                         }
                     }
                 }).setNegativeButton("Cancel", null).show();
+                RemotePaging.enable(picker);
             }
         });
         control.setTag(key);
@@ -176,7 +177,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                 String current = DeviceSettings.prefs(MenuBackgroundActivity.this).getString(key, "");
                 int selected = 0;
                 for (int i = 0; i < HolidayThemes.ALL.length; i++) if (HolidayThemes.ALL[i].id.equals(current)) selected = i + 1;
-                new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle("Colors")
+                AlertDialog picker = new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle("Colors (Left/Right to page)")
                         .setSingleChoiceItems(names, selected, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         SharedPreferences.Editor edit = DeviceSettings.prefs(MenuBackgroundActivity.this).edit();
@@ -184,6 +185,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                         if (commit(edit)) { dialog.dismiss(); view.requestFocus(); }
                     }
                 }).setNegativeButton("Cancel", null).show();
+                RemotePaging.enable(picker);
             }
         });
         control.setTag(key);
@@ -195,7 +197,7 @@ public final class MenuBackgroundActivity extends CardActivity {
         String[] names = HolidayThemes.names();
         String[] choices = java.util.Arrays.copyOf(names, names.length + 1);
         choices[names.length] = "My own celebration";
-        new AlertDialog.Builder(this).setTitle("Holiday themes")
+        AlertDialog picker = new AlertDialog.Builder(this).setTitle("Holiday themes (Left/Right to page)")
                 .setItems(choices, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 if (which < HolidayThemes.ALL.length) configureHoliday(HolidayThemes.ALL[which]);
@@ -205,6 +207,7 @@ public final class MenuBackgroundActivity extends CardActivity {
                         .setPositiveButton("Choose appearance", null).show();
             }
         }).setNegativeButton("Cancel", null).show();
+        RemotePaging.enable(picker);
     }
 
     private void choosePreset(final View control) {

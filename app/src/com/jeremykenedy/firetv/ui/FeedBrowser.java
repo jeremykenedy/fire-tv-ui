@@ -61,5 +61,6 @@ final class FeedBrowser {
                     }
                 }).show();
         list.getListView().setSelection(selected);
+        RemotePaging.enable(list);
     }
 }

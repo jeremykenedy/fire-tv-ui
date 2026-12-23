@@ -84,6 +84,29 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIsNotNone(self.screen().find(".//node[@text='http://example.invalid/test.jpg']"))
         self.adb('shell', 'input', 'keyevent', '4')
 
+    def test_background_paging_keeps_current_choice_until_select(self):
+        self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+        self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+        self.tap('Preferences')
+        self.adb('shell', 'input', 'keyevent', '20', '23')
+        self.screen()
+        self.adb('shell', 'input', 'keyevent', *(['20'] * 7 + ['23']))
+        original = self.screen().find(".//node[@focused='true']").get('text')
+        self.assertTrue(original.startswith('Background:'))
+        self.adb('shell', 'input', 'keyevent', '23')
+        first = self.screen()
+        selected = first.find(".//node[@checked='true']").get('text')
+        direction = '21' if first.find(".//node[@text='Juneteenth scene']") is not None else '22'
+        self.adb('shell', 'input', 'keyevent', direction)
+        after = self.screen()
+        self.assertNotEqual([n.get('text') for n in first.iter('node')],
+                            [n.get('text') for n in after.iter('node')])
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.assertEqual(self.screen().find(".//node[@focused='true']").get('text'), original)
+        self.adb('shell', 'input', 'keyevent', '23')
+        self.assertEqual(self.screen().find(".//node[@checked='true']").get('text'), selected)
+        self.adb('shell', 'input', 'keyevent', '4', '4')
+
     def open_app_manager(self):
         self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
         self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
