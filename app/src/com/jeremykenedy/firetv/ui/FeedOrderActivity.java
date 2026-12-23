@@ -62,6 +62,16 @@ public final class FeedOrderActivity extends CardActivity {
             }
         });
         addButton(body, mode);
+        if (mixed) {
+            addButton(body, button("Dashboard rotation", new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    java.util.ArrayList<String> order = new java.util.ArrayList<>();
+                    for (FeedOrder.Feed feed : feeds) order.add(feed.key);
+                    startActivity(new android.content.Intent(FeedOrderActivity.this, DashboardActivity.class)
+                            .putStringArrayListExtra("order", order));
+                }
+            }));
+        }
         if (focusKey == null && !resetFocus) mode.requestFocus();
         if (feeds.isEmpty()) body.addView(text("No card feeds have been published yet.", 18, MUTED));
         for (int i = 0; i < feeds.size(); i++) {

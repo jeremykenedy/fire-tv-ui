@@ -550,6 +550,9 @@ def patch(decoded):
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V',
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->resumed(Landroid/app/Activity;)V\n'
+        '    new-instance v0, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;\n'
+        '    invoke-direct {v0}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;-><init>()V\n'
+        '    invoke-static {p0, v0}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->start(Landroid/app/Activity;Ljava/lang/Runnable;)V\n'
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->refresh()V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->resumed(Landroid/app/Activity;)V\n'
         '    iget-object v0, p0, Lcom/overdevs/at4k/MainActivity;->A:LQ3/T3;\n'
@@ -568,8 +571,13 @@ def patch(decoded):
     text += '\n.method public onPause()V\n    .locals 1\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'
+    text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->stop()V\n'
     text += '    const/4 v0, 0x0\n    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/MenuBackgroundView;->resumed(Z)V\n'
     text += '    invoke-super {p0}, Landroid/app/Activity;->onPause()V\n    return-void\n.end method\n'
+    text += '\n.method public onUserInteraction()V\n    .locals 0\n'
+    text += '    invoke-super {p0}, Landroid/app/Activity;->onUserInteraction()V\n'
+    text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->postpone()V\n'
+    text += '    return-void\n.end method\n'
     main.write_text(text)
 
     hra = class_paths["Lcom/overdevs/at4k/Hra;"]
@@ -1481,7 +1489,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',

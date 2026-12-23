@@ -13,6 +13,12 @@ public final class HomeContentOrderTest {
         if (!HomeContentOrderRules.all(saved, available).equals(Arrays.asList(card, b, a))) throw new AssertionError("Unavailable position lost");
         String c = HomeContentOrderRules.column(2);
         if (!HomeContentOrderRules.visible(saved, Arrays.asList(a,b,c)).equals(Arrays.asList(b,a,c))) throw new AssertionError("New slot replaced saved positions");
+        Set<String> first = HomeContentOrderRules.encode(available);
+        if (!HomeContentOrderRules.visible(first, Arrays.asList(b, c, a)).equals(Arrays.asList(a, b, c)))
+            throw new AssertionError("Missing feed left a gap");
+        if (!HomeContentOrderRules.visible(saved, available).equals(Arrays.asList(card, b, a))
+                || !HomeContentOrderRules.visible(first, available).equals(available))
+            throw new AssertionError("Switching dashboards changed a saved position");
         if (!HomeContentOrderRules.valid(saved)) throw new AssertionError();
         Set<String> invalid = new HashSet<>(saved);
         invalid.add(HomeContentOrderRules.GROUP + ":0000:" + c);

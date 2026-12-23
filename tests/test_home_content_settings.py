@@ -11,14 +11,25 @@ ROOT = Path(__file__).resolve().parents[1]
 class HomeContentSettingsChecks(unittest.TestCase):
     def test_defaults_labels_and_failed_save_rollback(self):
         sources = {
+            'android/os/Looper.java': 'package android.os; public class Looper {public static Looper getMainLooper(){return null;}}',
+            'android/os/Handler.java': '''package android.os; public class Handler {
+ public static Runnable pending;
+ public Handler(Looper l){} public void removeCallbacks(Runnable r){if(pending==r) pending=null;}
+ public boolean postDelayed(Runnable r,long ms){pending=r;return true;}
+}''',
+            'android/app/Activity.java': 'package android.app; public class Activity extends android.content.Context {public boolean focused=true;public boolean hasWindowFocus(){return focused;}}',
             'android/content/SharedPreferences.java': '''package android.content;
 import java.util.*; public interface SharedPreferences {
- boolean contains(String k); boolean getBoolean(String k,boolean d); String getString(String k,String d); Set<String> getStringSet(String k,Set<String>d); Editor edit();
+ int getInt(String k,int d); boolean contains(String k); boolean getBoolean(String k,boolean d); String getString(String k,String d); Set<String> getStringSet(String k,Set<String>d); Editor edit();
  interface Editor {Editor putBoolean(String k,boolean v); Editor putStringSet(String k,Set<String>v); Editor remove(String k); boolean commit();}}''',
             'android/content/Context.java': '''package android.content;
 import java.util.*; public class Context {
+ public static final int MODE_PRIVATE=0;
+ public final Prefs dashboards=new Prefs();
+ public SharedPreferences getSharedPreferences(String name,int mode){return dashboards;}
  public final Prefs prefs=new Prefs(); public Context getApplicationContext(){return this;} public android.content.res.Resources getResources(){return new android.content.res.Resources();}
  public static class Prefs implements SharedPreferences {
+  public int getInt(String k,int d){return values.containsKey(k)?(Integer)values.get(k):d;}
   public final Map<String,Object> values=new LinkedHashMap<>(); public int failures;
   public boolean contains(String k){return values.containsKey(k);} public boolean getBoolean(String k,boolean d){return values.containsKey(k)?(Boolean)values.get(k):d;}
   public String getString(String k,String d){return values.containsKey(k)?(String)values.get(k):d;} public Set<String> getStringSet(String k,Set<String>d){return values.containsKey(k)?(Set<String>)values.get(k):d;}
@@ -46,7 +57,7 @@ import java.util.*; public class Context {
                 path.write_text(content)
                 files.append(str(path))
             files.extend(str(ROOT / ('app/src/com/jeremykenedy/firetv/ui/' + name + '.java')) for name in (
-                'FeaturedCardRules', 'CardOrderRules', 'HomeContentOrderRules', 'HomeContentOrder', 'HomeContentSlot'))
+                'FeaturedCardRules', 'CardOrderRules', 'HomeContentOrderRules', 'HomeContentOrder', 'HomeContentSlot', 'DashboardRotation'))
             files.append(str(ROOT / 'tests/HomeContentSettingsTest.java'))
             subprocess.run(['javac', '-cp', str(jar), '-d', temp, *files], check=True)
             subprocess.run(['java', '-cp', temp + os.pathsep + str(jar), 'com.jeremykenedy.firetv.ui.HomeContentSettingsTest'], check=True)

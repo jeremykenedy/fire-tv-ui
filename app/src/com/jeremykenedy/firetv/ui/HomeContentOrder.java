@@ -27,7 +27,7 @@ public final class HomeContentOrder {
         return DeviceSettings.prefs(value).getStringSet(HomeContentOrderRules.SETTING, Collections.<String>emptySet());
     }
     public static List<String> order(List<String> available) {
-        try { return HomeContentOrderRules.visible(saved(context), available); }
+        try { return HomeContentOrderRules.visible(DashboardRotation.order(saved(context)), available); }
         catch (IllegalArgumentException | IllegalStateException invalid) { return new ArrayList<>(available); }
     }
 

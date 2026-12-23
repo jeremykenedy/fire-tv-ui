@@ -1,9 +1,20 @@
 .class public final Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;
 .super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
 .field public static widgets:Lcom/jeremykenedy/firetv/ui/MixedWidgetRenderer;
 
 .field private static revision:LN/g0;
 .field private static final focus:Ljava/util/Map;
+.method public constructor <init>()V
+    .locals 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+.method public run()V
+    .locals 0
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->refresh()V
+    return-void
+.end method
 .method static constructor <clinit>()V
     .locals 2
     const/4 v0, 0x0
@@ -63,6 +74,7 @@
 
 .method public static slots(Ljava/util/List;)Ljava/util/List;
     .locals 7
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->observe()V
     invoke-interface {p0}, Ljava/util/List;->size()I
     move-result v0
     new-array v1, v0, [Ljava/lang/String;

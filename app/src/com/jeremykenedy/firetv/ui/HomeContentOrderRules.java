@@ -61,6 +61,10 @@ final class HomeContentOrderRules {
         if (from < 0) throw new IllegalArgumentException("This Home item is no longer available.");
         int to = Math.max(0, Math.min(visible.size() - 1, from + direction));
         Collections.swap(order, order.indexOf(key), order.indexOf(visible.get(to)));
+        return encode(order);
+    }
+
+    static Set<String> encode(List<String> order) {
         Set<String> result = new LinkedHashSet<>();
         for (int i = 0; i < order.size(); i++)
             result.add(GROUP + ":" + String.format(java.util.Locale.ROOT, "%04d", i) + ":" + order.get(i));
