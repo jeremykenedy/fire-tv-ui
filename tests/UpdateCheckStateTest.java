@@ -47,6 +47,24 @@ public final class UpdateCheckStateTest {
         check(next.invoke(null, rows, -1) == rows.get(0), "Start at the first update");
         check(next.invoke(null, rows, 0) == rows.get(1), "Move to the next update");
         check(next.invoke(null, rows, 1) == rows.get(0), "Skip blocked releases and wrap");
+        Method failed = UpdatesActivity.class.getDeclaredMethod("failedChecks", List.class);
+        failed.setAccessible(true);
+        Object offline = constructor.newInstance("Offline", "example.offline", null);
+        Object timeout = constructor.newInstance("Timeout", "example.timeout", null);
+        Object limited = constructor.newInstance("Paused", "example.limited", null);
+        Object unchecked = constructor.newInstance("Unchecked", "example.unchecked", null);
+        for (Object app : Arrays.asList(offline, timeout, limited, unchecked)) {
+            set(app, "sourceRepo", "example/project");
+            set(app, "checked", app != unchecked);
+        }
+        set(limited, "limited", true);
+        List<Object> mixedRows = new ArrayList<>(rows);
+        mixedRows.addAll(Arrays.asList(offline, limited, unchecked, timeout));
+        List<?> retries = (List<?>) failed.invoke(null, mixedRows);
+        check(retries.equals(Arrays.asList(offline, timeout)), "Retry must skip successes, blocked, paused and unchecked apps");
+        set(offline, "checking", true);
+        check(failed.invoke(null, mixedRows).equals(Collections.singletonList(timeout)), "Duplicate retry included");
+        check(retries.size() == 2, "Progress changed the running retry list");
         Method reset = UpdatesActivity.class.getDeclaredMethod("resetCheck", List.class, row); reset.setAccessible(true);
         reset.invoke(null, rows, rows.get(2)); cleared(rows.get(2));
         check(next.invoke(null, rows, 1) == rows.get(0), "Skip an app being checked again");

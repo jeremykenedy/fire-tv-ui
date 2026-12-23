@@ -38,7 +38,7 @@ public final class UpdatesActivity extends CardActivity {
     private LinearLayout rows;
     private TextView status;
     private String summaryPackage;
-    private TextView check;
+    private TextView check, retryFailed;
     private ProgressBar progress;
     private final List<View> primaryActions = new ArrayList<>();
     private Future<?> scan;
@@ -120,6 +120,15 @@ public final class UpdatesActivity extends CardActivity {
                 revealFocusedRow();
             }
         });
+        retryFailed = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (busy) return;
+                check.requestFocus();
+                checkUpdates(null, true);
+            }
+        });
+        addButton(rows, retryFailed);
+        addNavigation(retryFailed, null);
         LinearLayout icons = actionRow();
         iconStatus = rowSummary(icons, "Shared icons");
         iconAction = button("Add missing icon files", new View.OnClickListener() {
@@ -199,6 +208,8 @@ public final class UpdatesActivity extends CardActivity {
         if (restored) showSummary(individual);
         View target = check;
         if (state != null) {
+            if (state.getBoolean("retryFailed") && retryFailed.getVisibility() == View.VISIBLE)
+                target = retryFailed;
             if (state.getBoolean("icons")) target = iconAction;
             for (Row app : apps) {
                 if (app.pkg.equals(state.getString("package"))) {
@@ -214,6 +225,7 @@ public final class UpdatesActivity extends CardActivity {
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putString("summaryPackage", summaryPackage);
         state.putBoolean("icons", iconAction.hasFocus());
+        state.putBoolean("retryFailed", retryFailed.hasFocus());
         for (Row app : apps) {
             if (app.action.hasFocus() || app.verification.hasFocus()) {
                 state.putString("package", app.pkg);
@@ -304,8 +316,13 @@ public final class UpdatesActivity extends CardActivity {
                 if (code == KeyEvent.KEYCODE_DPAD_LEFT) target = primary;
                 else if (code == KeyEvent.KEYCODE_DPAD_RIGHT) target = details;
                 else if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) {
-                    int next = index + (code == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1);
-                    if (next >= 0 && next < primaryActions.size()) target = primaryActions.get(next);
+                    int step = code == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1;
+                    for (int next = index + step; next >= 0 && next < primaryActions.size(); next += step) {
+                        if (primaryActions.get(next).isShown()) {
+                            target = primaryActions.get(next);
+                            break;
+                        }
+                    }
                 } else return false;
                 if (target != null && target.isShown() && target.requestFocus()) revealFocusedRow();
                 return true;
@@ -375,7 +392,19 @@ public final class UpdatesActivity extends CardActivity {
         return order > 0 ? "Install update " + version : "Check again";
     }
 
+    private static List<Row> failedChecks(List<Row> apps) {
+        List<Row> failed = new ArrayList<>();
+        for (Row app : apps) {
+            if (app.sourceRepo != null && app.checked && !app.checking && app.published == null
+                    && app.blockedTag == null && !app.limited) failed.add(app);
+        }
+        return failed;
+    }
+
     private void render() {
+        int failures = busy ? 0 : failedChecks(apps).size();
+        retryFailed.setVisibility(failures == 0 ? View.GONE : View.VISIBLE);
+        if (failures > 0) retryFailed.setText("Retry failed checks (" + failures + ")");
         check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : "Check for updates");
         for (Row app : apps) {
             if (app.action == null) addRow(app);
@@ -472,7 +501,7 @@ public final class UpdatesActivity extends CardActivity {
         if (unavailable > 0) text += unavailable == 1 ? " 1 check unavailable." : " " + unavailable + " checks unavailable.";
         if (noSource > 0) text += noSource == 1 ? " 1 app has no source." : " " + noSource + " apps have no source.";
         if (limited) return text + " GitHub paused requests. Try again later.";
-        return unavailable > 0 ? text + " Select Retry check on the affected app." : text;
+        return unavailable > 0 ? text + " Select Retry failed checks or retry one app." : text;
     }
 
     static String failureMessage(Exception failure) {
@@ -502,12 +531,25 @@ public final class UpdatesActivity extends CardActivity {
         return ReleaseUpdates.latest(app.name, app.pkg, app.sourceRepo, app.sourceAsset, "", "");
     }
 
-    private void checkUpdates(final Row retry) {
+    private void checkUpdates(Row retry) {
+        checkUpdates(retry, false);
+    }
+
+    private void checkUpdates(final Row retry, final boolean failedOnly) {
         if (busy) return;
+        final List<Row> targets = failedOnly ? failedChecks(apps) : apps;
+        if (targets.isEmpty()) return;
         busy = true;
         summaryPackage = null;
-        final int total = resetCheck(apps, retry);
-        status.setText("Checking " + (retry == null ? apps.get(0).name : retry.name) + "...");
+        final int total;
+        if (failedOnly) {
+            // Keep the original failures available if the user stops this retry.
+            for (Row app : targets) app.checking = true;
+            total = targets.size();
+        } else {
+            total = resetCheck(targets, retry);
+        }
+        status.setText("Checking " + (retry == null ? targets.get(0).name : retry.name) + "...");
         progress.setIndeterminate(false);
         progress.setMax(total);
         progress.setProgress(0);
@@ -518,7 +560,7 @@ public final class UpdatesActivity extends CardActivity {
             public void run() {
                 boolean rateLimited = ReleaseUpdates.apiPaused();
                 int checkedCount = 0;
-                for (final Row app : apps) {
+                for (final Row app : targets) {
                     if (app.sourceRepo == null || (retry != null && retry != app)) continue;
                     if (Thread.currentThread().isInterrupted()) return;
                     final int position = checkedCount + 1;
@@ -540,7 +582,7 @@ public final class UpdatesActivity extends CardActivity {
                         try {
                             JSONObject cached = cached(app);
                             boolean launcher = getPackageName().equals(app.pkg);
-                            boolean refresh = launcher || retry != null;
+                            boolean refresh = launcher || retry != null || failedOnly;
                             boolean history = app.apkVersioned && !launcher;
                             if (!rateLimited && (cached == null || refresh)) {
                                 try {
