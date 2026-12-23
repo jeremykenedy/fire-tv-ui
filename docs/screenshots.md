@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.16 (code 156) on Google TV API 34 at 1920x1080. The test device has notification access off. The setup page shows how to enable it and refresh recommendations.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/recommendation-access-ui15116-code156-api34.png" alt="Fire TV UI 1.51.16 App recommendation controls with notification access off"><br>App recommendation controls with notification access off</td>
+    <td><img src="../art/screenshots/recommendation-menu-ui15116-code156-api34.png" alt="Fire TV UI 1.51.16 App recommendation cards in Featured cards"><br>App recommendation cards in Featured cards</td>
+    <td><img src="../art/screenshots/home-ui15116-code156-api34.png" alt="Fire TV UI 1.51.16 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15116-code156-provenance.json) include APK and image hashes. See [App recommendations](featured-cards.md#app-recommendations) and the [upgrade guide](releases/v1.51.16.md).
+
+## Historical stable 1.51.15 interface
+
 Fire TV UI 1.51.15 (code 155) on Google TV API 34 at 1920x1080. The Startup and protection screen shows the saved Home choice. The option to disable it appears when it is on.
 
 <table>

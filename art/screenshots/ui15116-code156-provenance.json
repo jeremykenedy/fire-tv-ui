@@ -1,0 +1,26 @@
+{
+  "version": "1.51.16",
+  "versionCode": 156,
+  "apkSha256": "e616c3d3d01c6715150461139738c91b3d29c30f41797daa3fd03fafad2420b2",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "af3d317e808595d8926c03b6a3c993b0091c0913",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.15 installation. The test device has notification access off. The setup page shows how to enable it and refresh recommendations.",
+  "images": [
+    {
+      "file": "art/screenshots/recommendation-access-ui15116-code156-api34.png",
+      "sha256": "47758e73be53ce77265fd5db36bb0fc442e0076d03a0a0328ccdcb0a9f0f9993",
+      "caption": "App recommendation controls with notification access off"
+    },
+    {
+      "file": "art/screenshots/recommendation-menu-ui15116-code156-api34.png",
+      "sha256": "24830ed4fbb9bd2cca4b4a5556080434151f4361f918d9234f74d3bdf16f032d",
+      "caption": "App recommendation cards in Featured cards"
+    },
+    {
+      "file": "art/screenshots/home-ui15116-code156-api34.png",
+      "sha256": "203cc58989e966289595602b3062820fadc001476fb65a0d6df4fa4dcb46a705",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

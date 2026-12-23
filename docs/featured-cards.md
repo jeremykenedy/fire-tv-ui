@@ -44,7 +44,9 @@ See the [current native screenshots](screenshots.md#current-stable-interface) fo
 
 App recommendation cards are optional and require Android notification access. Enable the option and open Manage notification access to grant it explicitly. The launcher accepts recommendation notifications from supported installed apps, including Plex, Netflix, Tubi, Prime Video, Live TV, Fire IPTV, OwnTV, OpenIPTV, Spotify, Luna, Sling, AirPlay, News, Hulu, Amazon Music and YouTube. A listed app may publish no recommendations on a particular TV.
 
-Cards use the app's original action. Other notification categories and actions created by a different package are ignored. Notification access and private recommendation artwork stay on that TV. URI artwork is read only through the producer's normal content-provider access or a reviewed public HTTPS image host, with bounded downloads and image dimensions. Turning the option off or removing access withdraws its cards.
+Cards use the app's original action. If the app changes that action, renames the title or withdraws the recommendation, choose **App recommendation setup > Refresh app recommendations**, then **Reload home cards**. The provider decides whether a valid action opens a movie, a profile picker or its own Home screen.
+
+Other notification categories and actions created by a different package are ignored. Notification access and private recommendation artwork stay on that TV. URI artwork is read only through the producer's normal content-provider access or a reviewed public HTTPS image host, with bounded downloads and image dimensions. Turning the option off or removing access withdraws its cards.
 
 Each original service has its own visibility choice in Featured card setup. A card's **Hide all cards from [service]** action uses that same choice. Imported recommendations no longer share one Fire TV UI hide switch. Existing individual-title hides keep their identities. If you previously hid the whole Fire TV UI publisher, that saved choice is retained; show that publisher through the existing App manager card setting before selecting individual services.
 
