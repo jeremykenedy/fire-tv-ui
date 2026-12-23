@@ -1,11 +1,41 @@
 package com.jeremykenedy.firetv.ui;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.List;
 
 public final class PlexLibraryTest {
     public static void main(String[] args) throws Exception {
+        JSONObject movie = new JSONObject().put("ratingKey", "7")
+                .put("ratingImage", "rottentomatoes://image.rating.ripe").put("rating", 8.4)
+                .put("audienceRatingImage", "rottentomatoes://image.rating.upright")
+                .put("audienceRating", 0)
+                .put("Rating", new JSONArray()
+                        .put(new JSONObject().put("image", "imdb://image.rating")
+                                .put("type", "audience").put("value", "7.9"))
+                        .put(new JSONObject().put("value", 9))
+                        .put(new JSONObject().put("image", "themoviedb://image.rating")
+                                .put("type", "critic").put("value", 11)));
+        JSONArray reviews = new JSONArray();
+        for (String url : new String[] {"https://paper.test/reviews/film", "https://paper.test/reviews/film",
+                "javascript:alert(1)", "http://paper.test", "https://user:pass@paper.test",
+                "https://paper.test/?X-Plex-Token=private", "https://paper.test/#token",
+                "https://127.0.0.1:32400", "https://invalid path"}) {
+            reviews.put(new JSONObject().put("source", "The Paper").put("link", url));
+        }
+        movie.put("Review", reviews);
+        JSONObject response = new JSONObject().put("MediaContainer", new JSONObject()
+                .put("Metadata", new JSONArray().put(movie)));
+        PlexReviews press = PlexReviews.parse(response, "7");
+        check(press.scores.size() == 3 && "8.4/10".equals(press.scores.get("Rotten Tomatoes critics"))
+                && "0.0/10".equals(press.scores.get("Rotten Tomatoes audience"))
+                && "7.9/10".equals(press.scores.get("IMDb audience")), "Keep sources and zero scores.");
+        check(press.links.size() == 1 && press.links.containsValue("The Paper (paper.test)"),
+                "Only distinct HTTPS reviews with the destination shown.");
+        check(PlexReviews.parse(response, "8").scores.isEmpty()
+                && PlexReviews.parse(response, "8").links.isEmpty(), "Never mix titles.");
+
         check(
                 PlexValues.serverBase("http://192.168.1.2:32400/web/index.html#!/")
                         .equals("http://192.168.1.2:32400"),

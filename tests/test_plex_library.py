@@ -14,6 +14,7 @@ class PlexLibraryChecks(unittest.TestCase):
             subprocess.run(['javac', '-cp', runtime, '-d', folder,
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PlexValues.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PlexLibrary.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PlexReviews.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PlexFeedSettings.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PlexFeedData.java'),
                             str(ROOT / 'tests/PlexFeedDataTest.java'),

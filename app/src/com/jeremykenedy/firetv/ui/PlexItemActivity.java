@@ -10,11 +10,16 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import org.json.JSONObject;
+
+import java.net.URI;
 import java.util.List;
+import java.util.Map;
 
 public final class PlexItemActivity extends CardActivity {
     private static final String PLEX = "com.plexapp.android";
     private static final String DETAILS = "Request title details in Plex";
+    private LinearLayout reviews;
     private TextView details;
     private TextView status;
     private TextView manual;
@@ -51,6 +56,9 @@ public final class PlexItemActivity extends CardActivity {
                         });
         addButton(body, open);
         open.setVisibility(View.GONE);
+        reviews = new LinearLayout(this);
+        reviews.setOrientation(LinearLayout.VERTICAL);
+        body.addView(reviews);
         manual = button("Open Plex to find the title manually", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 if (reading || currentItem == null || !active()) return;
@@ -128,6 +136,7 @@ public final class PlexItemActivity extends CardActivity {
         canOpen = false;
         status.setVisibility(View.GONE);
         manual.setVisibility(View.GONE);
+        reviews.removeAllViews();
         hideShow.setVisibility(View.GONE);
         open.setText("Checking Plex item...");
         new Thread(
@@ -159,10 +168,9 @@ public final class PlexItemActivity extends CardActivity {
                                                         + " server before opening this item.");
                                         return;
                                     }
-                                    List<PlexLibrary.Item> items =
-                                            PlexLibrary.items(
-                                                    api.server(
-                                                            connection, "/library/metadata/" + id));
+                                    JSONObject metadata =
+                                            api.server(connection, "/library/metadata/" + id);
+                                    List<PlexLibrary.Item> items = PlexLibrary.items(metadata);
                                     if (items.isEmpty() || !id.equals(items.get(0).id)) {
                                         showError(
                                                 "This item is no longer available on your server."
@@ -170,6 +178,7 @@ public final class PlexItemActivity extends CardActivity {
                                         return;
                                     }
                                     PlexLibrary.Item item = items.get(0);
+                                    PlexReviews ratings = PlexReviews.parse(metadata, id);
                                     String detailsLink = PlexItemLinks.details(machine, item);
                                     runOnUiThread(
                                             new Runnable() {
@@ -183,6 +192,7 @@ public final class PlexItemActivity extends CardActivity {
                                                                     + item.summary
                                                                     + PlexItemLinks.savedProgress(
                                                                             item));
+                                                    showReviews(ratings);
                                                     currentItem = item;
                                                     manual.setVisibility(View.VISIBLE);
                                                     hide.setText(PlexItemLinks.hideLabel(item));
@@ -207,6 +217,27 @@ public final class PlexItemActivity extends CardActivity {
                         },
                         "read-plex-card-item")
                 .start();
+    }
+
+    private void showReviews(PlexReviews ratings) {
+        for (Map.Entry<String, String> score : ratings.scores.entrySet()) {
+            reviews.addView(text(score.getKey() + "   " + score.getValue(), 17, INK));
+        }
+        for (Map.Entry<URI, String> review : ratings.links.entrySet()) {
+            addButton(reviews, button("Read review from " + review.getValue(), new View.OnClickListener() {
+                @Override public void onClick(View view) {
+                    if (reading || !active()) return;
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(review.getKey().toASCIIString()));
+                    intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                    try {
+                        startActivity(intent);
+                    } catch (ActivityNotFoundException | SecurityException unavailable) {
+                        android.widget.Toast.makeText(PlexItemActivity.this,
+                                "No browser could open this review.", android.widget.Toast.LENGTH_LONG).show();
+                    }
+                }
+            }));
+        }
     }
 
     private void hideEntireShow() {
