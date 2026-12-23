@@ -25,12 +25,12 @@ public final class FeedOrderActivity extends CardActivity {
         new Thread(new Runnable() {
             @Override public void run() {
                 try {
-                    List<FeedOrder.Feed> published = FeedOrder.read(FeedOrderActivity.this);
+                    final List<FeedOrder.Feed> published = FeedOrder.read(FeedOrderActivity.this);
                     final List<FeedOrder.Feed> feeds = HomeContentOrder.enabled(FeedOrderActivity.this)
                             ? HomeContentOrder.read(FeedOrderActivity.this, published) : published;
                     runOnUiThread(new Runnable() {
                         @Override public void run() {
-                            if (!isFinishing() && !isDestroyed()) render(feeds);
+                            if (!isFinishing() && !isDestroyed()) render(feeds, published);
                         }
                     });
                 } catch (final Exception unavailable) {
@@ -47,7 +47,7 @@ public final class FeedOrderActivity extends CardActivity {
         }, "read-top-level-feeds").start();
     }
 
-    private void render(final List<FeedOrder.Feed> feeds) {
+    private void render(final List<FeedOrder.Feed> feeds, final List<FeedOrder.Feed> published) {
         body.removeAllViews();
         final boolean mixed = HomeContentOrder.enabled(this);
         body.addView(text(mixed ? "Move widget columns and channel cards into one shared order. A column keeps one large widget or two small widgets. Use the existing widget controls to change individual widgets. Unavailable feeds keep their saved positions."
@@ -76,8 +76,11 @@ public final class FeedOrderActivity extends CardActivity {
                 @Override public void onClick(android.view.View view) {
                     java.util.ArrayList<String> order = new java.util.ArrayList<>();
                     for (FeedOrder.Feed feed : feeds) order.add(feed.key);
+                    Bundle labels = new Bundle();
+                    for (FeedOrder.Feed feed : published)
+                        labels.putString(feed.key, feed.label.substring(0, Math.min(120, feed.label.length())));
                     startActivity(new android.content.Intent(FeedOrderActivity.this, DashboardActivity.class)
-                            .putStringArrayListExtra("order", order));
+                            .putStringArrayListExtra("order", order).putExtra("feed_labels", labels));
                 }
             }));
         }

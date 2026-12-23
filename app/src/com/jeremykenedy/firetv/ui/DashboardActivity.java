@@ -10,6 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -23,6 +25,8 @@ public final class DashboardActivity extends CardActivity {
     private LinearLayout body;
     private TextView message;
     private Set<String> snapshot;
+    private final List<String> feedKeys = new ArrayList<>();
+    private final List<String> feedNames = new ArrayList<>();
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -35,6 +39,13 @@ public final class DashboardActivity extends CardActivity {
             return;
         }
         snapshot = HomeContentOrderRules.encode(order);
+        Bundle labels = getIntent().getBundleExtra("feed_labels");
+        if (labels != null) for (String key : order) {
+            String label = labels.getString(key);
+            if (label == null) continue;
+            feedKeys.add(key);
+            feedNames.add(label);
+        }
         render(0);
     }
 
@@ -66,7 +77,11 @@ public final class DashboardActivity extends CardActivity {
             Set<String> order = prefs.getStringSet(name, null);
             String label = order == null ? "Save current order as " + name
                     : "Dashboard " + name + (snapshot.equals(order) ? " (current order)" : " (saved)");
-            if (order != null) label += "   Daily start " + clock(startMinute(prefs, i));
+            if (order != null) {
+                label += "   Daily start " + clock(startMinute(prefs, i));
+                int hidden = hiddenFeeds(name).size();
+                if (hidden > 0) label += "   " + hidden + (hidden == 1 ? " feed hidden" : " feeds hidden");
+            }
             addButton(body, button(label, new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     if (!prefs.contains(name)) save(index);
@@ -185,16 +200,47 @@ public final class DashboardActivity extends CardActivity {
         render(index + 2);
     }
 
+    private Set<String> hiddenFeeds(String name) {
+        return prefs.getStringSet(hiddenKey(name), Collections.<String>emptySet());
+    }
+
+    private void chooseFeeds(final int index) {
+        final String name = NAMES[index];
+        if (feedKeys.isEmpty()) {
+            message.setText("No card feeds are available. Refresh sources in Featured card setup.");
+            return;
+        }
+        final Set<String> hidden = new HashSet<>(hiddenFeeds(name));
+        boolean[] shown = new boolean[feedKeys.size()];
+        for (int i = 0; i < shown.length; i++) shown[i] = !hidden.contains(feedKeys.get(i));
+        new AlertDialog.Builder(this).setTitle("Show on dashboard " + name)
+                .setMultiChoiceItems(feedNames.toArray(new String[0]), shown,
+                        new DialogInterface.OnMultiChoiceClickListener() {
+                            @Override public void onClick(DialogInterface dialog, int which, boolean checked) {
+                                if (checked) hidden.remove(feedKeys.get(which));
+                                else hidden.add(feedKeys.get(which));
+                            }
+                        })
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Save", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        prefs.edit().putStringSet(hiddenKey(name), hidden).apply();
+                        render(index + 2);
+                    }
+                }).show();
+    }
+
     private void actions(final int index) {
         final String name = NAMES[index];
         new AlertDialog.Builder(this).setTitle("Dashboard " + name)
-                .setItems(new String[]{"Set daily start", "Replace with current order", "Remove dashboard", "Cancel"},
+                .setItems(new String[]{"Choose card feeds", "Set daily start", "Replace with current order", "Remove dashboard", "Cancel"},
                         new DialogInterface.OnClickListener() {
                             @Override public void onClick(DialogInterface dialog, int which) {
-                                if (which == 0) editStart(index);
-                                if (which == 1) save(index);
-                                if (which == 2) {
-                                    SharedPreferences.Editor edit = prefs.edit().remove(name);
+                                if (which == 0) chooseFeeds(index);
+                                if (which == 1) editStart(index);
+                                if (which == 2) save(index);
+                                if (which == 3) {
+                                    SharedPreferences.Editor edit = prefs.edit().remove(name).remove(hiddenKey(name));
                                     String mode = mode(prefs);
                                     if (name.equals(mode) || (count() <= 2 && (DAILY.equals(mode) || TIMER.equals(mode))))
                                         edit.putString("mode", REGULAR);

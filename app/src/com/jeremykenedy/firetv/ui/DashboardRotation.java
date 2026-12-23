@@ -7,6 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -21,6 +22,7 @@ public final class DashboardRotation implements Runnable {
     private final Activity home;
     private final Runnable refresh;
     private final List<Set<String>> layouts = new ArrayList<>();
+    private final List<Set<String>> hidden = new ArrayList<>();
     private final int[] times = new int[NAMES.length];
     private final String mode;
     private final int seconds;
@@ -50,6 +52,7 @@ public final class DashboardRotation implements Runnable {
             if (order != null && HomeContentOrderRules.valid(order) && !layouts.contains(order)) {
                 times[layouts.size()] = startMinute(prefs, i);
                 layouts.add(order);
+                hidden.add(prefs.getStringSet(hiddenKey(NAMES[i]), Collections.<String>emptySet()));
             }
         }
     }
@@ -75,6 +78,12 @@ public final class DashboardRotation implements Runnable {
         if (current == null || !TIMER.equals(current.mode)) return;
         handler.removeCallbacks(current);
         handler.postDelayed(current, current.seconds * 1000L);
+    }
+
+    static String hiddenKey(String name) { return "hidden_feeds_" + name; }
+
+    static boolean hidden(String key) {
+        return current != null && current.hidden.get(current.position).contains(key);
     }
 
     static Set<String> order(Set<String> fallback) {

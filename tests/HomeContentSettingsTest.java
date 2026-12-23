@@ -53,14 +53,19 @@ public final class HomeContentSettingsTest {
         c.dashboards.values.put("enabled", true);
         c.dashboards.values.put("A", HomeContentOrderRules.encode(columns));
         c.dashboards.values.put("B", previous);
+        c.dashboards.values.put(DashboardRotation.hiddenKey("A"), Collections.singleton(feed));
         int[] refreshes = {0};
         DashboardRotation.start(c, () -> refreshes[0]++);
         if (!HomeContentOrder.order(columns).equals(columns)) throw new AssertionError("First dashboard missing");
+        if (HomeContentOrder.slots(new String[]{feed}).size() != 4)
+            throw new AssertionError("Dashboard A included its hidden feed");
         c.focused = false;
         Handler.pending.run();
         if (refreshes[0] != 0) throw new AssertionError("Rotated behind another window");
         c.focused = true;
         Handler.pending.run();
+        if (HomeContentOrder.slots(new String[]{feed}).size() != 5)
+            throw new AssertionError("Dashboard B inherited hidden feeds from A");
         if (refreshes[0] != 1 || !HomeContentOrder.order(columns).get(0).equals(columns.get(1)))
             throw new AssertionError("Second dashboard missing");
         Handler.pending.run();
@@ -68,6 +73,8 @@ public final class HomeContentSettingsTest {
         if (Handler.pending != null || !HomeContentOrder.saved(c).equals(previous)
                 || !HomeContentOrder.order(columns).get(0).equals(columns.get(1)))
             throw new AssertionError("Stop did not restore the regular order");
+        if (HomeContentOrder.slots(new String[]{feed}).size() != 5)
+            throw new AssertionError("Regular order inherited a dashboard filter");
         int[] starts = {840, 1320, 360};
         if (DashboardRotation.mostRecent(starts, 3, 0) != 1 || DashboardRotation.mostRecent(starts, 3, 359) != 1
                 || DashboardRotation.mostRecent(starts, 3, 360) != 2 || DashboardRotation.mostRecent(starts, 3, 840) != 0)

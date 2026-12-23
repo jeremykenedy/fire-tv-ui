@@ -54,6 +54,7 @@ public final class HomeContentOrder {
         List<HomeContentSlot> result = new ArrayList<>();
         for (String key : order(new ArrayList<>(slots.keySet()), cards && reserve(context))) {
             HomeContentSlot slot = slots.get(key);
+            if ((slot == null || slot.column < 0) && DashboardRotation.hidden(key)) continue;
             result.add(slot == null ? new HomeContentSlot(key, -1, -1) : slot);
         }
         return result;
