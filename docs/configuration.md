@@ -23,11 +23,13 @@ Move up or down to choose an app and left or right to choose **Hide** or **Hide 
 
 ## Help
 
-Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to the Help row in Settings. Changing the TV text size keeps your topic and the Settings menu open.
+Open **Settings > Help**. Move up or down to see instructions beside a picture. Press Select to enlarge the example. Back closes the picture and keeps your topic selected. Press Back again to return to the Settings row that had focus. With the remote, this is Help. Changing the TV text size keeps your topic and the Settings menu open.
 
 Examples are stored on the TV and work offline. They show sample settings and results from the 1.x launcher. A pictured button, countdown or release number is part of the example. When the hint says **Right opens settings**, press Right to open the live controls. Back returns to the same topic. This works for App focus, Featured cards, Appearance, App buttons, Updates and Backups. For other topics, follow the steps in the example.
 
-Choose **Credits** for software notices. The screensaver media notices are in **Advanced**.
+Press **Left** on a topic for larger text. Choose **Credits** for the software notices, project license and Apache license. In the reader, use **Up** and **Down** to scroll or **Left** and **Right** to move a page. Press **Back** to return to the same topic.
+
+You can read these notices offline. The screensaver media notices are in **Advanced**.
 
 ## Layout and focus
 

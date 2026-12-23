@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.69.0 (code 177) on Google TV API 34 at 1920x1080. Help includes offline example images. Press Right on supported topics to reach live settings.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/help-topics-ui1690-code177-api34.png" alt="Fire TV UI 1.69.0 Help with App focus selected and remote controls below the example"><br>Help with App focus selected and remote controls below the example</td>
+    <td><img src="../art/screenshots/help-credits-ui1690-code177-api34.png" alt="Fire TV UI 1.69.0 Offline software credits and license reader"><br>Offline software credits and license reader</td>
+    <td><img src="../art/screenshots/home-ui1690-code177-api34.png" alt="Fire TV UI 1.69.0 Home with the default app row and widgets off"><br>Home with the default app row and widgets off</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1690-code177-provenance.json) include APK and image hashes. See [Help](configuration.md#help) and the [upgrade guide](releases/v1.69.0.md).
+
+## Historical stable 1.68.0 interface
+
 Fire TV UI 1.68.0 (code 176) on Google TV API 34 at 1920x1080. Sample TV provided six titles for genre discovery. The GitHub widget shows a feed headline.
 
 <table>

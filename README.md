@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.68.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.68.0) | [Upgrade guide](docs/releases/v1.68.0.md)
+[Download Fire TV UI 1.69.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.69.0) | [Upgrade guide](docs/releases/v1.69.0.md)
 
-[![Fire TV UI 1.68.0 Home with What to Watch and Calendar Agenda on Google TV](art/screenshots/home-ui1680-code176-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.69.0 Home with the default app row and widgets off on Google TV](art/screenshots/home-ui1690-code177-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.68.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.69.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -65,7 +65,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 
 | Feature | What it does | Guide |
 | --- | --- | --- |
-| Illustrated Help | Press Right to open related settings or Select to enlarge an example. | [Help](docs/configuration.md#help) |
+| Illustrated Help | Press Left to read instructions, Select to enlarge an example or Right to open linked settings. | [Help](docs/configuration.md#help) |
 | App Manager | Hide apps and cards separately. A light highlight shows when Select will save your changes. | [App Manager](docs/configuration.md#app-manager) |
 | Home layout | Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
 | Featured cards | Check recommendation access and card counts by app. Open current recommendations, filter personal Plex activity by viewer, and adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
@@ -201,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Genre collections and current match counts in Fire TV UI 1.68.0 on Google TV](art/screenshots/genre-collections-ui1680-code176-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Help with App focus selected and remote controls below the example in Fire TV UI 1.69.0 on Google TV](art/screenshots/help-topics-ui1690-code177-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Genre discovery in Fire TV UI 1.68.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Help reader in Fire TV UI 1.69.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

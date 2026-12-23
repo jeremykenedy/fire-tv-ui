@@ -1,0 +1,26 @@
+{
+  "version": "1.69.0",
+  "versionCode": 177,
+  "apkSha256": "8a6b6920c0bd76424173711dc693da284ae4fdaeb154702066d39249067c4c30",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "54c8d4ede12d2199d40178aff980bbd29c1a3d66",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.68.0 installation. Help includes offline example images. Press Right on supported topics to reach live settings.",
+  "images": [
+    {
+      "file": "art/screenshots/help-topics-ui1690-code177-api34.png",
+      "sha256": "7f7fe5f313175f81f7b51c616ff48e27ee4870593b5646febf14ffb8a705e375",
+      "caption": "Help with App focus selected and remote controls below the example"
+    },
+    {
+      "file": "art/screenshots/help-credits-ui1690-code177-api34.png",
+      "sha256": "ce6d98b05f456e34b69d88497870777d868c62aba678d2122fe360058a8f96b1",
+      "caption": "Offline software credits and license reader"
+    },
+    {
+      "file": "art/screenshots/home-ui1690-code177-api34.png",
+      "sha256": "83c3059421ce678bf085a60cade796851910fb9a0ba9c7d61167c76b4904838c",
+      "caption": "Home with the default app row and widgets off"
+    }
+  ]
+}
