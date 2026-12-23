@@ -27,6 +27,18 @@ public final class PlexFeedSettingsTest {
                         && !all.acceptsUser("8")
                         && !all.acceptsUser(null),
                 "One or multiple selected users exclude unrelated or unidentified sessions.");
+        check(all.additions() == null, "Mixed feeds should remain custom.");
+        check(defaults.additions() == PlexFeedSettings.Additions.SEPARATE, "Keep the default split feeds.");
+        PlexFeedSettings combined = all.withAdditions(PlexFeedSettings.Additions.COMBINED);
+        check(combined.enabled.equals(new LinkedHashSet<>(Arrays.asList("continue", "recent", "playing", "history")))
+                && combined.users.equals(all.users) && combined.cards == 12, "Combining feeds affected other choices.");
+        PlexFeedSettings off = combined.withAdditions(PlexFeedSettings.Additions.OFF);
+        check(off.enabled.equals(new LinkedHashSet<>(Arrays.asList("continue", "playing", "history"))),
+                "Off must leave Continue Watching and both activity feeds alone.");
+        for (PlexFeedSettings.Additions option : PlexFeedSettings.Additions.values()) {
+            PlexFeedSettings saved = PlexFeedSettings.parse(off.withAdditions(option).json());
+            check(saved.additions() == option, "Layout did not survive save: " + option);
+        }
         PlexFeedSettings copy = PlexFeedSettings.parse(all.json());
         check(
                 copy.users.equals(all.users)

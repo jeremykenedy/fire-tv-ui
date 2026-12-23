@@ -15,6 +15,8 @@ import java.util.Set;
 public final class PlexFeedSettingsActivity extends CardActivity {
     private LinearLayout body;
     private TextView status;
+    private TextView additions;
+    private final List<TextView> feeds = new ArrayList<>();
     private PlexConnection connection;
     private PlexFeedSettings settings;
     private boolean reading;
@@ -33,6 +35,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
             }
             settings = connection.feeds;
             render();
+            additions.requestFocus();
         } catch (Exception unavailable) {
             body.addView(
                     text(
@@ -51,31 +54,24 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                                 + " this TV and server. Refresh library cards after changes.",
                         18,
                         MUTED));
+        additions = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseAdditions(); }
+        });
+        addButton(body, additions);
+        feeds.clear();
         for (int i = 0; i < PlexFeedSettings.KEYS.length; i++) {
             final String key = PlexFeedSettings.KEYS[i];
-            final String label = PlexFeedSettings.LABELS[i];
-            addButton(
-                    body,
-                    button(
-                            label + ": " + (settings.enabled.contains(key) ? "On" : "Off"),
-                            new android.view.View.OnClickListener() {
-                                @Override
-                                public void onClick(android.view.View view) {
-                                    Set<String> enabled = new LinkedHashSet<>(settings.enabled);
-                                    if (!enabled.remove(key)) enabled.add(key);
-                                    if (save(
-                                            new PlexFeedSettings(
-                                                    enabled, settings.users, settings.cards)))
-                                        ((TextView) view)
-                                                .setText(
-                                                        label
-                                                                + ": "
-                                                                + (enabled.contains(key)
-                                                                        ? "On"
-                                                                        : "Off"));
-                                }
-                            }));
+            TextView feed = button("", new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    Set<String> enabled = new LinkedHashSet<>(settings.enabled);
+                    if (!enabled.remove(key)) enabled.add(key);
+                    save(new PlexFeedSettings(enabled, settings.users, settings.cards));
+                }
+            });
+            feeds.add(feed);
+            addButton(body, feed);
         }
+        updateFeedLabels();
         body.addView(
                 text(
                         "Continue Watching uses the authorized Plex account. Activity user filters"
@@ -140,6 +136,32 @@ public final class PlexFeedSettingsActivity extends CardActivity {
         body.addView(status);
     }
 
+    private void updateFeedLabels() {
+        PlexFeedSettings.Additions current = settings.additions();
+        additions.setText("New titles: " + (current == null ? "Custom" : current.label));
+        for (int i = 0; i < feeds.size(); i++) {
+            boolean enabled = settings.enabled.contains(PlexFeedSettings.KEYS[i]);
+            feeds.get(i).setText(PlexFeedSettings.LABELS[i] + (enabled ? ": On" : ": Off"));
+        }
+    }
+
+    private void chooseAdditions() {
+        final PlexFeedSettings.Additions[] choices = PlexFeedSettings.Additions.values();
+        String[] labels = new String[choices.length];
+        for (int i = 0; i < choices.length; i++) labels[i] = choices[i].label;
+        PlexFeedSettings.Additions current = settings.additions();
+        new AlertDialog.Builder(this)
+                .setTitle("New movies and TV episodes")
+                .setSingleChoiceItems(labels, current == null ? -1 : current.ordinal(),
+                        new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                                if (save(settings.withAdditions(choices[which]))) dialog.dismiss();
+                            }
+                        })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     private boolean save(PlexFeedSettings next) {
         long request = PlexSession.begin();
         try {
@@ -158,6 +180,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                             });
             if (!saved) return false;
             settings = next;
+            updateFeedLabels();
             status.setText(
                     "Saved. Up to "
                             + next.limit()

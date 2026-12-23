@@ -17,6 +17,25 @@ final class PlexFeedSettings {
         "Currently playing",
         "Recently watched"
     };
+    private static final java.util.List<String> NEW_TITLES =
+            java.util.Arrays.asList("recent", "movies", "episodes");
+
+    enum Additions {
+        COMBINED("Recently Added", "recent"),
+        SEPARATE("Separate movies and episodes", "movies", "episodes"),
+        MOVIES("Movies only", "movies"),
+        EPISODES("TV episodes only", "episodes"),
+        OFF("Off");
+
+        final String label;
+        final java.util.List<String> feeds;
+
+        Additions(String label, String... feeds) {
+            this.label = label;
+            this.feeds = Collections.unmodifiableList(java.util.Arrays.asList(feeds));
+        }
+    }
+
     final Set<String> enabled;
     final Set<String> users;
     final int cards;
@@ -41,6 +60,23 @@ final class PlexFeedSettings {
                 new LinkedHashSet<>(java.util.Arrays.asList("continue", "movies", "episodes")),
                 Collections.<String>emptySet(),
                 8);
+    }
+
+    Additions additions() {
+        Set<String> current = new LinkedHashSet<>(enabled);
+        current.retainAll(NEW_TITLES);
+        for (Additions option : Additions.values()) {
+            if (current.size() == option.feeds.size() && current.containsAll(option.feeds))
+                return option;
+        }
+        return null;
+    }
+
+    PlexFeedSettings withAdditions(Additions option) {
+        Set<String> next = new LinkedHashSet<>(enabled);
+        next.removeAll(NEW_TITLES);
+        next.addAll(option.feeds);
+        return new PlexFeedSettings(next, users, cards);
     }
 
     int limit() {
