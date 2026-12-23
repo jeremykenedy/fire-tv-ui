@@ -44,6 +44,23 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIn('com.jeremykenedy.firetv.ui/.MainActivity',
                       self.adb('shell', 'dumpsys', 'activity', 'activities'))
 
+    def test_startup_controls_match_the_tv(self):
+        self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+        self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+        self.tap('Preferences')
+        self.tap('Startup and protection')
+        screen = self.screen()
+        labels = ' '.join(node.get('text', '') for node in screen.iter('node'))
+        self.assertIn('as startup and Home app', labels)
+        self.assertIn('Protect screensaver and other settings', labels)
+        fire_tv = 'feature:amazon.hardware.fire_tv' in self.adb('shell', 'pm', 'list', 'features')
+        for label in ('Amazon system auto-updates', 'Amazon Appstore', 'Keep ADB debugging enabled'):
+            self.assertEqual(label in labels, fire_tv, label)
+        if not fire_tv:
+            self.assertNotIn('Amazon update', labels)
+            self.assertNotIn('Fire OS', labels)
+        self.adb('shell', 'input', 'keyevent', '4')
+
     def open_app_manager(self):
         self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
         self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')

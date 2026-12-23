@@ -141,7 +141,8 @@ public final class ProtectionService extends VpnService {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        boolean wanted = DeviceSettings.prefs(this).getBoolean(BLOCK_UPDATES, false);
+        boolean wanted = DeviceSettings.isFireTv(this)
+                && DeviceSettings.prefs(this).getBoolean(BLOCK_UPDATES, false);
         boolean appstore = DeviceSettings.prefs(this).getBoolean(BLOCK_APPSTORE, false);
         if (!wanted) {
             closeTunnel();

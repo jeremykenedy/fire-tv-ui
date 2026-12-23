@@ -86,6 +86,10 @@ public final class DeviceSettings {
     }
 
     public static boolean hasWifiAdb(Context context) {
+        return isFireTv(context);
+    }
+
+    public static boolean isFireTv(Context context) {
         return context.getPackageManager().hasSystemFeature("amazon.hardware.fire_tv");
     }
 
