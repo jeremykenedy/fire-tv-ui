@@ -206,6 +206,11 @@ class MenuNavigationChecks(unittest.TestCase):
         actions = [n.get('text') for n in menu.iter('node') if n.get('text')]
         self.assertIn('Move App', actions)
         self.assertIn('Change Icon', actions)
+        for direction, label in [('20', 'Cancel'), ('19', 'Move App')]:
+            self.adb('shell', 'input', 'keyevent', *([direction] * 12))
+            row = self.screen().find(".//node[@focused='true']")
+            self.assertIsNotNone(row, label)
+            self.assertIn(label, [child.get('text') for child in row.iter('node')])
         steps = actions.index('Change Icon') - actions.index('Move App')
         self.adb('shell', 'input', 'keyevent', *(['20'] * steps), '23')
         self.assertTrue(any(n.get('text') == 'Choose icon' for n in self.screen().iter('node')))

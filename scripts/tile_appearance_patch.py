@@ -91,7 +91,30 @@ def patch_menu_select(text):
     goto/16 :{handled}
     :{start}_release
     invoke-static {{p1}}, Lq0/c;->F(Landroid/view/KeyEvent;)I''')
-    return text
+    # Rapid focus requests can overtake Compose's animated scroll. Reveal the
+    # ends synchronously, leaving the middle rows to normal focus scrolling.
+    text = replace_once(text, '# instance fields', '# instance fields\n.field public menuScroll:Ls/D0;')
+    text = replace_once(text, '''    if-lez v4, :cond_1c
+
+    sub-int/2addr v4, v1''', '''    if-lez v4, :cond_1c
+
+    sub-int/2addr v4, v1
+    const/4 v5, 0x3
+    if-ge v4, v5, :menu_up
+    iget-object v5, p0, LQ3/a1;->menuScroll:Ls/D0;
+    if-eqz v5, :menu_up
+    const/high16 v6, -0x38800000    # -65536.0f
+    invoke-virtual {v5, v6}, Ls/D0;->b(F)F
+    :menu_up''')
+    return replace_once(text, '    if-ge v4, v2, :cond_16', '''    sub-int v5, v2, v4
+    const/4 v6, 0x2
+    if-gt v5, v6, :menu_down
+    iget-object v5, p0, LQ3/a1;->menuScroll:Ls/D0;
+    if-eqz v5, :menu_down
+    const/high16 v6, 0x47800000    # 65536.0f
+    invoke-virtual {v5, v6}, Ls/D0;->b(F)F
+    :menu_down
+    if-ge v4, v2, :cond_16''')
 
 
 def patch_tile_appearance(class_paths):
@@ -161,6 +184,12 @@ def patch_tile_appearance(class_paths):
 
     dialog = class_paths['LQ3/c1;']
     text = patch_cancel_focus(dialog.read_text())
+    text = replace_once(text, '    .locals 73', '    .locals 74')
+    text = replace_once(text, '    :cond_52\n    check-cast v8, Ln4/c;',
+        '    :cond_52\n    check-cast v8, LQ3/a1;\n'
+        '    move-object/from16 v7, v73\n'
+        '    iput-object v7, v8, LQ3/a1;->menuScroll:Ls/D0;\n'
+        '    check-cast v8, Ln4/c;')
     anchor = ('    invoke-static {v0, v2}, Landroidx/compose/foundation/layout/a;->i(LZ/o;F)LZ/o;\n\n'
               '    move-result-object v0\n\n    sget-object v2, Lx/i;->a:Lx/a;')
     dialog.write_text(replace_once(text, anchor,
@@ -168,6 +197,7 @@ def patch_tile_appearance(class_paths):
         '    move-result-object v0\n\n'
         '    invoke-static {v9}, Ll4/j;->k(LN/p;)Ls/D0;\n'
         '    move-result-object v2\n'
+        '    move-object/16 v73, v2\n'
         '    invoke-static {v0, v2}, Ll4/j;->o(LZ/o;Ls/D0;)LZ/o;\n'
         '    move-result-object v0\n\n    sget-object v2, Lx/i;->a:Lx/a;'))
 
