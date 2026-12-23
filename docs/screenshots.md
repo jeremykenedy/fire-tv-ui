@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.56.0 (code 164) on Google TV API 34 at 1920x1080. These captures use two local test images from The Metropolitan Museum of Art’s Open Access collection (CC0), Wheat Field with Cypresses by Vincent van Gogh and The Great Wave by Katsushika Hokusai.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/slideshow-controls-ui1560-code164-api34.png" alt="Fire TV UI 1.56.0 Household slideshow controls with two selected photos"><br>Household slideshow controls with two selected photos</td>
+    <td><img src="../art/screenshots/slideshow-wave-ui1560-code164-api34.png" alt="Fire TV UI 1.56.0 The Great Wave after the first rotation"><br>The Great Wave after the first rotation</td>
+    <td><img src="../art/screenshots/home-ui1560-code164-api34.png" alt="Fire TV UI 1.56.0 Home with the household slideshow and Word of the Day"><br>Home with the household slideshow and Word of the Day</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1560-code164-provenance.json) include APK and image hashes. See [Household slideshow](configuration.md#household-slideshow) and the [upgrade guide](releases/v1.56.0.md).
+
+## Historical stable 1.55.0 interface
+
 Fire TV UI 1.55.0 (code 163) on Google TV API 34 at 1920x1080. The list and movie use titles shared by Sample TV, a local test app. Home shows the widget after the test app and saved examples were removed.
 
 <table>

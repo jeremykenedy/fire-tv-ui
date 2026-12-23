@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.55.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.55.0) | [Upgrade guide](docs/releases/v1.55.0.md)
+[Download Fire TV UI 1.56.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.56.0) | [Upgrade guide](docs/releases/v1.56.0.md)
 
-[![Fire TV UI 1.55.0 Home with Tonight watchlist and Word of the Day on Google TV](art/screenshots/home-ui1550-code163-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.56.0 Home with the household slideshow and Word of the Day on Google TV](art/screenshots/home-ui1560-code164-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.55.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.56.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -76,6 +76,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Now Playing | See the current track and use the playback controls the player supports. | [Now Playing](docs/configuration.md#now-playing) |
 | Countdown | Count down to a named event in the time zone where you set it up. | [Countdown](docs/configuration.md#countdown) |
 | World Clock | Show the local time and date in different cities side by side. | [World Clock](docs/configuration.md#world-clock) |
+| Household slideshow | Rotate selected local photos on Home, hide them or clear the selection without deleting files. | [Household slideshow](docs/configuration.md#household-slideshow) |
 | Photo Frame | Choose a local photo for each frame and preview it before it appears on Home. | [Photo Frame](docs/configuration.md#photo-frame) |
 | TV and Audio | See display resolution, refresh rate and Android media volume without changing any settings. | [TV and Audio](docs/configuration.md#tv-and-audio) |
 | Network Status | Show Wi-Fi or Ethernet and the local IP address on Home. | [Network Status](docs/configuration.md#network-status) |
@@ -192,9 +193,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Tonight watchlist with two titles from the Sample TV test app in Fire TV UI 1.55.0 on Google TV](art/screenshots/tonight-list-ui1550-code163-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Household slideshow controls with two selected photos in Fire TV UI 1.56.0 on Google TV](art/screenshots/slideshow-controls-ui1560-code164-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Tonight watchlist in Fire TV UI 1.55.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Household slideshow in Fire TV UI 1.56.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

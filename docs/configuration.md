@@ -89,6 +89,19 @@ Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > World
 
 Add a separate clock for each time zone. The date and time follow the TV’s clock, 12-hour or 24-hour preference and installed time zone rules. The launcher leaves the TV’s system time zone unchanged. If a saved zone becomes unavailable, select another city. City choices stay on this TV and are excluded from portable backups.
 
+## Household slideshow
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Household slideshow**, then **Add** or **Add Small**. Select the tile and choose **Add or remove a photo**.
+
+Android may grant access to your whole photo library. Everyone who uses this TV can see the selected photos on Home. Pick an album and a file, check the preview and select **Add to slideshow**. Repeat for each picture. Only the photos you confirm appear in the rotation.
+
+- Select the interval to cycle through 10, 30 and 60 seconds. One selected image stays still.
+- **Hide photos on Home** keeps the selection and replaces the photos with a message. Choose **Show photos on Home** to resume.
+- Preview a selected image again to remove it. **Clear slideshow** removes all selections for this tile after confirmation. It leaves the original files on the TV.
+- **Manage photo access** opens the app’s system settings. The slideshow skips missing or changed pictures. To accept a replacement at the same media ID, remove the selection and preview the new file again.
+
+Selections and image fingerprints stay on this TV. The slideshow does not upload photos or include them in portable launcher backups.
+
 ## Photo Frame
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Photo Frame** and pick **Add** or **Add Small**. Select the tile and choose **Choose a photo**. Android may grant access to your entire photo library. Choose only photos you want everyone using this TV to see.

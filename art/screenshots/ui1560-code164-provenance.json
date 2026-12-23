@@ -1,0 +1,26 @@
+{
+  "version": "1.56.0",
+  "versionCode": 164,
+  "apkSha256": "a272b0d71b9efeea0b952fe64db97a5dfa0f8bdb60ec9df947400236b09a6ac1",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "dbcc3b63a628876ae9cc5ad01dffa7fca69dc12a",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.55.0 installation. These captures use two local test images from The Metropolitan Museum of Art\u2019s Open Access collection (CC0), Wheat Field with Cypresses by Vincent van Gogh and The Great Wave by Katsushika Hokusai.",
+  "images": [
+    {
+      "file": "art/screenshots/slideshow-controls-ui1560-code164-api34.png",
+      "sha256": "82c816e37c8513dbeb22f5ea8ffc9be48ac25f11fe1fbba3e8990c1f3ffb6333",
+      "caption": "Household slideshow controls with two selected photos"
+    },
+    {
+      "file": "art/screenshots/slideshow-wave-ui1560-code164-api34.png",
+      "sha256": "89aa91aa3d717fdb586f3643f978da534dc99822b28a952d7818a89379e96a4e",
+      "caption": "The Great Wave after the first rotation"
+    },
+    {
+      "file": "art/screenshots/home-ui1560-code164-api34.png",
+      "sha256": "3a3579fb8c260c8b93ed474f3ac9ef5f5e01f4ee025f4f58f6494626b69933ab",
+      "caption": "Home with the household slideshow and Word of the Day"
+    }
+  ]
+}

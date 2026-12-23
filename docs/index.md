@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.56.0 Household slideshow](releases/v1.56.0.md)
+
 - [Fire TV UI 1.55.0 Tonight watchlist](releases/v1.55.0.md)
 
 - [Fire TV UI 1.54.0 Daily Art](releases/v1.54.0.md)
