@@ -32,7 +32,9 @@ Choose **Featured card setup > Channel card size** for Default, Compact, Standar
 
 ## Arrange widgets and cards
 
-Choose **Arrange widgets and cards** in Featured card setup or the selected card's controls. With **Show widgets and cards together: Off**, Move left and Move right retain the existing top-level feed order controls. Off is the default; existing installations retain their original choice of widgets or channel cards.
+Choose **Arrange widgets and cards** in Featured card setup or the selected card's controls. With **Show widgets and cards together: Off** (the default), use **Move left** or **Move right** to arrange channel cards. Your existing layout choice carries over.
+
+When a channel disappears, you can still move its neighbors. For example, if the middle of three channels goes offline, swap the two remaining channels. The middle channel returns between them when the app publishes it again with the same identity. New channels follow the saved ones. **Reset top-level order** clears the saved positions, including places held for missing channels.
 
 Turn the option On to place widget columns and channel cards in one horizontal row. Move left and Move right change their shared order. Each column keeps the existing packing of one large widget or two small widgets; use the existing widget controls to change individual widgets. This mode shows widget columns even when the separate Widgets setting is Off, without changing that saved setting. Turning mixed mode Off restores the separate layout and its original feed order.
 

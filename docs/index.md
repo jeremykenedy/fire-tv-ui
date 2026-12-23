@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.76.1 Saved channel positions](releases/v1.76.1.md)
+
 - [Fire TV UI 1.76.0 Full screen gradient previews](releases/v1.76.0.md)
 
 - [Fire TV UI 1.75.0 Wallpaper previews](releases/v1.75.0.md)
