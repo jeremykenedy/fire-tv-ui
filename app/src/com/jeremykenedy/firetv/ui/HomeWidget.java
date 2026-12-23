@@ -36,12 +36,14 @@ abstract class HomeWidget extends LinearLayout {
             case "Astronomy": screen = AstronomyActivity.class; break;
             case "History": screen = HistoryActivity.class; break;
             case "DailyWord": screen = DailyWordActivity.class; break;
+            case "Tonight":
             case "WhatToWatch": screen = WhatToWatchActivity.class; break;
             case "DailyArt": screen = DailyArtActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
         if (type.equals("AirQuality")) intent.putExtra("airQuality", true);
+        if (type.equals("Tonight")) intent.putExtra("tonight", true);
         context.startActivity(intent);
     }
 
@@ -83,6 +85,7 @@ abstract class HomeWidget extends LinearLayout {
             return picks;
         }
         if (type.equals("DailyArt")) return new DailyArtView(context);
+        if (type.equals("Tonight")) return new TonightView(context);
         return new NowPlayingView(context);
     }
 

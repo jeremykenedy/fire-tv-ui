@@ -116,6 +116,7 @@ public final class HomeContentOrder {
         if ("ClockWeather".equals(type)) return "Clock and Weather";
         if ("DailyWord".equals(type)) return "Word of the Day";
         if ("WhatToWatch".equals(type)) return "What to Watch";
+        if ("Tonight".equals(type)) return "Tonight watchlist";
         if ("RamMonitor".equals(type)) return "RAM Monitor";
         if ("LcdWeatherClock".equals(type)) return "LCD Weather Clock";
         return type.replaceAll("([a-z])([A-Z0-9])", "$1 $2").replace("Rss", "RSS");

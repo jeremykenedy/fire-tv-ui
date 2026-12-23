@@ -1,5 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -22,10 +24,17 @@ public final class WhatToWatchActivity extends CardActivity {
     private boolean editing, selectedDetails;
     private int offset, generation;
     private String returnKey;
+    private Tonight tonight;
+    private boolean savedOnly;
+    private TextView heading;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        title("What to Watch");
+        savedOnly = getIntent().getBooleanExtra("tonight", false);
+        heading = text(savedOnly ? "Tonight watchlist" : "What to Watch", 28, focusColor());
+        heading.setTypeface(null, android.graphics.Typeface.BOLD);
+        heading.setPadding(0, 0, 0, dp(8));
+        card.addView(heading);
         body = scrollBody();
         prefs = getSharedPreferences("what_to_watch", MODE_PRIVATE);
         filters.type = prefs.getInt("type", 0);
@@ -39,6 +48,7 @@ public final class WhatToWatchActivity extends CardActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        tonight = new Tonight(this);
         load(null);
     }
 
@@ -80,12 +90,24 @@ public final class WhatToWatchActivity extends CardActivity {
 
     private void results() {
         clear();
+        heading.setText(savedOnly ? "Tonight watchlist" : "What to Watch");
         List<WatchNextTitles.Item> matches = new ArrayList<>();
         for (WatchNextTitles.Item item : feed.items) {
-            if (filters.matches(item.source, item.movie, item.duration, item.genres, item.score)) matches.add(item);
+            if (savedOnly) {
+                if (tonight.size() == 0) break;
+                if (tonight.contains(item) && canOpen(item)) matches.add(item);
+            } else if (filters.matches(item.source, item.movie, item.duration, item.genres, item.score)) matches.add(item);
         }
         if (offset >= matches.size()) offset = 0;
-        if (feed.message != null) note(feed.message);
+        if (savedOnly) {
+            if (tonight.size() == 0) note("Choose a title in What to Watch and select Save to Tonight.");
+            else {
+                int missing = tonight.size() - matches.size();
+                note(tonight.size() + " saved. " + (missing == 0 ? "Your apps decide what is available to play."
+                        : missing + " hidden or unavailable. Refresh to check again."));
+            }
+            if (feed.message != null) note(feed.message);
+        } else if (feed.message != null) note(feed.message);
         else if (matches.isEmpty()) note("No matches. Change your filters or refresh Watch Next.");
         else {
             String count = matches.size() == 1 ? "1 match" : matches.size() + " matches";
@@ -93,14 +115,23 @@ public final class WhatToWatchActivity extends CardActivity {
                     + " of " + count;
             note(count + " from Watch Next. Your apps decide what is available to play.");
         }
-        TextView edit = button("Filters", new View.OnClickListener() {
+        TextView filterButton = button("Filters", new View.OnClickListener() {
             @Override public void onClick(View v) { settings(); }
         });
-        addButton(body, edit);
+        if (!savedOnly) addButton(body, filterButton);
+        TextView switchList = button(savedOnly ? "Browse What to Watch" : "Tonight watchlist (" + tonight.size() + ")",
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        savedOnly = !savedOnly;
+                        offset = 0;
+                        results();
+                    }
+                });
+        addButton(body, switchList);
         addButton(body, button("Refresh Watch Next", new View.OnClickListener() {
             @Override public void onClick(View v) { load(null); }
         }));
-        TextView focus = edit;
+        TextView focus = savedOnly ? switchList : filterButton;
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
             TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source)),
@@ -108,11 +139,28 @@ public final class WhatToWatchActivity extends CardActivity {
                         @Override public void onClick(View v) { details(item); }
                     });
             addButton(body, row);
-            if (item.key.equals(returnKey)) focus = row;
+            if (item.key.equals(returnKey) || (savedOnly && returnKey == null && i == offset)) focus = row;
         }
         returnKey = null;
         if (offset + PAGE < matches.size()) page("Next page", PAGE);
         if (offset > 0) page("Previous page", -PAGE);
+        if (savedOnly && tonight.size() > 0) {
+            addButton(body, button("Clear Tonight watchlist", new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    AlertDialog prompt = new AlertDialog.Builder(WhatToWatchActivity.this)
+                            .setTitle("Clear Tonight watchlist?")
+                            .setMessage("Remove all saved titles on this TV, including unavailable ones. This leaves your apps and watch history unchanged.")
+                            .setNegativeButton("Cancel", null)
+                            .setPositiveButton("Clear", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface dialog, int which) {
+                                    tonight.clear();
+                                    results();
+                                }
+                            }).show();
+                    prompt.getButton(DialogInterface.BUTTON_NEGATIVE).requestFocus();
+                }
+            }));
+        }
         if (!HiddenCards.keys(this).isEmpty()) {
             addButton(body, button("Restore hidden cards", new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -129,6 +177,11 @@ public final class WhatToWatchActivity extends CardActivity {
         }));
     }
 
+    private boolean canOpen(WatchNextTitles.Item item) {
+        Intent link = item.link();
+        return link != null && link.resolveActivity(getPackageManager()) != null;
+    }
+
     private void details(final WatchNextTitles.Item item) {
         clear();
         selectedDetails = true;
@@ -136,9 +189,9 @@ public final class WhatToWatchActivity extends CardActivity {
         String app = feed.sources.get(item.source);
         body.addView(text(item.title, 22, INK));
         note(item.description(app));
-        note(app + " shared this title with Watch Next. It matches your current filters.");
-        Intent link = item.link();
-        boolean canOpen = link != null && link.resolveActivity(getPackageManager()) != null;
+        note(savedOnly ? "You saved this title from " + app + ". Playback depends on the app."
+                : app + " shared this title with Watch Next. It matches your current filters.");
+        boolean canOpen = canOpen(item);
         TextView first = null;
         if (canOpen) {
             first = button("Open in " + app, new View.OnClickListener() {
@@ -146,7 +199,21 @@ public final class WhatToWatchActivity extends CardActivity {
             });
             addButton(body, first);
         } else note("This app has no supported title link.");
-        TextView back = button("Back to matches", new View.OnClickListener() {
+        if (canOpen || tonight.contains(item)) {
+            addButton(body, button(tonight.contains(item) ? "Remove from Tonight" : "Save to Tonight",
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            tonight.toggle(item);
+                            if (savedOnly) {
+                                returnKey = null;
+                                results();
+                            } else {
+                                ((TextView) v).setText(tonight.contains(item) ? "Remove from Tonight" : "Save to Tonight");
+                            }
+                        }
+                    }));
+        }
+        TextView back = button(savedOnly ? "Back to Tonight" : "Back to matches", new View.OnClickListener() {
             @Override public void onClick(View v) { results(); }
         });
         addButton(body, back);
