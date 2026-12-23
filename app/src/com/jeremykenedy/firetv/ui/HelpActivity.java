@@ -1,6 +1,5 @@
 package com.jeremykenedy.firetv.ui;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -13,8 +12,11 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -82,7 +84,7 @@ public final class HelpActivity extends CardActivity {
         topic("Backups", "Keep a copy of your settings", "In Backup/Restore, choose Save backup on TV. "
                 + "Keep your pictures and videos separately. Restore saved TV backup replaces your current settings.", "backup",
                 new Intent(this, BackupActivity.class));
-        topic("Credits", "Licenses and credits", "Select to read the software credits. "
+        topic("Credits", "Licenses and credits", "Select to read the software credits and licenses. "
                 + "Screensaver preview credits are available in Advanced.", null);
         selected = state == null ? 0 : state.getInt("topic");
         topics.getChildAt(selected).requestFocus();
@@ -97,8 +99,7 @@ public final class HelpActivity extends CardActivity {
         final TextView item = button(label, new View.OnClickListener() {
             @Override public void onClick(View view) {
                 if (file == null) {
-                    new AlertDialog.Builder(HelpActivity.this).setTitle(title).setMessage(CREDITS)
-                            .setPositiveButton("Close", null).show();
+                    read(title, credits());
                 } else {
                     Dialog dialog = new Dialog(HelpActivity.this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
                     ImageView full = new ImageView(HelpActivity.this);
@@ -116,17 +117,17 @@ public final class HelpActivity extends CardActivity {
                 }
             }
         });
-        if (destination != null) {
-            item.setOnKeyListener(new View.OnKeyListener() {
-                @Override public boolean onKey(View view, int keyCode, KeyEvent event) {
-                    if (keyCode != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
-                    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                        startActivity(destination);
-                    }
-                    return true;
+        item.setOnKeyListener(new View.OnKeyListener() {
+            @Override public boolean onKey(View view, int keyCode, KeyEvent event) {
+                boolean reading = keyCode == KeyEvent.KEYCODE_DPAD_LEFT;
+                if (!reading && (keyCode != KeyEvent.KEYCODE_DPAD_RIGHT || destination == null)) return false;
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    if (reading) read(title, file == null ? credits() : instructions);
+                    else startActivity(destination);
                 }
-            });
-        }
+                return true;
+            }
+        });
         final View.OnFocusChangeListener style = item.getOnFocusChangeListener();
         item.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override public void onFocusChange(View view, boolean focused) {
@@ -136,11 +137,11 @@ public final class HelpActivity extends CardActivity {
                 heading.setText(title);
                 explanation.setText(instructions);
                 if (file == null) {
-                    hint.setText("Select for credits. Back returns to Settings.");
+                    hint.setText("Select to read. Back returns to Settings.");
                 } else if (destination == null) {
-                    hint.setText("Select to enlarge the example. Back returns to Settings.");
+                    hint.setText("Left reads the text. Select enlarges the example.");
                 } else {
-                    hint.setText("Right opens settings. Select enlarges. Back returns.");
+                    hint.setText("Left reads. Select enlarges. Right opens settings.");
                 }
                 example.setImageDrawable(null);
                 example.setContentDescription(file == null ? null : label + " example");
@@ -149,6 +150,51 @@ public final class HelpActivity extends CardActivity {
             }
         });
         addButton(topics, item);
+    }
+
+    private String credits() {
+        StringBuilder result = new StringBuilder(CREDITS);
+        String[] files = {"help/LICENSE.txt", "screensaver-previews/licenses/prism-clock-APACHE-2.0.txt"};
+        for (String file : files) {
+            result.append("\n\n");
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    getAssets().open(file), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) result.append(line.trim()).append('\n');
+            } catch (IOException unavailable) {
+                result.append("License text unavailable.");
+            }
+        }
+        return result.toString();
+    }
+
+    private void read(String title, String content) {
+        Dialog dialog = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(40), dp(24), dp(40), dp(24));
+        page.addView(text(title, 24, focusColor()));
+        final ScrollView scroll = new ScrollView(this);
+        scroll.setScrollbarFadingEnabled(false);
+        TextView body = text(content, 21, INK);
+        body.setPadding(0, dp(12), dp(18), dp(12));
+        scroll.addView(body);
+        page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        TextView controls = text("Up or Down to scroll. Left or Right to page. Back to close.", 16, MUTED);
+        controls.setPadding(0, dp(10), 0, 0);
+        page.addView(controls);
+        scroll.setOnKeyListener(new View.OnKeyListener() {
+            @Override public boolean onKey(View view, int key, KeyEvent event) {
+                if (key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+                if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                    scroll.pageScroll(key == KeyEvent.KEYCODE_DPAD_LEFT ? View.FOCUS_UP : View.FOCUS_DOWN);
+                }
+                return true;
+            }
+        });
+        dialog.setContentView(page);
+        dialog.show();
+        scroll.requestFocus();
     }
 
     private Future<?> load(final String file, final ImageView target) {

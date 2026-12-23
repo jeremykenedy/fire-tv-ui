@@ -145,6 +145,11 @@ class MenuNavigationChecks(unittest.TestCase):
             self.tap('Help')
             self.adb('shell', 'settings', 'put', 'system', 'font_scale', '1.5')
             self.assertTrue(any(n.get('text') == 'App focus' for n in self.screen().iter('node')))
+            self.adb('shell', 'input', 'keyevent', '20', '21')
+            self.assertTrue(any('Back to close' in n.get('text', '') for n in self.screen().iter('node')))
+            self.adb('shell', 'input', 'keyevent', '4')
+            self.assertTrue(any(n.get('text') == 'App icons' and n.get('focused') == 'true'
+                                for n in self.screen().iter('node')))
             self.adb('shell', 'input', 'keyevent', '4')
             self.assertTrue(any(n.get('text') == 'Help' for n in self.screen().iter('node')))
             self.adb('shell', 'input', 'keyevent', '4')

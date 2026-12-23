@@ -1410,6 +1410,7 @@ def patch(decoded):
     shutil.rmtree(decoded / 'assets/dexopt', ignore_errors=True)
     help_dir = decoded / 'assets/help'
     shutil.copytree(ROOT / 'app/help', help_dir, dirs_exist_ok=True)
+    shutil.copy(ROOT / 'LICENSE', help_dir / 'LICENSE.txt')
     for image in ('app-focus-ui1252-code92', 'built-in-ui1271-code100', 'featured-cards-ui123-code87',
                   'contrast-panel-ui1290-code109', 'activate-ui1261-code98', 'learn-shortcut-ui1284-code106',
                   'updates-normal-ui1291-code110', 'backup-ui1255-code95'):

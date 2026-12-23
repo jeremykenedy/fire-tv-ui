@@ -611,6 +611,9 @@ class BuildChecks(unittest.TestCase):
         self.assertIn('HelpAction;', settings)
         self.assertIn('HelpActivity;', paths['Lcom/jeremykenedy/firetv/ui/HelpAction;'].read_text())
         with ZipFile(ROOT / '.build/combined.apk') as apk:
+            self.assertEqual(apk.read('assets/help/LICENSE.txt'), (ROOT / 'LICENSE').read_bytes())
+            self.assertIn(b'END OF TERMS AND CONDITIONS',
+                          apk.read('assets/screensaver-previews/licenses/prism-clock-APACHE-2.0.txt'))
             guide = apk.read('classes2.dex')
             for feature in (b'Custom Video', b'Clock and Weather', b'Year Progress', b'slideshow', b'Change Icon'):
                 self.assertIn(feature, guide)
