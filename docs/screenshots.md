@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.53.0 (code 161) on Google TV API 34 at 1920x1080. The filter and result screens use titles supplied by a local test app called Sample TV. The Home capture shows the launcher after removing the test app.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/watch-filters-ui1530-code161-api34.png" alt="Fire TV UI 1.53.0 What to Watch filters using Sample TV data"><br>What to Watch filters using Sample TV data</td>
+    <td><img src="../art/screenshots/watch-matches-ui1530-code161-api34.png" alt="Fire TV UI 1.53.0 Four sample movies and shows from a test app"><br>Four sample movies and shows from a test app</td>
+    <td><img src="../art/screenshots/home-ui1530-code161-api34.png" alt="Fire TV UI 1.53.0 Home with What to Watch and Word of the Day"><br>Home with What to Watch and Word of the Day</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1530-code161-provenance.json) include APK and image hashes. See [What to Watch](configuration.md#what-to-watch) and the [upgrade guide](releases/v1.53.0.md).
+
+## Historical stable 1.52.0 interface
+
 Fire TV UI 1.52.0 (code 160) on Google TV API 34 at 1920x1080. Select the word on Home to read its definition and an example sentence. Show yesterday revisits the previous entry.
 
 <table>

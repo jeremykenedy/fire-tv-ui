@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.53.0 What to Watch](releases/v1.53.0.md)
+
 - [Fire TV UI 1.52.0 Word of the Day](releases/v1.52.0.md)
 
 - [Fire TV UI 1.51.19 Startup controls by device](releases/v1.51.19.md)

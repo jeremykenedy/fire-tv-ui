@@ -149,6 +149,19 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and 
 
 The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
 
+## What to Watch
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What to Watch**. Select the tile to browse movies and shows from Watch Next. If featured cards are off, enable them in UI settings. A TV or app that does not share Watch Next entries may have no titles to display.
+
+- Open **Filters**. Press Select on each setting to cycle through the options. Choices stay on this TV. Use **Show matches** or Back to return.
+- Include one or more genres to match any of them. Excluding a genre removes a title even if it also has an included genre.
+- Set a maximum runtime, minimum rating or minimum vote count. A title must supply the relevant information to pass a limit. **Clear filters** removes all limits.
+- The rating comes from the app shown on the card. Four out of five stars counts as 80%. For a thumbs rating, the percentage is the share of positive votes. Only thumbs ratings supply a vote count.
+- Select a match to open a supported title link in the publishing app. The app controls playback and may require a subscription. **Refresh Watch Next** checks for changes.
+- **Not interested** hides that card from matches and Home. Choose **Restore hidden cards** to undo it.
+
+This list uses the titles visible to the launcher on this TV. It does not fetch written reviews or search a regional streaming catalog.
+
 ## Word of the Day
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Word of the Day**, then **Add** or **Add Small**.

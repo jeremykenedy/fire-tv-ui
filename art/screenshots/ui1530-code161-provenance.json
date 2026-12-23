@@ -1,0 +1,26 @@
+{
+  "version": "1.53.0",
+  "versionCode": 161,
+  "apkSha256": "37ce9ef7d4302efad4213afbebfb356e0a9f01c971e6506ab8f8fa39d32c0259",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "791cebb1010369f89b030cb0248c736e464456f5",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.52.0 installation through a 1.53.0 test build to the final signed APK. The filter and result screens use titles supplied by a local test app called Sample TV. The Home capture shows the launcher after removing the test app.",
+  "images": [
+    {
+      "file": "art/screenshots/watch-filters-ui1530-code161-api34.png",
+      "sha256": "1a89360367c2cd961c5f7bbd507bf016af5def5b5766679bf9e537a01bd8dfa3",
+      "caption": "What to Watch filters using Sample TV data"
+    },
+    {
+      "file": "art/screenshots/watch-matches-ui1530-code161-api34.png",
+      "sha256": "df9e1559ca54a7677280bfe09c85ffb021ef854159be225a534c691ccc4e9cb2",
+      "caption": "Four sample movies and shows from a test app"
+    },
+    {
+      "file": "art/screenshots/home-ui1530-code161-api34.png",
+      "sha256": "1ab4010ce22121b747c6eab6ac628bec568915bb5399d7d43884109f0f65e7ed",
+      "caption": "Home with What to Watch and Word of the Day"
+    }
+  ]
+}
