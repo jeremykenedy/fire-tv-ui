@@ -2,6 +2,7 @@ package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
+import com.jeremykenedy.firetv.ui.PlexFeedSettings.Audience;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -65,7 +66,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                 @Override public void onClick(android.view.View view) {
                     Set<String> enabled = new LinkedHashSet<>(settings.enabled);
                     if (!enabled.remove(key)) enabled.add(key);
-                    save(new PlexFeedSettings(enabled, settings.users, settings.cards));
+                    save(settings.withFeeds(enabled, settings.cards));
                 }
             });
             feeds.add(feed);
@@ -95,14 +96,11 @@ public final class PlexFeedSettingsActivity extends CardActivity {
         addButton(
                 body,
                 button(
-                        "Activity users: "
-                                + (settings.users.isEmpty()
-                                        ? "All available"
-                                        : settings.users.size() + " selected"),
+                        audienceLabel(),
                         new android.view.View.OnClickListener() {
                             @Override
                             public void onClick(android.view.View view) {
-                                findUsers((TextView) view);
+                                chooseAudience((TextView) view);
                             }
                         }));
         addButton(
@@ -206,11 +204,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                         new android.content.DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which) {
-                                if (save(
-                                        new PlexFeedSettings(
-                                                settings.enabled,
-                                                settings.users,
-                                                choices[which]))) {
+                                if (save(settings.withFeeds(settings.enabled, choices[which]))) {
                                     action.setText("Per-feed card limit: " + settings.cards);
                                     dialog.dismiss();
                                 }
@@ -220,7 +214,35 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                 .show();
     }
 
-    private void findUsers(TextView action) {
+    private String audienceLabel() {
+        return "Activity users: " + viewerCount(Audience.BOTH);
+    }
+
+    private String viewerCount(Audience audience) {
+        if (audience == Audience.BOTH && !settings.users.equals(settings.historyUsers))
+            return "Separate filters";
+        int count = settings.viewers(audience).size();
+        return count == 0 ? "All available" : count + " selected";
+    }
+
+    private void chooseAudience(final TextView action) {
+        if (reading) return;
+        final Audience[] options = Audience.values();
+        String[] labels = new String[options.length];
+        for (int i = 0; i < options.length; i++)
+            labels[i] = options[i].label + ": " + viewerCount(options[i]);
+        new AlertDialog.Builder(this)
+                .setTitle("Activity users")
+                .setItems(labels, new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                        findUsers(action, options[which]);
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void findUsers(TextView action, Audience audience) {
         if (reading) return;
         reading = true;
         final long request = activeRequest = PlexSession.begin();
@@ -273,7 +295,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                                                             || isDestroyed()
                                                             || !PlexSession.current(request))
                                                         return;
-                                                    chooseUsers(users, action, partial);
+                                                    chooseUsers(users, action, partial, audience);
                                                 }
                                             });
                                 } catch (Exception unavailable) {
@@ -306,8 +328,13 @@ public final class PlexFeedSettingsActivity extends CardActivity {
         super.onDestroy();
     }
 
-    private void chooseUsers(Map<String, String> available, TextView action, boolean partial) {
-        for (String selected : settings.users)
+    private void chooseUsers(Map<String, String> available, TextView action, boolean partial, Audience audience) {
+        Set<String> previous = new LinkedHashSet<>(settings.viewers(audience));
+        if (audience == Audience.BOTH) {
+            previous.addAll(settings.users);
+            previous.addAll(settings.historyUsers);
+        }
+        for (String selected : previous)
             if (!available.containsKey(selected))
                 available.put(selected, "Previously selected user " + selected);
         if (available.isEmpty()) {
@@ -322,12 +349,12 @@ public final class PlexFeedSettingsActivity extends CardActivity {
         List<String> ids = new ArrayList<>(available.keySet());
         String[] labels = PlexFeedData.viewerLabels(available).toArray(new String[0]);
         boolean[] checked = new boolean[ids.size()];
-        Set<String> selected = new LinkedHashSet<>(settings.users);
+        Set<String> selected = new LinkedHashSet<>(settings.viewers(audience));
         for (int i = 0; i < ids.size(); i++) {
             checked[i] = selected.contains(ids.get(i));
         }
         new AlertDialog.Builder(this)
-                .setTitle("Activity users")
+                .setTitle("Activity users: " + audience.label)
                 .setMultiChoiceItems(
                         labels,
                         checked,
@@ -356,14 +383,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                                             "Select at least one user, or choose All available.");
                                     return;
                                 }
-                                if (save(
-                                        new PlexFeedSettings(
-                                                settings.enabled, selected, settings.cards)))
-                                    action.setText(
-                                            "Activity users: "
-                                                    + (settings.users.isEmpty()
-                                                            ? "All available"
-                                                            : settings.users.size() + " selected"));
+                                if (save(settings.withUsers(audience, selected))) action.setText(audienceLabel());
                             }
                         })
                 .setNeutralButton(
@@ -371,12 +391,8 @@ public final class PlexFeedSettingsActivity extends CardActivity {
                         new android.content.DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which) {
-                                if (save(
-                                        new PlexFeedSettings(
-                                                settings.enabled,
-                                                java.util.Collections.<String>emptySet(),
-                                                settings.cards)))
-                                    action.setText("Activity users: All available");
+                                if (save(settings.withUsers(audience, java.util.Collections.<String>emptySet())))
+                                    action.setText(audienceLabel());
                             }
                         })
                 .setNegativeButton("Cancel", null)

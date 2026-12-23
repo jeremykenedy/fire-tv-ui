@@ -75,13 +75,13 @@ final class PlexFeedData {
             }
             JSONObject response = reader.read(path, page);
             if ("playing".equals(key) || "history".equals(key))
-                response = activity(response, options);
+                response = activity(response, options, "history".equals(key));
             feeds.add(new Feed(key, PlexLibrary.items(response, type, limit)));
         }
         return feeds;
     }
 
-    static JSONObject activity(JSONObject response, PlexFeedSettings options) throws Exception {
+    static JSONObject activity(JSONObject response, PlexFeedSettings options, boolean history) throws Exception {
         JSONObject container = response.optJSONObject("MediaContainer");
         JSONArray input = container == null ? null : container.optJSONArray("Metadata");
         Map<String, JSONObject> selected = new LinkedHashMap<>();
@@ -93,7 +93,7 @@ final class PlexFeedData {
                 JSONObject user = item.optJSONObject("User");
                 String id = viewerId(item, user);
                 String media = item.optString("ratingKey", "");
-                if (!options.acceptsUser(id) || !media.matches("[0-9]{1,18}")) continue;
+                if (!options.acceptsUser(id, history) || !media.matches("[0-9]{1,18}")) continue;
                 String name = viewerName(user, id);
                 if (!selected.containsKey(media)) {
                     selected.put(media, new JSONObject(item.toString()));

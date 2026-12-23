@@ -22,10 +22,10 @@ public final class PlexFeedSettingsTest {
                 all.limit() * all.enabled.size() <= 24,
                 "All feeds must stay inside the existing artwork/card budget.");
         check(
-                all.acceptsUser("7")
-                        && all.acceptsUser("9")
-                        && !all.acceptsUser("8")
-                        && !all.acceptsUser(null),
+                all.acceptsUser("7", false)
+                        && all.acceptsUser("9", false)
+                        && !all.acceptsUser("8", false)
+                        && !all.acceptsUser(null, false),
                 "One or multiple selected users exclude unrelated or unidentified sessions.");
         check(all.additions() == null, "Mixed feeds should remain custom.");
         check(defaults.additions() == PlexFeedSettings.Additions.SEPARATE, "Keep the default split feeds.");

@@ -33,6 +33,22 @@ public final class PlexFeedDataTest {
                     "Both activity feeds should use accountID only when the user ID is absent.");
         }
 
+        PlexFeedSettings legacy = PlexFeedSettings.parse(single.json());
+        check(legacy.historyUsers.equals(single.users), "Old filters must still protect both feeds.");
+        PlexFeedSettings separate = legacy.withUsers(PlexFeedSettings.Audience.HISTORY, Collections.singleton("8"));
+        separate = PlexFeedSettings.parse(separate.withFeeds(single.enabled, 6).json());
+        List<PlexFeedData.Feed> byFeed = PlexFeedData.read((path, count) -> resolvedUsers, separate);
+        check(byFeed.get(0).items.size() == 1 && byFeed.get(0).items.get(0).id.equals("71"),
+                "Currently playing must keep its viewer.");
+        check(byFeed.get(1).items.size() == 1 && byFeed.get(1).items.get(0).id.equals("72"),
+                "Recently watched must use its own viewer.");
+        PlexFeedSettings cleared = separate.withUsers(PlexFeedSettings.Audience.HISTORY, Collections.emptySet());
+        List<PlexFeedData.Feed> open = PlexFeedData.read((path, count) -> resolvedUsers,
+                PlexFeedSettings.parse(cleared.json()));
+        check(open.get(0).items.size() == 1 && open.get(1).items.size() == 2, "All applies to one feed.");
+        check(!separate.withUsers(PlexFeedSettings.Audience.BOTH, single.users).json().has("historyUsers"),
+                "A shared choice should replace both filters.");
+
         List<String> requests = new ArrayList<>();
         List<PlexFeedData.Feed> defaults =
                 PlexFeedData.read(
@@ -82,13 +98,13 @@ public final class PlexFeedDataTest {
         check("Calvin".equals(PlexFeedData.users(resolved).get("5")),
                 "A blank session name should retain the server account name.");
         List<PlexLibrary.Item> viewers =
-                PlexLibrary.items(PlexFeedData.activity(resolved, PlexFeedSettings.defaults()));
+                PlexLibrary.items(PlexFeedData.activity(resolved, PlexFeedSettings.defaults(), false));
         check(viewers.get(0).title.equals("Sam (3), Sam (4) - Valley"),
                 "Two different viewers with the same name must remain distinguishable.");
         PlexFeedSettings oneViewer = new PlexFeedSettings(Collections.singleton("playing"),
                 Collections.singleton("4"), 4);
         List<PlexLibrary.Item> filtered =
-                PlexLibrary.items(PlexFeedData.activity(resolved, oneViewer));
+                PlexLibrary.items(PlexFeedData.activity(resolved, oneViewer, false));
         check(filtered.size() == 1 && filtered.get(0).title.equals("Sam - Valley"),
                 "Names from unselected accounts must not affect the displayed viewer.");
         JSONObject sessions =
@@ -103,7 +119,7 @@ public final class PlexFeedDataTest {
                         new LinkedHashSet<>(Arrays.asList("playing", "history")),
                         new LinkedHashSet<>(Arrays.asList("7", "9")),
                         4);
-        List<PlexLibrary.Item> items = PlexLibrary.items(PlexFeedData.activity(sessions, selected));
+        List<PlexLibrary.Item> items = PlexLibrary.items(PlexFeedData.activity(sessions, selected, false));
         check(
                 items.size() == 2
                         && items.get(0).id.equals("2")
@@ -116,7 +132,7 @@ public final class PlexFeedDataTest {
                             + " movie\",\"User\":{\"id\":\"7\",\"title\":\"One\"}},{\"ratingKey\":\"2\",\"type\":\"movie\",\"title\":\"Same"
                             + " movie\",\"User\":{\"id\":\"9\",\"title\":\"Two\"}}]}}");
         List<PlexLibrary.Item> sharedItems =
-                PlexLibrary.items(PlexFeedData.activity(shared, selected));
+                PlexLibrary.items(PlexFeedData.activity(shared, selected, false));
         check(
                 sharedItems.size() == 1 && sharedItems.get(0).title.contains("One, Two"),
                 "Multiple viewers of the same item must not lose the second selected user during"
