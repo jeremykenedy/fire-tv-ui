@@ -69,7 +69,34 @@ def patch_cancel_focus(text):
     return before + start + row + end + after
 
 
+def patch_menu_select(text):
+    # The opening long press can finish before the popup receives input.
+    # Only suppress its release, never the next complete Select or Enter press.
+    for start, handled in (('cond_9', 'goto_3'), ('cond_13', 'goto_5')):
+        anchor = f'    :{start}\n    invoke-static {{p1}}, Lq0/c;->F(Landroid/view/KeyEvent;)I'
+        text = replace_once(text, anchor, f'''    :{start}
+    invoke-virtual {{p1}}, Landroid/view/KeyEvent;->isCanceled()Z
+    move-result v0
+    if-nez v0, :{handled}
+    invoke-virtual {{p1}}, Landroid/view/KeyEvent;->getAction()I
+    move-result v0
+    if-nez v0, :{start}_release
+    invoke-virtual {{p1}}, Landroid/view/KeyEvent;->getRepeatCount()I
+    move-result v0
+    if-nez v0, :{handled}
+    iget-object v0, p0, LQ3/a1;->k:Ljava/lang/Object;
+    check-cast v0, LN/Z;
+    sget-object v4, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+    invoke-interface {{v0, v4}}, LN/Z;->setValue(Ljava/lang/Object;)V
+    goto/16 :{handled}
+    :{start}_release
+    invoke-static {{p1}}, Lq0/c;->F(Landroid/view/KeyEvent;)I''')
+    return text
+
+
 def patch_tile_appearance(class_paths):
+    keys = class_paths['LQ3/a1;']
+    keys.write_text(patch_menu_select(keys.read_text()))
     menu = class_paths['LA3/a;']
     text = menu.read_text()
     # The dialog rebuilds on a font change. Rerun its initial focus request with the new configuration.

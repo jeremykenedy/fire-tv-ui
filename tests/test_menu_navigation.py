@@ -197,3 +197,14 @@ class MenuNavigationChecks(unittest.TestCase):
         time.sleep(2)
         self.assert_home()
         self.assertFalse(any(n.get('text') == 'Change Icon' for n in self.screen().iter('node')))
+
+        self.adb('shell', 'input', 'keyevent', '--longpress', '23')
+        menu = self.screen()
+        actions = [n.get('text') for n in menu.iter('node') if n.get('text')]
+        self.assertIn('Move App', actions)
+        self.assertIn('Change Icon', actions)
+        steps = actions.index('Change Icon') - actions.index('Move App')
+        self.adb('shell', 'input', 'keyevent', *(['20'] * steps), '23')
+        self.assertTrue(any(n.get('text') == 'Choose icon' for n in self.screen().iter('node')))
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.adb('shell', 'input', 'keyevent', '3')
