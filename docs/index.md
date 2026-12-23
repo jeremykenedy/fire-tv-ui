@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.81.0 Playback progress on Home](releases/v1.81.0.md)
+
 - [Fire TV UI 1.80.0 Card title placement](releases/v1.80.0.md)
 
 - [Fire TV UI 1.79.1 Home focus after the last card](releases/v1.79.1.md)

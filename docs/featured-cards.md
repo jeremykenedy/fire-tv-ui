@@ -42,6 +42,12 @@ Open **Preferences > UI settings > Cards > Featured card setup > Card titles**. 
 
 The **Hide featured cards titles** and **Text outside cards** switches in Cards reflect your choice. If both switches were enabled, the picker shows **Below artwork**. Choose **On focus only** to clear the outside label.
 
+## Playback progress
+
+Home uses each title’s last playback position and duration. When the app provides both, **Over artwork** shows the percentage watched beside the feed name. **Below artwork** shows the percentage and a bar along the bottom of the picture. **On focus only** shows progress for the highlighted title.
+
+If a card has no saved position or duration, its label stays unchanged. Progress reflects the last data the app published. For personal Plex feeds, select **Refresh my library cards** and reload Home. The player controls whether it can resume the title.
+
 ## Card size
 
 Choose **Featured card setup > Channel card size** for Default, Compact, Standard, Large or a custom width and height. Default preserves the original layout. One size applies to all channel cards; widget dimensions remain independent. Existing Fit/Fill and title choices remain available. Changes apply when returning Home and are included in backups and saved setups.
