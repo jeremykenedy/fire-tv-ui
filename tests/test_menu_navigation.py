@@ -26,9 +26,13 @@ class MenuNavigationChecks(unittest.TestCase):
                 time.sleep(0.5)
 
     def tap(self, label):
-        matches = [node for node in self.screen().iter('node')
-                   if label in (node.get('text'), node.get('content-desc'))]
-        self.assertTrue(matches, 'Missing control: ' + label)
+        deadline = time.monotonic() + 10
+        while True:
+            matches = [node for node in self.screen().iter('node')
+                       if label in (node.get('text'), node.get('content-desc'))]
+            if matches:
+                break
+            self.assertLess(time.monotonic(), deadline, 'Missing control: ' + label)
         x1, y1, x2, y2 = map(int, re.findall(r'\d+', matches[0].get('bounds')))
         self.adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
 
@@ -73,6 +77,9 @@ class MenuNavigationChecks(unittest.TestCase):
             self.assertEqual(height('Icon'), height('App'))
             self.assertEqual(height('Settings'), height('App'))
             self.assertGreaterEqual(height('Pick'), height('Save'))
+            self.adb('shell', 'input', 'keyevent', '4')
+            self.adb('shell', 'input', 'keyevent', '4')
+            self.assert_home()
         finally:
             if scale == 'null':
                 self.adb('shell', 'settings', 'delete', 'system', 'font_scale')
