@@ -68,7 +68,7 @@ public final class FeaturedCardsActivity extends CardActivity {
                                 boolean fit = fit(FeaturedCardsActivity.this);
                                 if (DeviceSettings.prefs(FeaturedCardsActivity.this)
                                         .edit()
-                                        .putBoolean("featured_artwork_fit", !fit)
+                                        .putBoolean(FeaturedCardSize.FIT, !fit)
                                         .commit()) labels();
                                 else status.setText("The artwork setting could not be saved.");
                             }
@@ -174,7 +174,7 @@ public final class FeaturedCardsActivity extends CardActivity {
     @Override protected void onResume() { super.onResume(); labels(); }
 
     public static boolean fit(android.content.Context context) {
-        return DeviceSettings.prefs(context).getBoolean("featured_artwork_fit", true);
+        return DeviceSettings.prefs(context).getBoolean(FeaturedCardSize.FIT, true);
     }
 
     private void labels() {

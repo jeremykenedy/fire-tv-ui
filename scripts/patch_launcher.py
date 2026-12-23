@@ -919,6 +919,8 @@ def patch(decoded):
     :featured_fill_artwork
     sget-object p0, Lw0/h;->a:Lw0/J;
     :featured_scale_ready''')
+    # ContentScale now changes on resume. Let Compose compare it instead of assuming a constant.
+    poster = replace_once(poster, '    const v12, 0x180030', '    const/16 v12, 0x30')
     featured_image.write_text(replace_method(image, image_signature, poster))
 
     renderer_signature = '.method public static final m(LQ3/S8;Ln4/a;Le0/p;ZZZZJIJJLn4/a;Ln4/a;Ln4/c;IILn4/a;JLN2/k;LN/p;II)V'

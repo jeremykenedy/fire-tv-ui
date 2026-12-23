@@ -43,6 +43,14 @@ public class FeaturedCardSizeTest {
  FeaturedCardSize.save(c,600,300);FeaturedCardSize.configure(c);
  check(FeaturedCardSize.width(400)==600&&FeaturedCardSize.height(210)==300,"custom reaches renderer");
  check(!FeaturedCardSize.configure(c),"unchanged resume does not invalidate");
+ DeviceSettings.values.put("featured_artwork_fit",false);
+ check(FeaturedCardSize.configure(c),"Fill must refresh existing cards without resizing");
+ check(!FeaturedCardSize.configure(c),"unchanged Fill does not invalidate");
+ DeviceSettings.values.put("featured_artwork_fit",true);
+ check(FeaturedCardSize.configure(c),"Fit must restore the whole image on resume");
+ DeviceSettings.values.remove("featured_artwork_fit");
+ check(!FeaturedCardSize.configure(c),"missing choice uses Fit");
+ check(FeaturedCardSize.width(400)==600&&FeaturedCardSize.height(210)==300,"artwork choice preserves size");
  Map<String,Object> before=new HashMap<>(DeviceSettings.values);
  for(boolean failure:new boolean[]{true,false}){
  DeviceSettings.fail=failure;DeviceSettings.dropHeight=!failure;

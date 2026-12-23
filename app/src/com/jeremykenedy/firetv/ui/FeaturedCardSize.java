@@ -8,10 +8,12 @@ import java.util.Objects;
 public final class FeaturedCardSize {
     public static final String WIDTH = "featured_card_width_dp";
     public static final String HEIGHT = "featured_card_height_dp";
+    static final String FIT = "featured_artwork_fit";
     public static final String[] LABELS = {"Default", "Compact", "Standard", "Large", "Custom size"};
     private static final int[][] PRESETS = {{0, 0}, {320, 168}, {400, 210}, {480, 252}};
     private static volatile int width;
     private static volatile int height;
+    private static boolean fit = true;
 
     private FeaturedCardSize() {}
 
@@ -26,7 +28,9 @@ public final class FeaturedCardSize {
         Object w = values.get(WIDTH), h = values.get(HEIGHT);
         int nextWidth = valid(w, h) && w != null ? (Integer) w : 0;
         int nextHeight = valid(w, h) && h != null ? (Integer) h : 0;
-        boolean changed = width != nextWidth || height != nextHeight;
+        boolean nextFit = !Boolean.FALSE.equals(values.get(FIT));
+        boolean changed = width != nextWidth || height != nextHeight || fit != nextFit;
+        fit = nextFit;
         width = nextWidth;
         height = nextHeight;
         return changed;
