@@ -282,7 +282,9 @@ Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What 
 - Set a maximum runtime, minimum rating or minimum vote count. A title must supply the relevant information to pass a limit. **Clear filters** removes all limits.
 - The rating comes from the app shown on the card. Four out of five stars counts as 80%. For a thumbs rating, the percentage is the share of positive votes. Only thumbs ratings supply a vote count.
 - Select a match to open a supported title link in the publishing app. The app controls playback and may require a subscription. **Refresh Watch Next** checks for changes.
-- **Not interested** hides that card from matches and Home. Choose **Restore hidden cards** to undo it.
+- Choose **Like for similar picks** on a title with genres. Each genre shared with a visible liked title moves a match up. For example, liking a comedy drama puts a match with both genres ahead of a match with just one. The list shows the shared genres and keeps ties in their original order.
+- Likes apply to everyone using this TV. They leave Tonight and your streaming accounts unchanged. Use **Remove like** on a liked title or **Filters > Clear likes on this TV**. Clearing filters keeps your likes.
+- **Not interested** hides the card from matches and Home and removes its like. **Restore hidden cards** brings the card back without the like.
 
 This list uses the titles visible to the launcher on this TV. It does not fetch written reviews or search a regional streaming catalog.
 

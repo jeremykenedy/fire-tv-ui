@@ -1,0 +1,26 @@
+{
+  "version": "1.66.0",
+  "versionCode": 174,
+  "apkSha256": "1673d522d2148be9eb7ac1b7fa4039d9eccce5d3ae88913424a4b9b81a330f57",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "e7fb0e846112158ec5bca76c89986574db04f6ea",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.65.0 installation. Sample TV supplied the example movies and shows. The GitHub feed on Home shows the previous release headline.",
+  "images": [
+    {
+      "file": "art/screenshots/watch-picks-ui1660-code174-api34.png",
+      "sha256": "7186f7b7740689830849cbefdfdf96d34e21f9be75eda234f68865e4e3b0d8b1",
+      "caption": "Watch Next matches ranked by genres you liked"
+    },
+    {
+      "file": "art/screenshots/like-title-ui1660-code174-api34.png",
+      "sha256": "09faa0fae2e9a49b8d522f5436c7617863c456c17f91a681876537c6bf0d6b67",
+      "caption": "Like for similar picks on a sample show"
+    },
+    {
+      "file": "art/screenshots/home-ui1660-code174-api34.png",
+      "sha256": "abdd8efe7c972c367df8e98794764b70943958b3c488a42279c205e73f9ef2a7",
+      "caption": "Home with the What to Watch widget"
+    }
+  ]
+}

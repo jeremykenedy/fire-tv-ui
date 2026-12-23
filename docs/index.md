@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.66.0 What to Watch picks](releases/v1.66.0.md)
+
 - [Fire TV UI 1.65.0 Widget privacy](releases/v1.65.0.md)
 
 - [Fire TV UI 1.64.0 Custom feed](releases/v1.64.0.md)

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.66.0 (code 174) on Google TV API 34 at 1920x1080. Sample TV supplied the example movies and shows. The GitHub feed on Home shows the previous release headline.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/watch-picks-ui1660-code174-api34.png" alt="Fire TV UI 1.66.0 Watch Next matches ranked by genres you liked"><br>Watch Next matches ranked by genres you liked</td>
+    <td><img src="../art/screenshots/like-title-ui1660-code174-api34.png" alt="Fire TV UI 1.66.0 Like for similar picks on a sample show"><br>Like for similar picks on a sample show</td>
+    <td><img src="../art/screenshots/home-ui1660-code174-api34.png" alt="Fire TV UI 1.66.0 Home with the What to Watch widget"><br>Home with the What to Watch widget</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1660-code174-provenance.json) include APK and image hashes. See [What to Watch](configuration.md#what-to-watch) and the [upgrade guide](releases/v1.66.0.md).
+
+## Historical stable 1.65.0 interface
+
 Fire TV UI 1.65.0 (code 173) on Google TV API 34 at 1920x1080. These examples use a test calendar, sample tasks and the public release feed. Opening a widget still reveals its details.
 
 <table>
