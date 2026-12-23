@@ -443,7 +443,7 @@ Widget text using its default color chooses light or dark text against the widge
 
 Open **Theme and wallpaper > Backgrounds and overlays** to select a full background, a transparent overlay, or a holiday palette. Each layer has its own motion and intensity controls; still and off modes are available. See [backgrounds and overlays](backgrounds-and-overlays.md).
 
-Open **Theme and wallpaper > Saved setups** to save the current presentation and layout under a name, then switch between saved setups. Applying a setup can keep the current icons. TV power controls and account connections remain unchanged. See [saved setups](saved-setups.md) for included settings and local storage limits.
+Open **Theme and wallpaper > Saved setups** to save the current presentation and layout under a name, then switch between saved setups. Back returns to the same row in Theme and wallpaper. Select Saved setups again to return to the same entry and scroll position. Applying a setup can keep the current icons. TV power controls and account connections remain unchanged. See [saved setups](saved-setups.md) for included settings and local storage limits.
 
 ## Screensavers
 

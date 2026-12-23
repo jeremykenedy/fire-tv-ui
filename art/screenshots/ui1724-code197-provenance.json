@@ -1,0 +1,26 @@
+{
+  "version": "1.72.4",
+  "versionCode": 197,
+  "apkSha256": "1d9e7617c5ea9b66b53b82cf23305f9ff7bc7be8ada743220f60c02092c44994",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ca05bec344461d4097f1f5d4ff842594259ed93a",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.3 installation. Eight temporary setups were used to check a scrolled list. The example shows the sixth entry after reopening Saved setups.",
+  "images": [
+    {
+      "file": "art/screenshots/setup-return-ui1724-code197-api34.png",
+      "sha256": "1decc752476a5989420a80f0821ff422af3c7900ac2450beb702773004c013f6",
+      "caption": "Sixth setup still selected after reopening the list"
+    },
+    {
+      "file": "art/screenshots/theme-return-ui1724-code197-api34.png",
+      "sha256": "6b3e30ab49b31cebdcfea5a2a754681c73c52bf80a013adf12b861a0e99af64c",
+      "caption": "Theme and wallpaper with Saved setups still selected"
+    },
+    {
+      "file": "art/screenshots/home-ui1724-code197-api34.png",
+      "sha256": "0a19b4594d7607d6eaeea3a8b8aa1482c458884ff4388a167ca75edd1587ca22",
+      "caption": "Home with Settings, YouTube and Play Store"
+    }
+  ]
+}

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.72.4 Returning to Saved setups](releases/v1.72.4.md)
+
 - [Fire TV UI 1.72.3 Scrolling Settings with larger text](releases/v1.72.3.md)
 
 - [Fire TV UI 1.72.2 Scrolling the app menu](releases/v1.72.2.md)

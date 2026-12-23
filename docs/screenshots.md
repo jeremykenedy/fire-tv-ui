@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.4 (code 197) on Google TV API 34 at 1920x1080. Eight temporary setups were used to check a scrolled list. The example shows the sixth entry after reopening Saved setups.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/setup-return-ui1724-code197-api34.png" alt="Fire TV UI 1.72.4 Sixth setup still selected after reopening the list"><br>Sixth setup still selected after reopening the list</td>
+    <td><img src="../art/screenshots/theme-return-ui1724-code197-api34.png" alt="Fire TV UI 1.72.4 Theme and wallpaper with Saved setups still selected"><br>Theme and wallpaper with Saved setups still selected</td>
+    <td><img src="../art/screenshots/home-ui1724-code197-api34.png" alt="Fire TV UI 1.72.4 Home with Settings, YouTube and Play Store"><br>Home with Settings, YouTube and Play Store</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1724-code197-provenance.json) include APK and image hashes. See [Backgrounds and saved setups](configuration.md#backgrounds-and-saved-setups) and the [upgrade guide](releases/v1.72.4.md).
+
+## Historical stable 1.72.3 interface
+
 Fire TV UI 1.72.3 (code 196) on Google TV API 34 at 1920x1080. The Settings panel uses 200% system text in both examples. Home shows the restored system text size.
 
 <table>

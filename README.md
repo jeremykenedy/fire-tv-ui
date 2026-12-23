@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.72.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.72.3) | [Upgrade guide](docs/releases/v1.72.3.md)
+[Download Fire TV UI 1.72.4](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.72.4) | [Upgrade guide](docs/releases/v1.72.4.md)
 
-[![Fire TV UI 1.72.3 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1723-code196-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.72.4 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1724-code197-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.72.3. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.72.4. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -76,7 +76,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Reduce motion | Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Choose a background and focus border. High contrast adds yellow focus and black settings panels. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
-| Saved setups | Save named layouts and optionally restore icons. Older setups without card sizes keep your current dimensions. A missing video wallpaper cannot overwrite a saved layout. | [Saved setups](docs/saved-setups.md) |
+| Saved setups | Reopen the list at the same setup during a Settings visit. Save named layouts and optionally restore icons. Older setups without card sizes keep your current dimensions. A missing video wallpaper cannot overwrite a saved layout. | [Saved setups](docs/saved-setups.md) |
 | Now Playing | See the current track and use the playback controls the player supports. | [Now Playing](docs/configuration.md#now-playing) |
 | Countdown | Count down to a named event in the time zone where you set it up. | [Countdown](docs/configuration.md#countdown) |
 | World Clock | Show the local time and date in different cities side by side. | [World Clock](docs/configuration.md#world-clock) |
@@ -205,9 +205,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Settings with Network and IP in focus at 200% text in Fire TV UI 1.72.3 on Google TV](art/screenshots/settings-last-ui1723-code196-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Sixth setup still selected after reopening the list in Fire TV UI 1.72.4 on Google TV](art/screenshots/setup-return-ui1724-code197-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Scrolling Settings with larger text in Fire TV UI 1.72.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Returning to Saved setups in Fire TV UI 1.72.4](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
