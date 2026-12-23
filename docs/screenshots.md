@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.7 (code 189) on Google TV API 34 at 1920x1080. Tools contains Settings. The sample app has one TV shortcut and a second launcher entry. The emulator has no HDMI ports.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/folder-name-ui1717-code189-api34.png" alt="Fire TV UI 1.71.7 Naming a new folder Tools while an app is unavailable"><br>Naming a new folder Tools while an app is unavailable</td>
+    <td><img src="../art/screenshots/tools-ui1717-code189-api34.png" alt="Fire TV UI 1.71.7 Tools replacing Settings before the app returns"><br>Tools replacing Settings before the app returns</td>
+    <td><img src="../art/screenshots/home-ui1717-code189-api34.png" alt="Fire TV UI 1.71.7 Home with Tools first and the reinstalled sample app second"><br>Home with Tools first and the reinstalled sample app second</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1717-code189-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.71.7.md).
+
+## Historical stable 1.71.6 interface
+
 Fire TV UI 1.71.6 (code 188) on Google TV API 34 at 1920x1080. Media contains YouTube. These captures show remote moves on a Google TV emulator without physical inputs.
 
 <table>

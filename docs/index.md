@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.7 Returning apps](releases/v1.71.7.md)
+
 - [Fire TV UI 1.71.6 Moving apps and folders](releases/v1.71.6.md)
 
 - [Fire TV UI 1.71.5 App shortcut order](releases/v1.71.5.md)

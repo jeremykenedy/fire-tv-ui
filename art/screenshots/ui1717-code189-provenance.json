@@ -1,0 +1,26 @@
+{
+  "version": "1.71.7",
+  "versionCode": 189,
+  "apkSha256": "8f563bc7a8236b73eb3d2725c9d7df9cba88a99284f9584b45431b20413c3c27",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7420c94294ceef233dfcf7204a74c83a7473bedc",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.6 installation. Tools contains Settings. The sample app has one TV shortcut and a second launcher entry. The emulator has no HDMI ports.",
+  "images": [
+    {
+      "file": "art/screenshots/folder-name-ui1717-code189-api34.png",
+      "sha256": "fefbb71d4ba4e21cb22e16c7d248e03d015ee7d7751c8dbe964a21c9339663c5",
+      "caption": "Naming a new folder Tools while an app is unavailable"
+    },
+    {
+      "file": "art/screenshots/tools-ui1717-code189-api34.png",
+      "sha256": "51c02c421ac54128229a7ad1e4209a6b85cfd9afcc9d82f8697b94017958885a",
+      "caption": "Tools replacing Settings before the app returns"
+    },
+    {
+      "file": "art/screenshots/home-ui1717-code189-api34.png",
+      "sha256": "919f8bab7fb2663efe9cad1c1adb650d3e95d6d65785ad6439d9d954d7c867eb",
+      "caption": "Home with Tools first and the reinstalled sample app second"
+    }
+  ]
+}
