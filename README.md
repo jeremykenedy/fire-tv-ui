@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.18](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.18) | [Upgrade guide](docs/releases/v1.51.18.md)
+[Download Fire TV UI 1.51.19](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.19) | [Upgrade guide](docs/releases/v1.51.19.md)
 
-[![Fire TV UI 1.51.18 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui15118-code158-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.51.19 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui15119-code159-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.51.18. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.51.19. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -59,7 +59,7 @@ Press **Back** or **Menu** to dismiss the Settings panel. **Home** returns to th
 
 Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Timers, the installation catalog and memory usage remain available.
 
-In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. Pressing Home retries a missing startup target and filters duplicate requests during the same transition. You can also protect selected settings or block Amazon update traffic locally. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
+In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. Pressing Home retries a missing startup target and filters duplicate requests during the same transition. You can also protect selected settings. Amazon update controls appear only on Fire TV hardware. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
 
 ## Features
 
@@ -188,9 +188,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Home controls under Startup and protection in Fire TV UI 1.51.18 on Google TV](art/screenshots/startup-home-ui15118-code158-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Startup and protection on Google TV in Fire TV UI 1.51.19 on Google TV](art/screenshots/startup-google-tv-ui15119-code159-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Home button transitions in Fire TV UI 1.51.18](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Startup controls by device in Fire TV UI 1.51.19](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

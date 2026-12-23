@@ -1,0 +1,26 @@
+{
+  "version": "1.51.19",
+  "versionCode": 159,
+  "apkSha256": "2cd2bcb4254cb3c4e4d5bd0655f57789e9705d173141665810f65a8e5fbbdb92",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7ac363f40e6ee787601fd0b1a1edfdf74cc5b4e2",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.18 installation. Google TV shows the shared Home and settings protection controls. The Amazon update and Appstore options require a device that reports Fire TV hardware.",
+  "images": [
+    {
+      "file": "art/screenshots/startup-google-tv-ui15119-code159-api34.png",
+      "sha256": "218121acd9a98222dfa9cf593bc562e13bc240854832e368ba7f6212e30ac804",
+      "caption": "Startup and protection on Google TV"
+    },
+    {
+      "file": "art/screenshots/home-settings-ui15119-code159-api34.png",
+      "sha256": "4a060649af223546f1203c465a44c072be2940f2b7c9529b9133567c70f1f611",
+      "caption": "Startup and protection in Settings"
+    },
+    {
+      "file": "art/screenshots/home-ui15119-code159-api34.png",
+      "sha256": "ecf01828731a4c51e9bc42185016c70584c973d8a081bb687a824b4e5fa20b39",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ Settings > Screensavers is the dedicated area. UI settings > Layout and focus co
 
 ## Startup and protection
 
+On Google TV and other Android TV devices, this page shows the shared Home and settings protection choices. Amazon update controls, their VPN status and the Fire OS debugging instructions appear only on devices that report Fire TV hardware. A saved Amazon update preference remains inactive on other devices. Fire TV UI updates are separate.
+
 Startup and Home routing defaults to On in the app code. Its saved choice is authoritative, included in backups, and reapplied independently of general settings protection. Enabling adds two accessibility services while preserving unrelated services. Disable saves Off, removes them, and disables startup. Fire OS retains its protected Amazon launcher; Home routing opens Fire TV UI when Amazon Home appears and leaves Amazon Settings reachable. Android TV launcher activities are also supported.
 
 With Home routing on, the key service checks again at the next Home press if Android could not find Fire TV UI when the service started. If the launcher is still unavailable, the system can handle the press. With no saved key detection choice, the service follows the default Home setting. An explicit opt-out stays off.

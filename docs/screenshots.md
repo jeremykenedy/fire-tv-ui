@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.19 (code 159) on Google TV API 34 at 1920x1080. Google TV shows the shared Home and settings protection controls. The Amazon update and Appstore options require a device that reports Fire TV hardware.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/startup-google-tv-ui15119-code159-api34.png" alt="Fire TV UI 1.51.19 Startup and protection on Google TV"><br>Startup and protection on Google TV</td>
+    <td><img src="../art/screenshots/home-settings-ui15119-code159-api34.png" alt="Fire TV UI 1.51.19 Startup and protection in Settings"><br>Startup and protection in Settings</td>
+    <td><img src="../art/screenshots/home-ui15119-code159-api34.png" alt="Fire TV UI 1.51.19 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15119-code159-provenance.json) include APK and image hashes. See [Startup and protection](device-controls.md#startup-and-protection) and the [upgrade guide](releases/v1.51.19.md).
+
+## Historical stable 1.51.18 interface
+
 Fire TV UI 1.51.18 (code 158) on Google TV API 34 at 1920x1080. The saved Home setting and the launcher appear here. Still images cannot show the timing of a transition.
 
 <table>
