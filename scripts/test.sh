@@ -11,9 +11,11 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/DiagnosticValues.java \
   app/src/com/jeremykenedy/firetv/ui/StorageValues.java \
   app/src/com/jeremykenedy/firetv/ui/IdleDispatch.java \
+  app/src/com/jeremykenedy/firetv/ui/DailyPuzzle.java \
   app/src/com/jeremykenedy/firetv/ui/Recipe.java \
   app/src/com/jeremykenedy/firetv/ui/HouseholdReminder.java \
   app/src/com/jeremykenedy/firetv/ui/Countdown.java \
+  tests/DailyPuzzleTest.java \
   tests/RecipeTest.java \
   tests/HouseholdReminderTest.java \
   tests/CountdownTest.java \
@@ -57,6 +59,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.DiagnosticValuesTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.InputValuesTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.IdleDispatchTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.GuardReportTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.DailyPuzzleTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RecipeTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.HouseholdReminderTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.CountdownTest

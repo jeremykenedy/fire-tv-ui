@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "DailyPuzzle": screen = DailyPuzzleActivity.class; break;
             case "Recipe": screen = RecipeActivity.class; break;
             case "Reminders": screen = RemindersActivity.class; break;
             case "Countdown": screen = CountdownActivity.class; break;
@@ -60,6 +61,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
+        if (type.equals("DailyPuzzle")) return new DailyPuzzleView(context);
         if (type.equals("Recipe")) return new RecipeView(context);
         if (type.equals("Reminders")) return new RemindersView(context);
         if (type.equals("Countdown")) return new CountdownView(context, id);
