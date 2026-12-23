@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.72.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.72.5) | [Upgrade guide](docs/releases/v1.72.5.md)
+[Download Fire TV UI 1.73.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.73.0) | [Upgrade guide](docs/releases/v1.73.0.md)
 
-[![Fire TV UI 1.72.5 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1725-code198-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.73.0 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1730-code199-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.72.5. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.73.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -74,6 +74,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Home layout | Move apps and folders with the remote. Keep positions for returning apps and unavailable inputs, including in older layouts. Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
 | Featured cards | Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and card counts by app. Filter personal Plex activity by viewer. Request title details or open Plex to find a title manually. Adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
+| Text size | Follow the TV or select 100%, 115%, 130%, 150% or 200% for Fire TV UI. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Reduce motion | Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Choose a background and focus border. High contrast adds yellow focus and black settings panels. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
 | Saved setups | Reopen the list at the same setup during a Settings visit. Save named layouts and optionally restore icons. Older setups without card sizes keep your current dimensions. A missing video wallpaper cannot overwrite a saved layout. | [Saved setups](docs/saved-setups.md) |
@@ -205,9 +206,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Apps per row with the current preset selected in Fire TV UI 1.72.5 on Google TV](art/screenshots/grid-choice-ui1725-code198-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Text size choices with 200% selected in Fire TV UI 1.73.0 on Google TV](art/screenshots/text-size-ui1730-code199-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Retrying app and layout saves in Fire TV UI 1.72.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Launcher text size in Fire TV UI 1.73.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

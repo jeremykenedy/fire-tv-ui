@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.73.0 (code 199) on Google TV API 34 at 1920x1080. The picker and Layout and focus use 200% text. Home follows the TV at 100%.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/text-size-ui1730-code199-api34.png" alt="Fire TV UI 1.73.0 Text size choices with 200% selected"><br>Text size choices with 200% selected</td>
+    <td><img src="../art/screenshots/large-layout-ui1730-code199-api34.png" alt="Fire TV UI 1.73.0 Layout and focus at 200%"><br>Layout and focus at 200%</td>
+    <td><img src="../art/screenshots/home-ui1730-code199-api34.png" alt="Fire TV UI 1.73.0 Home with Follow TV restored"><br>Home with Follow TV restored</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1730-code199-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.73.0.md).
+
+## Historical stable 1.72.5 interface
+
 Fire TV UI 1.72.5 (code 198) on Google TV API 34 at 1920x1080. The column picker marks the active preset. The App Manager example shows a pending change before Save.
 
 <table>

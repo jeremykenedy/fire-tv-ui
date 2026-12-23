@@ -1,0 +1,26 @@
+{
+  "version": "1.73.0",
+  "versionCode": 199,
+  "apkSha256": "9b539217ad083036310496eadc58a49287b32fcabd637ddd754d07705808e81d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ca203432ae2cc5869f6d977de8f20e8a5de8f2a5",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.5 installation. The picker and Layout and focus use 200% text. Home follows the TV at 100%.",
+  "images": [
+    {
+      "file": "art/screenshots/text-size-ui1730-code199-api34.png",
+      "sha256": "92adf76eade69c3adeb08c16375a875829c238ca8a8b5362550d6805a023213a",
+      "caption": "Text size choices with 200% selected"
+    },
+    {
+      "file": "art/screenshots/large-layout-ui1730-code199-api34.png",
+      "sha256": "a7198fa477c0bded2f75078e6ea001080d27d7bbcede9062daa43004013c4fdb",
+      "caption": "Layout and focus at 200%"
+    },
+    {
+      "file": "art/screenshots/home-ui1730-code199-api34.png",
+      "sha256": "6d751bb89c7b0dfadfffc702c9eb9d24dbac38573429555dbf0f2da2fd497d39",
+      "caption": "Home with Follow TV restored"
+    }
+  ]
+}

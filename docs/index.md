@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.73.0 Launcher text size](releases/v1.73.0.md)
+
 - [Fire TV UI 1.72.5 Retrying app and layout saves](releases/v1.72.5.md)
 
 - [Fire TV UI 1.72.4 Returning to Saved setups](releases/v1.72.4.md)

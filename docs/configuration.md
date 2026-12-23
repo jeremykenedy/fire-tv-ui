@@ -27,7 +27,7 @@ Saving keeps the visibility and icon choices of inputs and apps missing from the
 
 If Save fails, dismiss the message. Your checkmarks stay in App Manager. Select Save again to retry or press Back to discard pending changes. If the launcher cannot confirm the previous setting, check your choices after reopening the app.
 
-App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
+App Manager uses the launcher text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
 
 Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save**. When the button turns light with dark text, press Select to keep the changes. Press Up to return to the app list without saving. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
 
@@ -42,6 +42,10 @@ Press **Left** on a topic for larger text. Choose **Credits** for the software n
 You can read these notices offline. The screensaver media notices are in **Advanced**.
 
 ## Layout and focus
+
+Open **UI settings > Layout and focus > Text size**. Follow TV uses the system setting. A fixed size of 100%, 115%, 130%, 150% or 200% changes launcher text independently of the TV. Text within app artwork keeps its original size.
+
+After a change, the page reopens with Text size selected. Press Back to refresh Home. If you leave the size unchanged, Back returns to UI settings. Choose Follow TV to remove the override. Full backups retain a fixed size.
 
 Home folders show a name and up to nine app images. A single app fills more of the preview. Longer names end in an ellipsis on the tile. Hold Select and choose **Rename Folder** to see or edit the stored name. On layouts with folders, Home leaves extra room around large tiles for the focus border and shadow.
 
