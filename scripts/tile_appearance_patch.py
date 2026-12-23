@@ -131,9 +131,15 @@ def patch_tile_appearance(class_paths):
                 '    iget-object v3, v3, LQ3/q;->b:Ljava/lang/String;\n'
                 '    const-string v10, "tvinput_name:"\n'
                 '    invoke-virtual {v3, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n'
-                '    move-result v3\n    if-eqz v3, :tile_appearance_added\n')
+                '    move-result v3\n    if-eqz v3, :tile_app_pin\n')
     actions += menu_action('Rename input', '0x2')
     actions += menu_action('Use factory name', '0x3')
+    actions += ('    goto :tile_appearance_added\n    :tile_app_pin\n'
+                '    move-object/from16 v3, p0\n'
+                '    iget-object v3, v3, LQ3/q;->b:Ljava/lang/String;\n'
+                '    invoke-static {v2, v3}, Lcom/jeremykenedy/firetv/ui/AppPin;->eligible(Landroid/content/Context;Ljava/lang/String;)Z\n'
+                '    move-result v3\n    if-eqz v3, :tile_appearance_added\n')
+    actions += menu_action('App PIN', '0x5')
     actions += '    :tile_appearance_added\n'
     menu.write_text(replace_once(text, anchor, anchor + actions))
 
@@ -224,6 +230,12 @@ ACTION = '''.class public final Lcom/jeremykenedy/firetv/ui/TileAppearanceAction
     invoke-static {v0, v2}, Lcom/jeremykenedy/firetv/ui/IconPickerActivity;->open(Landroid/content/Context;Ljava/lang/String;)V
     goto :done
     :existing_action
+    const/4 v4, 0x5
+    if-ne v3, v4, :appearance
+    iget-object v1, v1, LQ3/q;->a:Ljava/lang/String;
+    invoke-static {v0, v2, v1}, Lcom/jeremykenedy/firetv/ui/AppPin;->manage(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    goto :done
+    :appearance
     packed-switch v3, :actions
     invoke-static {v0, v2}, Lcom/jeremykenedy/firetv/ui/InputNames;->reset(Landroid/content/Context;Ljava/lang/String;)V
     goto :done

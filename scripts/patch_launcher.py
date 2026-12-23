@@ -544,6 +544,11 @@ def patch(decoded):
     text += '\n.method public startActivity(Landroid/content/Intent;)V\n    .locals 0\n'
     text += '    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/FactoryHome;->beforeLaunch(Landroid/content/Context;Landroid/content/Intent;)V\n'
     text += '    invoke-super {p0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V\n    return-void\n.end method\n'
+    # Ordinary Activity launches also forward here. Animated tiles supply the options directly.
+    text += '\n.method public startActivity(Landroid/content/Intent;Landroid/os/Bundle;)V\n    .locals 1\n'
+    text += '    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/AppPin;->prompt(Landroid/app/Activity;Landroid/content/Intent;)Z\n'
+    text += '    move-result v0\n    if-eqz v0, :launch\n    return-void\n    :launch\n'
+    text += '    invoke-super {p0, p1, p2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;Landroid/os/Bundle;)V\n    return-void\n.end method\n'
     text = replace_once(text,
         '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V',
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->reset()V\n'
@@ -580,6 +585,7 @@ def patch(decoded):
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->focused(Landroid/app/Activity;)V\n'
     text += '    :done\n    return-void\n.end method\n'
     text += '\n.method public onPause()V\n    .locals 1\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/AppPin;->dismiss(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->stop()V\n'
