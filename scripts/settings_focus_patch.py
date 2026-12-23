@@ -67,3 +67,30 @@ def pin_settings_heading(menu):
     menu = replace_once(menu, '    const/16 v1, 0x18\n\n    int-to-float v15, v1',
                         '    const/16 v1, 0x8\n\n    int-to-float v15, v1')
     return menu
+
+
+def patch_side_menu_colors(paths):
+    layout = 'Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+    # The main list and its submenus have separate renderers.
+    for name, register, branch, alpha in (
+            ('LQ3/M7;', 'v7', ':goto_f', 'v0'),
+            ('LA3/a;', 'v3', ':goto_1e', 'v1')):
+        path = paths[name]
+        text = path.read_text()
+        if name == 'LQ3/M7;':
+            text = replace_once(text, '    const-wide v21, 0xff3b3b3bL',
+                                f'    invoke-static {{}}, {layout}->settingsBackground()J\n'
+                                '    move-result-wide v21')
+        focus = f'    sget-wide {register}, Lg0/v;->f:J\n\n    goto {branch}\n'
+        text = replace_once(text, focus,
+                            f'    invoke-static {{}}, {layout}->settingsFocus()I\n'
+                            f'    move-result {register}\n'
+                            f'    invoke-static {{{register}}}, Lg0/M;->c(I)J\n'
+                            f'    move-result-wide {register}\n    goto {branch}\n')
+        label = f'    :cond_{"1d" if name == "LQ3/M7;" else "37"}\n    sget-wide {register}, Lg0/v;->f:J\n\n'
+        if name == 'LQ3/M7;':
+            label += '    const v0, 0x3f4ccccd    # 0.8f\n\n'
+        text = replace_once(text, label, label +
+                            f'    invoke-static {{{alpha}}}, {layout}->settingsLabelAlpha(F)F\n'
+                            f'    move-result {alpha}\n')
+        path.write_text(text)

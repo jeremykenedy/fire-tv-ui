@@ -95,7 +95,23 @@ public final class LauncherLayout {
 
     private static String signature(SharedPreferences preferences) {
         return horizontal(preferences) + ":" + maximumRows(preferences)
-                + ":" + preferences.getInt(LauncherText.SETTING, 0);
+                + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + highContrast();
+    }
+
+    private static boolean highContrast() {
+        return current != null && current.getInt(AppearancePresets.PANEL_FOCUS, 0) == AppearancePresets.HIGH_CONTRAST;
+    }
+
+    public static long settingsBackground() {
+        return highContrast() ? 0xff000000L : 0xff3b3b3bL;
+    }
+
+    public static int settingsFocus() {
+        return highContrast() ? AppearancePresets.HIGH_CONTRAST : 0xffffffff;
+    }
+
+    public static float settingsLabelAlpha(float normal) {
+        return highContrast() ? 1f : normal;
     }
 
     static boolean horizontal(SharedPreferences preferences) {
