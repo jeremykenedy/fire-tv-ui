@@ -12,6 +12,12 @@ final class WatchFilters {
     final Set<String> include = new HashSet<>();
     final Set<String> exclude = new HashSet<>();
     String source = "";
+    String library = "";
+
+    boolean inLibrary(Set<String> libraries) {
+        return library.isEmpty() ? libraries.isEmpty() : libraries.contains(library);
+    }
+
     int type, minutes, rating, votes;
     boolean ratedOnly, allGenres;
 

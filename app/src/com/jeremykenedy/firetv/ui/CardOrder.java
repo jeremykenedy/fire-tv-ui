@@ -24,10 +24,13 @@ public final class CardOrder {
         try (Cursor row = context.getContentResolver().query(TvContract.buildChannelUri(channel),
                 new String[]{"package_name", "internal_provider_id", "display_name"}, null, null, null)) {
             if (row == null || !row.moveToFirst() || !source.equals(row.getString(0))) return null;
-            String stable = row.getString(1);
-            if (stable == null || stable.isEmpty()) stable = "name:" + row.getString(2);
-            return FeaturedCardRules.key(source, false, "feed:" + stable, "");
+            return feedKey(source, row.getString(1), row.getString(2));
         } catch (Exception unavailable) { return null; }
+    }
+
+    static String feedKey(String source, String provider, String name) {
+        String stable = provider == null || provider.isEmpty() ? "name:" + name : provider;
+        return FeaturedCardRules.key(source, false, "feed:" + stable, "");
     }
 
     static List<HiddenCards.Card> sorted(Context context, List<HiddenCards.Card> cards) {

@@ -52,6 +52,7 @@ public final class WhatToWatchActivity extends CardActivity {
         filters.ratedOnly = prefs.getBoolean("rated_only", false);
         filters.rating = prefs.getInt("rating", 0);
         filters.votes = prefs.getInt("votes", 0);
+        filters.library = prefs.getString("library", "");
         filters.source = prefs.getString("source", "");
         filters.include.addAll(prefs.getStringSet("include", Collections.<String>emptySet()));
         filters.exclude.addAll(prefs.getStringSet("exclude", Collections.<String>emptySet()));
@@ -71,7 +72,7 @@ public final class WhatToWatchActivity extends CardActivity {
     private void load(final WatchNextTitles.Item open) {
         final int request = ++generation;
         clear();
-        note("Reading Watch Next...");
+        note("Reading titles...");
         new Thread(new Runnable() {
             @Override public void run() {
                 final WatchNextTitles latest = WatchNextTitles.load(getApplicationContext());
@@ -108,7 +109,8 @@ public final class WhatToWatchActivity extends CardActivity {
             if (savedOnly) {
                 if (tonight.size() == 0) break;
                 if (tonight.contains(item) && canOpen(item)) matches.add(item);
-            } else if (filters.matches(item.source, item.movie, item.duration, item.genres, item.score)) {
+            } else if (filters.inLibrary(item.libraries)
+                    && filters.matches(item.service, item.movie, item.duration, item.genres, item.score)) {
                 for (String genre : item.genres) {
                     Integer count = counts.get(genre);
                     counts.put(genre, count == null ? 1 : count + 1);
@@ -119,7 +121,7 @@ public final class WhatToWatchActivity extends CardActivity {
         if (!savedOnly && !liked.isEmpty()) {
             likes = new WatchFilters.Likes();
             for (WatchNextTitles.Item item : feed.items) {
-                if (liked.contains(item.identity)) likes.add(item.genres);
+                if (filters.inLibrary(item.libraries) && liked.contains(item.identity)) likes.add(item.genres);
             }
             Collections.sort(matches, new Comparator<WatchNextTitles.Item>() {
                 @Override public int compare(WatchNextTitles.Item a, WatchNextTitles.Item b) {
@@ -141,13 +143,15 @@ public final class WhatToWatchActivity extends CardActivity {
                         : missing + " hidden or unavailable. Refresh to check again."));
             }
             if (feed.message != null) note(feed.message);
-        } else if (feed.message != null) note(feed.message);
-        else if (matches.isEmpty()) note("No matches. Change your filters or refresh Watch Next.");
+        } else if (filters.library.isEmpty() && feed.message != null) note(feed.message);
+        else if (!filters.library.isEmpty() && feed.libraryError != null) note(feed.libraryError);
+        else if (!feed.libraries.containsKey(filters.library)) note("This library is unavailable. Choose another library in Filters.");
+        else if (matches.isEmpty()) note("No matches. Change your filters or refresh the list.");
         else {
             String count = matches.size() == 1 ? "1 match" : matches.size() + " matches";
             if (matches.size() > PAGE) count = (offset + 1) + " to " + Math.min(offset + PAGE, matches.size())
                     + " of " + count;
-            note(count + " from Watch Next. Your apps decide what is available to play.");
+            note(count + " from " + libraryName() + ". Your apps decide what is available to play.");
         }
         TextView filterButton = button("Filters", new View.OnClickListener() {
             @Override public void onClick(View v) { settings(); }
@@ -169,14 +173,14 @@ public final class WhatToWatchActivity extends CardActivity {
                     }
                 });
         addButton(body, switchList);
-        addButton(body, button("Refresh Watch Next", new View.OnClickListener() {
+        addButton(body, button(savedOnly || !filters.library.isEmpty() ? "Refresh titles" : "Refresh Watch Next", new View.OnClickListener() {
             @Override public void onClick(View v) { load(null); }
         }));
         TextView focus = savedOnly ? switchList : filterButton;
         if (collection != null && browse != null) focus = browse;
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
-            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source), false) + reason(item),
+            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.service), false) + reason(item),
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { details(item); }
                     });
@@ -243,14 +247,15 @@ public final class WhatToWatchActivity extends CardActivity {
     }
 
     private void explain(WatchNextTitles.Item item, String app) {
-        StringBuilder why = new StringBuilder(app).append(" shared this title with Watch Next.\n\n");
+        StringBuilder why = new StringBuilder(filters.library.isEmpty()
+                ? app + " shared this title with Watch Next." : "From " + libraryName() + ".").append("\n\n");
         if (liked.contains(item.identity)) {
             why.append("You liked this title on this TV. It helps rank other picks.\n\n");
         } else if (!liked.isEmpty() && rank(item) > 0) {
             why.append("Your likes helped this title rank higher.\n");
             int examples = 0;
             for (WatchNextTitles.Item other : feed.items) {
-                if (!liked.contains(other.identity)) continue;
+                if (!filters.inLibrary(other.libraries) || !liked.contains(other.identity)) continue;
                 Set<String> shared = new TreeSet<>(other.genres);
                 shared.retainAll(item.genres);
                 if (shared.isEmpty()) continue;
@@ -286,11 +291,11 @@ public final class WhatToWatchActivity extends CardActivity {
         clear();
         selectedDetails = true;
         returnKey = item.key;
-        String app = feed.sources.get(item.source);
+        String app = feed.sources.get(item.service);
         heading.setText(item.title);
         note(item.description(app, true));
         note(savedOnly ? "You saved this title from " + app + ". Playback depends on the app."
-                : app + " shared this title with Watch Next." + reason(item));
+                : "From " + libraryName() + "." + reason(item));
         boolean canOpen = canOpen(item);
         TextView first = null;
         if (canOpen) {
@@ -384,6 +389,10 @@ public final class WhatToWatchActivity extends CardActivity {
                 save();
             }
         }));
+        addButton(body, button("Library: " + libraryName(), new View.OnClickListener() {
+            @Override public void onClick(View v) { chooseLibrary(); }
+        }));
+        if (feed.libraryError != null) note(feed.libraryError);
         limit(Limit.MINUTES, filters.minutes, new int[]{0, 30, 60, 90, 120, 150, 180});
         addButton(body, button(ratedLabel(), new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -400,6 +409,7 @@ public final class WhatToWatchActivity extends CardActivity {
                 filters.exclude.clear();
                 filters.type = filters.minutes = filters.rating = filters.votes = 0;
                 filters.ratedOnly = filters.allGenres = false;
+                filters.library = "";
                 filters.source = "";
                 save();
                 settings();
@@ -416,7 +426,7 @@ public final class WhatToWatchActivity extends CardActivity {
             }));
         }
         Set<String> genres = new TreeSet<>();
-        for (WatchNextTitles.Item item : feed.items) genres.addAll(item.genres);
+        for (WatchNextTitles.Item item : feed.items) if (filters.inLibrary(item.libraries)) genres.addAll(item.genres);
         genres.addAll(filters.include);
         genres.addAll(filters.exclude);
         note(genres.isEmpty() ? "No genres shared by your apps." : "Select a genre to include, exclude or ignore it.");
@@ -440,6 +450,25 @@ public final class WhatToWatchActivity extends CardActivity {
             }));
         }
         show.requestFocus();
+    }
+
+    private String libraryName() {
+        String name = feed.libraries.get(filters.library);
+        return name == null ? "Unavailable" : name;
+    }
+
+    private void chooseLibrary() {
+        final List<String> keys = new ArrayList<>(feed.libraries.keySet());
+        new AlertDialog.Builder(this).setTitle("Library")
+                .setSingleChoiceItems(feed.libraries.values().toArray(new String[0]), keys.indexOf(filters.library),
+                        new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface dialog, int which) {
+                                filters.library = keys.get(which);
+                                save();
+                                dialog.dismiss();
+                                settings();
+                            }
+                        }).show();
     }
 
     private String sourceLabel() {
@@ -495,7 +524,7 @@ public final class WhatToWatchActivity extends CardActivity {
                 .putBoolean("all_genres", filters.allGenres)
                 .putBoolean("rated_only", filters.ratedOnly)
                 .putInt("rating", filters.rating).putInt("votes", filters.votes)
-                .putString("source", filters.source).putStringSet("include", filters.include)
+                .putString("library", filters.library).putString("source", filters.source).putStringSet("include", filters.include)
                 .putStringSet("exclude", filters.exclude).apply();
     }
 

@@ -8,6 +8,15 @@ import com.jeremykenedy.firetv.ui.WatchFilters.Score;
 public final class WatchFiltersTest {
     public static void main(String[] args) {
         WatchFilters filters = new WatchFilters();
+        Set<String> libraries = new HashSet<>(Arrays.asList("films", "favorites"));
+        if (filters.inLibrary(libraries) || !filters.inLibrary(java.util.Collections.emptySet()))
+            throw new AssertionError("Default list remains Watch Next");
+        filters.library = "films";
+        if (!filters.inLibrary(libraries) || filters.inLibrary(java.util.Collections.emptySet()))
+            throw new AssertionError("Library selection includes titles shared by multiple feeds");
+        filters.library = "missing";
+        if (filters.inLibrary(libraries)) throw new AssertionError("Missing library must not widen results");
+        filters.library = "";
         Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
         if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");
         if (!filters.matchedFilters("Player", genres, null).equals("No filters are active."))
