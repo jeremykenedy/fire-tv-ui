@@ -63,6 +63,15 @@ public final class FeedOrderActivity extends CardActivity {
         });
         addButton(body, mode);
         if (mixed) {
+            addButton(body, button(reserveLabel(), new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    try {
+                        HomeContentOrder.reserve(FeedOrderActivity.this, !HomeContentOrder.reserve(FeedOrderActivity.this));
+                        ((TextView) view).setText(reserveLabel());
+                        changed = true;
+                    } catch (RuntimeException unavailable) { error(unavailable); }
+                }
+            }));
             addButton(body, button("Dashboard rotation", new android.view.View.OnClickListener() {
                 @Override public void onClick(android.view.View view) {
                     java.util.ArrayList<String> order = new java.util.ArrayList<>();
@@ -116,6 +125,10 @@ public final class FeedOrderActivity extends CardActivity {
         });
         addButton(body, reset);
         if (resetFocus) reset.requestFocus();
+    }
+
+    private String reserveLabel() {
+        return "Reserve space for hidden or unavailable feeds: " + (HomeContentOrder.reserve(this) ? "On" : "Off");
     }
 
     private boolean canMove(List<FeedOrder.Feed> feeds, int position, int direction) {

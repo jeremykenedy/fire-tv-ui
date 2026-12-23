@@ -31,6 +31,24 @@ public final class HomeContentSettingsTest {
         if (!HomeContentOrder.saved(c).equals(previous)) throw new AssertionError("Failed reset changed order");
         List<HomeContentSlot> slots = HomeContentOrder.slots(new String[]{HomeContentOrderRules.column(3)});
         if (slots.get(0).column != 1) throw new AssertionError("Shared order not applied");
+        String feed = FeaturedCardRules.key("test.feed", true, "feed:watch-next", "");
+        List<FeedOrder.Feed> mixed = HomeContentOrder.read(c, Arrays.asList(new FeedOrder.Feed(feed, "Test")));
+        HomeContentOrder.move(c, mixed, feed, -1);
+        c.prefs.failures = 1;
+        fails(() -> HomeContentOrder.reserve(c, true));
+        if (HomeContentOrder.slots(new String[0]).size() != 4) throw new AssertionError("Unexpected gap");
+        HomeContentOrder.reserve(c, true);
+        slots = HomeContentOrder.slots(new String[0]);
+        HomeContentSlot missing = slots.get(3);
+        if (!feed.equals(missing.key) || missing.column != -1 || missing.card != -1 || slots.get(4).column != 3)
+            throw new AssertionError("Missing feed displaced the next column");
+        if (HomeContentOrder.slots(new String[]{feed}).get(3).card != 0) throw new AssertionError("Feed did not return");
+        c.prefs.values.put("hide_watch_next", true);
+        if (HomeContentOrder.slots(new String[]{feed}).size() != 4) throw new AssertionError("Widgets only left a gap");
+        c.prefs.values.remove("hide_watch_next");
+        HomeContentOrder.reserve(c, false);
+        if (HomeContentOrder.slots(new String[0]).size() != 4) throw new AssertionError("Gap remained after disabling");
+        c.prefs.values.put(HomeContentOrderRules.SETTING, previous);
         List<String> columns = Arrays.asList(entries.get(0).key, entries.get(1).key);
         c.dashboards.values.put("enabled", true);
         c.dashboards.values.put("A", HomeContentOrderRules.encode(columns));

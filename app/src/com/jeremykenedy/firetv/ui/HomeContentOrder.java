@@ -13,6 +13,7 @@ import java.util.Set;
 
 public final class HomeContentOrder {
     static final String MIXED = "mix_widgets_and_cards";
+    private static final String RESERVE = "reserve_card_positions";
     private static Context context;
 
     private HomeContentOrder() {}
@@ -27,7 +28,14 @@ public final class HomeContentOrder {
         return DeviceSettings.prefs(value).getStringSet(HomeContentOrderRules.SETTING, Collections.<String>emptySet());
     }
     public static List<String> order(List<String> available) {
-        try { return HomeContentOrderRules.visible(DashboardRotation.order(saved(context)), available); }
+        return order(available, false);
+    }
+
+    private static List<String> order(List<String> available, boolean reserve) {
+        try {
+            Set<String> positions = DashboardRotation.order(saved(context));
+            return reserve ? HomeContentOrderRules.all(positions, available) : HomeContentOrderRules.visible(positions, available);
+        }
         catch (IllegalArgumentException | IllegalStateException invalid) { return new ArrayList<>(available); }
     }
 
@@ -44,17 +52,27 @@ public final class HomeContentOrder {
             slots.put(key, new HomeContentSlot(key, -1, i));
         }
         List<HomeContentSlot> result = new ArrayList<>();
-        for (String key : order(new ArrayList<>(slots.keySet()))) result.add(slots.get(key));
+        for (String key : order(new ArrayList<>(slots.keySet()), cards && reserve(context))) {
+            HomeContentSlot slot = slots.get(key);
+            result.add(slot == null ? new HomeContentSlot(key, -1, -1) : slot);
+        }
         return result;
     }
 
     static void enabled(Context value, boolean enabled) {
+        setOption(value, MIXED, enabled);
+    }
+
+    static boolean reserve(Context value) { return DeviceSettings.prefs(value).getBoolean(RESERVE, false); }
+    static void reserve(Context value, boolean enabled) { setOption(value, RESERVE, enabled); }
+
+    private static void setOption(Context value, String key, boolean enabled) {
         SharedPreferences prefs = DeviceSettings.prefs(value);
-        boolean present = prefs.contains(MIXED);
-        boolean previous = prefs.getBoolean(MIXED, false);
-        if (!prefs.edit().putBoolean(MIXED, enabled).commit()) {
+        boolean present = prefs.contains(key);
+        boolean previous = prefs.getBoolean(key, false);
+        if (!prefs.edit().putBoolean(key, enabled).commit()) {
             SharedPreferences.Editor rollback = prefs.edit();
-            if (present) rollback.putBoolean(MIXED, previous); else rollback.remove(MIXED);
+            if (present) rollback.putBoolean(key, previous); else rollback.remove(key);
             rollback.commit();
             throw new IllegalStateException("The widgets and cards setting could not be saved.");
         }

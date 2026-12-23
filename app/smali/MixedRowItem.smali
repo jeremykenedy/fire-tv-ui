@@ -37,10 +37,23 @@
     invoke-virtual {v0, v2, v3, p3}, Lcom/jeremykenedy/firetv/ui/MixedWidgetRenderer;->draw(ILe0/p;LN/p;)V
     goto :done
     :card
+    iget v3, v1, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;->card:I
+    if-gez v3, :published
+    check-cast p3, LN/p;
+    const v0, 0x31320002
+    iget-object v2, v1, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;->key:Ljava/lang/String;
+    invoke-virtual {p3, v0, v2}, LN/p;->T(ILjava/lang/Object;)V
+    new-instance v1, Lcom/jeremykenedy/firetv/ui/ReservedCardFactory;
+    invoke-direct {v1}, Lcom/jeremykenedy/firetv/ui/ReservedCardFactory;-><init>()V
+    sget-object v2, LZ/l;->a:LZ/l;
+    const/4 v0, 0x0
+    invoke-static {v0, p3, v2, v1}, Landroidx/compose/ui/viewinterop/a;->a(ILN/p;LZ/o;Ln4/c;)V
+    invoke-virtual {p3}, LN/p;->s()V
+    goto :done
+    :published
     iget-object v2, p0, Lcom/jeremykenedy/firetv/ui/MixedRowItem;->cards:LQ3/r3;
     iput v0, v2, LQ3/r3;->mixedIndex:I
-    iget v0, v1, Lcom/jeremykenedy/firetv/ui/HomeContentSlot;->card:I
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object v0
     const/4 v1, 0x0
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;

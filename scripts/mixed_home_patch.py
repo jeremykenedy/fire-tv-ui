@@ -20,7 +20,7 @@ def patch_mixed_home(paths):
     destination = paths['LQ3/T3;'].parents[1] / 'com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).resolve().parents[1] / 'app/smali'
-    for name in ('MixedHomeBridge', 'MixedRowItem'):
+    for name in ('MixedHomeBridge', 'MixedRowItem', 'ReservedCardFactory'):
         (destination / (name + '.smali')).write_text((source / (name + '.smali')).read_text())
 
     widget_path = paths['LQ3/ya;']

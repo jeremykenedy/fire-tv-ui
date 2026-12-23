@@ -25,7 +25,7 @@ final class SavedSetupSettings {
                 "status_bar_weather_unit", "subreddit_wallpaper_name", "widgets_config",
                 "menu_animation", "menu_transition_style", "app_scroll_direction", "icon_focus_style",
                 "menu_background_palette", "menu_overlay", "menu_overlay_palette", "input_names");
-        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets", "mix_widgets_and_cards",
+        add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets", "mix_widgets_and_cards", "reserve_card_positions",
                 "featured_artwork_fit", "hide_favorites_background", "hide_status_bar_unless_focused",
                 "hide_watch_next", "hide_watch_next_titles", "icon_shadow", "keep_dock_bottom",
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
