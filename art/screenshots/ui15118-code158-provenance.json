@@ -1,0 +1,26 @@
+{
+  "version": "1.51.18",
+  "versionCode": 158,
+  "apkSha256": "28559c5faaaf575a3d64051ba42fd575872aa08ba79cc71eeb62b0bff9ab19ff",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "96f4972fb70bb95fa3f79e8b23432928b5e52802",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.17 installation. The saved Home setting and the launcher appear here. Still images cannot show the timing of a transition.",
+  "images": [
+    {
+      "file": "art/screenshots/startup-home-ui15118-code158-api34.png",
+      "sha256": "ff3dd303cacd9da6318d8884686328d22873b73ae7b8bfc8331f47316373d1a6",
+      "caption": "Home controls under Startup and protection"
+    },
+    {
+      "file": "art/screenshots/home-settings-ui15118-code158-api34.png",
+      "sha256": "4a060649af223546f1203c465a44c072be2940f2b7c9529b9133567c70f1f611",
+      "caption": "Startup and protection in Settings"
+    },
+    {
+      "file": "art/screenshots/home-ui15118-code158-api34.png",
+      "sha256": "fc44910b99837e0b1d4e34e2592871da726cf862a538b2e7139e586a03d37526",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

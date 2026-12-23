@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.18 Home button transitions](releases/v1.51.18.md)
+
 - [Fire TV UI 1.51.17 Recommendation access](releases/v1.51.17.md)
 
 - [Fire TV UI 1.51.16 Recommendation actions](releases/v1.51.16.md)

@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.18 (code 158) on Google TV API 34 at 1920x1080. The saved Home setting and the launcher appear here. Still images cannot show the timing of a transition.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/startup-home-ui15118-code158-api34.png" alt="Fire TV UI 1.51.18 Home controls under Startup and protection"><br>Home controls under Startup and protection</td>
+    <td><img src="../art/screenshots/home-settings-ui15118-code158-api34.png" alt="Fire TV UI 1.51.18 Startup and protection in Settings"><br>Startup and protection in Settings</td>
+    <td><img src="../art/screenshots/home-ui15118-code158-api34.png" alt="Fire TV UI 1.51.18 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15118-code158-provenance.json) include APK and image hashes. See [Startup and protection](device-controls.md#startup-and-protection) and the [upgrade guide](releases/v1.51.18.md).
+
+## Historical stable 1.51.17 interface
+
 Fire TV UI 1.51.17 (code 157) on Google TV API 34 at 1920x1080. Both source reports show the same TV with YouTube installed. Neither example grants notification access.
 
 <table>
