@@ -1,0 +1,26 @@
+{
+  "version": "1.69.2",
+  "versionCode": 179,
+  "apkSha256": "9dd77e04bd093ed134fd6aa7f8eec6770e7d7b48f8c32da6cff430925050ea78",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "1ba6ed2f4805c9bf27568e1e0abdfdd4c1715a02",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.69.1 installation. The example uses a personal image from the emulator. The moved tile keeps its position after restoring the original artwork.",
+  "images": [
+    {
+      "file": "art/screenshots/restore-factory-ui1692-code179-api34.png",
+      "sha256": "631b6e5c5aaf549359fda61ef8b04c0670d088793c5e0a9f581629e9f5d06114",
+      "caption": "Use factory icon selected for a customized tile"
+    },
+    {
+      "file": "art/screenshots/personal-icon-ui1692-code179-api34.png",
+      "sha256": "095d869089e226c58715ec0aee034bac591305478552ace7dd59e639730ed984",
+      "caption": "Moved YouTube tile with a test image after upgrade"
+    },
+    {
+      "file": "art/screenshots/home-ui1692-code179-api34.png",
+      "sha256": "d1077fef69260c142cacb837596dffda165a9476bb25506428ea7f093e4f40c5",
+      "caption": "Home after restoring the YouTube icon in its new position"
+    }
+  ]
+}

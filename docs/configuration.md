@@ -63,6 +63,10 @@ In **UI settings > Layout and focus**, Settings transitions offers Default, None
 
 ## Icon styles
 
+Hold Select on an app and choose **Use factory icon** to restore its original image. The tile stays in its current position. Choose **Use theme icon** to follow the active icon pack again.
+
+The launcher skips its starter layout when it finds saved app order, folders, folder lock settings, input names or icon choices, even if Android reports a new installation. This preserves partial layouts. It cannot recover missing files or settings.
+
 Open **Theme and wallpaper > Icon pack** to select Clean line or Muted solid. Both use installed apps' recognizable original artwork: Clean line adds a thin frame, while Muted solid adds a subdued plate and lowers saturation. These built-in choices need no additional app or download. None (original artwork), Transparent and installed external packs remain available. Explicit custom artwork is preserved when switching packs. Focus fill and border controls remain independent.
 
 ## Cards

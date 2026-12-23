@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.69.2 (code 179) on Google TV API 34 at 1920x1080. The example uses a personal image from the emulator. The moved tile keeps its position after restoring the original artwork.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/restore-factory-ui1692-code179-api34.png" alt="Fire TV UI 1.69.2 Use factory icon selected for a customized tile"><br>Use factory icon selected for a customized tile</td>
+    <td><img src="../art/screenshots/personal-icon-ui1692-code179-api34.png" alt="Fire TV UI 1.69.2 Moved YouTube tile with a test image after upgrade"><br>Moved YouTube tile with a test image after upgrade</td>
+    <td><img src="../art/screenshots/home-ui1692-code179-api34.png" alt="Fire TV UI 1.69.2 Home after restoring the YouTube icon in its new position"><br>Home after restoring the YouTube icon in its new position</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1692-code179-provenance.json) include APK and image hashes. See [Icon styles](configuration.md#icon-styles) and the [upgrade guide](releases/v1.69.2.md).
+
+## Historical stable 1.69.1 interface
+
 Fire TV UI 1.69.1 (code 178) on Google TV API 34 at 1920x1080. The signed upgrade went through a test build. The app menu and Home captures show the final build.
 
 <table>
