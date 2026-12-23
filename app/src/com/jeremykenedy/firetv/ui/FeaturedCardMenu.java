@@ -18,17 +18,17 @@ public final class FeaturedCardMenu {
     }
 
     public static boolean handle(
-            Context context, KeyEvent event, String source, Uri intent, long channel,
+            Context context, KeyEvent event, String source, Uri artwork, long channel,
             String key, String title, Runnable open) {
         int code = event.getKeyCode();
         if (code != KeyEvent.KEYCODE_MENU && code != KeyEvent.KEYCODE_DPAD_CENTER
                 && code != KeyEvent.KEYCODE_ENTER && code != KeyEvent.KEYCODE_NUMPAD_ENTER) return false;
         if (event.getAction() != KeyEvent.ACTION_UP || event.isCanceled()) return true;
-        show(context, source, intent, channel, key, title, open);
+        show(context, source, artwork, channel, key, title, open);
         return true;
     }
 
-    public static void show(Context context, String source, Uri intent, long channel,
+    public static void show(Context context, String source, Uri artwork, long channel,
             String key, String title, Runnable open) {
         final HiddenCards.Card card = HiddenCards.selected(key, source, title, channel);
         final String original = RecommendationSources.channel(context, source, channel);
@@ -38,6 +38,8 @@ public final class FeaturedCardMenu {
         final long feed = channel;
         List<String> choices = new ArrayList<>();
         if (open != null) choices.add("Open");
+        final CardArtworkPreview preview = CardArtworkPreview.find(artwork);
+        if (preview != null) choices.add("Full-screen artwork");
         if (card != null) choices.add("Hide this title");
         if (feed >= 0 && validSource(source)) choices.add("Hide this feed");
         if (sourceOption != null) choices.add(sourceOption);
@@ -50,13 +52,20 @@ public final class FeaturedCardMenu {
         choices.add("Arrange widgets and cards");
         choices.add("Cancel");
         final String[] options = choices.toArray(new String[0]);
+        class MenuClose implements android.content.DialogInterface.OnDismissListener {
+            boolean previewing;
+
+            @Override public void onDismiss(android.content.DialogInterface dialog) {
+                if (previewing) {
+                    previewing = false;
+                    preview.show((AlertDialog) dialog, title, open);
+                } else FeaturedCardClock.resume();
+            }
+        }
+        final MenuClose close = new MenuClose();
         FeaturedCardClock.pause();
         new AlertDialog.Builder(context)
-                .setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-                    @Override public void onDismiss(android.content.DialogInterface dialog) {
-                        FeaturedCardClock.resume();
-                    }
-                })
+                .setOnDismissListener(close)
                 .setTitle(title == null || title.isEmpty() ? "Card options" : title)
                 .setItems(
                         options,
@@ -64,6 +73,10 @@ public final class FeaturedCardMenu {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which) {
                                 String action = options[which];
+                                if (action.equals("Full-screen artwork")) {
+                                    close.previewing = true;
+                                    return;
+                                }
                                 if (action.equals("Open")) {
                                     open.run();
                                     return;

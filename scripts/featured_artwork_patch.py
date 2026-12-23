@@ -124,6 +124,19 @@ def patch_featured_artwork(paths, decoded):
     method = once(method, '    if-ne v3, v5, :cond_3',
                   '    if-nez v4, :artwork_error_changed\n    if-ne v3, v5, :cond_3\n    :artwork_error_changed')
     path.write_text(text[:start] + method + text[end:])
+    callbacks = paths['LQ3/G;']
+    text = callbacks.read_text()
+    for state, result in (('h', 'q'), ('f', 'e')):
+        anchor = f'    check-cast p1, LO2/{state};'
+        drawable = ('    iget-object v1, v0, LY2/q;->a:Landroid/graphics/drawable/Drawable;'
+                    if state == 'h' else '    const/4 v1, 0x0')
+        text = once(text, anchor, anchor + f'''
+    iget-object v0, p1, LO2/{state};->b:LY2/{result};
+{drawable}
+    iget-object v0, v0, LY2/{result};->b:LY2/j;
+    iget-object v0, v0, LY2/j;->b:Ljava/lang/Object;
+    invoke-static {{v0, v1}}, Lcom/jeremykenedy/firetv/ui/CardArtworkPreview;->loaded(Ljava/lang/Object;Landroid/graphics/drawable/Drawable;)V''')
+    callbacks.write_text(text)
     destination = decoded / 'smali/com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
     shutil.copy(Path(__file__).resolve().parents[1] / 'app/smali/FeaturedArtworkTitle.smali', destination)

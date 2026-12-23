@@ -14,50 +14,58 @@ public final class CardControlsTest {
         Context context = new Context();
         String key = String.format("%064x", 42);
         String source = "com.example.player";
-        Uri originalIntent = new Uri();
+        Uri artwork = new Uri();
         int[] opened = {0};
         Runnable open = new Runnable() { @Override public void run() { opened[0]++; } };
         check("Player".equals(FeaturedCardMenu.label("Player")), "Cards must not show the Menu instruction suffix.");
         for (int code : new int[]{KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_DPAD_CENTER,
                 KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER}) {
             int shown = AlertDialog.shown;
-            check(FeaturedCardMenu.handle(context, new KeyEvent(0, code, false), source, originalIntent, 7, key, "||Current title", open),
+            check(FeaturedCardMenu.handle(context, new KeyEvent(0, code, false), source, artwork, 7, key, "||Current title", open),
                     "Action down is consumed before the inherited provider callback.");
             check(AlertDialog.shown == shown, "Action down cannot launch or open duplicate menus.");
-            check(FeaturedCardMenu.handle(context, new KeyEvent(1, code, true), source, originalIntent, 7, key, "||Current title", open), "Canceled action consumed.");
+            check(FeaturedCardMenu.handle(context, new KeyEvent(1, code, true), source, artwork, 7, key, "||Current title", open), "Canceled action consumed.");
             check(AlertDialog.shown == shown, "Canceled action cannot open menus.");
-            check(FeaturedCardMenu.handle(context, new KeyEvent(1, code, false), source, originalIntent, 7, key, "||Current title", open), "Every action key opens controls.");
+            check(FeaturedCardMenu.handle(context, new KeyEvent(1, code, false), source, artwork, 7, key, "||Current title", open), "Every action key opens controls.");
             check("||Current title".equals(AlertDialog.last.title), "Menu names the exact current title without prefix guessing.");
             check(Arrays.asList(AlertDialog.last.options).containsAll(Arrays.asList("Open", "Hide this title", "Hide all cards from Player")),
                     "Provider, one-title and whole-source actions are clearly separated.");
             check(opened[0] == 0, "Opening controls never invokes the original provider action.");
             AlertDialog.last.choose("Cancel");
         }
-        check(!FeaturedCardMenu.handle(context, new KeyEvent(1, 21, false), source, originalIntent, 7, key, "Title", open), "Directional navigation remains delegated.");
-        FeaturedCardMenu.show(context, source, originalIntent, 7, key, "Title", open);
+        check(!FeaturedCardMenu.handle(context, new KeyEvent(1, 21, false), source, artwork, 7, key, "Title", open), "Directional navigation remains delegated.");
+        FeaturedCardMenu.show(context, source, artwork, 7, key, "Title", open);
         AlertDialog.last.choose("Open");
         check(opened[0] == 1, "Only explicit Open invokes the untouched original provider callback.");
-        FeaturedCardMenu.show(context, source, originalIntent, 7, key, "Same route Beta", open);
+        FeaturedCardMenu.show(context, source, artwork, 7, key, "Same route Beta", open);
         AlertDialog.last.choose("Hide this title");
         check(key.equals(HiddenCards.hidden), "Hide consumes the carried exact item key, not title or shared route.");
-        FeaturedCardMenu.show(context, source, originalIntent, 7, null, "Unidentified item", open);
+        FeaturedCardMenu.show(context, source, artwork, 7, null, "Unidentified item", open);
         check(!Arrays.asList(AlertDialog.last.options).contains("Hide this title"), "Missing identity never guesses an item hide.");
         AlertDialog.last.choose("Open");
         check(opened[0] == 2, "Missing identity preserves functional original Open.");
+        FeaturedCardMenu.show(context, source, null, 7, key, "Missing picture", open);
+        check(!Arrays.asList(AlertDialog.last.options).contains("Full-screen artwork"), "No preview for missing art.");
+        AlertDialog.last.choose("Cancel");
+        FeaturedCardMenu.show(context, source, artwork, 7, key, "Title", open);
+        AlertDialog.last.choose("Full-screen artwork");
+        check(CardArtworkPreview.selected == open && FeaturedCardClock.paused == 1,
+                "Preview holds the selected action and keeps rotation paused.");
+        FeaturedCardClock.resume();
         check(FeaturedCardClock.paused == 0, "Closing every action restores card rotation.");
 
         JSONObject original = new JSONObject().put(source, new JSONObject().put("showIcon", false).put("custom", "keep"))
                 .put("com.other.app", new JSONObject().put("hideWatchNext", false));
         String encoded = original.toString();
         context.prefs.values.put("app_visibility", encoded); context.prefs.values.put("other-setting", "keep");
-        FeaturedCardMenu.show(context, source, originalIntent, 7, key, "Title", open);
+        FeaturedCardMenu.show(context, source, artwork, 7, key, "Title", open);
         AlertDialog.last.choose("Hide this feed");
         String state = (String) context.prefs.values.get("channel_visibility");
         JSONObject feed = new JSONObject(state).optJSONObject("7");
         check(source.equals(feed.get("packageName")) && Boolean.TRUE.equals(feed.get("isHidden"))
                 && "Movies".equals(feed.get("displayName")) && encoded.equals(context.prefs.values.get("app_visibility")),
                 "Hiding one channel leaves its app alone.");
-        FeaturedCardMenu.show(context, source, originalIntent, -1, key, "Watch Next", open);
+        FeaturedCardMenu.show(context, source, artwork, -1, key, "Watch Next", open);
         check(!Arrays.asList(AlertDialog.last.options).contains("Hide this feed"), "Watch Next has no channel.");
         AlertDialog.last.choose("Cancel");
         FeaturedCardMenu.hideSource(context, source);
@@ -67,7 +75,7 @@ public final class CardControlsTest {
         check(Boolean.FALSE.equals(changed.optJSONObject(source).get("showIcon")) && "keep".equals(changed.optJSONObject(source).get("custom"))
                 && Boolean.FALSE.equals(changed.optJSONObject("com.other.app").get("hideWatchNext")), "Other app metadata and other sources are preserved.");
         RecommendationSources.mapped = "com.hulu.plus";
-        FeaturedCardMenu.show(context, context.getPackageName(), originalIntent, 9, key, "Shared title", open);
+        FeaturedCardMenu.show(context, context.getPackageName(), artwork, 9, key, "Shared title", open);
         check(Arrays.asList(AlertDialog.last.options).contains("Hide all cards from Hulu"),
                 "Imported cards name their original service instead of the launcher.");
         AlertDialog.last.choose("Hide all cards from Hulu");

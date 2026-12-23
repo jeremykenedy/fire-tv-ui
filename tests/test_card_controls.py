@@ -14,6 +14,12 @@ class CardControlChecks(unittest.TestCase):
             'com/jeremykenedy/firetv/ui/SettingsFocusReturn.java': 'package com.jeremykenedy.firetv.ui; class SettingsFocusReturn { static Runnable leavingCard(){return ()->{};} }',
             'com/jeremykenedy/firetv/ui/RecommendationSources.java': 'package com.jeremykenedy.firetv.ui; class RecommendationSources { static String mapped; static String channel(android.content.Context c,String p,long id){return mapped==null?p:mapped;} }',
             'com/jeremykenedy/firetv/ui/RecommendationRules.java': 'package com.jeremykenedy.firetv.ui; class RecommendationRules { static String label(String p){return "com.hulu.plus".equals(p)?"Hulu":null;} }',
+            'com/jeremykenedy/firetv/ui/CardArtworkPreview.java': '''package com.jeremykenedy.firetv.ui;
+class CardArtworkPreview {
+ static Runnable selected;
+ static CardArtworkPreview find(android.net.Uri image){return image==null?null:new CardArtworkPreview();}
+ void show(android.app.AlertDialog menu,String title,Runnable open){selected=open;}
+}''',
             'android/net/Uri.java': 'package android.net; public class Uri {}',
             'android/view/KeyEvent.java': '''package android.view; public class KeyEvent {
  public static final int KEYCODE_MENU=82,KEYCODE_DPAD_CENTER=23,KEYCODE_ENTER=66,KEYCODE_NUMPAD_ENTER=160,ACTION_UP=1;

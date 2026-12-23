@@ -25,7 +25,7 @@
     iget-object v1, p0, Lcom/jeremykenedy/firetv/ui/CardKeyAction;->context:Landroid/content/Context;
     iget-object v7, p0, Lcom/jeremykenedy/firetv/ui/CardKeyAction;->card:LQ3/S8;
     iget-object v3, v7, LQ3/S8;->c:Ljava/lang/String;
-    iget-object v4, v7, LQ3/S8;->e:Landroid/net/Uri;
+    iget-object v4, v7, LQ3/S8;->d:Landroid/net/Uri;
     iget-wide v5, v7, LQ3/S8;->h:J
     iget-object v8, v7, LQ3/S8;->hiddenCardTitle:Ljava/lang/String;
     iget-object v7, v7, LQ3/S8;->hiddenCardKey:Ljava/lang/String;
