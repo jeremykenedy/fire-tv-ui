@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.67.0 (code 175) on Google TV API 34 at 1920x1080. A test app supplied the ratings. The GitHub widget shows a feed headline.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/rating-details-ui1670-code175-api34.png" alt="Fire TV UI 1.67.0 Rating source and votes for a sample movie"><br>Rating source and votes for a sample movie</td>
+    <td><img src="../art/screenshots/star-rating-ui1670-code175-api34.png" alt="Fire TV UI 1.67.0 Star rating and percentage used for filters"><br>Star rating and percentage used for filters</td>
+    <td><img src="../art/screenshots/home-ui1670-code175-api34.png" alt="Fire TV UI 1.67.0 Home with What to Watch beside the clock"><br>Home with What to Watch beside the clock</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1670-code175-provenance.json) include APK and image hashes. See [What to Watch](configuration.md#what-to-watch) and the [upgrade guide](releases/v1.67.0.md).
+
+## Historical stable 1.66.0 interface
+
 Fire TV UI 1.66.0 (code 174) on Google TV API 34 at 1920x1080. Sample TV supplied the example movies and shows. The GitHub feed on Home shows the previous release headline.
 
 <table>

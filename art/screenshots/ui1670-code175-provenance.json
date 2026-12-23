@@ -1,0 +1,26 @@
+{
+  "version": "1.67.0",
+  "versionCode": 175,
+  "apkSha256": "7e10179c0ebd54c99c37fddeb31e498075284ad43cb2d9b092ec7574dad1710c",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "0663895b8b0406fe812b6a155a78fe2afc5ab011",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.66.0 installation. A test app supplied the ratings. The GitHub widget shows a feed headline.",
+  "images": [
+    {
+      "file": "art/screenshots/rating-details-ui1670-code175-api34.png",
+      "sha256": "cb292be0d190a952ebaf44d578f3f5e460f8841d3ce60418ecbbbcbb227d25de",
+      "caption": "Rating source and votes for a sample movie"
+    },
+    {
+      "file": "art/screenshots/star-rating-ui1670-code175-api34.png",
+      "sha256": "e53fa321978a1adcec58d76499d7a56720bad25e16b4e5808e2eb1638f877d8e",
+      "caption": "Star rating and percentage used for filters"
+    },
+    {
+      "file": "art/screenshots/home-ui1670-code175-api34.png",
+      "sha256": "b84a43989f511d385b7a59d08adaa858478c01099e6cfde42bf34e6b48286833",
+      "caption": "Home with What to Watch beside the clock"
+    }
+  ]
+}

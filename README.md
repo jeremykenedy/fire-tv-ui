@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.66.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.66.0) | [Upgrade guide](docs/releases/v1.66.0.md)
+[Download Fire TV UI 1.67.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.67.0) | [Upgrade guide](docs/releases/v1.67.0.md)
 
-[![Fire TV UI 1.66.0 Home with the What to Watch widget on Google TV](art/screenshots/home-ui1660-code174-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.67.0 Home with What to Watch beside the clock on Google TV](art/screenshots/home-ui1670-code175-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.66.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.67.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -97,7 +97,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Daily Astronomy | Explore eight planetary orbits and see the featured planet’s distance from the Sun. | [Daily Astronomy](docs/configuration.md#daily-astronomy) |
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
 | Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
-| What to Watch | Like titles for similar picks. Filter Watch Next by genre, app, runtime, rating and votes. | [What to Watch](docs/configuration.md#what-to-watch) |
+| What to Watch | Like titles for similar picks. See rating sources and vote totals. Filter by genre, app, runtime, score and votes. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Widget privacy | Show counts or hide details for personal widgets on Home. | [Widget privacy](docs/configuration.md#widget-privacy) |
 | Custom feed | Show public RSS, Atom or JSON titles and keep the last successful list on this TV. | [Custom feed](docs/configuration.md#custom-feed) |
@@ -201,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Watch Next matches ranked by genres you liked in Fire TV UI 1.66.0 on Google TV](art/screenshots/watch-picks-ui1660-code174-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Rating source and votes for a sample movie in Fire TV UI 1.67.0 on Google TV](art/screenshots/rating-details-ui1670-code175-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [What to Watch picks in Fire TV UI 1.66.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Rating details in Fire TV UI 1.67.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
