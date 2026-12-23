@@ -6,6 +6,12 @@ Each layer has its own choice of effect, still or animated mode, speed, density 
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
 
+## Moonlit Lake
+
+Choose **Background > Moonlit Lake** for a dusk sky, mountains and pine trees reflected in the lake. To see your own wallpaper through the scene, set **Background** to Off and choose **Overlay > Moonlit Lake**. Set **Overlay opacity** to control how much of the scene you see.
+
+Only the reflection of the moon moves. Select **Motion > Still** for a fixed picture or turn on **Reduce motion** to pause both layers. Density controls how many stars and ripples appear. Choose Off to remove the scene and keep your original wallpaper.
+
 ## Gradient previews
 
 Open **Settings > Theme and wallpaper > Custom Gradient**. Move to a swatch and press Select to see it across the screen. The preview blends nearby shades to reduce visible bands, especially in dark colors.

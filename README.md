@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.95.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.95.0) | [Upgrade guide](docs/releases/v1.95.0.md)
+[Download Fire TV UI 1.96.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.96.0) | [Upgrade guide](docs/releases/v1.96.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -80,7 +80,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Featured cards | Browse a feed and pick a title to show on Home. Hide one feed or every feed from an app. When the last card goes away, Home closes the gap and returns focus to your app. Keep channel positions when feeds go offline. Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and card counts by app. Check saved Plex access for each profile and filter activity by viewer. Compare ratings, open review links and request title details in Plex. Adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
 | Gradient previews | See the colors across the TV before applying a gradient. | [Gradient previews](docs/backgrounds-and-overlays.md#gradient-previews) |
 | Custom wallpaper | Preview a picture from an HTTPS link or choose a local picture or video for Home. | [Wallpaper setup](docs/backgrounds-and-overlays.md#custom-wallpaper) |
-| Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
+| Backgrounds and overlays | Use Moonlit Lake as a still or animated background, or show its reflection and mountain skyline over your wallpaper. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Text size | Follow the TV or select 100%, 115%, 130%, 150% or 200% for Fire TV UI. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Reduce motion | Keep Settings rows still as focus moves. Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Choose a background and focus border. High contrast adds yellow focus to the Settings side menu and black settings panels. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
