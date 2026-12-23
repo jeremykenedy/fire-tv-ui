@@ -25,6 +25,7 @@ public final class SavedSetupsActivity extends CardActivity {
     private boolean busy;
     private String focusedSetup;
     private int focusedPosition;
+    private int restoreOffset = -1;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
     public static void open(Context context) {
@@ -44,6 +45,10 @@ public final class SavedSetupsActivity extends CardActivity {
         if (state != null) {
             focusedSetup = state.getString("focused_setup");
             focusedPosition = Math.max(0, state.getInt("focused_position", 0));
+            restoreOffset = state.getInt("row_offset", -1);
+        } else if (SettingsFocusReturn.setupId() != null) {
+            focusedSetup = SettingsFocusReturn.setupId();
+            restoreOffset = SettingsFocusReturn.setupOffset();
         }
         load(focusedSetup);
     }
@@ -78,6 +83,29 @@ public final class SavedSetupsActivity extends CardActivity {
         focusedSetup = (String) focus.getTag();
         focusedPosition = body.indexOfChild(focus);
         focus.requestFocus();
+        if (restoreOffset >= 0 && focusedSetup.equals(focusId)) {
+            restoreRow(focus, restoreOffset);
+        }
+        restoreOffset = -1;
+    }
+
+    private void restoreRow(final View row, final int offset) {
+        final View scroll = (View) body.getParent();
+        row.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View view, int l, int t, int r, int b,
+                    int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                view.removeOnLayoutChangeListener(this);
+                if (!view.isFocused()) return;
+                int available = Math.max(0, scroll.getHeight() - view.getHeight());
+                scroll.scrollTo(0, view.getTop() - Math.min(offset, available));
+            }
+        });
+    }
+
+    private int rowOffset() {
+        View row = body.findFocus();
+        if (row == null) return -1;
+        return Math.max(0, row.getTop() - ((View) body.getParent()).getScrollY());
     }
 
     private void rememberFocus() {
@@ -90,6 +118,7 @@ public final class SavedSetupsActivity extends CardActivity {
 
     @Override protected void onSaveInstanceState(Bundle state) {
         rememberFocus();
+        state.putInt("row_offset", rowOffset());
         state.putString("focused_setup", focusedSetup);
         state.putInt("focused_position", focusedPosition);
         super.onSaveInstanceState(state);
@@ -221,6 +250,8 @@ public final class SavedSetupsActivity extends CardActivity {
 
     @Override public void onBackPressed() {
         if (busy) { status.setText("Finishing your setup change..."); return; }
+        rememberFocus();
+        SettingsFocusReturn.rememberSetup(focusedSetup, rowOffset());
         super.onBackPressed();
     }
 

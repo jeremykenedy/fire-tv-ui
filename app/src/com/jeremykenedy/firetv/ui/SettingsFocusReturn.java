@@ -15,6 +15,8 @@ public final class SettingsFocusReturn {
     private static Target target;
     private static String selected;
     private static String returning;
+    private static String setupId;
+    private static int setupOffset;
     private static int index;
     private static int generation;
     private static boolean pending;
@@ -34,7 +36,22 @@ public final class SettingsFocusReturn {
         if (!pending && identity != null) selected = identity;
     }
 
+    static void rememberSetup(String id, int offset) {
+        if (!pending) return;
+        setupId = id;
+        setupOffset = offset;
+    }
+
+    static String setupId() {
+        return setupId;
+    }
+
+    static int setupOffset() {
+        return setupOffset;
+    }
+
     public static void opened() {
+        setupId = null;
         generation++;
         returning = selected;
         index = target == null ? 0 : target.selectedIndex();
@@ -81,6 +98,7 @@ public final class SettingsFocusReturn {
 
     private static void clearPending() {
         generation++;
+        setupId = null;
         pending = false;
         queued = false;
         returning = null;

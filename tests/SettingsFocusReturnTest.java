@@ -94,6 +94,14 @@ public final class SettingsFocusReturnTest {
         SettingsFocusReturn.reset();
         older.run();
         expect(-1, home);
+        home = visit("middle");
+        SettingsFocusReturn.rememberSetup("six", 320);
+        if (!"six".equals(SettingsFocusReturn.setupId()) || SettingsFocusReturn.setupOffset() != 320) {
+            throw new AssertionError("Saved setup position lost within Settings");
+        }
+        SettingsFocusReturn.closing().run();
+        SettingsFocusReturn.opened();
+        if (SettingsFocusReturn.setupId() != null) throw new AssertionError("Stale setup after leaving Settings");
         System.out.println("Settings return identity, fallback and cancellation checks passed");
     }
 }
