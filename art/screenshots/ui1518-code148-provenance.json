@@ -1,0 +1,26 @@
+{
+  "version": "1.51.8",
+  "versionCode": 148,
+  "apkSha256": "622797bc99da22295b5b3d920a51ea228296022be0a70fc3bde39f5df046d4df",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "cdc278e51db7d023ad8b8e79e9256bea5a83d6e4",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.7 installation. The example shows pending visibility changes before saving. The apps on Home depend on the device.",
+  "images": [
+    {
+      "file": "art/screenshots/app-visibility-large-text-ui1518-code148-api34.png",
+      "sha256": "03fd1f634b811738b6e3fa2acef9f149e4be3ffd4057ad3ea220f138649a11a4",
+      "caption": "Hide and Hide Cards checked at 200% text"
+    },
+    {
+      "file": "art/screenshots/app-visibility-ui1518-code148-api34.png",
+      "sha256": "0b4c28d035d73aac36cb6e22aad885ba36a6dcd3ec9655eb2888d5af3c7567e3",
+      "caption": "Hide and Hide Cards checked at the default text size"
+    },
+    {
+      "file": "art/screenshots/home-ui1518-code148-api34.png",
+      "sha256": "ffb300f861b3d0c6ca44bcad1180872b440cd52ce8dab0c482fa111f5a4d9235",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

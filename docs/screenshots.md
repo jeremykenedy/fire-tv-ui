@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.8 (code 148) on Google TV API 34 at 1920x1080. The example shows pending visibility changes before saving. The apps on Home depend on the device.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-visibility-large-text-ui1518-code148-api34.png" alt="Fire TV UI 1.51.8 Hide and Hide Cards checked at 200% text"><br>Hide and Hide Cards checked at 200% text</td>
+    <td><img src="../art/screenshots/app-visibility-ui1518-code148-api34.png" alt="Fire TV UI 1.51.8 Hide and Hide Cards checked at the default text size"><br>Hide and Hide Cards checked at the default text size</td>
+    <td><img src="../art/screenshots/home-ui1518-code148-api34.png" alt="Fire TV UI 1.51.8 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1518-code148-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.51.8.md).
+
+## Historical stable 1.51.7 interface
+
 Fire TV UI 1.51.7 (code 147) on Google TV API 34 at 1920x1080. App Manager is shown at 200% and 100% system text. The apps on Home depend on the device.
 
 <table>

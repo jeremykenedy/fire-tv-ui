@@ -17,7 +17,7 @@
 
 Open **Settings > UI settings > Apps**. If the launcher is still finding installed apps, wait for the list or press Back to leave. When the list appears, focus starts on the first **Hide** checkbox. If Android returns no apps, press Back to return to settings. Save is available only with a populated list.
 
-App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. See [both text sizes](screenshots.md#current-stable-interface).
+App Manager follows the system text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#current-stable-interface).
 
 Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save** and press Select to keep the changes. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
 
