@@ -42,6 +42,12 @@ While the switch is on, each layer hides its motion and speed controls. **UI set
 
 This setting does not pause video wallpapers, featured content, Android system dialogs or other apps.
 
+## Settings colors
+
+In **Theme and wallpaper > Backgrounds and overlays**, choose **Settings colors**. Default gives you a gray menu with a white selection. Lagoon pairs deep blue with seafoam. High contrast pairs black with yellow. The same choice applies to the Settings side menu, submenus and supported settings panels. Android prompts and other apps keep their own colors.
+
+Changing this one setting keeps the Home background, app border and layout intact. A full appearance preset sets the panel colors too. Changing those colors afterward counts as customizing the preset, so use **Undo last preset** first if you want to restore the previous look.
+
 ## Appearance presets
 
 Choose **Appearance presets** for an optional coordinated background and app focus border. The details screen describes the change before **Apply**.
@@ -63,7 +69,7 @@ Only the most recent change is available to undo. The previous appearance stays 
 
 **High contrast** uses black settings panels with white text and a white outline. The selected button has black text on yellow. The Home focus border uses full opacity.
 
-On Home, the Settings side menu and UI settings use a black panel with yellow focus and black text on the selected row. Changing the contrast preset refreshes Home when you leave the panel. Android system prompts and other apps keep their own colors. Choose Default, Restrained dark, Cinematic or Soft ambient to return to standard panel colors.
+Choose **Settings colors > Default** to restore the standard panel colors without changing the Home border or background.
 
 Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. Still backgrounds never animate. Restrained dark, Cinematic, Soft ambient and Lagoon use 90% border opacity.
 
