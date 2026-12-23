@@ -361,6 +361,14 @@ Select the tile to read today’s prompt. **Show yesterday** opens the previous 
 
 The widget cycles through 31 original prompts using the TV’s local date. Both sizes follow the same schedule. It works offline without an account. If the day is off, check the TV’s date and time zone.
 
+## Status bar weather and clock
+
+Open **Settings > UI settings > Status Bar**. Toggle **Use 24-hour clock** to change the time format. The clock follows the TV time zone.
+
+Select **Weather** to search for a city. Press Back to close the keyboard, move to a result, select it and choose Celsius or Fahrenheit. Search and current conditions require internet access.
+
+The row shows the saved city. Open it to see the unit. Choose **Change city or unit** to search again, including for the same city if you only want to change units. Back cancels the search and keeps the old location. Choose **Remove weather** to clear the status bar reading. Weather widgets have separate settings.
+
 ## Weather setup
 
 When **Weather**, **Clock and Weather** or **LCD Weather Clock** has no location, select **Choose a city** on Home. Enter a city, close the keyboard, choose a result and select Celsius or Fahrenheit. The original weather service needs internet access for search and readings.
