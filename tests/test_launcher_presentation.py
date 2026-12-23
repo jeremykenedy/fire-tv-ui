@@ -38,6 +38,13 @@ public class HomePresentationTest {
   HomePresentation.paused(home);
   replacement.focused=false; HomePresentation.closeTransientWindow(replacement);
   if(replacement.resets!=1) throw new AssertionError("Old activity paused new activity");
+  for(int i=0;i<5;i++) HomePresentation.closeTransientWindow(replacement);
+  HomePresentation.paused(replacement);
+  HomePresentation.closeTransientWindow(replacement);
+  if(replacement.resets!=1) throw new AssertionError("Rapid Home queued duplicate popup resets");
+  Activity next=new Activity(); next.focused=false;
+  HomePresentation.resumed(next); HomePresentation.closeTransientWindow(next);
+  if(next.resets!=1) throw new AssertionError("Replacement lost its own popup dismissal");
  }
 }''')
             subprocess.run(['javac', '-d', temp, str(activity), str(check), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HomePresentation.java')], check=True)

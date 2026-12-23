@@ -28,6 +28,8 @@ public final class HomePresentation {
         // only for a popup owning focus; normal Home and app returns keep the scene.
         if (pausedPopup.get() == activity
                 || (resumed.get() == activity && !activity.hasWindowFocus())) {
+            // Recreation is asynchronous. Consume this popup before another Home or pause arrives.
+            if (resumed.get() == activity) resumed.clear();
             pausedPopup.clear();
             activity.recreate();
         }
