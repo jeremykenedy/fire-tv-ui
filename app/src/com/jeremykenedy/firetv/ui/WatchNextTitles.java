@@ -89,11 +89,13 @@ final class WatchNextTitles {
             score = row.isNull(9) ? null : WatchFilters.Score.parse(row.getInt(9), row.getString(10));
         }
 
-        String description(String app) {
+        String description(String app, boolean details) {
             String result = app + (movie ? "  /  Movie" : "  /  Show");
             if (duration > 0) result += "  /  " + (1 + (duration - 1) / 60000) + " min";
             if (!genres.isEmpty()) result += "  /  " + TextUtils.join(", ", genres);
-            if (score != null) result += "  /  " + app + " rating " + score.label;
+            if (score == null) return result + "  /  Rating unavailable";
+            if (details) return result + "\nRating from " + app + ": " + score.label + "  /  " + score.details;
+            result += "  /  " + app + " rating " + score.label;
             return result;
         }
 

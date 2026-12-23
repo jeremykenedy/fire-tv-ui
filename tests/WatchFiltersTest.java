@@ -10,6 +10,13 @@ public final class WatchFiltersTest {
         WatchFilters filters = new WatchFilters();
         Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
         if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");
+        filters.ratedOnly = true;
+        if (filters.matches("tv", false, 0, genres, null)
+                || !filters.matches("tv", false, 0, genres, Score.parse(1, "0,10"))
+                || !filters.matches("tv", false, 0, genres, Score.parse(2, "0"))
+                || !filters.matches("tv", false, 0, genres, Score.parse(0, "0.0")))
+            throw new AssertionError("A score of zero is a rating");
+        filters.ratedOnly = false;
         filters.type = 1;
         filters.source = "tv";
         filters.minutes = 90;
@@ -27,6 +34,11 @@ public final class WatchFiltersTest {
                 || filters.matches("tv", true, limit, genres, null)
                 || filters.matches("tv", true, limit, genres, Score.parse(2, "79.9")))
             throw new AssertionError("Source, movie, time or score");
+        Score close = Score.parse(1, "799,201");
+        if (!close.label.startsWith("79.9%") || !close.details.equals("799 up, 201 down")
+                || filters.matches("tv", true, limit, genres, close)
+                || filters.matches("tv", true, limit, genres, Score.parse(0, "3.99999999999999999999")))
+            throw new AssertionError("Do not round up to the rating threshold");
         filters.votes = 100;
         Score vote = Score.parse(1, "80,20");
         if (!filters.matches("tv", true, limit, genres, vote)

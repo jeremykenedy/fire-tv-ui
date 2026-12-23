@@ -44,6 +44,7 @@ public final class WhatToWatchActivity extends CardActivity {
         liked.addAll(prefs.getStringSet("liked", Collections.<String>emptySet()));
         filters.type = prefs.getInt("type", 0);
         filters.minutes = prefs.getInt("minutes", 0);
+        filters.ratedOnly = prefs.getBoolean("rated_only", false);
         filters.rating = prefs.getInt("rating", 0);
         filters.votes = prefs.getInt("votes", 0);
         filters.source = prefs.getString("source", "");
@@ -155,7 +156,7 @@ public final class WhatToWatchActivity extends CardActivity {
         TextView focus = savedOnly ? switchList : filterButton;
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
-            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source)) + reason(item),
+            TextView row = button(item.title + "\n" + item.description(feed.sources.get(item.source), false) + reason(item),
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { details(item); }
                     });
@@ -224,7 +225,7 @@ public final class WhatToWatchActivity extends CardActivity {
         returnKey = item.key;
         String app = feed.sources.get(item.source);
         body.addView(text(item.title, 22, INK));
-        note(item.description(app));
+        note(item.description(app, true));
         note(savedOnly ? "You saved this title from " + app + ". Playback depends on the app."
                 : app + " shared this title with Watch Next. It matches your current filters." + reason(item));
         boolean canOpen = canOpen(item);
@@ -316,6 +317,13 @@ public final class WhatToWatchActivity extends CardActivity {
             }
         }));
         limit(Limit.MINUTES, filters.minutes, new int[]{0, 30, 60, 90, 120, 150, 180});
+        addButton(body, button(ratedLabel(), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                filters.ratedOnly = !filters.ratedOnly;
+                ((TextView) v).setText(ratedLabel());
+                save();
+            }
+        }));
         limit(Limit.RATING, filters.rating, new int[]{0, 50, 60, 70, 80, 90});
         limit(Limit.VOTES, filters.votes, new int[]{0, 10, 50, 100, 500, 1000});
         addButton(body, button("Clear filters", new View.OnClickListener() {
@@ -323,6 +331,7 @@ public final class WhatToWatchActivity extends CardActivity {
                 filters.include.clear();
                 filters.exclude.clear();
                 filters.type = filters.minutes = filters.rating = filters.votes = 0;
+                filters.ratedOnly = false;
                 filters.source = "";
                 save();
                 settings();
@@ -362,6 +371,10 @@ public final class WhatToWatchActivity extends CardActivity {
         return name == null ? "App unavailable (select to reset)" : "App: " + name;
     }
 
+    private String ratedLabel() {
+        return "Require a rating: " + (filters.ratedOnly ? "Yes" : "No");
+    }
+
     private String genreLabel(String genre) {
         return genre + (filters.include.contains(genre) ? " (include)"
                 : filters.exclude.contains(genre) ? " (exclude)" : " (any)");
@@ -397,6 +410,7 @@ public final class WhatToWatchActivity extends CardActivity {
     private void save() {
         offset = 0;
         prefs.edit().putInt("type", filters.type).putInt("minutes", filters.minutes)
+                .putBoolean("rated_only", filters.ratedOnly)
                 .putInt("rating", filters.rating).putInt("votes", filters.votes)
                 .putString("source", filters.source).putStringSet("include", filters.include)
                 .putStringSet("exclude", filters.exclude).apply();

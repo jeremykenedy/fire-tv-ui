@@ -1,5 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,13 +13,15 @@ final class WatchFilters {
     final Set<String> exclude = new HashSet<>();
     String source = "";
     int type, minutes, rating, votes;
+    boolean ratedOnly;
 
     boolean matches(String publisher, boolean movie, long duration, Set<String> genres, Score score) {
         if (!source.isEmpty() && !source.equals(publisher)) return false;
         if (type != 0 && type != (movie ? 1 : 2)) return false;
         if (minutes > 0 && (duration <= 0 || duration > minutes * 60000L)) return false;
-        if (rating > 0 && (score == null || score.percent < rating)) return false;
-        if (votes > 0 && (score == null || score.votes < votes)) return false;
+        if (score == null && (ratedOnly || rating > 0 || votes > 0)) return false;
+        if (rating > 0 && score.percent.compareTo(BigDecimal.valueOf(rating)) < 0) return false;
+        if (votes > 0 && score.votes < votes) return false;
         return Collections.disjoint(exclude, genres)
                 && (include.isEmpty() || !Collections.disjoint(include, genres));
     }
@@ -49,14 +53,15 @@ final class WatchFilters {
     }
 
     static final class Score {
-        final double percent;
+        final BigDecimal percent;
         final long votes;
-        final String label;
+        final String label, details;
 
-        private Score(double percent, long votes, String label) {
+        private Score(BigDecimal percent, long votes, String label, String details) {
             this.percent = percent;
             this.votes = votes;
             this.label = label;
+            this.details = details;
         }
 
         static Score parse(int style, String value) {
@@ -67,13 +72,21 @@ final class WatchFilters {
                     long up = Integer.parseInt(parts[0]);
                     long total = up + Integer.parseInt(parts[1]);
                     if (total == 0) return null;
-                    double percent = 100.0 * up / total;
-                    return new Score(percent, total, Math.round(percent) + "% positive (" + total + " votes)");
+                    // Keep a fraction just below a whole-number filter below it on screen too.
+                    BigDecimal percent = BigDecimal.valueOf(100 * up)
+                            .divide(BigDecimal.valueOf(total), 1, RoundingMode.DOWN).stripTrailingZeros();
+                    return new Score(percent, total, percent.toPlainString() + "% positive ("
+                            + total + (total == 1 ? " vote)" : " votes)"), up + " up, " + (total - up) + " down");
                 }
                 if ((style == 0 || style == 2) && value.matches("[0-9]+(\\.[0-9]+)?")) {
-                    double number = Double.parseDouble(value);
-                    if (style == 0 && number <= 5) return new Score(number * 20, 0, value + "/5");
-                    if (style == 2 && number <= 100) return new Score(number, 0, value + "%");
+                    BigDecimal number = new BigDecimal(value);
+                    if (style == 0 && number.compareTo(BigDecimal.valueOf(5)) <= 0) {
+                        BigDecimal percent = number.multiply(BigDecimal.valueOf(20)).stripTrailingZeros();
+                        return new Score(percent, 0, value + "/5 stars",
+                                percent.toPlainString() + "% for filters. Vote count unavailable.");
+                    }
+                    if (style == 2 && number.compareTo(BigDecimal.valueOf(100)) <= 0)
+                        return new Score(number, 0, value + "%", "Vote count unavailable.");
                 }
             } catch (NumberFormatException invalid) { return null; }
             return null;
