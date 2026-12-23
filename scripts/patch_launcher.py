@@ -570,6 +570,10 @@ def patch(decoded):
     hra = class_paths["Lcom/overdevs/at4k/Hra;"]
     text = hra.read_text()
     text = replace_once(text,
+        '    const-string v2, "better_home_detection"\n\n'
+        '    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z',
+        '    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/HomeControl;->useHomeKey(Landroid/content/SharedPreferences;)Z')
+    text = replace_once(text,
         '.method public final onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V\n    .locals 6',
         '.method public final onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V\n    .locals 6\n\n'
         '    invoke-static {p1}, Lcom/jeremykenedy/firetv/ui/FactoryHome;->bypass(Landroid/view/accessibility/AccessibilityEvent;)Z\n'

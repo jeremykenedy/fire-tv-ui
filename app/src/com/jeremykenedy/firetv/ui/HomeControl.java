@@ -42,6 +42,11 @@ public final class HomeControl {
         return DeviceSettings.prefs(context).getBoolean(PREFERENCE, true);
     }
 
+    public static boolean useHomeKey(SharedPreferences prefs) {
+        return prefs.getBoolean(PREFERENCE, prefs.getBoolean("override_home_button", true))
+                && prefs.getBoolean("better_home_detection", true);
+    }
+
     public static void remember(Context context, boolean enabled) {
         if (!DeviceSettings.prefs(context).edit().putBoolean(PREFERENCE, enabled)
                 .putBoolean("start_on_boot", enabled)

@@ -37,6 +37,17 @@ public final class HomeKeyDispatchTest {
         check(!HomeKeyDispatch.dispatch(context, up, false, cached), "Leave disabled Home alone");
         check(!HomeKeyDispatch.dispatch(context, null, true, cached), "Leave absent events alone");
         check(context.calls == calls && Log.entries.isEmpty(), "Other actions neither launch nor log dispatch");
+        KeyEvent down = new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_HOME);
+        check(!HomeKeyDispatch.dispatch(context, down, true, null),
+                "An unavailable launcher must leave the entire press to system Home");
+        Intent available = context.manager.available = new Intent();
+        check(HomeKeyDispatch.dispatch(context, down, true, null) && context.calls == calls,
+                "A recovered launcher should consume Home down without opening yet");
+        check(HomeKeyDispatch.dispatch(context, up, true, null)
+                        && context.launched == available && context.calls == calls + 1,
+                "A missing cached target must recover when the launcher becomes available");
+        check(Intent.CATEGORY_HOME.equals(available.category) && available.flags == 0x34030000,
+                "A recovered launch must return to Home with the usual task behavior");
         System.out.println("Home key dispatch behavior passed");
     }
 }

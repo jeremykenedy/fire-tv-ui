@@ -12,8 +12,24 @@ class HomeKeyDispatchChecks(unittest.TestCase):
         stubs = {
             'android/content/Context.java': '''package android.content;
 public class Context { public Intent launched; public int calls; public boolean fail;
+public final android.content.pm.PackageManager manager = new android.content.pm.PackageManager();
+public android.content.pm.PackageManager getPackageManager() { return manager; }
+public String getPackageName() { return "com.jeremykenedy.firetv.ui"; }
 public void startActivity(Intent intent) { calls++; if (fail) throw new SecurityException("private-intent-token"); launched=intent; } }''',
-            'android/content/Intent.java': 'package android.content; public class Intent { public String toString(){throw new AssertionError("Do not inspect the cached intent");} }',
+            'android/content/pm/PackageManager.java': '''package android.content.pm;
+public class PackageManager {
+public android.content.Intent available;
+public android.content.Intent getLaunchIntentForPackage(String pkg) {
+    return "com.jeremykenedy.firetv.ui".equals(pkg) ? available : null;
+} }''',
+            'android/content/Intent.java': '''package android.content; public class Intent {
+public static final String CATEGORY_HOME="android.intent.category.HOME";
+public static final int FLAG_ACTIVITY_NEW_TASK=0x10000000, FLAG_ACTIVITY_SINGLE_TOP=0x20000000,
+    FLAG_ACTIVITY_CLEAR_TOP=0x04000000, FLAG_ACTIVITY_REORDER_TO_FRONT=0x20000, FLAG_ACTIVITY_NO_ANIMATION=0x10000;
+public String category; public int flags;
+public Intent addCategory(String value){category=value;return this;}
+public Intent addFlags(int value){flags|=value;return this;}
+public String toString(){throw new AssertionError("Do not inspect the cached intent");} }''',
             'android/view/KeyEvent.java': '''package android.view;
 public class KeyEvent { public static final int ACTION_DOWN=0,ACTION_UP=1,ACTION_MULTIPLE=2,KEYCODE_HOME=3;
 private final int action,key; public KeyEvent(int action,int key){this.action=action;this.key=key;}

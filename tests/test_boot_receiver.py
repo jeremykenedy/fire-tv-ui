@@ -91,6 +91,14 @@ public final class BootReceiverTest {
  }
  static void same(Object a,Object b,String message){if(!a.equals(b))throw new AssertionError(message+": "+a+" != "+b);}
  public static void main(String[] args){
+  Context fresh=new Context();
+  if(!HomeControl.useHomeKey(fresh.prefs)||!fresh.prefs.values.isEmpty())throw new AssertionError("New installs need Home without writing preferences");
+  fresh.prefs.values.put("override_home_button",false);
+  if(HomeControl.useHomeKey(fresh.prefs))throw new AssertionError("Legacy opt-out ignored");
+  HomeControl.remember(fresh,false);
+  if(HomeControl.useHomeKey(fresh.prefs))throw new AssertionError("Disabled Home intercepted a key");
+  HomeControl.remember(fresh,true);
+  if(!HomeControl.useHomeKey(fresh.prefs)||HomeControl.useHomeKey(mixed(true).prefs))throw new AssertionError("Saved key detection choice ignored");
   DeviceBootReceiver receiver=new DeviceBootReceiver();
   settings(OTHER+":"+OWN);Context c=mixed(true);Map<String,Boolean> before=new HashMap<>(c.prefs.values);
   receiver.onReceive(c,new Intent(Intent.ACTION_MY_PACKAGE_REPLACED));
