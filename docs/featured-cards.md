@@ -69,6 +69,12 @@ A title that temporarily disappears keeps its saved place while you move other t
 
 Choose **Use publisher order** to clear custom positions in this channel, including those held for unavailable titles. Cancel is selected first. Choose **Use publisher order** again to confirm or press Back to leave your order in place. The button appears only for channels with saved positions. Hidden titles stay hidden and other channels keep their order.
 
+## Widget spacing
+
+Go to **Preferences > UI settings > Cards > Featured card setup > Arrange widgets and cards > Widget spacing**. Choose **Compact (8 dp)**, **Default (16 dp)** or **Wide (24 dp)**. Press Select to save or Back to cancel.
+
+In the widget row, this changes the gaps between columns and between two small widgets in a column. If widgets and cards share a row, the vertical gap changes and the card row keeps its own horizontal spacing. The choice stays with your saved setups and backups.
+
 ## Arrange widgets and cards
 
 Choose **Arrange widgets and cards** in Featured card setup or the selected card's controls. With **Show widgets and cards together: Off** (the default), use **Move left** or **Move right** to arrange channel cards. Your existing layout choice carries over.

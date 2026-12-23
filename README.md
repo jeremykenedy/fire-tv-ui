@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.82.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.82.0) | [Upgrade guide](docs/releases/v1.82.0.md)
+[Download Fire TV UI 1.83.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.83.0) | [Upgrade guide](docs/releases/v1.83.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -72,6 +72,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | App PINs | Hold Select on an app and scroll down to **App PIN** to require four digits when opening its tile. The lock applies only in the launcher and stays on this device. | [PIN setup](docs/configuration.md#layout-and-focus) |
 | Folders | See folder names and up to nine previews. Move or remove members with the remote. Restore hidden folders in App Manager. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Home layout | Move apps and folders with the remote. Keep positions for returning apps and unavailable inputs, including in older layouts. Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
+| Widget spacing | Set compact, default or wide gaps between widgets. | [Widget spacing](docs/featured-cards.md#widget-spacing) |
 | Full-screen artwork | Enlarge a card picture and open the selected title from the preview. | [Card artwork](docs/featured-cards.md#full-screen-artwork) |
 | Playback progress | See the percentage watched on supported Home cards. | [Playback progress](docs/featured-cards.md#playback-progress) |
 | Card titles | Place titles over or below the artwork, or show them only on the focused card. | [Card titles](docs/featured-cards.md#card-titles) |
