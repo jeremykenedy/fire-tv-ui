@@ -1,0 +1,26 @@
+{
+  "version": "1.71.0",
+  "versionCode": 182,
+  "apkSha256": "7a44680e368ea73467e511b322b7804c3002bf5e2473f7d7ebaad0788fb394f4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "25c0ffdb01f344e5abe76456ef12c949e9d92f46",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.70.0 installation. The emulator has no linked Plex account. The library screen shows the setup path.",
+  "images": [
+    {
+      "file": "art/screenshots/plex-connection-ui1710-code182-api34.png",
+      "sha256": "519781a006cce282ce0910ee20cb1b57d1c9aea8c53874220cd8f5e9c0e6e9a0",
+      "caption": "Personal Plex library settings before connecting"
+    },
+    {
+      "file": "art/screenshots/plex-library-ui1710-code182-api34.png",
+      "sha256": "5b6cbcdb3ef4d65abb2ab186cd75e83f2f90058616d72e5a9bca105d1f460ab7",
+      "caption": "Plex library entry in Featured cards"
+    },
+    {
+      "file": "art/screenshots/home-ui1710-code182-api34.png",
+      "sha256": "aef8f570005a2d6bb2992cd19727f0db1999ed27647438cab4aa128fd7e82d8b",
+      "caption": "Home with Settings, YouTube and Google Play"
+    }
+  ]
+}

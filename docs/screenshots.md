@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.0 (code 182) on Google TV API 34 at 1920x1080. The emulator has no linked Plex account. The library screen shows the setup path.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-connection-ui1710-code182-api34.png" alt="Fire TV UI 1.71.0 Personal Plex library settings before connecting"><br>Personal Plex library settings before connecting</td>
+    <td><img src="../art/screenshots/plex-library-ui1710-code182-api34.png" alt="Fire TV UI 1.71.0 Plex library entry in Featured cards"><br>Plex library entry in Featured cards</td>
+    <td><img src="../art/screenshots/home-ui1710-code182-api34.png" alt="Fire TV UI 1.71.0 Home with Settings, YouTube and Google Play"><br>Home with Settings, YouTube and Google Play</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1710-code182-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.71.0.md).
+
+## Historical stable 1.70.0 interface
+
 Fire TV UI 1.70.0 (code 181) on Google TV API 34 at 1920x1080. The signed upgrade included an intermediate test build. Sample TV is a test provider.
 
 <table>
