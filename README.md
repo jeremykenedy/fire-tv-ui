@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.53.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.53.0) | [Upgrade guide](docs/releases/v1.53.0.md)
+[Download Fire TV UI 1.54.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.54.0) | [Upgrade guide](docs/releases/v1.54.0.md)
 
-[![Fire TV UI 1.53.0 Home with What to Watch and Word of the Day on Google TV](art/screenshots/home-ui1530-code161-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.54.0 Home with Daily Art and Word of the Day on Google TV](art/screenshots/home-ui1540-code162-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.53.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.54.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -96,6 +96,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
+| Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -190,9 +191,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![What to Watch filters using Sample TV data in Fire TV UI 1.53.0 on Google TV](art/screenshots/watch-filters-ui1530-code161-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Daily Art showing Wheat Field with Cypresses by Vincent van Gogh in Fire TV UI 1.54.0 on Google TV](art/screenshots/daily-art-ui1540-code162-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [What to Watch in Fire TV UI 1.53.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Daily Art in Fire TV UI 1.54.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

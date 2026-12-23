@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.54.0 (code 162) on Google TV API 34 at 1920x1080. Daily Art shows a different work each day from The Metropolitan Museum of Art. The images and credits are available offline through the museum’s Open Access program (CC0).
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-art-ui1540-code162-api34.png" alt="Fire TV UI 1.54.0 Daily Art showing Wheat Field with Cypresses by Vincent van Gogh"><br>Daily Art showing Wheat Field with Cypresses by Vincent van Gogh</td>
+    <td><img src="../art/screenshots/daily-art-wave-ui1540-code162-api34.png" alt="Fire TV UI 1.54.0 The Great Wave by Katsushika Hokusai"><br>The Great Wave by Katsushika Hokusai</td>
+    <td><img src="../art/screenshots/home-ui1540-code162-api34.png" alt="Fire TV UI 1.54.0 Home with Daily Art and Word of the Day"><br>Home with Daily Art and Word of the Day</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1540-code162-provenance.json) include APK and image hashes. See [Daily Art](configuration.md#daily-art) and the [upgrade guide](releases/v1.54.0.md).
+
+## Historical stable 1.53.0 interface
+
 Fire TV UI 1.53.0 (code 161) on Google TV API 34 at 1920x1080. The filter and result screens use titles supplied by a local test app called Sample TV. The Home capture shows the launcher after removing the test app.
 
 <table>

@@ -162,6 +162,14 @@ Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What 
 
 This list uses the titles visible to the launcher on this TV. It does not fetch written reviews or search a regional streaming catalog.
 
+## Daily Art
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Daily Art**, then **Add** or **Add Small**. Select the picture to see the entire work, artist, date and museum record. Use **Next day** and **Previous day** to browse, **Today** to reset the date and Back to return to Home.
+
+The tile follows the TV’s local date and repeats every 28 days. Browsing other dates leaves the Home tile on today’s artwork.
+
+The images come from [The Metropolitan Museum of Art, New York](https://www.metmuseum.org/hubs/open-access), under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The [collection catalog](../app/daily-art/catalog.json) links each work to its museum record and original image. All images and credits are bundled with the app.
+
 ## Word of the Day
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Word of the Day**, then **Add** or **Add Small**.

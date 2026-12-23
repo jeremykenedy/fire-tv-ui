@@ -1,0 +1,26 @@
+{
+  "version": "1.54.0",
+  "versionCode": 162,
+  "apkSha256": "c893f057791def0091caad5a9a8800297831c411f760aee23649993983989e14",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "9cf3575410ec64ff6e3cf0ea399611681c1fa0e5",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.53.0 installation. Daily Art shows a different work each day from The Metropolitan Museum of Art. The images and credits are available offline through the museum\u2019s Open Access program (CC0).",
+  "images": [
+    {
+      "file": "art/screenshots/daily-art-ui1540-code162-api34.png",
+      "sha256": "ec30e64669971b30490549272247716a61290cd9eba14c4e2356479f17a658f7",
+      "caption": "Daily Art showing Wheat Field with Cypresses by Vincent van Gogh"
+    },
+    {
+      "file": "art/screenshots/daily-art-wave-ui1540-code162-api34.png",
+      "sha256": "6e4c7e0c4bcce7881d3c5857981624dcdc45cc9f19285f52748385ebfbffe93b",
+      "caption": "The Great Wave by Katsushika Hokusai"
+    },
+    {
+      "file": "art/screenshots/home-ui1540-code162-api34.png",
+      "sha256": "7aec9942c29977b9b4cc4c0e4b3e1333e20b4bf4f9cdd879bf6d595dfad75d85",
+      "caption": "Home with Daily Art and Word of the Day"
+    }
+  ]
+}
