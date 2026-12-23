@@ -91,8 +91,7 @@ final class PlexFeedData {
                 JSONObject item = input.optJSONObject(i);
                 if (item == null) continue;
                 JSONObject user = item.optJSONObject("User");
-                String id =
-                        user == null ? item.optString("accountID", "") : user.optString("id", "");
+                String id = viewerId(item, user);
                 String media = item.optString("ratingKey", "");
                 if (!options.acceptsUser(id) || !media.matches("[0-9]{1,18}")) continue;
                 String name = viewerName(user, id);
@@ -110,6 +109,12 @@ final class PlexFeedData {
             result.put(item);
         }
         return new JSONObject().put("MediaContainer", new JSONObject().put("Metadata", result));
+    }
+
+    private static String viewerId(JSONObject item, JSONObject user) {
+        if (user == null || user.isNull("id")) return item.optString("accountID", "");
+        String id = user.optString("id", "");
+        return id.isEmpty() ? item.optString("accountID", "") : id;
     }
 
     private static String viewerName(JSONObject user, String id) {
@@ -153,7 +158,7 @@ final class PlexFeedData {
             JSONObject user = item.optJSONObject("User");
             if (user != null && !user.isNull("title") && !user.optString("title").trim().isEmpty())
                 continue;
-            String id = user == null ? item.optString("accountID", "") : user.optString("id", "");
+            String id = viewerId(item, user);
             String name = accounts.get(id);
             if (name == null) continue;
             if (user == null) item.put("User", new JSONObject().put("id", id).put("title", name));
@@ -171,8 +176,7 @@ final class PlexFeedData {
                 JSONObject item = items.optJSONObject(i);
                 if (item == null) continue;
                 JSONObject user = item.optJSONObject("User");
-                String id =
-                        user == null ? item.optString("accountID", "") : user.optString("id", "");
+                String id = viewerId(item, user);
                 if (!id.matches("[0-9]{1,18}")) continue;
                 users.put(id, viewerName(user, id));
             }

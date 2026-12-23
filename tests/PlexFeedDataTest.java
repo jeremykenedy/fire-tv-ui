@@ -18,6 +18,21 @@ public final class PlexFeedDataTest {
         check(history.getJSONObject("MediaContainer").getJSONArray("Metadata").getJSONObject(0).optJSONObject("User") == null,
                 "Naming activity must not mutate the original server response.");
 
+        JSONObject partial = new JSONObject("{\"MediaContainer\":{\"Metadata\":["
+                + "{\"ratingKey\":\"71\",\"type\":\"movie\",\"title\":\"River\","
+                + "\"accountID\":5,\"User\":{}},"
+                + "{\"ratingKey\":\"72\",\"type\":\"movie\",\"title\":\"Lake\","
+                + "\"accountID\":5,\"User\":{\"id\":8,\"title\":\"Other\"}}]}}");
+        JSONObject resolvedUsers = PlexFeedData.namedActivity(partial, PlexFeedData.accounts(accounts));
+        check("Calvin".equals(PlexFeedData.users(resolvedUsers).get("5")),
+                "An incomplete User object must not hide a known account from the picker.");
+        PlexFeedSettings single = new PlexFeedSettings(
+                new LinkedHashSet<>(Arrays.asList("playing", "history")), Collections.singleton("5"), 4);
+        for (PlexFeedData.Feed feed : PlexFeedData.read((path, count) -> resolvedUsers, single)) {
+            check(feed.items.size() == 1 && feed.items.get(0).title.equals("Calvin - River"),
+                    "Both activity feeds should use accountID only when the user ID is absent.");
+        }
+
         List<String> requests = new ArrayList<>();
         List<PlexFeedData.Feed> defaults =
                 PlexFeedData.read(
