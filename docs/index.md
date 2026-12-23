@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.97.0 Undo the last appearance preset](releases/v1.97.0.md)
+
 - [Fire TV UI 1.96.0 Moonlit Lake for Home](releases/v1.96.0.md)
 
 - [Fire TV UI 1.95.0 Jump straight to an available update](releases/v1.95.0.md)

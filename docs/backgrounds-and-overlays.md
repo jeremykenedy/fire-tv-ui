@@ -44,6 +44,10 @@ This setting does not pause video wallpapers, featured content, Android system d
 
 Choose **Appearance presets** for an optional coordinated background and app focus border. The details screen describes the change before **Apply**.
 
+After applying a different preset, select **Undo last preset** under **Appearance presets** and confirm **Undo**. Cancel leaves the preset in place. You can visit Home or restart the launcher before deciding. Undo is available while the settings managed by that preset still match. Changing your app order or text size does not prevent Undo or roll back those changes.
+
+Only the most recent change is available to undo. The previous appearance stays on this TV, outside backups and named setups. For a look you want to keep, choose **Save current setup first**.
+
 | Preset | Background and app focus |
 | --- | --- |
 | Restrained dark | Still warm graphite with a white border |
