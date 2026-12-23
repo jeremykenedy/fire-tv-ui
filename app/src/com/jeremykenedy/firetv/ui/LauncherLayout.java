@@ -109,8 +109,18 @@ public final class LauncherLayout {
         return horizontalColumns(apps, visibleColumns, maximumRows(current));
     }
 
+    public static float folderInset() {
+        if (current == null || current.getString("folders", "").length() <= 2) return 0f;
+        // Allow for 30% growth at the edges of a 960 dp TV layout and the existing dock margin.
+        return Math.max(0f, 144f / columns(current) - 12f);
+    }
+
+    public static float tileGap(float original) {
+        return Math.max(original, folderInset() + 14f);
+    }
+
     public static float gridWidth(float width) {
-        return horizontal() ? Math.max(1f, width - 64f) : width;
+        return Math.max(1f, width - (horizontal() ? 64f : 2 * folderInset()));
     }
 
     static int horizontalColumns(int apps, int visibleColumns, int rows) {

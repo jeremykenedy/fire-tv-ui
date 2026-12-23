@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:rows;} public String getString(String key,String fallback){return key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             activity.write_text('package android.app; public class Activity { public int recreates; public void recreate(){recreates++;} }')
@@ -112,6 +112,11 @@ public class LauncherLayoutTest {
   DeviceSettings.prefs=prefs; prefs.value=5;
   LauncherLayout.created(home);
   if(LauncherLayout.gridWidth(852f)!=852f)throw new AssertionError("Default width changed");
+  prefs.folders="{media}"; prefs.value=3;
+  float width=LauncherLayout.gridWidth(852f);
+  if(LauncherLayout.folderInset()+22f<.15f*width/3 || LauncherLayout.tileGap(22f)<.15f*width/3 || width+2*LauncherLayout.folderInset()!=852f)
+    throw new AssertionError("Focused folder extends past the dock or pushes the last tile out");
+  prefs.folders="{}"; prefs.value=5;
   if(LauncherLayout.horizontal() || LauncherLayout.gridColumns(31,5)!=5)throw new AssertionError("Default layout changed");
   for(int i=0;i<10;i++)LauncherLayout.resumed(home);
   if(home.recreates!=0)throw new AssertionError("Ordinary Home rebuilt");

@@ -16,7 +16,56 @@ def method(text, name):
     return matches[0].group(0)
 
 
+def patch_folder_tile(text):
+    start = '    move-object/from16 v3, v18\n\n    const/16 v5, 0x9'
+    end = '    :goto_e\n    new-instance v1, LQ3/q;'
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError('Expected one folder preview renderer')
+    before, section = text.split(start)
+    renderer, after = section.split(end)
+    if '"FolderBitmap"' not in renderer:
+        raise ValueError('Missing folder artwork loop')
+    return before + '''    move-object/from16 v30, v2
+    move-object/from16 v21, v10
+    const/16 v5, 0x9
+    invoke-interface {v0}, Ljava/util/List;->size()I
+    move-result v6
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
+    move-result v5
+    new-array v6, v5, [Landroid/graphics/Bitmap;
+    const/4 v7, 0x0
+
+    :folder_next
+    if-ge v7, v5, :folder_draw
+    invoke-interface {v0, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v8
+    check-cast v8, LQ3/q;
+    iget-object v8, v8, LQ3/q;->c:LN/g0;
+    invoke-virtual {v8}, LN/g0;->getValue()Ljava/lang/Object;
+    move-result-object v8
+    check-cast v8, Lg0/h;
+    if-eqz v8, :folder_skip
+    invoke-static {v8}, Lg0/M;->l(Lg0/h;)Landroid/graphics/Bitmap;
+    move-result-object v8
+    aput-object v8, v6, v7
+
+    :folder_skip
+    add-int/lit8 v7, v7, 0x1
+    goto :folder_next
+
+    :folder_draw
+    iget-object v5, v11, LQ3/p;->b:Ljava/lang/String;
+    invoke-static {v15, v5, v6}, Lcom/jeremykenedy/firetv/ui/FolderTile;->draw(Landroid/graphics/Canvas;Ljava/lang/String;[Landroid/graphics/Bitmap;)V
+    new-instance v0, Lg0/h;
+    invoke-direct {v0, v9}, Lg0/h;-><init>(Landroid/graphics/Bitmap;)V
+
+''' + end + after
+
+
 def patch_launcher_grid(paths):
+    folders = paths['LQ3/A2;']
+    folders.write_text(patch_folder_tile(folders.read_text()))
+
     # App loading and the Home grid read the saved order independently.
     for name, register, anchor in (
             ('B7', 'v15', '    new-instance v10, Ljava/util/ArrayList;'),
@@ -83,6 +132,16 @@ def patch_launcher_grid(paths):
     invoke-static {}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->horizontal()Z
     move-result v0
     if-nez v0, :horizontal
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->folderInset()F
+    move-result v0
+    const/4 v1, 0x0
+    cmpg-float v2, v0, v1
+    if-lez v2, :no_folder_padding
+    const/high16 v1, 0x3f000000
+    mul-float/2addr v1, v0
+    invoke-static {p0, v0, v1}, Landroidx/compose/foundation/layout/a;->j(LZ/o;FF)LZ/o;
+    move-result-object p0
+    :no_folder_padding
     return-object p0
     :horizontal
     const v0, 0x41e7263
@@ -123,6 +182,8 @@ def patch_launcher_grid(paths):
     grid = paths['LQ3/Z4;'].read_text().replace('LQ3/Z4;', 'Lcom/jeremykenedy/firetv/ui/LauncherAppGrid;')
     grid = once(grid, '    :cond_9\n    add-int/lit8 v15, v13, -0x1',
                 '    :cond_9\n'
+                '    invoke-static {v8}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->tileGap(F)F\n'
+                '    move-result v8\n'
                 '    invoke-static {v4}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->gridWidth(F)F\n'
                 '    move-result v4\n'
                 '    add-int/lit8 v15, v13, -0x1')
