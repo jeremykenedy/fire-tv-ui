@@ -13,7 +13,11 @@ import android.widget.TextView;
 import java.util.List;
 
 public final class PlexItemActivity extends CardActivity {
+    private static final String PLEX = "com.plexapp.android";
+    private static final String DETAILS = "Request title details in Plex";
     private TextView details;
+    private TextView status;
+    private TextView manual;
     private TextView open;
     private TextView hide;
     private TextView hideShow;
@@ -33,9 +37,12 @@ public final class PlexItemActivity extends CardActivity {
         LinearLayout body = scrollBody();
         details = text("Reading this item from your Plex server...", 18, INK);
         body.addView(details);
+        status = text("", 17, MUTED);
+        status.setVisibility(View.GONE);
+        body.addView(status);
         open =
                 button(
-                        "Open item in Plex",
+                        DETAILS,
                         new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
@@ -44,6 +51,14 @@ public final class PlexItemActivity extends CardActivity {
                         });
         addButton(body, open);
         open.setVisibility(View.GONE);
+        manual = button("Open Plex to find the title manually", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (reading || currentItem == null || !active()) return;
+                openPlex(null);
+            }
+        });
+        addButton(body, manual);
+        manual.setVisibility(View.GONE);
         hide = button("Hide this item", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 try {
@@ -82,7 +97,7 @@ public final class PlexItemActivity extends CardActivity {
                 new View.OnClickListener() {
                     @Override public void onClick(View view) {
                         try {
-                            FeaturedCardMenu.hideSource(PlexItemActivity.this, "com.plexapp.android");
+                            FeaturedCardMenu.hideSource(PlexItemActivity.this, PLEX);
                             returnHome();
                         } catch (IllegalStateException failure) {
                             error(failure);
@@ -111,6 +126,8 @@ public final class PlexItemActivity extends CardActivity {
         reading = true;
         currentItem = null;
         canOpen = false;
+        status.setVisibility(View.GONE);
+        manual.setVisibility(View.GONE);
         hideShow.setVisibility(View.GONE);
         open.setText("Checking Plex item...");
         new Thread(
@@ -167,20 +184,17 @@ public final class PlexItemActivity extends CardActivity {
                                                                     + PlexItemLinks.savedProgress(
                                                                             item));
                                                     currentItem = item;
+                                                    manual.setVisibility(View.VISIBLE);
                                                     hide.setText(PlexItemLinks.hideLabel(item));
                                                     hideShow.setVisibility(item.seriesId.isEmpty()
                                                             ? View.GONE : View.VISIBLE);
                                                     canOpen = detailsLink != null;
                                                     if (!canOpen) {
                                                         open.setText("Retry item check");
-                                                        details.append(
-                                                                "\n\n"
-                                                                    + "This item cannot be opened"
-                                                                    + " in Plex. Refresh your"
-                                                                    + " library cards.");
+                                                        showStatus("No title link is available. Find this title manually in Plex.");
                                                     } else {
-                                                        open.setText("Open item in Plex");
-                                                        if (launch && hasWindowFocus()) openItem(detailsLink);
+                                                        open.setText(DETAILS);
+                                                        if (launch && hasWindowFocus()) openPlex(detailsLink);
                                                     }
                                                 }
                                             });
@@ -237,24 +251,31 @@ public final class PlexItemActivity extends CardActivity {
         finish();
     }
 
-    private void openItem(String link) {
+    private void showStatus(String message) {
+        status.setText(message);
+        status.setVisibility(View.VISIBLE);
+    }
+
+    private void openPlex(String detailsLink) {
         try {
-            PlexSession.commit(
-                    request,
-                    new PlexSession.Change() {
-                        @Override
-                        public void apply() {
-                            startActivity(
-                                    new Intent(Intent.ACTION_VIEW, Uri.parse(link))
-                                            .setPackage("com.plexapp.android"));
-                            details.append("\n\nIf choosing a profile took you to Plex Home, "
-                                    + "select Open item in Plex again.");
-                        }
-                    });
+            PlexSession.commit(request, new PlexSession.Change() {
+                @Override public void apply() {
+                    if (detailsLink == null) {
+                        Intent app = RemoteButtons.launchIntent(PlexItemActivity.this, PLEX);
+                        if (app == null) throw new ActivityNotFoundException();
+                        startActivity(app);
+                        showStatus("Only the Plex app was requested. Choose the title and playback in Plex.");
+                    } else {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(detailsLink)).setPackage(PLEX));
+                        showStatus("Details requested. If Plex showed Home after profile selection, retry here or find the title manually.");
+                    }
+                }
+            });
         } catch (ActivityNotFoundException unavailable) {
-            details.append("\n\nInstall or update Plex on this TV to open this item.");
+            showStatus(detailsLink == null ? "Install or update Plex on this TV."
+                    : "Plex could not handle the title link. Try opening the app below or install Plex.");
         } catch (Exception unavailable) {
-            details.append("\n\nPlex could not open this item. Your library connection is saved.");
+            showStatus("Could not open Plex. Your library connection is saved.");
         }
     }
 

@@ -33,7 +33,7 @@ final class PlexItemLinks {
                 + time(item.position)
                 + " of "
                 + time(item.duration)
-                + ". Open Plex to choose playback.";
+                + ". Choose Play or Resume in Plex.";
     }
 
     private static String time(long milliseconds) {

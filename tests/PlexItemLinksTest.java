@@ -32,7 +32,7 @@ public final class PlexItemLinksTest {
                 "Items with the same rating key on different servers must remain distinct.");
         check(
                 PlexItemLinks.savedProgress(episode)
-                        .equals("\n\nSaved progress: 2:03 of 10:00. Open Plex to choose playback."),
+                        .equals("\n\nSaved progress: 2:03 of 10:00. Choose Play or Resume in Plex."),
                 "Saved metadata must describe progress without advertising automatic playback.");
         check(
                 PlexItemLinks.savedProgress(
