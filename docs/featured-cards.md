@@ -4,7 +4,13 @@ Open Preferences > UI settings > Cards > Featured card setup. Existing card and 
 
 ## Choose cards
 
-Enable cards and select which published sources appear. Select **Artwork** to switch between **Fit entire image** and **Fill card (crop edges)**. Fit preserves the full image and may leave space on either side. Fill crops the edges to cover the card. Both keep the original proportions. Return to Home to see the change without restarting. [Compare the two modes](screenshots.md#historical-stable-15110-interface).
+Enable cards and select which published sources appear. Open **Artwork** and choose how pictures fit on Home.
+
+- **Fit entire image** shows the whole picture and may leave space around it. This is the default.
+- **Fill card (crop edges)** covers the card and crops the edges as needed.
+- **Smart fit (crop up to 10%)** fills the card only when the total crop is at most 10% of the image width or height. For example, a widescreen thumbnail can fill a standard card while a portrait poster in the next card stays whole.
+
+All three keep the original proportions. Press Back to cancel or select a mode and return to Home to see the change. [Compare Fit and Fill](screenshots.md#historical-stable-15110-interface).
 
 Select **Refresh sources** to check for published cards. The button shows the number of sources or **No published cards**. If you see **Partial results** or **Sources unavailable**, select **Retry sources** or open **Source details and refresh**. A source can publish multiple cards.
 

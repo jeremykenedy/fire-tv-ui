@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.100.0 Smart fit for featured artwork](releases/v1.100.0.md)
+
 - [Fire TV UI 1.99.0 Choose Settings colors independently](releases/v1.99.0.md)
 
 - [Fire TV UI 1.98.0 Page through long lists with the remote](releases/v1.98.0.md)
