@@ -118,19 +118,27 @@ public final class BackupActivity extends CardActivity {
         }
         String location = "TV Downloads / " + ImageBackup.NAME;
         String prompt = restore ? "Replace your layout and settings with the pictures and settings from "
-                + location + "? Only restore a file you trust."
+                + location + "? Layout only keeps this TV’s input names, input icons and device settings."
                 : "Save settings, wallpaper and custom icons to " + location
                 + "? This replaces the previous ZIP. Keep it private. Videos are excluded.";
-        new AlertDialog.Builder(this).setTitle(restore ? "Restore pictures and settings?" : "Save pictures and settings?")
+        AlertDialog.Builder promptBuilder = new AlertDialog.Builder(this).setTitle(restore ? "Restore pictures and settings?" : "Save pictures and settings?")
                 .setMessage(prompt).setNegativeButton("Cancel", null)
                 .setPositiveButton(restore ? "Restore" : "Save", new android.content.DialogInterface.OnClickListener() {
                     @Override public void onClick(android.content.DialogInterface dialog, int which) {
-                        copyPictures(restore);
+                        copyPictures(restore, false);
                     }
-                }).show();
+                });
+        if (restore) {
+            promptBuilder.setNeutralButton("Layout only", new android.content.DialogInterface.OnClickListener() {
+                @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                    copyPictures(true, true);
+                }
+            });
+        }
+        promptBuilder.show();
     }
 
-    private void copyPictures(boolean restore) {
+    private void copyPictures(boolean restore, boolean layoutOnly) {
         if (!copying.compareAndSet(false, true)) return;
         final android.app.Dialog progress = new AlertDialog.Builder(this)
                 .setMessage(restore ? "Checking pictures and restoring settings..." : "Saving pictures and settings...")
@@ -140,7 +148,7 @@ public final class BackupActivity extends CardActivity {
                 ImageBackup backup = new ImageBackup(getApplicationContext());
                 try {
                     int count = restore ? 0 : backup.save();
-                    if (restore) backup.restore();
+                    if (restore) backup.restore(layoutOnly);
                     complete(null, count);
                 } catch (Exception error) {
                     complete(error, 0);
@@ -199,19 +207,25 @@ public final class BackupActivity extends CardActivity {
         }
         new AlertDialog.Builder(this).setTitle("Restore settings?")
                 .setMessage("Replace the current layout and settings with "
-                        + BackupStore.file(incoming).getName() + " from TV Downloads?")
+                        + BackupStore.file(incoming).getName() + " from TV Downloads? "
+                        + "Layout only keeps this TV’s input names, input icons and device settings.")
+                .setNeutralButton("Layout only", new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                        restore(incoming, true);
+                    }
+                })
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Restore", new android.content.DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(android.content.DialogInterface dialog, int which) {
-                        restore(incoming);
+                        restore(incoming, false);
                     }
                 }).show();
     }
 
-    private void restore(boolean incoming) {
+    private void restore(boolean incoming, boolean layoutOnly) {
         try {
-            BackupStore.restore(this, incoming);
+            BackupStore.restore(this, incoming, layoutOnly);
         } catch (Exception error) {
             restoreFailure(incoming, error);
             return;

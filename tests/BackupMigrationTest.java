@@ -343,6 +343,38 @@ public final class BackupMigrationTest {
         Files.writeString(BackupStore.file(true).toPath(),mixed.toString());
         try { BackupStore.restore(context,true); throw new AssertionError("Invalid shared order accepted"); }
         catch(org.json.JSONException expected) { check(mixedBefore.equals(context.prefs.values)); }
+        String hdmi = "tvinput_name:HDMI 1";
+        JSONObject localInput = new JSONObject().put("customIconUri", "file:///room.png").put("hidden", true);
+        context.prefs.values.put("input_names", new JSONObject().put(hdmi, "Game room").toString());
+        context.prefs.values.put("app_visibility", new JSONObject().put(hdmi, localInput).toString());
+        context.prefs.values.put("factory_icon_packages", java.util.Collections.singleton(hdmi));
+        context.prefs.values.put("fire_tv_ui_home_enabled", false);
+        context.prefs.values.put("fire_tv_ui_keep_adb", false);
+        context.prefs.values.put("launcher_text_percent", 130);
+        JSONObject layout = new JSONObject().put("apps_per_row", 7)
+                .put("input_names", new JSONObject().put(hdmi, "Other room").toString())
+                .put("factory_icon_packages", new org.json.JSONArray().put("movie").put("tvinput_name:HDMI 2"))
+                .put("app_visibility", new JSONObject().put("movie", new JSONObject().put("hidden", true))
+                        .put(hdmi, new JSONObject()).put("tvinput_name:HDMI 2", new JSONObject()).toString())
+                .put("launcher_text_percent", 100).put("fire_tv_ui_home_enabled", true)
+                .put("fire_tv_ui_keep_adb", true).put("volume_music", 1).put("wifi_on", true);
+        Files.writeString(BackupStore.file(true).toPath(), layout.toString());
+        BackupStore.restore(context, true, true);
+        Map<String, Object> local = context.prefs.values;
+        check(Integer.valueOf(7).equals(local.get("apps_per_row")));
+        check(Integer.valueOf(130).equals(local.get("launcher_text_percent")));
+        check(Boolean.FALSE.equals(local.get("fire_tv_ui_home_enabled")));
+        check(Boolean.FALSE.equals(local.get("fire_tv_ui_keep_adb")));
+        check(!local.containsKey("volume_music") && !local.containsKey("wifi_on"));
+        check(java.util.Set.of("movie", hdmi).equals(local.get("factory_icon_packages")));
+        check("Game room".equals(new JSONObject((String) local.get("input_names")).getString(hdmi)));
+        JSONObject apps = new JSONObject((String) local.get("app_visibility"));
+        check(apps.length() == 2 && apps.getJSONObject("movie").getBoolean("hidden"));
+        check("file:///room.png".equals(apps.getJSONObject(hdmi).getString("customIconUri")));
+        Map<String, Object> kept = new HashMap<>(local);
+        try { BackupStore.applyLayout(context, layout.put("app_visibility","broken").toString());
+            throw new AssertionError("Invalid layout applied"); }
+        catch (org.json.JSONException expected) { check(kept.equals(local)); }
         System.out.println("Device-local backup migration checks passed.");
     }
 }

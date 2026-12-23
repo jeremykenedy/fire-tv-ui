@@ -31,7 +31,7 @@ public class SavedSetupsTest {
         Files.delete(source.toPath());
         rejects(archive::save, "Missing source must preserve previous archive");
         context.prefs.values.clear();
-        archive.restore();
+        archive.restore(false);
         Map<String, ?> restored = context.prefs.getAll();
         String wallpaper = (String) restored.get("custom_wallpaper_uri");
         String icon = new JSONObject((String) restored.get("app_visibility"))
@@ -45,7 +45,7 @@ public class SavedSetupsTest {
             out.putNextEntry(new java.util.zip.ZipEntry("images/0"));
             out.write(original);
         }
-        rejects(archive::restore, "Reject missing referenced image");
+        rejects(() -> archive.restore(false), "Reject missing referenced image");
         check(restored.equals(context.prefs.getAll())
                 && new File(folder, "saved-setups").list().length == 1, "Failed import leaves no partial files");
     }

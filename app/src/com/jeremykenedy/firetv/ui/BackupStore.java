@@ -30,6 +30,8 @@ public final class BackupStore {
     private static final String NOTICE_SHOWN = "accessibility_consent_shown";
     static final int MAX_BYTES = 8 * 1024 * 1024;
 
+    private enum Mode { REPLACE, FILL_MISSING, LAYOUT }
+
     private BackupStore() {
     }
 
@@ -90,9 +92,13 @@ public final class BackupStore {
     }
 
     public static void restore(Context context, boolean incoming) throws IOException, JSONException {
+        restore(context, incoming, false);
+    }
+
+    static void restore(Context context, boolean incoming, boolean layoutOnly) throws IOException, JSONException {
         requireAccess();
         try (FileInputStream stream = new AtomicFile(file(incoming)).openRead()) {
-            apply(context, read(stream));
+            apply(context, read(stream), layoutOnly ? Mode.LAYOUT : Mode.REPLACE);
         }
     }
 
@@ -119,7 +125,7 @@ public final class BackupStore {
             if (existing.containsKey(key)) return;
         }
         try (java.io.InputStream stream = context.getAssets().open("simple-setup.json")) {
-            apply(context, inputIcons(context, read(stream)), false);
+            apply(context, inputIcons(context, read(stream)), Mode.FILL_MISSING);
         }
     }
 
@@ -165,11 +171,17 @@ public final class BackupStore {
     }
 
     static void apply(Context context, String contents) throws JSONException, IOException {
-        apply(context, contents, true);
+        apply(context, contents, Mode.REPLACE);
     }
 
-    private static void apply(Context context, String contents, boolean replace) throws JSONException, IOException {
+    static void applyLayout(Context context, String contents) throws JSONException, IOException {
+        apply(context, contents, Mode.LAYOUT);
+    }
+
+    private static void apply(Context context, String contents, Mode mode) throws JSONException, IOException {
+        SharedPreferences prefs = preferences(context);
         JSONObject data = new JSONObject(contents);
+        if (mode == Mode.LAYOUT) data = SavedSetupSettings.layoutFromBackup(data, prefs.getAll());
         if (data.length() == 0) {
             throw new JSONException("This backup contains no settings.");
         }
@@ -180,13 +192,12 @@ public final class BackupStore {
         Object cardWidth = data.has(FeaturedCardSize.WIDTH) ? data.get(FeaturedCardSize.WIDTH) : null;
         Object cardHeight = data.has(FeaturedCardSize.HEIGHT) ? data.get(FeaturedCardSize.HEIGHT) : null;
         if (!FeaturedCardSize.valid(cardWidth, cardHeight)) throw new JSONException("Invalid channel card size.");
-        SharedPreferences prefs = preferences(context);
-        if (!replace && (cardWidth != null || cardHeight != null)
+        if (mode == Mode.FILL_MISSING && (cardWidth != null || cardHeight != null)
                 && prefs.getAll().containsKey(FeaturedCardSize.WIDTH) != prefs.getAll().containsKey(FeaturedCardSize.HEIGHT))
             throw new JSONException("The existing channel card size is incomplete.");
         String localRemote = prefs.getString(EquipmentControl.REMOTE, null);
         SharedPreferences.Editor editor = prefs.edit();
-        if (replace) editor.clear();
+        if (mode == Mode.REPLACE) editor.clear();
         JSONObject schema;
         try (java.io.InputStream stream = context.getAssets().open("preference-types.json")) {
             schema = new JSONObject(read(stream));
@@ -196,7 +207,7 @@ public final class BackupStore {
         // Validate every value before committing any of the settings.
         while (keys.hasNext()) {
             String key = keys.next();
-            if (!isPortable(key) || !replace && prefs.getAll().containsKey(key)) {
+            if (!isPortable(key) || mode == Mode.FILL_MISSING && prefs.getAll().containsKey(key)) {
                 continue;
             }
             Object value = data.get(key);
@@ -352,7 +363,7 @@ public final class BackupStore {
         if (restored == 0) {
             throw new JSONException("This backup contains no restorable settings.");
         }
-        if (replace) {
+        if (mode == Mode.REPLACE) {
             Object notice = prefs.getAll().get(NOTICE_SHOWN);
             if (notice instanceof Boolean) editor.putBoolean(NOTICE_SHOWN, (Boolean) notice);
         }

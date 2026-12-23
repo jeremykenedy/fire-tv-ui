@@ -59,6 +59,9 @@ class BackupStore {
  static java.io.File folder;
  static java.io.File file(boolean incoming){return new java.io.File(folder,"backup.txt");}
  static JSONObject portableSettings(android.content.Context c){return new JSONObject(c.prefs.values);}
+ static void applyLayout(android.content.Context c,String data) throws Exception {
+  throw new AssertionError("Unexpected layout restore");
+ }
  static void apply(android.content.Context c,String data) throws Exception {
   JSONObject value=new JSONObject(data);
   c.prefs.values.clear();

@@ -121,7 +121,7 @@ final class ImageBackup {
         }
     }
 
-    void restore() throws Exception {
+    void restore(boolean layoutOnly) throws Exception {
         synchronized (SavedSetupStore.LOCK) {
             try (java.io.FileInputStream input = new AtomicFile(archive).openRead()) {
                 if (input.getChannel().size() > 110L * 1024 * 1024)
@@ -135,7 +135,8 @@ final class ImageBackup {
                 try (ZipFile zip = new ZipFile(archive)) {
                     data = unpack(zip, created);
                 }
-                BackupStore.apply(context, data.toString());
+                if (layoutOnly) BackupStore.applyLayout(context, data.toString());
+                else BackupStore.apply(context, data.toString());
             } catch (Exception error) {
                 for (File file : created) file.delete();
                 throw error;

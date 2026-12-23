@@ -48,6 +48,45 @@ final class SavedSetupSettings {
         for (String key : keys) target.put(key, type);
     }
 
+    static JSONObject layoutFromBackup(JSONObject data, Map<String, ?> local) throws JSONException {
+        JSONObject layout = new JSONObject();
+        JSONArray keys = new JSONArray();
+        for (java.util.Iterator<String> it = data.keys(); it.hasNext();) {
+            String key = it.next();
+            if (InputNameValues.SETTING.equals(key) || (!TYPES.containsKey(key) && !isColor(key))) continue;
+            keys.put(key);
+            layout.put(key, data.get(key));
+        }
+        validate(new JSONObject().put("keys", keys).put("values", layout));
+        if (layout.has("app_visibility")) {
+            JSONObject apps = new JSONObject(layout.getString("app_visibility"));
+            JSONObject existing = local.containsKey("app_visibility")
+                    ? new JSONObject((String) local.get("app_visibility")) : new JSONObject();
+            for (java.util.Iterator<String> it = apps.keys(); it.hasNext();) {
+                if (InputNameValues.input(it.next())) it.remove();
+            }
+            for (java.util.Iterator<String> it = existing.keys(); it.hasNext();) {
+                String key = it.next();
+                if (InputNameValues.input(key)) apps.put(key, existing.get(key));
+            }
+            layout.put("app_visibility", apps.toString());
+        }
+        if (layout.has("factory_icon_packages")) {
+            JSONArray packages = layout.getJSONArray("factory_icon_packages");
+            JSONArray merged = new JSONArray();
+            for (int i = 0; i < packages.length(); i++) {
+                String name = packages.getString(i);
+                if (!InputNameValues.input(name)) merged.put(name);
+            }
+            Object current = local.get("factory_icon_packages");
+            if (current instanceof Set) for (Object item : (Set<?>) current) {
+                if (item instanceof String && InputNameValues.input((String) item)) merged.put(item);
+            }
+            layout.put("factory_icon_packages", merged);
+        }
+        return layout;
+    }
+
     static JSONObject capture(Map<String, ?> preferences) throws JSONException {
         JSONObject values = new JSONObject();
         Set<String> keys = new LinkedHashSet<>(TYPES.keySet());
