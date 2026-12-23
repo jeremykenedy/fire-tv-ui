@@ -64,6 +64,24 @@ class MenuNavigationChecks(unittest.TestCase):
             self.assertNotIn('Fire OS', labels)
         self.adb('shell', 'input', 'keyevent', '4')
 
+    def test_wallpaper_preview_is_reachable_and_rejects_plain_http(self):
+        self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+        self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+        self.tap('Preferences')
+        self.tap('Theme and wallpaper')
+        self.tap('Custom image from URL')
+        self.assertIsNotNone(self.screen().find(".//node[@text='Enter Image URL']"))
+        self.adb('shell', 'input', 'text', 'http://example.invalid/test.jpg')
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.screen()
+        self.adb('shell', 'input', 'keyevent', '20', '22')
+        focus = self.screen().find(".//node[@focused='true']")
+        self.assertIsNotNone(focus)
+        self.assertIn('Preview', [node.get('text') for node in focus.iter('node')])
+        self.adb('shell', 'input', 'keyevent', '23')
+        self.assertIsNotNone(self.screen().find(".//node[@text='http://example.invalid/test.jpg']"))
+        self.adb('shell', 'input', 'keyevent', '4')
+
     def open_app_manager(self):
         self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
         self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')

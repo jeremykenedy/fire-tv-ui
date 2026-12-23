@@ -34,6 +34,83 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_wallpaper_preview(class_paths):
+    preview = 'Lcom/jeremykenedy/firetv/ui/WallpaperPreview;'
+    labels = class_paths['LQ3/S;']
+    text = labels.read_text()
+    start = text.index('    :pswitch_3\n')
+    end = text.index('    :pswitch_4\n', start)
+    labels.write_text(text[:start] + replace_once(text[start:end], '"Apply"', '"Preview"') + text[end:])
+
+    # Handle Down before the single-line editor consumes it. Next follows the dialog tab order.
+    field = class_paths['LQ3/t5;']
+    field.write_text(replace_once(field.read_text(),
+        '    invoke-static {v2, v5}, Landroidx/compose/ui/input/key/a;->a(LZ/o;Ln4/c;)LZ/o;',
+        '    invoke-static {v2, v5}, Landroidx/compose/ui/input/key/a;->b(LZ/o;Ln4/c;)LZ/o;\n'
+        '    move-result-object v2\n'
+        '    const-wide v5, 0xffeeeeeeL\n'
+        '    invoke-static {v5, v6}, Lg0/M;->d(J)J\n'
+        '    move-result-wide v5\n'
+        '    const/high16 v7, 0x40800000\n'
+        '    invoke-static {v7}, LC/e;->b(F)LC/d;\n'
+        '    move-result-object v7\n'
+        '    invoke-static {v2, v5, v6, v7}, Landroidx/compose/foundation/a;->b(LZ/o;JLg0/S;)LZ/o;'))
+    keys = class_paths['LQ3/s5;']
+    keys.write_text(replace_once(keys.read_text(),
+        '    :cond_0\n    iget-object p1, p0, LQ3/s5;->h:Le0/g;\n\n'
+        '    check-cast p1, Le0/j;\n\n    const/4 v0, 0x6',
+        '    :cond_0\n    iget-object p1, p0, LQ3/s5;->h:Le0/g;\n\n'
+        '    check-cast p1, Le0/j;\n\n    const/4 v0, 0x1'))
+
+    button = class_paths['LQ3/o5;']
+    button.write_text(replace_once(button.read_text(), '    new-instance v1, LQ3/y5;',
+        '    iget-object v3, p0, LQ3/o5;->j:Ljava/lang/String;\n'
+        f'    invoke-static {{v3}}, {preview}->accepts(Ljava/lang/String;)Z\n'
+        '    move-result v0\n    if-nez v0, :preview_url\n'
+        '    sget-object v0, Lb4/n;->a:Lb4/n;\n    return-object v0\n'
+        '    :preview_url\n    new-instance v1, LQ3/y5;'))
+
+    download = class_paths['LQ3/O8;']
+    text = replace_once(download.read_text(),
+        '    iget-object p1, p0, LQ3/O8;->m:Ljava/lang/String;',
+        '    iget-object p1, p0, LQ3/O8;->m:Ljava/lang/String;\n'
+        '    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;\n    move-result-object p1')
+    start = text.index('    :cond_3\n    new-instance v0, Ljava/io/File;')
+    end = text.index('    :goto_2\n', start)
+    download.write_text(text[:start] +
+        '    :cond_3\n    :try_stage\n'
+        f'    invoke-static {{v2, p1}}, {preview}->stage(Landroid/content/Context;Landroid/graphics/Bitmap;)Landroid/net/Uri;\n'
+        '    move-result-object p1\n    :stage_end\n'
+        '    .catch Ljava/lang/Exception; {:try_stage .. :stage_end} :catch_0\n'
+        '    return-object p1\n    :goto_1\n' + text[end:])
+
+    blur = class_paths['LQ3/x5;']
+    text = blur.read_text()
+    start = text.index('    new-instance v1, Ljava/io/File;')
+    end = text.index('    new-instance v2, Ljava/io/FileOutputStream;', start)
+    blur.write_text(text[:start] +
+        '    iget-object v1, p0, LQ3/x5;->m:Landroid/net/Uri;\n'
+        f'    invoke-static {{v1}}, {preview}->blur(Landroid/net/Uri;)Ljava/io/File;\n'
+        '    move-result-object v1\n' + text[end:])
+
+    # Keep the original theme callbacks, but run them only after confirmation.
+    action = class_paths['LQ3/y5;']
+    text = replace_once(action.read_text(), '.implements Ln4/e;',
+                        '.implements Ln4/e;\n.implements Ljava/util/function/Consumer;')
+    start = text.index('    :goto_2\n')
+    end = text.index('    :cond_5\n', start)
+    apply = text[start + len('    :goto_2\n'):end]
+    text = text[:start] + '    :goto_2\n' + text[end:]
+    text = replace_once(text, '    iget-object p1, p0, LQ3/y5;->u:Ln4/a;',
+        '    iget-object v0, p0, LQ3/y5;->k:Landroid/net/Uri;\n'
+        f'    invoke-static {{v0, p0}}, {preview}->show(Landroid/net/Uri;Ljava/util/function/Consumer;)V\n'
+        '    iget-object p1, p0, LQ3/y5;->u:Ln4/a;')
+    action.write_text(text +
+        '\n.method public accept(Ljava/lang/Object;)V\n    .locals 4\n'
+        '    move-object v0, p1\n    check-cast v0, Landroid/net/Uri;\n' +
+        apply + '    return-void\n.end method\n\n')
+
+
 def patch_app_discovery(text):
     # Keep the waiting panel separate from the editor's remembered choices and focus.
     entry = ('    move/from16 v6, p29\n\n    move-object/from16 v5, p51\n\n'
@@ -1319,6 +1396,8 @@ def patch(decoded):
         '    move-object/from16 v20, p7\n'
         '    invoke-static/range {v15 .. v20}, Lcom/jeremykenedy/firetv/ui/SavedSetupsRow;->draw(Le0/p;Ln4/a;Ln4/a;Ln4/a;LN/p;Ljava/util/Map;)V', 1)
     theme.write_text(theme_text)
+
+    patch_wallpaper_preview(class_paths)
 
     project = class_paths['LQ3/F2;']
     text = project.read_text()
