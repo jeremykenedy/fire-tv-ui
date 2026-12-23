@@ -128,10 +128,6 @@ final class SavedSetupSettings {
 
     static Map<String, Object> toApply(JSONObject snapshot, Map<String, ?> current, boolean icons) throws JSONException {
         Map<String, Object> result = validate(snapshot);
-        if (!result.containsKey(FeaturedCardSize.WIDTH)) {
-            result.put(FeaturedCardSize.WIDTH, null);
-            result.put(FeaturedCardSize.HEIGHT, null);
-        }
         for (String key : current.keySet()) if (isColor(key) && !result.containsKey(key)) result.put(key, null);
         if (!icons) {
             result.remove("icon_pack_package");

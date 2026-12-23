@@ -190,6 +190,13 @@ public class SavedSetupsTest {
         String defaultCards = sizeStore.save("Default cards", null);
         sizeStore.apply(large, true);
         check(sizes.prefs.values.get(FeaturedCardSize.WIDTH).equals(600) && sizes.prefs.values.get(FeaturedCardSize.HEIGHT).equals(300), "setup restores paired custom size");
+        JSONObject older = new JSONObject().put("keys", new JSONArray().put("apps_per_row"))
+                .put("values", new JSONObject().put("apps_per_row", 7));
+        SavedSetupSettings.apply(sizes.prefs, SavedSetupSettings.toApply(older, sizes.prefs.getAll(), true));
+        check(Integer.valueOf(7).equals(sizes.prefs.values.get("apps_per_row"))
+                && Integer.valueOf(600).equals(sizes.prefs.values.get(FeaturedCardSize.WIDTH))
+                && Integer.valueOf(300).equals(sizes.prefs.values.get(FeaturedCardSize.HEIGHT)),
+                "older layouts must preserve card dimensions they never recorded");
         sizeStore.apply(defaultCards, true);
         check(!sizes.prefs.values.containsKey(FeaturedCardSize.WIDTH) && !sizes.prefs.values.containsKey(FeaturedCardSize.HEIGHT), "default setup removes both dimensions");
         check(sizes.prefs.values.get("widgets_config").equals("independent"), "card sizing does not alter widgets");
