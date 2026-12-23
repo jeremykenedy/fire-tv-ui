@@ -45,8 +45,18 @@ public final class WatchFiltersTest {
                 || filters.matches("tv", true, limit, genres, star)
                 || filters.matches("tv", true, limit, genres, Score.parse(1, "9,1")))
             throw new AssertionError("Vote count");
+        filters.allGenres = true;
+        if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Missing Family");
+        genres.add("Family");
+        if (!filters.matches("tv", true, limit, genres, vote)
+                || filters.matches("tv", true, limit + 1, genres, vote)
+                || filters.matches("tv", true, limit, genres, star))
+            throw new AssertionError("All genres with runtime and vote limits");
         filters.exclude.add("Comedy");
         if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Excluded");
+        filters.allGenres = false;
+        genres.remove("Family");
+        if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Excluded in any mode");
         filters.exclude.clear();
         genres.remove("Drama");
         if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Not included");

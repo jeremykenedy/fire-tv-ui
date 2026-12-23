@@ -13,7 +13,7 @@ final class WatchFilters {
     final Set<String> exclude = new HashSet<>();
     String source = "";
     int type, minutes, rating, votes;
-    boolean ratedOnly;
+    boolean ratedOnly, allGenres;
 
     boolean matches(String publisher, boolean movie, long duration, Set<String> genres, Score score) {
         if (!source.isEmpty() && !source.equals(publisher)) return false;
@@ -22,8 +22,9 @@ final class WatchFilters {
         if (score == null && (ratedOnly || rating > 0 || votes > 0)) return false;
         if (rating > 0 && score.percent.compareTo(BigDecimal.valueOf(rating)) < 0) return false;
         if (votes > 0 && score.votes < votes) return false;
-        return Collections.disjoint(exclude, genres)
-                && (include.isEmpty() || !Collections.disjoint(include, genres));
+        if (!Collections.disjoint(exclude, genres)) return false;
+        if (include.isEmpty()) return true;
+        return allGenres ? genres.containsAll(include) : !Collections.disjoint(include, genres);
     }
 
     static final class Likes {
