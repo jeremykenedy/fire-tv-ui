@@ -40,8 +40,16 @@ public final class UpdateCheckStateTest {
             set(target, "message", message); set(target, "sourceRepo", "jeremykenedy/example"); rows.add(target);
         }
         set(rows.get(2), "blockedTag", "v1.2.3");
+        Method next = UpdatesActivity.class.getDeclaredMethod("nextUpdate", List.class, int.class);
+        next.setAccessible(true);
+        check(next.invoke(null, rows, -1) == null, "No available update should leave focus in place");
+        for (Object item : rows) set(item, "canInstall", true);
+        check(next.invoke(null, rows, -1) == rows.get(0), "Start at the first update");
+        check(next.invoke(null, rows, 0) == rows.get(1), "Move to the next update");
+        check(next.invoke(null, rows, 1) == rows.get(0), "Skip blocked releases and wrap");
         Method reset = UpdatesActivity.class.getDeclaredMethod("resetCheck", List.class, row); reset.setAccessible(true);
         reset.invoke(null, rows, rows.get(2)); cleared(rows.get(2));
+        check(next.invoke(null, rows, 1) == rows.get(0), "Skip an app being checked again");
         check(get(rows.get(0), "published") == release && get(rows.get(0), "message").equals("Checked release (cached)")
                 && Boolean.TRUE.equals(get(rows.get(0), "checked")) && Boolean.FALSE.equals(get(rows.get(0), "checking")), "Retry changed another cached row");
         check(get(rows.get(1), "publishedCode").equals(123L) && get(rows.get(1), "publishedAppVersion").equals("1.2.3")
@@ -52,6 +60,7 @@ public final class UpdateCheckStateTest {
         check(reset.invoke(null, rows, null).equals(3), "A system app was counted as a network request");
         check(get(system, "checking").equals(false), "No-source row changed to Checking");
         rows.remove(system);
+        check(next.invoke(null, rows, -1) == null, "A new scan must clear old install actions");
         check(get(rows.get(0), "limited").equals(false), "Retry retained a rate limit");
         check(UpdatesActivity.summary(1, 0, 0, 1, 0, false).equals("No updates found in completed checks. 1 app has no source."),
                 "An unsupported app should not prompt a retry");

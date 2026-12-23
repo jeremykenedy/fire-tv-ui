@@ -100,7 +100,7 @@ public final class UpdatesActivity extends CardActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         title("Updates");
-        status = text("Select Check for updates or check a single app. Move right for release details.", 16, MUTED);
+        status = text("Check all apps or just one. Press Menu to jump to an update or Right on an app for details.", 16, MUTED);
         card.addView(status);
         check = button("Check for updates", new View.OnClickListener() {
             @Override
@@ -265,12 +265,40 @@ public final class UpdatesActivity extends CardActivity {
         if (target != null) target.requestRectangleOnScreen(new Rect(0, 0, target.getWidth(), target.getHeight()), true);
     }
 
+    private static Row nextUpdate(List<Row> apps, int current) {
+        for (int offset = 1; offset <= apps.size(); offset++) {
+            Row app = apps.get((current + offset) % apps.size());
+            if (app.canInstall && !app.checking && app.blockedTag == null) return app;
+        }
+        return null;
+    }
+
+    private void jumpToUpdate() {
+        if (busy && scan == null) return;
+        int current = -1;
+        for (int i = 0; i < apps.size(); i++) {
+            Row app = apps.get(i);
+            if (app.action.hasFocus() || app.verification.hasFocus()) {
+                current = i;
+                break;
+            }
+        }
+        Row next = nextUpdate(apps, current);
+        if (next == null || !next.action.requestFocus()) return;
+        if (!busy && summaryPackage != null) showSummary(next);
+        revealFocusedRow();
+    }
+
     private void addNavigation(final View primary, final View details) {
         final int index = primaryActions.size();
         primaryActions.add(primary);
         // Android's geometric focus search can skip the install button when rows wrap.
         View.OnKeyListener navigation = new View.OnKeyListener() {
             @Override public boolean onKey(View view, int code, KeyEvent event) {
+                if (code == KeyEvent.KEYCODE_MENU || (primary == check && code == KeyEvent.KEYCODE_DPAD_RIGHT)) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) jumpToUpdate();
+                    return true;
+                }
                 if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
                 View target = null;
                 if (code == KeyEvent.KEYCODE_DPAD_LEFT) target = primary;
@@ -439,6 +467,7 @@ public final class UpdatesActivity extends CardActivity {
                 : checked == blocked + unavailable ? "No installable updates."
                 : updates == 0 ? "No updates found in completed checks."
                 : updates == 1 ? "1 update to review." : updates + " updates to review.";
+        if (updates > 0) text += " Press Menu to jump to " + (updates == 1 ? "it." : "the next one.");
         if (blocked > 0) text += blocked == 1 ? " 1 release blocked." : " " + blocked + " releases blocked.";
         if (unavailable > 0) text += unavailable == 1 ? " 1 check unavailable." : " " + unavailable + " checks unavailable.";
         if (noSource > 0) text += noSource == 1 ? " 1 app has no source." : " " + noSource + " apps have no source.";
@@ -622,6 +651,7 @@ public final class UpdatesActivity extends CardActivity {
             app.cachedAt = null;
             app.blockedTag = null;
             app.checking = true;
+            app.canInstall = false;
             app.checked = false;
             app.published = null;
             app.publishedCode = null;
