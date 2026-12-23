@@ -28,6 +28,20 @@ Each app or logical channel keeps one fixed card on Home. Open **Cards > Card ti
 
 The global interval also controls Big picture artwork. Individual channel overrides control only the titles inside their fixed cards. Timers follow the stable channel identity when cards are reordered, and publishing fresh titles does not restart unchanged timers. An absent channel does not cause another channel to inherit its timer. Timer overrides are included in portable backups. Changing it applies when you return from settings. The focused card supplies its current child artwork when that wallpaper mode is selected. Existing item visibility, item order, feed order and source choices are preserved.
 
+## Card titles
+
+Open **Preferences > UI settings > Cards > Featured card setup > Card titles**. Press Select to apply a mode or Back to cancel.
+
+| Mode | Home |
+| --- | --- |
+| Over artwork | Show the title on the image. |
+| Below artwork | Put the title under the image and keep the artwork clear. |
+| On focus only | Reveal the current title as you move between cards. A missing picture can still show the feed name. |
+
+**Artwork** controls how the image fits. **Fit entire image** preserves the edges. **Fill card** crops to the card shape. Changing title placement keeps that choice and the original image proportions.
+
+The **Hide featured cards titles** and **Text outside cards** switches in Cards reflect your choice. If both switches were enabled, the picker shows **Below artwork**. Choose **On focus only** to clear the outside label.
+
 ## Card size
 
 Choose **Featured card setup > Channel card size** for Default, Compact, Standard, Large or a custom width and height. Default preserves the original layout. One size applies to all channel cards; widget dimensions remain independent. Existing Fit/Fill and title choices remain available. Changes apply when returning Home and are included in backups and saved setups.
