@@ -144,12 +144,12 @@ final class PlexApi {
         return authorize(server, machine, token);
     }
 
-    private void verifyServer(PlexConnection connection) throws Exception {
+    void verifyServer(PlexConnection connection) throws Exception {
         String actual =
                 server(connection, "/")
                         .getJSONObject("MediaContainer")
                         .optString("machineIdentifier", "");
-        if (!connection.machine.equals(actual))
+        if (!connection.matchesServer(actual))
             throw new IOException("The Plex server identity changed. Check its address and retry.");
     }
 

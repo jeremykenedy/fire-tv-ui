@@ -18,6 +18,8 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
 final class PlexConnection {
+    private static final int MAX_RECORD_BYTES = 128 * 1024;
+    private static final int TAG_BITS = 128;
     private static final Object KEY_LOCK = new Object();
     private static final String ALIAS = "fire_tv_ui_plex_connection";
     final String server;
@@ -52,6 +54,10 @@ final class PlexConnection {
         this.feeds = feeds;
         this.profiles = java.util.Collections.unmodifiableList(new java.util.ArrayList<>(profiles));
         this.profileId = profileId;
+    }
+
+    boolean matchesServer(String identifier) {
+        return !machine.isEmpty() && machine.equals(identifier);
     }
 
     PlexConnection withFeeds(PlexFeedSettings options) {
@@ -185,7 +191,7 @@ final class PlexConnection {
                             .put("profiles", profileJson())
                             .toString()
                             .getBytes(java.nio.charset.StandardCharsets.UTF_8);
-            if (plain.length > 128 * 1024) {
+            if (plain.length > MAX_RECORD_BYTES) {
                 java.util.Arrays.fill(plain, (byte) 0);
                 throw new java.io.IOException(
                         "The encrypted Plex connection exceeds its supported size.");
@@ -239,12 +245,12 @@ final class PlexConnection {
                 byte[] buffer = new byte[1024];
                 int count;
                 while ((count = input.read(buffer)) != -1) {
-                    if (bytes.size() + count > 128 * 1024)
+                    if (bytes.size() + count > MAX_RECORD_BYTES + TAG_BITS / 8)
                         throw new java.io.IOException("The encrypted Plex connection is invalid.");
                     bytes.write(buffer, 0, count);
                 }
                 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, iv));
+                cipher.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(TAG_BITS, iv));
                 byte[] plain = cipher.doFinal(bytes.toByteArray());
                 try {
                     JSONObject value =

@@ -161,8 +161,7 @@ public final class PlexItemActivity extends CardActivity {
                                             api.server(connection, "/identity")
                                                     .getJSONObject("MediaContainer")
                                                     .getString("machineIdentifier");
-                                    if (connection.machine.isEmpty()
-                                            || !connection.machine.equals(machine)) {
+                                    if (!connection.matchesServer(machine)) {
                                         showError(
                                                 "The Plex server identity changed. Reconnect your"
                                                         + " server before opening this item.");

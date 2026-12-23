@@ -17,6 +17,7 @@ public final class PlexCardsActivity extends CardActivity {
     private TextView connect;
     private TextView refresh;
     private TextView recheck;
+    private TextView access;
     private TextView completionFocus;
     private boolean destroyed;
     private long activeRequest;
@@ -90,6 +91,12 @@ public final class PlexCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, refresh);
+        access = button("Check saved Plex access", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                checkAccess();
+            }
+        });
+        addButton(body, access);
         addButton(
                 body,
                 button(
@@ -284,6 +291,66 @@ public final class PlexCardsActivity extends CardActivity {
                 .start();
     }
 
+    private void checkAccess() {
+        completionFocus = access;
+        final long request = activeRequest = PlexSession.begin();
+        busy(true);
+        show(request, "Checking the saved Plex server...");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    PlexConnection saved = PlexConnection.load(PlexCardsActivity.this);
+                    if (saved == null) {
+                        show(request, "Connect your own Plex server first.");
+                        return;
+                    }
+                    PlexApi api = new PlexApi(PlexCardsActivity.this, request);
+                    String identity = api.server(new PlexConnection(saved.server, null), "/identity")
+                            .getJSONObject("MediaContainer").optString("machineIdentifier", "");
+                    if (!saved.matchesServer(identity)) {
+                        show(request, "The server identity changed. Check its address before reconnecting.");
+                        return;
+                    }
+                    StringBuilder result = new StringBuilder("Main account: ");
+                    result.append(accessResult(api, saved, "Refresh my library cards to sign in again"));
+                    int index = 0;
+                    for (PlexConnection.Profile profile : saved.profiles) {
+                        if (!PlexSession.current(request)) return;
+                        show(request, "Checking Plex profile " + (++index) + " of " + saved.profiles.size() + "...");
+                        result.append("\n").append(profile.name).append(": ")
+                                .append(accessResult(api, saved.forProfile(profile), "Authorize this profile again"));
+                    }
+                    if (saved.profiles.isEmpty()) result.append("\nNo additional profiles saved.");
+                    show(request, "Access check finished. Your library cards and saved connection are unchanged.");
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            if (destroyed || isFinishing() || !PlexSession.current(request)) return;
+                            new AlertDialog.Builder(PlexCardsActivity.this)
+                                    .setTitle("Saved Plex access")
+                                    .setMessage(result.toString())
+                                    .setPositiveButton("Done", null).show();
+                        }
+                    });
+                } catch (Exception error) {
+                    show(request, "Could not check the saved server. Check your connection and try again.");
+                } finally {
+                    finishRequest(request);
+                }
+            }
+        }, "check-plex-access").start();
+    }
+
+    private static String accessResult(PlexApi api, PlexConnection account, String retry) {
+        try {
+            api.verifyServer(account);
+            return "Server accessible";
+        } catch (PlexApi.AuthorizationRequired expired) {
+            return retry;
+        } catch (Exception unavailable) {
+            return "Could not verify access";
+        }
+    }
+
     private void refresh() {
         completionFocus = refresh;
         final long request = activeRequest = PlexSession.begin();
@@ -476,6 +543,7 @@ public final class PlexCardsActivity extends CardActivity {
         connect.setClickable(!value);
         refresh.setClickable(!value);
         recheck.setClickable(!value);
+        access.setClickable(!value);
         address.setEnabled(!value);
     }
 

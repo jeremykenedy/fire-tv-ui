@@ -23,11 +23,14 @@ public final class PlexProfileConnectionTest {
                 "Removing a profile invalidates its existing card routes.");
         check(household.withFeeds(PlexFeedSettings.defaults()).profiles.size() == 2,
                 "Changing ordinary feed options preserves authorized profile connections.");
+        check(first.matchesServer("server-one") && !first.matchesServer("other-server")
+                        && !new PlexConnection(owner.server, null).matchesServer(""),
+                "A saved server must match before checking a profile.");
         boolean duplicate = false;
         try { owner.withProfiles(Arrays.asList(calvin, calvin)); }
         catch (IllegalArgumentException expected) { duplicate = true; }
         check(duplicate, "The same profile cannot produce ambiguous credentials.");
-        System.out.println("8 Plex profile connection checks passed.");
+        System.out.println("9 Plex profile connection checks passed.");
     }
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);
