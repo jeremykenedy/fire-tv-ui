@@ -45,6 +45,8 @@ final class SavedSetupStore {
             if (index < 0 && items.length() >= MAX_SETUPS) throw new IOException("You can save up to 24 setups. Delete one before saving another.");
             if (!directory.isDirectory() && !directory.mkdirs()) throw new IOException("Saved setup storage is unavailable.");
             JSONObject snapshot = SavedSetupSettings.capture(DeviceSettings.prefs(context).getAll());
+            JSONObject values = snapshot.getJSONObject("values");
+            verifyVideo(values.opt("mode"), values.opt("custom_video_uri"));
             List<File> created = new ArrayList<>();
             try {
                 preserveImages(snapshot, created);
@@ -101,7 +103,7 @@ final class SavedSetupStore {
             Map<String, Object> restoredImages = new LinkedHashMap<>(values);
             if (!icons) restoredImages.remove("app_visibility");
             if (!usesWallpaperImage(values.get("mode"))) restoredImages.remove("custom_wallpaper_uri");
-            verifyVideo(values);
+            verifyVideo(values.get("mode"), values.get("custom_video_uri"));
             verifyImages(restoredImages);
             Object previousWallpaper = DeviceSettings.prefs(context).getAll().get("custom_wallpaper_uri");
             if (values.containsKey("custom_wallpaper_uri") && !Objects.equals(previousWallpaper, values.get("custom_wallpaper_uri"))) {
@@ -232,10 +234,9 @@ final class SavedSetupStore {
         }
     }
 
-    private void verifyVideo(Map<String, ?> values) throws IOException {
-        if (!"customv".equals(values.get("mode"))) return;
-        Object source = values.get("custom_video_uri");
-        String message = "The saved video is unavailable. Keep its original file accessible or choose it again before applying this setup.";
+    private void verifyVideo(Object mode, Object source) throws IOException {
+        if (!"customv".equals(mode)) return;
+        String message = "The video wallpaper is unavailable. Restore access to the original video or choose another wallpaper.";
         if (!(source instanceof String) || ((String) source).isEmpty()) throw new IOException(message);
         try (InputStream input = context.getContentResolver().openInputStream(Uri.parse((String) source))) {
             if (input == null || input.read() < 0) throw new IOException(message);
