@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.85.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.85.0) | [Upgrade guide](docs/releases/v1.85.0.md)
+[Download Fire TV UI 1.86.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.86.0) | [Upgrade guide](docs/releases/v1.86.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -110,7 +110,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Daily Astronomy | Explore eight planetary orbits and see the featured planet’s distance from the Sun. | [Daily Astronomy](docs/configuration.md#daily-astronomy) |
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
 | Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
-| What to Watch | See which filters and likes explain a pick. Browse genres and filter by app, runtime, score and votes. | [What to Watch](docs/configuration.md#what-to-watch) |
+| What to Watch | Browse a shared library or Watch Next. Filter by app, genre, runtime, score and votes, and see why a pick appeared. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Widget privacy | Show counts or hide details for personal widgets on Home. | [Widget privacy](docs/configuration.md#widget-privacy) |
 | Custom feed | Show public RSS, Atom or JSON titles and keep the last successful list on this TV. | [Custom feed](docs/configuration.md#custom-feed) |

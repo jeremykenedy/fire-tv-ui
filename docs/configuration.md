@@ -323,13 +323,15 @@ Select a movie or show in [What to Watch](#what-to-watch) and choose **Save to T
 
 The tile shows how many selections you saved. The list checks Watch Next again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh Watch Next** to check again. A link can open an app that still requires a subscription.
 
-Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
+Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next or a shared library. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
 
 ## What to Watch
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What to Watch**. Select the tile to browse movies and shows from Watch Next. If featured cards are off, enable them in UI settings. A TV or app that does not share Watch Next entries may have no titles to display.
 
-- Open **Filters**. Press Select on each setting to cycle through the options. Choices stay on this TV. Use **Show matches** or Back to return.
+- Open **Filters > Library** to choose Watch Next or a library feed that an app shares with the TV. Only feeds with visible movies or shows appear. This list covers shared titles, which can be a subset of a service’s catalog.
+- Combine the library choice with the app and other filters. Select **Show matches** or press Back to return. If you choose an app that does not supply that library, there are no matches.
+- The library choice stays on this TV. If a feed goes away, choose another one or use **Refresh titles** after it returns. **Clear filters** returns to Watch Next.
 - Choose **Browse genres** to see the number of current matches in each genre. Pick a genre to explore it. Press Back or select **All matches** to leave the collection. Browsing leaves your saved choices in place. Changing a filter ends the temporary selection.
 - Under **Filters**, select a genre to cycle through include, exclude and any. Choose **Match any included genre** for Comedy or Drama, for example. Switch to **Match all included genres** to require both. An excluded genre always removes the title. The mode appears when there are at least two genres to choose from.
 - Only titles with genre information appear in collections. A title can appear in multiple collections. Hidden titles stay out of the counts.
