@@ -38,6 +38,8 @@ public final class WhatToWatchActivity extends CardActivity {
         super.onCreate(state);
         savedOnly = getIntent().getBooleanExtra("tonight", false);
         heading = text(savedOnly ? "Tonight watchlist" : "What to Watch", 28, focusColor());
+        heading.setMaxLines(2);
+        heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
         heading.setTypeface(null, android.graphics.Typeface.BOLD);
         heading.setPadding(0, 0, 0, dp(8));
         card.addView(heading);
@@ -240,6 +242,31 @@ public final class WhatToWatchActivity extends CardActivity {
         return shared.isEmpty() ? "" : "\nGenres you liked: " + android.text.TextUtils.join(", ", shared);
     }
 
+    private void explain(WatchNextTitles.Item item, String app) {
+        StringBuilder why = new StringBuilder(app).append(" shared this title with Watch Next.\n\n");
+        if (liked.contains(item.identity)) {
+            why.append("You liked this title on this TV. It helps rank other picks.\n\n");
+        } else if (!liked.isEmpty() && rank(item) > 0) {
+            why.append("Your likes helped this title rank higher.\n");
+            int examples = 0;
+            for (WatchNextTitles.Item other : feed.items) {
+                if (!liked.contains(other.identity)) continue;
+                Set<String> shared = new TreeSet<>(other.genres);
+                shared.retainAll(item.genres);
+                if (shared.isEmpty()) continue;
+                why.append("You liked ").append(other.title).append(". Both share ")
+                        .append(String.join(", ", shared)).append(".\n");
+                if (++examples == 3) break;
+            }
+            why.append('\n');
+        } else {
+            why.append("No likes contributed to this pick.\n\n");
+        }
+        why.append(filters.matchedFilters(app, item.genres, collection));
+        new AlertDialog.Builder(this).setTitle("Why this pick?").setMessage(why.toString())
+                .setPositiveButton("Back to title", null).show();
+    }
+
     private void saveLikes() {
         prefs.edit().putStringSet("liked", new HashSet<>(liked)).apply();
     }
@@ -260,10 +287,10 @@ public final class WhatToWatchActivity extends CardActivity {
         selectedDetails = true;
         returnKey = item.key;
         String app = feed.sources.get(item.source);
-        body.addView(text(item.title, 22, INK));
+        heading.setText(item.title);
         note(item.description(app, true));
         note(savedOnly ? "You saved this title from " + app + ". Playback depends on the app."
-                : app + " shared this title with Watch Next. It matches your current filters." + reason(item));
+                : app + " shared this title with Watch Next." + reason(item));
         boolean canOpen = canOpen(item);
         TextView first = null;
         if (canOpen) {
@@ -297,6 +324,11 @@ public final class WhatToWatchActivity extends CardActivity {
                             results();
                         }
                     }));
+        }
+        if (!savedOnly) {
+            addButton(body, button("Why this pick?", new View.OnClickListener() {
+                @Override public void onClick(View v) { explain(item, app); }
+            }));
         }
         TextView back = button(savedOnly ? "Back to Tonight" : "Back to matches", new View.OnClickListener() {
             @Override public void onClick(View v) { results(); }

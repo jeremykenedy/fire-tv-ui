@@ -27,6 +27,23 @@ final class WatchFilters {
         return allGenres ? genres.containsAll(include) : !Collections.disjoint(include, genres);
     }
 
+    String matchedFilters(String app, Set<String> genres, String collection) {
+        java.util.List<String> rules = new java.util.ArrayList<>();
+        if (!source.isEmpty()) rules.add(app);
+        if (type != 0) rules.add(type == 1 ? "Movies" : "Shows");
+        if (minutes > 0) rules.add("Up to " + minutes + " min");
+        if (rating > 0) rules.add("Rating of at least " + rating + "%");
+        if (votes > 0) rules.add("At least " + votes + " votes");
+        if (ratedOnly && rating == 0 && votes == 0) rules.add("Has a rating");
+        Set<String> shared = new java.util.TreeSet<>(include);
+        shared.retainAll(genres);
+        if (!shared.isEmpty()) rules.add("Included genres (" + String.join(", ", shared) + ")");
+        if (!exclude.isEmpty()) rules.add("No listed genres match " + String.join(", ", new java.util.TreeSet<>(exclude)));
+        if (collection != null) rules.add(collection + " collection");
+        if (rules.isEmpty()) return "No filters are active.";
+        return "Matched filters\n" + String.join("\n", rules);
+    }
+
     static final class Likes {
         private final Map<String, Integer> weights = new HashMap<>();
 

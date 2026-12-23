@@ -10,6 +10,8 @@ public final class WatchFiltersTest {
         WatchFilters filters = new WatchFilters();
         Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
         if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");
+        if (!filters.matchedFilters("Player", genres, null).equals("No filters are active."))
+            throw new AssertionError("Unfiltered picks must not claim a match");
         filters.ratedOnly = true;
         if (filters.matches("tv", false, 0, genres, null)
                 || !filters.matches("tv", false, 0, genres, Score.parse(1, "0,10"))
@@ -45,6 +47,11 @@ public final class WatchFiltersTest {
                 || filters.matches("tv", true, limit, genres, star)
                 || filters.matches("tv", true, limit, genres, Score.parse(1, "9,1")))
             throw new AssertionError("Vote count");
+        String why = filters.matchedFilters("Player", genres, "Comedy");
+        if (!why.contains("Player") || !why.contains("Movies") || !why.contains("90 min")
+                || !why.contains("80%") || !why.contains("100 votes") || !why.contains("Drama")
+                || why.contains("Family") || !why.contains("Comedy collection"))
+            throw new AssertionError("Explain only the genres and limits that matched");
         filters.allGenres = true;
         if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Missing Family");
         genres.add("Family");
