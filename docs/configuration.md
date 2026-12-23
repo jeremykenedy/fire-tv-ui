@@ -152,7 +152,9 @@ Open **Preferences > UI settings > Cards > Featured card setup > Arrange widgets
 
 For a daily schedule, select each saved dashboard and choose **Set daily start**. Use Left and Right to change the hour and minute in 24-hour time. Choose **Save daily start** or press Back to cancel. Each saved dashboard needs a different time. Home checks the local clock when you return and at each minute while open. It never wakes the TV.
 
-Interval rotation and daily scheduling require two different orders. Removing a dashboard leaves the regular order in effect if there are too few orders left or you removed the fixed dashboard. Select a saved dashboard to replace its positions with the current order or remove it.
+The shortcut below the saved dashboards lets you switch back and forth. For example, choose **Keep dashboard B** and then **Daily schedule**. Select **Return to dashboard B** to pause scheduling or **Resume daily schedule** to turn it back on. You can switch from daily to interval rotation without losing B. Choosing **Regular order** replaces B as your manual choice.
+
+Interval rotation and daily scheduling require two different orders. If you remove a dashboard and only one remains, Home returns to your last manual dashboard if it still exists. Otherwise it uses regular order. Removing the active fixed dashboard also returns Home to regular order. Select a saved dashboard to replace its positions with the current order or remove it.
 
 To customize one layout, select its saved dashboard and open **Choose card feeds**. Uncheck feeds to hide them on that dashboard and choose **Save**. Choose **Cancel** or press Back to discard changes. The dashboard shows a count of hidden feeds. Check a feed again to bring it back.
 

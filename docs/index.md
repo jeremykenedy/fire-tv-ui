@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.84.0 Return to a manual dashboard](releases/v1.84.0.md)
+
 - [Fire TV UI 1.83.0 Widget spacing](releases/v1.83.0.md)
 
 - [Fire TV UI 1.82.0 Full-screen card artwork](releases/v1.82.0.md)
