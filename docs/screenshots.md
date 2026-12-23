@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.60.0 (code 168) on Google TV API 34 at 1920x1080. The widget and phone links use the same collection of 16 original recipes.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-recipe-ui1600-code168-api34.png" alt="Fire TV UI 1.60.0 Cocoa banana shakes with a phone link"><br>Cocoa banana shakes with a phone link</td>
+    <td><img src="../art/screenshots/recipe-tacos-ui1600-code168-api34.png" alt="Fire TV UI 1.60.0 Lime corn tacos from the same collection"><br>Lime corn tacos from the same collection</td>
+    <td><img src="../art/screenshots/home-ui1600-code168-api34.png" alt="Fire TV UI 1.60.0 Home with the daily recipe and a household reminder"><br>Home with the daily recipe and a household reminder</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1600-code168-provenance.json) include APK and image hashes. See [Recipe of the Day](configuration.md#recipe-of-the-day) and the [upgrade guide](releases/v1.60.0.md).
+
+## Historical stable 1.59.0 interface
+
 Fire TV UI 1.59.0 (code 167) on Google TV API 34 at 1920x1080. The example tasks are local to the emulator. The signed upgrade included an earlier test build of 1.59.0. All captures show the final build.
 
 <table>

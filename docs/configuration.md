@@ -173,6 +173,14 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Recipe of the Day
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Recipe of the Day**, then **Add** or **Add Small**. The tile shows the recipe, total time and serving count. The [16 original recipes](recipes.md) rotate by local date and repeat after 16 days.
+
+Select the tile to read the ingredients and directions. Choose **Next recipe**, **Previous recipe** or **Today**. Browsing leaves the daily selection on Home unchanged.
+
+The recipes are bundled with the app. To take one to the kitchen, scan its code with a phone camera. The link opens that recipe on GitHub and needs an internet connection on the phone.
+
 ## Household reminders
 
 Enable **Preferences > UI settings > Widgets**, then choose **Add Widget > Household reminders** on Home. Both sizes share the same list of up to 32 reminders. Anyone using this TV can see task names, make changes and mark tasks done.

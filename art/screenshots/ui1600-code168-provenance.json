@@ -1,0 +1,26 @@
+{
+  "version": "1.60.0",
+  "versionCode": 168,
+  "apkSha256": "b17b77bee58d51ff12ca66afaf0a94e00a3c8749f260c466bbfd804e52e17aa3",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "3d61a344fe4ec90e3ad647948bec075879c3a2d4",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.59.0 installation. The widget and phone links use the same collection of 16 original recipes.",
+  "images": [
+    {
+      "file": "art/screenshots/daily-recipe-ui1600-code168-api34.png",
+      "sha256": "7addd5588b28230fb66def5a9f2dcfa013307540b73fa123020d613aa6305a8d",
+      "caption": "Cocoa banana shakes with a phone link"
+    },
+    {
+      "file": "art/screenshots/recipe-tacos-ui1600-code168-api34.png",
+      "sha256": "77ed26b07407e6312e624166fcc2062245aa7d881c22627c86a737c0769cebe9",
+      "caption": "Lime corn tacos from the same collection"
+    },
+    {
+      "file": "art/screenshots/home-ui1600-code168-api34.png",
+      "sha256": "079ade0490763b1ea871625d97227b28e436c393305df44b29daffd65e8a3714",
+      "caption": "Home with the daily recipe and a household reminder"
+    }
+  ]
+}

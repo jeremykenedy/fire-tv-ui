@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.59.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.59.0) | [Upgrade guide](docs/releases/v1.59.0.md)
+[Download Fire TV UI 1.60.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.60.0) | [Upgrade guide](docs/releases/v1.60.0.md)
 
-[![Fire TV UI 1.59.0 Home with the next household reminder on Google TV](art/screenshots/home-ui1590-code167-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.60.0 Home with the daily recipe and a household reminder on Google TV](art/screenshots/home-ui1600-code168-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.59.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.60.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -99,6 +99,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
+| Recipe of the Day | Read a recipe for two offline or scan its code to open it on a phone. | [Recipe collection](docs/recipes.md) |
 | Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
 | Dashboard rotation | Keep a dashboard on Home, set daily start times or rotate up to three saved orders while idle. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
@@ -195,9 +196,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Recurring tasks with completed, due and upcoming dates in Fire TV UI 1.59.0 on Google TV](art/screenshots/household-reminders-ui1590-code167-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Cocoa banana shakes with a phone link in Fire TV UI 1.60.0 on Google TV](art/screenshots/daily-recipe-ui1600-code168-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Household reminders in Fire TV UI 1.59.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Recipe of the Day in Fire TV UI 1.60.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
