@@ -9,7 +9,34 @@ def once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_playback(paths):
+    # The preview loader and the channel refresh both discarded the provider's times.
+    path = paths['LQ3/F8;']
+    text = path.read_text()
+    anchor = '    const-string v0, "getPackageName(...)"'
+    reads = ''
+    for field, register in (('last_playback_position_millis', 17), ('duration_millis', 18)):
+        reads += f'''    const-string v8, "{field}"
+    invoke-virtual {{v0, v8}}, Landroid/content/ContentValues;->getAsLong(Ljava/lang/String;)Ljava/lang/Long;
+    move-result-object v8
+    invoke-static {{v8}}, Lcom/jeremykenedy/firetv/ui/FeaturedArtwork;->millis(Ljava/lang/Long;)I
+    move-result v{register}
+'''
+    text = once(text, anchor, reads + anchor)
+    path.write_text(once(text, '    const/16 v18, 0x0\n\n    const/16 v17, 0x0\n\n', ''))
+
+    path = paths['LQ3/E7;']
+    anchor = '    iget-object v11, v4, LQ3/k8;->a:Ljava/lang/String;'
+    text = once(path.read_text(), anchor, '''    iget v11, v4, LQ3/k8;->g:I
+    move/from16 v31, v11
+    iget v11, v4, LQ3/k8;->h:I
+    move/from16 v32, v11
+''' + anchor)
+    path.write_text(once(text, '    const/16 v31, 0x0\n\n    const/16 v32, 0x0\n\n', ''))
+
+
 def patch_featured_artwork(paths, decoded):
+    patch_playback(paths)
     path = paths['La/a;']
     text = path.read_text()
     start = text.index('.method public static final m(LQ3/S8;')
@@ -53,6 +80,12 @@ def patch_featured_artwork(paths, decoded):
     invoke-static {v0, v7}, Lcom/jeremykenedy/firetv/ui/FeaturedArtworkTitle;->missing(LQ3/S8;LN/Z;)Z
     move-result v2
     if-eqz v2, :cond_66''')
+    # v2 holds the outside title size across the progress bar.
+    method = once(method, '    const-string v16, "Continue"', '''    const/4 v1, 0x0
+    iget v4, v7, LQ3/S8;->i:I
+    iget v3, v7, LQ3/S8;->j:I
+    invoke-static {v1, v4, v3}, Lcom/jeremykenedy/firetv/ui/FeaturedArtwork;->progress(Ljava/lang/String;II)Ljava/lang/String;
+    move-result-object v16''')
     start_title = method.index('    :cond_63\n')
     tail = method[start_title:]
     title_call = '    invoke-virtual {v0}, LQ3/S8;->b()Ljava/lang/String;\n\n    move-result-object v1'
@@ -63,7 +96,15 @@ def patch_featured_artwork(paths, decoded):
                 '    iget-object v1, v0, LQ3/S8;->b:Ljava/lang/String;\n'
                 '    move-object/from16 v64, v1\n'
                 '    invoke-static/range {v63 .. v66}, Lcom/jeremykenedy/firetv/ui/FeaturedArtwork;->subtitle(Ljava/lang/String;Ljava/lang/String;ZZ)Ljava/lang/String;\n'
-                '    move-result-object v1')
+                '''    move-result-object v1
+    if-nez v66, :show_playback
+    if-nez v65, :skip_playback
+    :show_playback
+    iget v2, v0, LQ3/S8;->i:I
+    iget v3, v0, LQ3/S8;->j:I
+    invoke-static {v1, v2, v3}, Lcom/jeremykenedy/firetv/ui/FeaturedArtwork;->progress(Ljava/lang/String;II)Ljava/lang/String;
+    move-result-object v1
+    :skip_playback''')
     method = method[:start_title] + tail
     text = text[:start] + method + text[end:]
     start = text.index('.method public static final n(LQ3/S8;')

@@ -38,7 +38,15 @@ public class FeaturedArtworkTest {
  equal("Source",FeaturedArtwork.subtitle("Feed","Source",true,false));
  equal("Feed",FeaturedArtwork.subtitle("Feed","Feed",true,true));
  equal("Feed",FeaturedArtwork.subtitle("Feed","Feed",false,false));
- System.out.println("Artwork fallback keeps feed identity and current focused titles");
+ equal("40% watched (North)",FeaturedArtwork.progress("North",2400000,6000000));
+ equal("75% watched",FeaturedArtwork.progress(null,2700000,3600000));
+ equal("North",FeaturedArtwork.progress("North",0,6000000));
+ equal("North",FeaturedArtwork.progress("North",9000,-1));
+ equal("<1% watched",FeaturedArtwork.progress("",1,30000));
+ equal("99% watched",FeaturedArtwork.progress("",Integer.MAX_VALUE-1,Integer.MAX_VALUE));
+ equal("100% watched",FeaturedArtwork.progress("",12000,11000));
+ if(FeaturedArtwork.millis(null)!=0 || FeaturedArtwork.millis(3000000000L)!=0)throw new AssertionError();
+ System.out.println("Artwork fallback, focused titles and published progress passed");
  }}'''
         }
         with tempfile.TemporaryDirectory() as temp:

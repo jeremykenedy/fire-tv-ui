@@ -227,6 +227,10 @@ final class PlexCards {
             }
             row.put("title", item.title);
             row.put("short_description", item.summary);
+            if (item.position > 0 && item.duration > 0 && item.duration <= Integer.MAX_VALUE) {
+                row.put("last_playback_position_millis", (int) Math.min(item.position, item.duration));
+                row.put("duration_millis", (int) item.duration);
+            }
             row.put(
                     "type",
                     "movie".equals(item.type)
