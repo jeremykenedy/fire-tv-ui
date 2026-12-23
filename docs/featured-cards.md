@@ -20,7 +20,7 @@ Turning cards Off also removes the reserved card band when widgets are disabled.
 
 With titles hidden, a card whose artwork is missing or fails to load shows its feed or app name. Focusing it still shows the current title. Successful artwork keeps the existing presentation; a late response for an older image does not replace the currently displayed image.
 
-**Cards > Channel Cards** offers Manage cards under each channel. Back discards unsaved channel-visibility changes and returns focus to Channel Cards; Save commits them and returns to the same entry. Right or Menu on a channel also opens its individual cards. Hide or restore one card without disabling the channel. Move up or Move down changes the item order within that feed, and Home rotates the visible items in your saved order within that feed's fixed card. Newly published items follow your saved items; removed items are ignored. Restore all affects only that channel. The separate Hidden cards screen restores individual cards or all hidden cards. Hidden choices are included in portable launcher backups; publisher rows and watch history remain unchanged.
+**Cards > Channel Cards** offers Manage cards under each channel. Back discards unsaved channel visibility changes. Save commits them. Both return focus to Channel Cards. Press Right or Menu on a channel to hide or restore individual titles. **Restore all cards in this channel** affects only that channel. The separate Hidden cards screen can restore titles across channels. Portable backups include hidden choices. These controls leave publisher rows and watch history alone.
 
 Each app or logical channel keeps one fixed card on Home. Open **Cards > Card timers** to choose a global interval or a separate timer for each published channel card. Presets are 5, 8, 15 or 30 seconds, with custom whole seconds from 1 to 86400; Manual stops automatic changes for the selected scope. Existing installations keep their saved global interval, and new installations default to 8 seconds. A channel uses the global timer until you give it an override. **Use global** removes that channel's override, while **Use global timer for all channels** clears all overrides after confirmation. Both choices preserve the global interval and other card settings. The whole strip no longer advances automatically. The selected child remains in place across refresh when it is still available. Opening its menu or details holds that exact child so actions do not target a later title. Next title and Previous title change only that feed.
 
@@ -29,6 +29,14 @@ The global interval also controls Big picture artwork. Individual channel overri
 ## Card size
 
 Choose **Featured card setup > Channel card size** for Default, Compact, Standard, Large or a custom width and height. Default preserves the original layout. One size applies to all channel cards; widget dimensions remain independent. Existing Fit/Fill and title choices remain available. Changes apply when returning Home and are included in backups and saved setups.
+
+## Title order
+
+Open **Preferences > UI settings > Cards > Channel Cards**. Highlight a channel and press Right or Menu. Use **Move up** or **Move down** beside a title to change the rotation order on Home. Focus follows the title and stays on a move button, switching direction at the ends of the list.
+
+A title that temporarily disappears keeps its saved place while you move other titles. It returns to that place if the publisher supplies the same identity. New titles follow your saved ones.
+
+Choose **Use publisher order** to clear custom positions in this channel, including those held for unavailable titles. Cancel is selected first. Choose **Use publisher order** again to confirm or press Back to leave your order in place. The button appears only for channels with saved positions. Hidden titles stay hidden and other channels keep their order.
 
 ## Arrange widgets and cards
 
