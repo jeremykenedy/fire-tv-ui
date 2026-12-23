@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.11 (code 151) on Google TV API 34 at 1920x1080. A temporary app published one test card for the first example. The empty list and Home show the emulator without that app.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/card-source-count-ui15111-code151-api34.png" alt="Fire TV UI 1.51.11 Refresh sources with one publisher found"><br>Refresh sources with one publisher found</td>
+    <td><img src="../art/screenshots/card-source-empty-ui15111-code151-api34.png" alt="Fire TV UI 1.51.11 Refresh sources with no published cards"><br>Refresh sources with no published cards</td>
+    <td><img src="../art/screenshots/home-ui15111-code151-api34.png" alt="Fire TV UI 1.51.11 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15111-code151-provenance.json) include APK and image hashes. See [Featured cards](featured-cards.md#choose-cards) and the [upgrade guide](releases/v1.51.11.md).
+
+## Historical stable 1.51.10 interface
+
 Fire TV UI 1.51.10 (code 150) on Google TV API 34 at 1920x1080. The two artwork examples use a temporary test feed on the emulator. The feed was removed before capturing the main Home screen.
 
 <table>

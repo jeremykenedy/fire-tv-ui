@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.11 Card source refresh](releases/v1.51.11.md)
+
 - [Fire TV UI 1.51.10 Featured card artwork](releases/v1.51.10.md)
 
 - [Fire TV UI 1.51.9 App Manager Save focus](releases/v1.51.9.md)

@@ -1,0 +1,26 @@
+{
+  "version": "1.51.11",
+  "versionCode": 151,
+  "apkSha256": "a5b30d9a39e9808139fb0a45cef0e137c0590349fe6a8571de7425a63640c8f0",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "58f75c94cb183a303d944b273b92a65e3526e343",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.10 installation. A temporary app published one test card for the first example. The empty list and Home show the emulator without that app.",
+  "images": [
+    {
+      "file": "art/screenshots/card-source-count-ui15111-code151-api34.png",
+      "sha256": "1d941fadc5b904db65df3d6e6e641aa92e58cf4ed814878e1d8b6f2edc7901f0",
+      "caption": "Refresh sources with one publisher found"
+    },
+    {
+      "file": "art/screenshots/card-source-empty-ui15111-code151-api34.png",
+      "sha256": "7083918bd056c3f9bf2a7e8c2d5517f1070e952274118ffa9e48992c6f1ed0a6",
+      "caption": "Refresh sources with no published cards"
+    },
+    {
+      "file": "art/screenshots/home-ui15111-code151-api34.png",
+      "sha256": "baf04f4b2be8cdcfbb76955815075de1c10f931da7977db0a270192cbbf9e23c",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

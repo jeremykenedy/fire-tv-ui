@@ -4,9 +4,11 @@ Open Preferences > UI settings > Cards > Featured card setup. Existing card and 
 
 ## Choose cards
 
-Enable cards and select which published sources appear. Select **Artwork** to switch between **Fit entire image** and **Fill card (crop edges)**. Fit preserves the full image and may leave space on either side. Fill crops the edges to cover the card. Both keep the original proportions. Return to Home to see the change without restarting. [Compare the two modes](screenshots.md#current-stable-interface).
+Enable cards and select which published sources appear. Select **Artwork** to switch between **Fit entire image** and **Fill card (crop edges)**. Fit preserves the full image and may leave space on either side. Fill crops the edges to cover the card. Both keep the original proportions. Return to Home to see the change without restarting. [Compare the two modes](screenshots.md#historical-stable-15110-interface).
 
-Hiding a source affects its cards only, not its app tile. Refresh queries the actual available feeds. Reload home cards closes setup and rebuilds Home.
+Select **Refresh sources** to check for published cards. The button shows the number of sources or **No published cards**. If you see **Partial results** or **Sources unavailable**, select **Retry sources** or open **Source details and refresh**. A source can publish multiple cards.
+
+Hiding a source keeps its app tile visible. **Reload home cards** closes setup and rebuilds Home.
 
 Select a card on Home, press Enter, or press the remote Menu button to open its controls. The menu names the exact current title and offers **Open**, **Hide this title**, and **Hide all cards from &lt;app&gt;**, alongside feed navigation, ordering and settings. The visible `Menu: Card options` suffix has been removed.
 
