@@ -2,6 +2,12 @@ package com.jeremykenedy.firetv.ui;
 
 public final class CardSourceStatusTest {
     public static void main(String[] args) {
+        check(CardSourceStatus.refreshResult(0, 0).contains("No published cards"), "Empty scan");
+        check(CardSourceStatus.refreshResult(1, 0).equals("1 source found"), "One publisher");
+        check(CardSourceStatus.refreshResult(3, 0).equals("3 sources found"), "Multiple publishers");
+        check(CardSourceStatus.refreshResult(0, 1).contains("Partial"), "One failed feed cannot confirm an empty scan");
+        check(CardSourceStatus.refreshResult(2, 1).contains("Partial"), "A partial count is not a complete result");
+        check(CardSourceStatus.refreshResult(0, 2).contains("unavailable"), "Failed scan");
         check(CardSourceStatus.app(false, 0, false).equals("Not installed on this TV"), "Missing app is not an empty feed.");
         check(CardSourceStatus.app(true, 0, false).contains("no shared content"), "Installed app alone is not content.");
         check(CardSourceStatus.app(true, 7, false).equals("7 shared content cards"), "Show real published count.");

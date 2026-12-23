@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
@@ -23,7 +24,7 @@ public final class FeaturedCardsActivity extends CardActivity {
     private TextView size;
     private TextView rotation;
     private TextView status;
-    private int generation;
+    private TextView refresh;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -121,16 +122,12 @@ public final class FeaturedCardsActivity extends CardActivity {
                 startActivity(new Intent(FeaturedCardsActivity.this, RecommendationCardsActivity.class));
             }
         }));
-        addButton(
-                body,
-                button(
-                        "Refresh sources",
-                        new android.view.View.OnClickListener() {
-                            @Override
-                            public void onClick(android.view.View view) {
-                                readSources();
-                            }
-                        }));
+        refresh = button("Refresh sources", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) {
+                readSources(true);
+            }
+        });
+        addButton(body, refresh);
         addButton(
                 body,
                 button(
@@ -168,7 +165,7 @@ public final class FeaturedCardsActivity extends CardActivity {
                         MUTED));
         labels();
         enabled.requestFocus();
-        readSources();
+        readSources(false);
     }
 
     @Override protected void onResume() { super.onResume(); labels(); }
@@ -243,8 +240,10 @@ public final class FeaturedCardsActivity extends CardActivity {
         return input;
     }
 
-    private void readSources() {
-        final int request = ++generation;
+    private void readSources(final boolean manual) {
+        if (!refresh.isClickable()) return;
+        refresh.setClickable(false);
+        refresh.setText("Refreshing sources...");
         status.setText("Reading card sources...");
         new Thread(
                         new Runnable() {
@@ -294,41 +293,36 @@ public final class FeaturedCardsActivity extends CardActivity {
                                         new Runnable() {
                                             @Override
                                             public void run() {
-                                                if (isFinishing()
-                                                        || isDestroyed()
-                                                        || request != generation) return;
-                                                sources.removeAllViews();
-                                                status.setText(
-                                                        unavailable > 0
-                                                                ? "Some sources could not be read."
-                                                                        + " Open Source details for"
-                                                                        + " permission or provider"
-                                                                        + " errors."
-                                                                : counts.isEmpty()
-                                                                        ? "No compatible cards have"
-                                                                              + " been published."
-                                                                              + " Open a compatible"
-                                                                              + " app and use its"
-                                                                              + " recent channels"
-                                                                              + " or recommendations,"
-                                                                              + " then refresh."
-                                                                              + " Your own Plex"
-                                                                              + " library can be"
-                                                                              + " connected"
-                                                                              + " separately."
-                                                                        : "Published sources. Show"
-                                                                              + " or hide a source"
-                                                                              + " without changing"
-                                                                              + " its app tile:");
-                                                for (Map.Entry<String, Integer> item :
-                                                        counts.entrySet())
-                                                    source(item.getKey(), item.getValue());
+                                                showSources(counts, unavailable, manual);
                                             }
                                         });
                             }
                         },
                         "read-featured-card-setup")
                 .start();
+    }
+
+    private void showSources(Map<String, Integer> counts, int failed, boolean manual) {
+        if (isFinishing() || isDestroyed()) return;
+        String result = CardSourceStatus.refreshResult(counts.size(), failed);
+        String action = failed > 0 ? "Retry sources" : "Refresh sources";
+        refresh.setText(action + " (" + result + ")");
+        refresh.setClickable(true);
+        if (manual && hasWindowFocus()) Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
+
+        if (failed > 0) {
+            String problem = failed == 2 ? "Card sources could not be read." : "Some sources could not be read.";
+            status.setText(problem + " Select Retry sources or open Source details and refresh.");
+        } else if (counts.isEmpty()) {
+            status.setText("Open a compatible app and use its recommendations or recent channels, then refresh."
+                    + " You can also connect your own Plex library.");
+        } else {
+            status.setText("Show or hide a source without changing its app tile.");
+        }
+        sources.removeAllViews();
+        for (Map.Entry<String, Integer> item : counts.entrySet()) {
+            source(item.getKey(), item.getValue());
+        }
     }
 
     private void source(String name, int count) {

@@ -4,6 +4,13 @@ final class CardSourceStatus {
     private CardSourceStatus() {
     }
 
+    static String refreshResult(int sources, int failed) {
+        if (failed == 2) return "Sources unavailable";
+        if (failed > 0) return "Partial results";
+        if (sources == 0) return "No published cards";
+        return sources == 1 ? "1 source found" : sources + " sources found";
+    }
+
     static String app(boolean installed, int cards, boolean failed) {
         if (!installed) return "Not installed on this TV";
         if (failed) return "Installed; card availability could not be read";
