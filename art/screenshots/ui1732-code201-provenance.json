@@ -1,0 +1,26 @@
+{
+  "version": "1.73.2",
+  "versionCode": 201,
+  "apkSha256": "7c2bf63865e4ec0c8d35f3fcb3759ca2dcd8e2d1c3e46a224bd766eef5286f64",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "18037361878f3188da2022fea1bfe18aa42ec131",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.73.1 installation. The Settings menu uses the High contrast preset. UI settings is shown at 200% text.",
+  "images": [
+    {
+      "file": "art/screenshots/settings-contrast-ui1732-code201-api34.png",
+      "sha256": "0e86182dcab282b92acbed17774c68192e4faf0ec52fc0dc70f8b3a5cfb12f24",
+      "caption": "High contrast in Settings with UI settings focused"
+    },
+    {
+      "file": "art/screenshots/large-contrast-ui1732-code201-api34.png",
+      "sha256": "f1fb130a26e81b547b27874592d44332cb0476372449698eb667b9ba31813faa",
+      "caption": "Layout and focus selected at 200% text"
+    },
+    {
+      "file": "art/screenshots/home-ui1732-code201-api34.png",
+      "sha256": "e21024174ee740033bcaf85a1d8664a9188d5687cb653e297cd6f9da2282cd45",
+      "caption": "Home with the High contrast preset"
+    }
+  ]
+}

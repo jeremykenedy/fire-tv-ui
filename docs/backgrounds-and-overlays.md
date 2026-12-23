@@ -31,7 +31,7 @@ Choose **Appearance presets** for an optional coordinated background and app foc
 
 **High contrast** uses black settings panels with white text and a white outline. The selected button has black text on yellow. The Home focus border uses full opacity.
 
-The Home side menu, Android system prompts and other apps keep their own colors. Choose Default, Restrained dark, Cinematic or Soft ambient to return to standard panel colors.
+On Home, the Settings side menu and UI settings use a black panel with yellow focus and black text on the selected row. Changing the contrast preset refreshes Home when you leave the panel. Android system prompts and other apps keep their own colors. Choose Default, Restrained dark, Cinematic or Soft ambient to return to standard panel colors.
 
 Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. Still backgrounds never animate. Restrained dark, Cinematic, Soft ambient and Lagoon use 90% border opacity.
 

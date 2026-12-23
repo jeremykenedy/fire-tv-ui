@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.73.2 (code 201) on Google TV API 34 at 1920x1080. The Settings menu uses the High contrast preset. UI settings is shown at 200% text.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/settings-contrast-ui1732-code201-api34.png" alt="Fire TV UI 1.73.2 High contrast in Settings with UI settings focused"><br>High contrast in Settings with UI settings focused</td>
+    <td><img src="../art/screenshots/large-contrast-ui1732-code201-api34.png" alt="Fire TV UI 1.73.2 Layout and focus selected at 200% text"><br>Layout and focus selected at 200% text</td>
+    <td><img src="../art/screenshots/home-ui1732-code201-api34.png" alt="Fire TV UI 1.73.2 Home with the High contrast preset"><br>Home with the High contrast preset</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1732-code201-provenance.json) include APK and image hashes. See [Appearance presets](backgrounds-and-overlays.md#appearance-presets) and the [upgrade guide](releases/v1.73.2.md).
+
+## Historical stable 1.73.1 interface
+
 Fire TV UI 1.73.1 (code 200) on Google TV API 34 at 1920x1080. App Manager is shown at 200% and 100% with the first row focused.
 
 <table>
