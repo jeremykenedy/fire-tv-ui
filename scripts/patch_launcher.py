@@ -34,6 +34,42 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_gradient_preview(action):
+    text = replace_once(action.read_text(), '.implements Ln4/a;',
+                        '.implements Ln4/a;\n.implements Ljava/lang/Runnable;')
+    # The original picker checks availability before invoking the gradient selection callback.
+    start = text.index('    :cond_19\n    iget-object v0, v1, LQ3/A2;->j:Ljava/lang/Object;')
+    end = text.index('    :goto_15', start)
+    apply = text[start:end].split('\n', 1)[1].replace(', v1, LQ3/A2;', ', p0, LQ3/A2;')
+    text = text[:start] + '''    :cond_19
+    iget-object v2, v1, LQ3/A2;->k:Ljava/lang/Object;
+    check-cast v2, Ljava/lang/String;
+    invoke-static {v2}, LQ3/x2;->c(Ljava/lang/String;)Ljava/util/List;
+    move-result-object v3
+    invoke-interface {v3}, Ljava/util/List;->size()I
+    move-result v4
+    new-array v5, v4, [I
+    const/4 v6, 0x0
+    :gradient_color
+    if-ge v6, v4, :gradient_preview
+    invoke-interface {v3, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v7
+    check-cast v7, Lg0/v;
+    iget-wide v8, v7, Lg0/v;->a:J
+    invoke-static {v8, v9}, Lg0/M;->C(J)I
+    move-result v7
+    aput v7, v5, v6
+    add-int/lit8 v6, v6, 0x1
+    goto :gradient_color
+
+    :gradient_preview
+    invoke-static {v2, v5, v1}, Lcom/jeremykenedy/firetv/ui/GradientPreview;->show(Ljava/lang/String;[ILjava/lang/Runnable;)V
+
+''' + text[end:]
+    action.write_text(text + '\n.method public run()V\n    .locals 3\n' + apply +
+                      '    return-void\n.end method\n')
+
+
 def patch_wallpaper_preview(class_paths):
     preview = 'Lcom/jeremykenedy/firetv/ui/WallpaperPreview;'
     labels = class_paths['LQ3/S;']
@@ -1397,6 +1433,7 @@ def patch(decoded):
         '    invoke-static/range {v15 .. v20}, Lcom/jeremykenedy/firetv/ui/SavedSetupsRow;->draw(Le0/p;Ln4/a;Ln4/a;Ln4/a;LN/p;Ljava/util/Map;)V', 1)
     theme.write_text(theme_text)
 
+    patch_gradient_preview(class_paths['LQ3/A2;'])
     patch_wallpaper_preview(class_paths)
 
     project = class_paths['LQ3/F2;']
