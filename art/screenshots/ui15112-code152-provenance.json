@@ -1,0 +1,26 @@
+{
+  "version": "1.51.12",
+  "versionCode": 152,
+  "apkSha256": "ad0aa5c0132f70d573ab1ac35d650a60654a8af32d1912a788a7faebc4c7da52",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "23beaefd0f6486ea2ecad25454d47a102ad2d16f",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.11 installation. The emulator has no linked Plex account. These screens show where to connect a server and refresh cards.",
+  "images": [
+    {
+      "file": "art/screenshots/plex-library-ui15112-code152-api34.png",
+      "sha256": "519781a006cce282ce0910ee20cb1b57d1c9aea8c53874220cd8f5e9c0e6e9a0",
+      "caption": "Plex setup and library refresh controls"
+    },
+    {
+      "file": "art/screenshots/plex-setup-ui15112-code152-api34.png",
+      "sha256": "5b6cbcdb3ef4d65abb2ab186cd75e83f2f90058616d72e5a9bca105d1f460ab7",
+      "caption": "Connect your own Plex library in Featured cards"
+    },
+    {
+      "file": "art/screenshots/home-ui15112-code152-api34.png",
+      "sha256": "aeba148e387497940fd8e26238b4d1fdb51f46ad87f2bf82f679d1c8fa26bce9",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

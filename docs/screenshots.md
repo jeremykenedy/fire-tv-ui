@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.12 (code 152) on Google TV API 34 at 1920x1080. The emulator has no linked Plex account. These screens show where to connect a server and refresh cards.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-library-ui15112-code152-api34.png" alt="Fire TV UI 1.51.12 Plex setup and library refresh controls"><br>Plex setup and library refresh controls</td>
+    <td><img src="../art/screenshots/plex-setup-ui15112-code152-api34.png" alt="Fire TV UI 1.51.12 Connect your own Plex library in Featured cards"><br>Connect your own Plex library in Featured cards</td>
+    <td><img src="../art/screenshots/home-ui15112-code152-api34.png" alt="Fire TV UI 1.51.12 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15112-code152-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.51.12.md).
+
+## Historical stable 1.51.11 interface
+
 Fire TV UI 1.51.11 (code 151) on Google TV API 34 at 1920x1080. A temporary app published one test card for the first example. The empty list and Home show the emulator without that app.
 
 <table>
