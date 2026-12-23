@@ -94,7 +94,8 @@ public final class LauncherLayout {
     }
 
     private static String signature(SharedPreferences preferences) {
-        return horizontal(preferences) + ":" + maximumRows(preferences);
+        return horizontal(preferences) + ":" + maximumRows(preferences)
+                + ":" + preferences.getInt(LauncherText.SETTING, 0);
     }
 
     static boolean horizontal(SharedPreferences preferences) {

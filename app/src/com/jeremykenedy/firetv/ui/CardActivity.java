@@ -2,6 +2,8 @@ package com.jeremykenedy.firetv.ui;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -21,6 +23,19 @@ public abstract class CardActivity extends Activity {
     private MenuBackgroundView menuBackground, menuOverlay;
     protected static final int INK = Color.WHITE;
     protected static final int MUTED = Color.rgb(207, 207, 207);
+
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        applyTextSize(this, base);
+    }
+
+    public static void applyTextSize(Activity activity, Context base) {
+        int percent = DeviceSettings.prefs(base).getInt(LauncherText.SETTING, 0);
+        if (!LauncherText.SIZES.contains(percent)) return;
+        Configuration override = new Configuration();
+        override.fontScale = percent / 100f;
+        activity.applyOverrideConfiguration(override);
+    }
 
     @Override
     protected void onCreate(Bundle state) {

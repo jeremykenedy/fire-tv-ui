@@ -231,6 +231,9 @@ public final class BackupStore {
                     && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 100)) {
                 throw new JSONException("Invalid app focus border opacity.");
             }
+            if (LauncherText.SETTING.equals(key) && !LauncherText.SIZES.contains(value)) {
+                throw new JSONException("Invalid launcher text size.");
+            }
             if ("app_max_rows".equals(key)
                     && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 6)) {
                 throw new JSONException("Invalid maximum app rows.");

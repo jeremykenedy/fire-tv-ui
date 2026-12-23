@@ -68,6 +68,12 @@ public final class UiSettingsActivity extends CardActivity {
         maximumRows.setTag(LauncherLayout.MAX_ROWS);
         addButton(body, direction);
         addButton(body, maximumRows);
+        int percent = DeviceSettings.prefs(this).getInt(LauncherText.SETTING, 0);
+        TextView textSize = button("Text size: " + LauncherText.label(percent), new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseTextSize(view, percent); }
+        });
+        textSize.setTag(LauncherText.SETTING);
+        addButton(body, textSize);
         TextView privacy = button(WidgetPrivacy.label(this), new View.OnClickListener() {
             @Override public void onClick(View v) { WidgetPrivacy.choose(UiSettingsActivity.this, (TextView) v); }
         });
@@ -168,6 +174,23 @@ public final class UiSettingsActivity extends CardActivity {
         maximumRows.setText("Maximum rows (horizontal): "
                 + (rows == 0 ? "Auto / default (1)" : LauncherLayout.maximumRows(prefs)));
         maximumRows.setVisibility(horizontal ? View.VISIBLE : View.GONE);
+    }
+
+    private void chooseTextSize(final View control, final int percent) {
+        String[] labels = new String[LauncherText.SIZES.size() + 1];
+        labels[0] = LauncherText.label(0);
+        for (int i = 1; i < labels.length; i++) labels[i] = LauncherText.label(LauncherText.SIZES.get(i - 1));
+        new AlertDialog.Builder(this).setTitle("Text size in Fire TV UI")
+                .setSingleChoiceItems(labels, LauncherText.SIZES.indexOf(percent) + 1,
+                        new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        int next = which == 0 ? 0 : LauncherText.SIZES.get(which - 1);
+                        if (next != percent && !saveLayout(LauncherText.SETTING, next == 0 ? null : next)) return;
+                        dialog.dismiss();
+                        control.requestFocus();
+                        if (next != percent) recreate();
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     private void chooseDirection() {

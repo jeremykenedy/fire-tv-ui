@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             activity.write_text('package android.app; public class Activity { public int recreates; public void recreate(){recreates++;} }')
@@ -141,10 +141,12 @@ public class LauncherLayoutTest {
   prefs.direction="vertical";LauncherLayout.resumed(home);
   if(home.recreates!=3 || prefs.rows!=2 || prefs.value!=8 || LauncherLayout.gridColumns(31,8)!=8)throw new AssertionError("Vertical restoration lost choices");
   if(LauncherLayout.multipleHomeRows())throw new AssertionError("Vertical placement changed");
+  prefs.textSize=150;LauncherLayout.resumed(home);LauncherLayout.resumed(home);
+  if(home.recreates!=4)throw new AssertionError("Text size should refresh Home once");
   prefs.direction="invalid";if(LauncherLayout.horizontal(prefs))throw new AssertionError("Invalid direction enabled");
   prefs.rows=-1;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Invalid row fallback");
   prefs.rows=7;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Excess row fallback");
  }
 }''')
-            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(settings), str(check), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/LauncherLayout.java')], check=True)
+            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(settings), str(check), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/LauncherText.java'), str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/LauncherLayout.java')], check=True)
             subprocess.run(['java', '-cp', temp, 'com.jeremykenedy.firetv.ui.LauncherLayoutTest'], check=True)

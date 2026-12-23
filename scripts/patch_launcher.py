@@ -439,6 +439,14 @@ def patch(decoded):
         '\n    invoke-static {}, Lcom/jeremykenedy/firetv/ui/ChannelCardsFocus;->restore()V'))
     main = class_paths["Lcom/overdevs/at4k/MainActivity;"]
     text = main.read_text()
+    text += (
+        '\n.method protected attachBaseContext(Landroid/content/Context;)V\n'
+        '    .locals 0\n'
+        '    invoke-super {p0, p1}, Lc/k;->attachBaseContext(Landroid/content/Context;)V\n'
+        '    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/CardActivity;'
+        '->applyTextSize(Landroid/app/Activity;Landroid/content/Context;)V\n'
+        '    return-void\n'
+        '.end method\n')
     text = replace_once(text,
         '    :goto_3\n    if-nez v4, :cond_9',
         '    :goto_3\n'

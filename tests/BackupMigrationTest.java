@@ -269,9 +269,10 @@ public final class BackupMigrationTest {
         }
         Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).toString());
         BackupStore.restore(context,true);
-        for (String key : new String[] {"menu_transition_style", "app_scroll_direction", "app_max_rows"}) {
+        for (String key : new String[] {"menu_transition_style", "app_scroll_direction", "app_max_rows", "launcher_text_percent"}) {
             Object[] good = key.equals("menu_transition_style") ? new Object[] {"default", "none", "fade", "slide"}
                     : key.equals("app_scroll_direction") ? new Object[] {"vertical", "horizontal"}
+                    : key.equals("launcher_text_percent") ? new Object[] {100, 115, 130, 150, 200}
                     : new Object[] {0, 1, 2, 3, 4, 5, 6};
             for (Object value : good) {
                 Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, value).toString());
