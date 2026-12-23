@@ -323,7 +323,8 @@ def patch_home_widgets(paths):
                ('Slideshow', 'Household slideshow'),
                ('Reminders', 'Household reminders'),
                ('Recipe', 'Recipe of the Day'),
-               ('DailyPuzzle', 'Daily puzzle')]
+               ('DailyPuzzle', 'Daily puzzle'),
+               ('BreathingBreak', 'Breathing break')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')
@@ -1494,7 +1495,7 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',

@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "BreathingBreak": screen = BreathingActivity.class; break;
             case "DailyPuzzle": screen = DailyPuzzleActivity.class; break;
             case "Recipe": screen = RecipeActivity.class; break;
             case "Reminders": screen = RemindersActivity.class; break;
@@ -59,6 +60,13 @@ abstract class HomeWidget extends LinearLayout {
                     : type.equals("ClockAndWeather") ? "Clock and Weather" : "LCD Weather Clock");
             prompt.title.setText("Choose a city");
             prompt.detail.setText("Select to set up");
+            return prompt;
+        }
+        if (type.equals("BreathingBreak")) {
+            HomeWidget prompt = new HomeWidget(context) {};
+            prompt.status.setText("One minute");
+            prompt.title.setText("Breathing break");
+            prompt.detail.setText("Select to open");
             return prompt;
         }
         if (type.equals("DailyPuzzle")) return new DailyPuzzleView(context);
