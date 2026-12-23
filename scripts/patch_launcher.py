@@ -34,6 +34,87 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_app_discovery(text):
+    # Keep the waiting panel separate from the editor's remembered choices and focus.
+    entry = ('    move/from16 v6, p29\n\n    move-object/from16 v5, p51\n\n'
+             '    move-object/from16 v7, p54\n\n'
+             '    invoke-static/range {v5 .. v11}, LA3/a;->k(Ljava/util/List;ZLjava/util/Map;Ln4/c;Ln4/a;LN/p;I)V')
+    return replace_once(text, entry,
+        '    invoke-interface/range {p51 .. p51}, Ljava/util/List;->isEmpty()Z\n'
+        '    move-result v6\n'
+        '    add-int/lit16 v6, v6, 0x4a51\n'
+        '    invoke-virtual {v10, v6}, LN/p;->V(I)V\n' + entry +
+        '\n    invoke-virtual {v10}, LN/p;->s()V')
+
+
+def patch_app_manager(text):
+    # Home also requests focus when the first app arrives. Leave it with the open editor.
+    request = '    new-instance v0, LQ3/h1;'
+    text = replace_once(text, request,
+        '    if-eqz v10, :tile_focus_ready\n'
+        '    move-object/from16 v0, p23\n'
+        '    instance-of v0, v0, Lcom/jeremykenedy/firetv/ui/MainActivity;\n'
+        '    if-eqz v0, :tile_focus_ready\n'
+        '    move-object/from16 v0, p23\n'
+        '    check-cast v0, Lcom/jeremykenedy/firetv/ui/MainActivity;\n'
+        '    iget-object v0, v0, Lcom/jeremykenedy/firetv/ui/MainActivity;->A:LQ3/T3;\n'
+        '    if-eqz v0, :tile_focus_ready\n'
+        '    iget-object v0, v0, LQ3/T3;->J0:LN/g0;\n'
+        '    invoke-virtual {v0}, LN/g0;->getValue()Ljava/lang/Object;\n'
+        '    move-result-object v0\n'
+        '    check-cast v0, Ljava/lang/Boolean;\n'
+        '    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z\n'
+        '    move-result v0\n'
+        '    if-eqz v0, :tile_focus_ready\n'
+        '    const/4 v10, 0x0\n'
+        '    :tile_focus_ready\n' + request)
+    # Keep the panel compact until discovery supplies the rows.
+    height = ('    invoke-static {v8, v7}, Landroidx/compose/foundation/layout/d;->b(LZ/o;F)LZ/o;\n\n'
+              '    move-result-object v7\n\n    sget-object v8, LZ/b;->k:LZ/g;')
+    text = replace_once(text, height,
+        '    invoke-interface/range {p0 .. p0}, Ljava/util/List;->isEmpty()Z\n'
+        '    move-result v63\n'
+        '    if-eqz v63, :apps_full_height\n'
+        '    move-object v7, v8\n'
+        '    goto :apps_align\n'
+        '    :apps_full_height\n' + height.replace('    sget-object', '    :apps_align\n    sget-object'))
+    body = ('    move-wide v5, v7\n\n    move-object v7, v11\n\n'
+            '    move-object/from16 v11, v23\n\n    const/high16 v8, 0x3f800000    # 1.0f')
+    # Read the completion flag from the same launcher state as the dismiss callback.
+    return replace_once(text, body,
+        '    invoke-interface/range {p0 .. p0}, Ljava/util/List;->isEmpty()Z\n'
+        '    move-result v5\n'
+        '    if-eqz v5, :apps_editor\n'
+        '    move-object/from16 v5, p4\n'
+        '    check-cast v5, LQ3/S3;\n'
+        '    iget-object v5, v5, LQ3/S3;->h:LQ3/T3;\n'
+        '    iget-object v5, v5, LQ3/T3;->c:LN/g0;\n'
+        '    invoke-virtual {v5}, LN/g0;->getValue()Ljava/lang/Object;\n'
+        '    move-result-object v5\n'
+        '    check-cast v5, Ljava/lang/Boolean;\n'
+        '    invoke-virtual {v5}, Ljava/lang/Boolean;->booleanValue()Z\n'
+        '    move-result v5\n'
+        '    if-nez v5, :apps_empty\n'
+        '    const-string v5, "Finding installed apps... Press Back to cancel."\n'
+        '    goto :apps_message\n'
+        '    :apps_empty\n'
+        '    const-string v5, "No apps found. Press Back to return to settings."\n'
+        '    :apps_message\n'
+        '    const/16 v9, 0x14\n'
+        '    invoke-static {v9}, Lq0/c;->E(I)J\n'
+        '    move-result-wide v9\n'
+        '    const/4 v11, 0x0\n'
+        '    const v26, 0x1fff0\n'
+        '    invoke-static/range {v5 .. v26}, LK/L0;->b(Ljava/lang/String;LZ/o;JJLM0/t;LM0/i;JLS0/i;JIZIILH0/I;LN/p;III)V\n'
+        '    move-object/from16 v11, v23\n'
+        '    invoke-virtual {v11}, LN/p;->r()V\n'
+        '    invoke-virtual {v11}, LN/p;->r()V\n'
+        '    move-object/from16 v14, p0\n'
+        '    move-object/from16 v15, p3\n'
+        '    goto/16 :goto_30\n'
+        '    :apps_editor\n' + body)
+
+
 def patch_welcome(text):
     # Give enlarged text a wider card without reducing the system font scale.
     text = replace_once(text, '    const/16 v0, 0x208\n\n    int-to-float v0, v0',
@@ -278,6 +359,31 @@ def patch(decoded):
         '    invoke-static {p1, v0}, Lo4/j;->e(Ljava/lang/Object;Ljava/lang/String;)V\n\n'
         '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I\n'
         '    move-result v1\n'
+        # The waiting panel has no focusable rows. Keep D-pad presses off the menu behind it.
+        '    const/16 v2, 0x42\n'
+        '    if-eq v1, v2, :apps_check_input\n'
+        '    const/16 v2, 0x13\n'
+        '    if-lt v1, v2, :settings_other_key\n'
+        '    const/16 v2, 0x17\n'
+        '    if-gt v1, v2, :settings_other_key\n'
+        '    :apps_check_input\n'
+        '    iget-object v0, p0, Lcom/overdevs/at4k/MainActivity;->A:LQ3/T3;\n'
+        '    if-eqz v0, :settings_key_done\n'
+        '    iget-object v2, v0, LQ3/T3;->J0:LN/g0;\n'
+        '    invoke-virtual {v2}, LN/g0;->getValue()Ljava/lang/Object;\n'
+        '    move-result-object v2\n'
+        '    check-cast v2, Ljava/lang/Boolean;\n'
+        '    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z\n'
+        '    move-result v2\n'
+        '    if-eqz v2, :settings_key_done\n'
+        '    invoke-virtual {v0}, LQ3/T3;->a()Ljava/util/List;\n'
+        '    move-result-object v2\n'
+        '    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z\n'
+        '    move-result v2\n'
+        '    if-eqz v2, :settings_key_done\n'
+        '    const/4 v0, 0x1\n'
+        '    return v0\n'
+        '    :settings_other_key\n'
         '    const/4 v2, 0x4\n'
         '    if-eq v1, v2, :settings_dismiss_key\n'
         '    const/16 v2, 0x52\n'
@@ -1022,7 +1128,7 @@ def patch(decoded):
         'const-string v0, "Open Settings > Help for illustrated topics."\n', text)
     if count != 1:
         raise ValueError('Help text anchor was not found')
-    settings.write_text(text)
+    settings.write_text(patch_app_discovery(text))
 
     focus = class_paths['LQ3/k7;']
     text = focus.read_text().replace('Controls_AppsRow_0', 'Controls_AccessibilityBtn')
@@ -1123,7 +1229,7 @@ def patch(decoded):
 
     # Request focus again if the TV rebuilds the welcome dialog at another text size.
     dialogs = class_paths['LA3/a;']
-    dialogs.write_text(replace_once(dialogs.read_text(),
+    dialogs.write_text(replace_once(patch_app_manager(dialogs.read_text()),
         '    sget-object v5, Lb4/n;->a:Lb4/n;\n\n    const v6, 0x44dfee1f',
         '    sget-object v5, Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;->a:LN/y;\n'
         '    invoke-virtual {p1, v5}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'

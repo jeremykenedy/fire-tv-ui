@@ -47,6 +47,14 @@ class MenuNavigationChecks(unittest.TestCase):
         self.tap('UI settings')
         self.assertTrue(any(n.get('text') == 'Apps' for n in self.screen().iter('node')))
         self.adb('shell', 'input', 'keyevent', '23')
+        panel = self.screen()
+        deadline = time.monotonic() + 35
+        while any(n.get('text', '').startswith('Finding installed apps') for n in panel.iter('node')):
+            self.assertFalse(any(n.get('text') == 'Save' for n in panel.iter('node')))
+            self.assertLess(time.monotonic(), deadline, 'App discovery did not finish')
+            panel = self.screen()
+        self.assertTrue(any(n.get('text') == 'Save' for n in panel.iter('node')))
+        self.adb('shell', 'input', 'keyevent', '23')
         self.assertTrue(any(n.get('text') == 'App Manager' for n in self.screen().iter('node')))
         self.adb('shell', 'input', 'keyevent', '4')
         labels = [n.get('text') for n in self.screen().iter('node')]
