@@ -1,0 +1,26 @@
+{
+  "version": "1.61.0",
+  "versionCode": 169,
+  "apkSha256": "24fc39f3a2dc03d22a3738a66756ee232ee18e7a5a5aee9f2396120fd0027ecb",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ac834e328d67e7b4e93ab57196018f4c72bf2868",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.60.0 installation. The puzzle, hint and Home tile show the same board on the same local date.",
+  "images": [
+    {
+      "file": "art/screenshots/daily-puzzle-ui1610-code169-api34.png",
+      "sha256": "82b87452188171b15afa8ea2415872fa568c0752f800c0dbef78a50c84a9eaeb",
+      "caption": "Daily puzzle with two saved picks after restarting"
+    },
+    {
+      "file": "art/screenshots/puzzle-hint-ui1610-code169-api34.png",
+      "sha256": "b5c66b9b6d65b57dd8f28dbaaf3621534eb6488b7256e27e2a797a2e0707c5a8",
+      "caption": "A hint after four picks missed the target"
+    },
+    {
+      "file": "art/screenshots/home-ui1610-code169-api34.png",
+      "sha256": "877cb3c2edd1e5a88b2c61ee7bdce8c0119fc319556869999b8432b155af3766",
+      "caption": "Home with daily puzzle progress and a recipe"
+    }
+  ]
+}

@@ -173,6 +173,18 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Daily puzzle
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Daily puzzle** and select either size. Open the widget to see a grid of 16 numbers, the target and your running total.
+
+Pick one number in each row and each column so the four numbers add up to the target. Each board has one solution.
+
+- Move with the directional pad and press Select to pick a number. Press Select again to remove it.
+- Picking another number in the same row replaces the first pick. To use an occupied column, remove its current pick first.
+- **Show a hint** suggests one correct square. **Clear picks** resets an unfinished board.
+
+Press Back to leave. Home shows the number of picks or **Solved today**. Anyone using this TV shares the same progress. The board changes with the local date. Progress stays on this TV and is excluded from portable backups.
+
 ## Recipe of the Day
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Recipe of the Day**, then **Add** or **Add Small**. The tile shows the recipe, total time and serving count. The [16 original recipes](recipes.md) rotate by local date and repeat after 16 days.

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.61.0 Daily puzzle](releases/v1.61.0.md)
+
 - [Fire TV UI 1.60.0 Recipe of the Day](releases/v1.60.0.md)
 
 - [Fire TV UI 1.59.0 Household reminders](releases/v1.59.0.md)

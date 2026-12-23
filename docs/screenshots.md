@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.61.0 (code 169) on Google TV API 34 at 1920x1080. The puzzle, hint and Home tile show the same board on the same local date.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-puzzle-ui1610-code169-api34.png" alt="Fire TV UI 1.61.0 Daily puzzle with two saved picks after restarting"><br>Daily puzzle with two saved picks after restarting</td>
+    <td><img src="../art/screenshots/puzzle-hint-ui1610-code169-api34.png" alt="Fire TV UI 1.61.0 A hint after four picks missed the target"><br>A hint after four picks missed the target</td>
+    <td><img src="../art/screenshots/home-ui1610-code169-api34.png" alt="Fire TV UI 1.61.0 Home with daily puzzle progress and a recipe"><br>Home with daily puzzle progress and a recipe</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1610-code169-provenance.json) include APK and image hashes. See [Daily puzzle](configuration.md#daily-puzzle) and the [upgrade guide](releases/v1.61.0.md).
+
+## Historical stable 1.60.0 interface
+
 Fire TV UI 1.60.0 (code 168) on Google TV API 34 at 1920x1080. The widget and phone links use the same collection of 16 original recipes.
 
 <table>
