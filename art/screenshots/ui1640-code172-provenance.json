@@ -1,0 +1,26 @@
+{
+  "version": "1.64.0",
+  "versionCode": 172,
+  "apkSha256": "ba43aa28e8a54781990c462844667cd8e90896b9f8142e514640cd41c0be6b3e",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "d5bf29a56e5a98c88fe866a97da1c09b9f6bb8c5",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.63.0 installation. The 1.63.0 headline was the latest published release when these 1.64.0 screenshots were taken.",
+  "images": [
+    {
+      "file": "art/screenshots/custom-feed-ui1640-code172-api34.png",
+      "sha256": "9bad787aee18ffebea750c19ab0150e2496b727001e2b60ee7bae593a2e7ec67",
+      "caption": "Custom feed showing GitHub release titles"
+    },
+    {
+      "file": "art/screenshots/saved-titles-ui1640-code172-api34.png",
+      "sha256": "065efa8ae3d0ee9929e87c41790b13dd79907e4ee388b1dc09dcc3f1f5a2c765",
+      "caption": "Saved titles after a download timeout"
+    },
+    {
+      "file": "art/screenshots/home-ui1640-code172-api34.png",
+      "sha256": "ce7af6a776e4e93243522f101c31a0b1473f97fd064e4f720fcc38a367dea146",
+      "caption": "Home with the GitHub release feed"
+    }
+  ]
+}

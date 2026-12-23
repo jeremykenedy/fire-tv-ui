@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.64.0 Custom feed](releases/v1.64.0.md)
+
 - [Fire TV UI 1.63.0 Ambient audio](releases/v1.63.0.md)
 
 - [Fire TV UI 1.62.0 Breathing break](releases/v1.62.0.md)

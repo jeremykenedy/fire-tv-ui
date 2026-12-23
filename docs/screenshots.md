@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.64.0 (code 172) on Google TV API 34 at 1920x1080. The 1.63.0 headline was the latest published release when these 1.64.0 screenshots were taken.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/custom-feed-ui1640-code172-api34.png" alt="Fire TV UI 1.64.0 Custom feed showing GitHub release titles"><br>Custom feed showing GitHub release titles</td>
+    <td><img src="../art/screenshots/saved-titles-ui1640-code172-api34.png" alt="Fire TV UI 1.64.0 Saved titles after a download timeout"><br>Saved titles after a download timeout</td>
+    <td><img src="../art/screenshots/home-ui1640-code172-api34.png" alt="Fire TV UI 1.64.0 Home with the GitHub release feed"><br>Home with the GitHub release feed</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1640-code172-provenance.json) include APK and image hashes. See [Custom feed](configuration.md#custom-feed) and the [upgrade guide](releases/v1.64.0.md).
+
+## Historical stable 1.63.0 interface
+
 Fire TV UI 1.63.0 (code 171) on Google TV API 34 at 1920x1080. The emulator ran the Android audio track with host audio disabled. A separate local test app requested audio focus.
 
 <table>

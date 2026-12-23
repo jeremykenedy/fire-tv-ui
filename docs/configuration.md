@@ -173,6 +173,22 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Custom feed
+
+Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Custom feed**. Both sizes show the first headline. Open the tile and choose **Enter feed address** or **Use Fire TV UI releases from GitHub**. Each tile has a separate address and list.
+
+Use a direct public HTTPS address. The TV contacts that host when it checks the feed. Anyone using the TV can read the titles. Leave out private tokens and passwords. The widget rejects URLs with embedded credentials or fragments and does not follow redirects.
+
+Supported UTF-8 feeds include RSS channel items, Atom entries and a JSON object with an **items** array. Each entry needs a **title**. For example, a JSON feed can contain this object.
+
+~~~json
+{"items":[{"title":"Friday film night"},{"title":"Saturday matinee"}]}
+~~~
+
+The widget reads up to 128 KiB and rejects nesting deeper than 16 levels. It displays the first 20 nonempty titles, limited to 160 characters apiece, as plain text. It does not run scripts, open links or load remote images.
+
+Use **Next titles** to move through three at a time. **First titles** returns to the start. Home checks for updates about every 15 minutes while visible. Choose **Refresh** to check now. If the request fails, the widget labels saved titles and offers **Retry**. Changing the address or selecting **Forget feed and saved titles** clears the previous list. The address and titles stay out of portable backups.
+
 ## Ambient audio
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Ambient audio** and select either size. Open the tile and press **Play** to start. The TV generates the sounds locally. No recordings, accounts or network access are needed.
