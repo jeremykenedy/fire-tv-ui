@@ -86,7 +86,7 @@ public abstract class CardActivity extends Activity {
 
     protected int selectedPanelFocus() {
         int color = DeviceSettings.prefs(this).getInt(AppearancePresets.PANEL_FOCUS, Color.WHITE);
-        return color == AppearancePresets.LAGOON || color == AppearancePresets.HIGH_CONTRAST ? color : Color.WHITE;
+        return AppearancePresets.panelColor(color);
     }
 
     protected int focusColor() {

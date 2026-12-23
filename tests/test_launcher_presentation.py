@@ -155,6 +155,12 @@ public class LauncherLayoutTest {
   prefs.panel=0;LauncherLayout.resumed(home);
   if(home.recreates!=6 || LauncherLayout.settingsFocus()!=0xffffffff || LauncherLayout.settingsBackground()!=0xff3b3b3bL || LauncherLayout.settingsLabelAlpha(.8f)!=.8f)
     throw new AssertionError("Standard Settings colors not restored");
+  prefs.panel=AppearancePresets.LAGOON;LauncherLayout.resumed(home);LauncherLayout.resumed(home);
+  if(home.recreates!=7 || LauncherLayout.settingsFocus()!=0xff81edda || LauncherLayout.settingsBackground()!=0xff0b1c29L)
+    throw new AssertionError("Lagoon focus and panel should refresh together once");
+  prefs.panel=0x12121212;LauncherLayout.resumed(home);
+  if(home.recreates!=8 || LauncherLayout.settingsFocus()!=0xffffffff || LauncherLayout.settingsBackground()!=0xff3b3b3bL)
+    throw new AssertionError("Unknown panel color did not restore standard settings");
   prefs.direction="invalid";if(LauncherLayout.horizontal(prefs))throw new AssertionError("Invalid direction enabled");
   prefs.rows=-1;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Invalid row fallback");
   prefs.rows=7;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Excess row fallback");

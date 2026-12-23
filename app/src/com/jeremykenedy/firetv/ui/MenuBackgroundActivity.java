@@ -13,6 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MenuBackgroundActivity extends CardActivity {
+    private static final String[] PANEL_NAMES = {"Default", "Lagoon", "High contrast"};
+    private static final Integer[] PANEL_COLORS = {null, AppearancePresets.LAGOON, AppearancePresets.HIGH_CONTRAST};
     private TextView undoPreset, reduceMotion, style, motion, speed, intensity, brightness, palette;
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;
@@ -55,6 +57,11 @@ public final class MenuBackgroundActivity extends CardActivity {
         });
         undoPreset.setTag("undo_preset");
         addButton(body, undoPreset);
+        TextView colors = button("Settings colors: " + PANEL_NAMES[panelIndex()], new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseSettingsColors(view); }
+        });
+        colors.setTag(AppearancePresets.PANEL_FOCUS);
+        addButton(body, colors);
         reduceMotion = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 SharedPreferences prefs = DeviceSettings.prefs(MenuBackgroundActivity.this);
@@ -208,6 +215,30 @@ public final class MenuBackgroundActivity extends CardActivity {
             }
         }).setNegativeButton("Cancel", null).show();
         RemotePaging.enable(picker);
+    }
+
+    private int panelIndex() {
+        int focus = selectedPanelFocus();
+        for (int i = 1; i < PANEL_COLORS.length; i++) if (PANEL_COLORS[i] == focus) return i;
+        return 0;
+    }
+
+    private void chooseSettingsColors(final View control) {
+        final int current = panelIndex();
+        new AlertDialog.Builder(this).setTitle("Settings colors")
+                .setSingleChoiceItems(PANEL_NAMES, current, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        control.requestFocus();
+                        if (which == current) return;
+                        try {
+                            SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this),
+                                    java.util.Collections.<String, Object>singletonMap(
+                                            AppearancePresets.PANEL_FOCUS, PANEL_COLORS[which]));
+                            recreate();
+                        } catch (java.io.IOException failed) { error(failed); }
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     private void choosePreset(final View control) {

@@ -95,7 +95,7 @@ public final class LauncherLayout {
 
     private static String signature(SharedPreferences preferences) {
         return horizontal(preferences) + ":" + maximumRows(preferences)
-                + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + highContrast();
+                + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + settingsFocus();
     }
 
     private static boolean reducedMotion() {
@@ -110,20 +110,19 @@ public final class LauncherLayout {
         return reducedMotion() ? 0 : 150;
     }
 
-    private static boolean highContrast() {
-        return current != null && current.getInt(AppearancePresets.PANEL_FOCUS, 0) == AppearancePresets.HIGH_CONTRAST;
-    }
-
     public static long settingsBackground() {
-        return highContrast() ? 0xff000000L : 0xff3b3b3bL;
+        int color = settingsFocus();
+        if (color == AppearancePresets.LAGOON) return 0xff0b1c29L;
+        return color == AppearancePresets.HIGH_CONTRAST ? 0xff000000L : 0xff3b3b3bL;
     }
 
     public static int settingsFocus() {
-        return highContrast() ? AppearancePresets.HIGH_CONTRAST : 0xffffffff;
+        return current == null ? 0xffffffff
+                : AppearancePresets.panelColor(current.getInt(AppearancePresets.PANEL_FOCUS, 0));
     }
 
     public static float settingsLabelAlpha(float normal) {
-        return highContrast() ? 1f : normal;
+        return settingsFocus() == AppearancePresets.HIGH_CONTRAST ? 1f : normal;
     }
 
     static boolean horizontal(SharedPreferences preferences) {

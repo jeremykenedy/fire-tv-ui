@@ -21,6 +21,10 @@ final class AppearancePresets {
 
     private AppearancePresets() {}
 
+    static int panelColor(int color) {
+        return color == LAGOON || color == HIGH_CONTRAST ? color : 0xffffffff;
+    }
+
     static Map<String, Object> values(int choice) {
         if (choice < 0 || choice >= NAMES.length) throw new IllegalArgumentException("Choose an available appearance preset.");
         Map<String, Object> values = new LinkedHashMap<>();
@@ -34,7 +38,7 @@ final class AppearancePresets {
         Integer border = BORDERS[choice];
         boolean contrast = border != null && border == HIGH_CONTRAST;
         values.put("icon_focus_border", border);
-        values.put(PANEL_FOCUS, contrast || (border != null && border == LAGOON) ? border : null);
+        values.put(PANEL_FOCUS, border != null && panelColor(border) != 0xffffffff ? border : null);
         values.put("icon_focus_border_opacity", choice == 0 ? null : contrast ? 100 : 90);
         return values;
     }
