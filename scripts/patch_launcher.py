@@ -55,6 +55,13 @@ def patch_app_manager(text):
     for old, new in ((120, 96), (50, 80), (100, 128)):
         width = f'    const/16 v5, {old:#x}\n\n    int-to-float v5, v5'
         header = replace_once(header, width, width.replace(f'{old:#x}', f'{new:#x}'))
+    # Leave room above the first focused row for the Apps heading at 200% text.
+    header = replace_once(header,
+        '    invoke-static {v3, v7}, Landroidx/compose/foundation/layout/a;->i(LZ/o;F)LZ/o;',
+        '    const/high16 v10, 0x41800000\n'
+        '    invoke-static {v3, v7, v10}, Landroidx/compose/foundation/layout/a;->j(LZ/o;FF)LZ/o;')
+    header = replace_once(header, '    const/16 v10, 0x18\n\n    int-to-float v10, v10',
+                          '    const/16 v10, 0xc\n\n    int-to-float v10, v10')
     # The optional diamond shares the Icon width. Reserve space only when it is shown.
     diamond = '    const-string v5, "\\u25c6"\n\n    goto :goto_11\n\n    :cond_24\n    const-string v5, ""'
     header = replace_once(header, diamond,
@@ -159,7 +166,8 @@ def patch_app_manager(text):
         '    if-eqz v63, :apps_full_height\n'
         '    move-object v7, v8\n'
         '    goto :apps_align\n'
-        '    :apps_full_height\n' + height.replace('    sget-object', '    :apps_align\n    sget-object'))
+        '    :apps_full_height\n'
+        '    const v7, 0x3f666666    # 0.9f\n' + height.replace('    sget-object', '    :apps_align\n    sget-object'))
     body = ('    move-wide v5, v7\n\n    move-object v7, v11\n\n'
             '    move-object/from16 v11, v23\n\n    const/high16 v8, 0x3f800000    # 1.0f')
     # Read the completion flag from the same launcher state as the dismiss callback.

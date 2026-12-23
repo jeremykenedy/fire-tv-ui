@@ -88,12 +88,15 @@ class MenuNavigationChecks(unittest.TestCase):
             self.adb('shell', 'settings', 'put', 'system', 'font_scale', '2.0')
             panel = self.open_app_manager()
 
-            def height(label):
-                node = panel.find(f".//node[@text='{label}']")
-                self.assertIsNotNone(node, label)
+            def height(label, index=0):
+                nodes = panel.findall(f".//node[@text='{label}']")
+                self.assertTrue(nodes, label)
+                node = nodes[index]
                 _, top, _, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
                 return bottom - top
 
+            # The background UI settings menu can also expose an Apps row.
+            self.assertGreaterEqual(height('Apps', -1), height('App') * 0.75)
             self.assertEqual(height('Icon'), height('App'))
             self.assertEqual(height('Settings'), height('App'))
             self.assertGreaterEqual(height('Pick'), height('Save'))
