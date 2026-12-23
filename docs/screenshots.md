@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.6 (code 146) on Google TV API 34 at 1920x1080. The list and Home shortcuts reflect the apps on this test device.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-manager-ui1516-code146-api34.png" alt="Fire TV UI 1.51.6 App Manager with the first Hide checkbox selected"><br>App Manager with the first Hide checkbox selected</td>
+    <td><img src="../art/screenshots/app-manager-hide-cards-ui1516-code146-api34.png" alt="Fire TV UI 1.51.6 Hide Cards selected for Play Store before saving"><br>Hide Cards selected for Play Store before saving</td>
+    <td><img src="../art/screenshots/home-ui1516-code146-api34.png" alt="Fire TV UI 1.51.6 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1516-code146-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.51.6.md).
+
+## Historical stable 1.51.5 interface
+
 Fire TV UI 1.51.5 (code 145) on Google TV API 34 at 1920x1080. The installed apps on this emulator determine which shortcuts and updates appear.
 
 <table>

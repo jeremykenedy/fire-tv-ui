@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.5) | [Upgrade guide](docs/releases/v1.51.5.md)
+[Download Fire TV UI 1.51.6](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.6) | [Upgrade guide](docs/releases/v1.51.6.md)
 
-[![Fire TV UI 1.51.5 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui1515-code145-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.51.6 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui1516-code146-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.51.5. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.51.6. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -66,7 +66,7 @@ Choose **Startup and protection** in Settings to enable or disable Fire TV UI as
 | Feature | What it does | Guide |
 | --- | --- | --- |
 | Illustrated Help | Press Right to open related settings or Select to enlarge an example. | [Help](docs/configuration.md#help) |
-| App Manager | Save visibility changes or press Back to discard them and return to Apps. | [App Manager](docs/configuration.md#app-manager) |
+| App Manager | See when apps are loading, then change which apps and cards appear. | [App Manager](docs/configuration.md#app-manager) |
 | Home layout | Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
 | Featured cards | Show shared recommendations and personal Plex feeds. Choose combined or separate new releases and filter Plex activity by viewer. Hide titles and adjust card size and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
@@ -188,9 +188,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Aerial Views update with Install update selected in Fire TV UI 1.51.5 on Google TV](art/screenshots/updates-fresh-ui1515-code145-api34.png)](docs/screenshots.md#current-stable-interface)
+[![App Manager with the first Hide checkbox selected in Fire TV UI 1.51.6 on Google TV](art/screenshots/app-manager-ui1516-code146-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Individual app refresh in Fire TV UI 1.51.5](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [App Manager startup in Fire TV UI 1.51.6](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

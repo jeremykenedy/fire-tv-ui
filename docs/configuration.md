@@ -15,7 +15,9 @@
 
 ## App Manager
 
-Open **Settings > UI settings > Apps**. Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save** and press Select to keep the changes. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
+Open **Settings > UI settings > Apps**. If the launcher is still finding installed apps, wait for the list or press Back to leave. When the list appears, focus starts on the first **Hide** checkbox. If Android returns no apps, press Back to return to settings. Save is available only with a populated list.
+
+Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save** and press Select to keep the changes. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
 
 ## Help
 

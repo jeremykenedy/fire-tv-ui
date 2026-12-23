@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.6 App Manager startup](releases/v1.51.6.md)
+
 - [Fire TV UI 1.51.5 Individual app refresh](releases/v1.51.5.md)
 
 - [Fire TV UI 1.51.4 Individual check results](releases/v1.51.4.md)

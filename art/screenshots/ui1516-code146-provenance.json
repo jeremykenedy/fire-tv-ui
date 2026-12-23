@@ -1,0 +1,26 @@
+{
+  "version": "1.51.6",
+  "versionCode": 146,
+  "apkSha256": "677bb59ef1cc6cd50d1f219f3e25bc3067f995f2a95f1ea746ca713354dcd215",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "19f0f9821a703ec777662c32467e42ca6f05356f",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.5 installation. The list and Home shortcuts reflect the apps on this test device.",
+  "images": [
+    {
+      "file": "art/screenshots/app-manager-ui1516-code146-api34.png",
+      "sha256": "fd575c1e04de18444f74399ae4f2239be86e8553489aa1e5ef02d34e5b18ca2b",
+      "caption": "App Manager with the first Hide checkbox selected"
+    },
+    {
+      "file": "art/screenshots/app-manager-hide-cards-ui1516-code146-api34.png",
+      "sha256": "b0d418cedafd3659ffbdd923bc8555e186f7a1e0ff9586fffc559107f8f93fd0",
+      "caption": "Hide Cards selected for Play Store before saving"
+    },
+    {
+      "file": "art/screenshots/home-ui1516-code146-api34.png",
+      "sha256": "f7231d6ff89a724431d69fac94d89797b2281c20e068b619647d9bf9222801de",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}
