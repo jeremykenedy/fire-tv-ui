@@ -1,0 +1,26 @@
+{
+  "version": "1.62.0",
+  "versionCode": 170,
+  "apkSha256": "de2089f5a242558ad251348d28d895ad57f12b3dc9b695e053a39c0d974f644c",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "aa0fcc98f264df1d3a8b4603cba1f33ff56b9c3e",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.61.0 installation. The circle stays still by default. The two examples show optional animation and the reduced motion setting.",
+  "images": [
+    {
+      "file": "art/screenshots/breathing-break-ui1620-code170-api34.png",
+      "sha256": "6a61ef875f04587eaf6b78fd59360ede6936c3127bdbf2f0a79541281a49e855",
+      "caption": "Breathing break with optional circle motion"
+    },
+    {
+      "file": "art/screenshots/breathing-still-ui1620-code170-api34.png",
+      "sha256": "4223db54803552a985aa06a95eaf935131208635c27f73adcded037fc2cdc125",
+      "caption": "Still circle with reduced motion enabled"
+    },
+    {
+      "file": "art/screenshots/home-ui1620-code170-api34.png",
+      "sha256": "36105378ae7a89f98a6b6bf25d44c9924ec8799ca6a5aba3d6abf71b244517be",
+      "caption": "Home with Breathing break and Daily puzzle"
+    }
+  ]
+}

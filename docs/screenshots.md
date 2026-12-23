@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.62.0 (code 170) on Google TV API 34 at 1920x1080. The circle stays still by default. The two examples show optional animation and the reduced motion setting.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/breathing-break-ui1620-code170-api34.png" alt="Fire TV UI 1.62.0 Breathing break with optional circle motion"><br>Breathing break with optional circle motion</td>
+    <td><img src="../art/screenshots/breathing-still-ui1620-code170-api34.png" alt="Fire TV UI 1.62.0 Still circle with reduced motion enabled"><br>Still circle with reduced motion enabled</td>
+    <td><img src="../art/screenshots/home-ui1620-code170-api34.png" alt="Fire TV UI 1.62.0 Home with Breathing break and Daily puzzle"><br>Home with Breathing break and Daily puzzle</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1620-code170-provenance.json) include APK and image hashes. See [Breathing break](configuration.md#breathing-break) and the [upgrade guide](releases/v1.62.0.md).
+
+## Historical stable 1.61.0 interface
+
 Fire TV UI 1.61.0 (code 169) on Google TV API 34 at 1920x1080. The puzzle, hint and Home tile show the same board on the same local date.
 
 <table>

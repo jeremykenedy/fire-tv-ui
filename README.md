@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.61.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.61.0) | [Upgrade guide](docs/releases/v1.61.0.md)
+[Download Fire TV UI 1.62.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.62.0) | [Upgrade guide](docs/releases/v1.62.0.md)
 
-[![Fire TV UI 1.61.0 Home with daily puzzle progress and a recipe on Google TV](art/screenshots/home-ui1610-code169-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.62.0 Home with Breathing break and Daily puzzle on Google TV](art/screenshots/home-ui1620-code170-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.61.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.62.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -99,6 +99,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
+| Breathing break | Start a silent one-minute timer with text cues and an optional moving circle. | [Breathing break](docs/configuration.md#breathing-break) |
 | Daily puzzle | Match the target with one number per row and column. Resume your picks on this TV. | [Daily puzzle](docs/configuration.md#daily-puzzle) |
 | Recipe of the Day | Read a recipe for two offline or scan its code to open it on a phone. | [Recipe collection](docs/recipes.md) |
 | Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
@@ -197,9 +198,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Daily puzzle with two saved picks after restarting in Fire TV UI 1.61.0 on Google TV](art/screenshots/daily-puzzle-ui1610-code169-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Breathing break with optional circle motion in Fire TV UI 1.62.0 on Google TV](art/screenshots/breathing-break-ui1620-code170-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Daily puzzle in Fire TV UI 1.61.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Breathing break in Fire TV UI 1.62.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

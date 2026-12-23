@@ -173,6 +173,14 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Breathing break
+
+Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Breathing break**. Both widget sizes open the same controls. Press **Start** to begin a silent, one-minute countdown. The text alternates between **Breathe in** and **Breathe out** every three seconds.
+
+The circle stays still unless you choose **Animate circle**. That choice stays on this TV. [Reduce motion](backgrounds-and-overlays.md#reduce-motion) or disabled Android animations keep the circle still even if you previously turned animation on.
+
+Press **Pause** and **Resume** to continue where you left off. The timer pauses if another window takes focus. **End break** returns to the starting screen. Back closes the break and returns to Home. A finished timer waits for you to choose **Start again**.
+
 ## Daily puzzle
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Daily puzzle** and select either size. Open the widget to see a grid of 16 numbers, the target and your running total.
