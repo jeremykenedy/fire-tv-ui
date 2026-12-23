@@ -95,6 +95,22 @@ def patch_menu_select(text):
 
 
 def patch_tile_appearance(class_paths):
+    # The app list, tile model and banner renderer each resolve their own title.
+    for owner, registers in [('LQ3/B7;', 'v1, v5'), ('LQ3/F3;', 'v0, p1'),
+                             ('Landroid/support/v4/media/session/b;', 'p2, p1')]:
+        path = class_paths[owner]
+        path.write_text(replace_once(path.read_text(),
+            f'    invoke-virtual {{{registers}}}, Landroid/content/pm/ResolveInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;',
+            f'    invoke-static {{{registers}}}, Lcom/jeremykenedy/firetv/ui/AppLabels;->load(Landroid/content/pm/ResolveInfo;Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;'))
+
+    artwork = class_paths['LQ3/A7;']
+    artwork.write_text(replace_once(artwork.read_text(),
+        '    const-string v14, "default_"',
+        '    move-object/from16 v14, v28\n'
+        '    iget-object v14, v14, LQ3/q;->a:Ljava/lang/String;\n'
+        '    invoke-static {v14}, Lcom/jeremykenedy/firetv/ui/AppLabels;->cachePrefix(Ljava/lang/String;)Ljava/lang/String;\n'
+        '    move-result-object v14'))
+
     keys = class_paths['LQ3/a1;']
     keys.write_text(patch_menu_select(keys.read_text()))
     menu = class_paths['LA3/a;']

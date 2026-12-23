@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -67,9 +69,10 @@ public final class AppPin {
         if (!store.locked()) return false;
         String label;
         try {
-            label = activity.getPackageManager().getActivityInfo(intent.getComponent(), 0)
-                    .loadLabel(activity.getPackageManager()).toString();
-        } catch (android.content.pm.PackageManager.NameNotFoundException missing) {
+            PackageManager manager = activity.getPackageManager();
+            ActivityInfo info = manager.getActivityInfo(intent.getComponent(), 0);
+            label = AppLabels.label(info.loadLabel(manager), info, manager);
+        } catch (PackageManager.NameNotFoundException missing) {
             label = app;
         }
         new AppPin(activity, store, label, Step.OPEN, new Intent(intent));
