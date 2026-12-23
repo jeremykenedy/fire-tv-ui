@@ -154,7 +154,11 @@ For a daily schedule, select each saved dashboard and choose **Set daily start**
 
 Interval rotation and daily scheduling require two different orders. Removing a dashboard leaves the regular order in effect if there are too few orders left or you removed the fixed dashboard. Select a saved dashboard to replace its positions with the current order or remove it.
 
-Only positions change. Widgets, feeds, hidden items and app order keep their settings. New feeds appear at the end and missing feeds return to their saved positions when available. Dashboard orders and start times stay on this TV and are excluded from portable backups.
+To customize one layout, select its saved dashboard and open **Choose card feeds**. Uncheck feeds to hide them on that dashboard and choose **Save**. Choose **Cancel** or press Back to discard changes. The dashboard shows a count of hidden feeds. Check a feed again to bring it back.
+
+A feed you hide here leaves no gap, even with reserved spaces on. App, channel and title settings still apply across all layouts. Checking a feed here cannot bring back a channel hidden globally. Regular order ignores dashboard choices.
+
+New feeds appear at the end and missing feeds return to their saved positions when available. Replacing an order keeps that dashboard’s feed choices. Removing the dashboard clears them. Orders, feed choices and start times stay on this TV and are excluded from portable backups.
 
 ## Household slideshow
 

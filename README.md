@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.78.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.78.0) | [Upgrade guide](docs/releases/v1.78.0.md)
+[Download Fire TV UI 1.79.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.79.0) | [Upgrade guide](docs/releases/v1.79.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -115,7 +115,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Daily puzzle | Match the target with one number per row and column. Resume your picks on this TV. | [Daily puzzle](docs/configuration.md#daily-puzzle) |
 | Recipe of the Day | Read a recipe for two offline or scan its code to open it on a phone. | [Recipe collection](docs/recipes.md) |
 | Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
-| Dashboard rotation | Keep a dashboard on Home, set daily start times or rotate up to three saved orders while idle. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
+| Dashboard rotation | Pick feeds for each dashboard. Keep one layout on Home, set daily start times or rotate up to three saved orders while idle. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
