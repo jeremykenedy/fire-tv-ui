@@ -1332,7 +1332,20 @@ def patch(decoded):
         '    invoke-virtual {v1, v2}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V',
         '    :pswitch_2\n'
         '    invoke-static {v1}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->open(Landroid/content/Context;)V')
-    project.write_text(text)
+    settings = 'Lcom/jeremykenedy/firetv/ui/SystemSettings;->open(Landroid/content/Context;'
+    start_activity = 'Landroid/content/Context;->startActivity(Landroid/content/Intent;)V'
+    project.write_text(replace_once(text,
+        'invoke-virtual {v1, v2}, ' + start_activity,
+        'invoke-static {v1, v2}, ' + settings + 'Landroid/content/Intent;)V'))
+
+    panel = class_paths['LQ3/i4;']
+    text = panel.read_text()
+    direct = 'invoke-virtual {v1, v0}, ' + start_activity
+    fallback = 'LQ3/M7;->z(Landroid/content/Context;Landroid/content/Intent;Landroid/content/Intent;)V'
+    if text.count(direct) != 2 or text.count(fallback) != 4:
+        raise ValueError('Unexpected status bar shortcut handlers')
+    text = text.replace(direct, 'invoke-static {v1, v0}, ' + settings + 'Landroid/content/Intent;)V')
+    panel.write_text(text.replace(fallback, settings + 'Landroid/content/Intent;Landroid/content/Intent;)V'))
 
     boot = class_paths['Lcom/overdevs/at4k/BootReceiver;']
     boot.write_text(replace_method(boot.read_text(),
