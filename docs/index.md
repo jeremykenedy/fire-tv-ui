@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.87.0 Plex ratings and review links](releases/v1.87.0.md)
+
 - [Fire TV UI 1.86.0 Library filters for What to Watch](releases/v1.86.0.md)
 
 - [Fire TV UI 1.85.0 Why this pick?](releases/v1.85.0.md)
