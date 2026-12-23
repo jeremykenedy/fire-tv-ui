@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.14 (code 154) on Google TV API 34 at 1920x1080. These screens show where to refresh personal cards on a TV without a linked account.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-refresh-ui15114-code154-api34.png" alt="Fire TV UI 1.51.14 Refresh my library cards in Plex setup"><br>Refresh my library cards in Plex setup</td>
+    <td><img src="../art/screenshots/plex-setup-ui15114-code154-api34.png" alt="Fire TV UI 1.51.14 Connect your own Plex library in Featured cards"><br>Connect your own Plex library in Featured cards</td>
+    <td><img src="../art/screenshots/home-ui15114-code154-api34.png" alt="Fire TV UI 1.51.14 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15114-code154-provenance.json) include APK and image hashes. See [Personal Plex server](featured-cards.md#personal-plex-server) and the [upgrade guide](releases/v1.51.14.md).
+
+## Historical stable 1.51.13 interface
+
 Fire TV UI 1.51.13 (code 153) on Google TV API 34 at 1920x1080. These screens show the path to Plex activity settings before linking an account.
 
 <table>
