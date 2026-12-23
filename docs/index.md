@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.15 Home button recovery](releases/v1.51.15.md)
+
 - [Fire TV UI 1.51.14 Opening Plex cards](releases/v1.51.14.md)
 
 - [Fire TV UI 1.51.13 Plex activity users](releases/v1.51.13.md)

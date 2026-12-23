@@ -1,0 +1,26 @@
+{
+  "version": "1.51.15",
+  "versionCode": 155,
+  "apkSha256": "114cf07d850de64ef7fcf9972a3c25ac20aa93539867edfabe0c0b9bfdbc12a8",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "b0724c0970cb38de9b5ba858c47d7eb44600e5ac",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.14 installation through a 1.51.15 candidate to the final signed build. The Startup and protection screen shows the saved Home choice. The option to disable it appears when it is on.",
+  "images": [
+    {
+      "file": "art/screenshots/startup-home-ui15115-code155-api34.png",
+      "sha256": "ff3dd303cacd9da6318d8884686328d22873b73ae7b8bfc8331f47316373d1a6",
+      "caption": "Startup and protection with Home enabled"
+    },
+    {
+      "file": "art/screenshots/settings-menu-ui15115-code155-api34.png",
+      "sha256": "1a83ebafd70bb230722bb88b19f9b06ba4a1646ac67e4a53351d84f102bfe66c",
+      "caption": "Startup and protection in the Settings menu"
+    },
+    {
+      "file": "art/screenshots/home-ui15115-code155-api34.png",
+      "sha256": "954eee1360b200fd1248698d8bd09b7c378157dedcb6d650d1081c9de3057281",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}

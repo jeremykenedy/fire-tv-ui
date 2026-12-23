@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.14](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.14) | [Upgrade guide](docs/releases/v1.51.14.md)
+[Download Fire TV UI 1.51.15](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.15) | [Upgrade guide](docs/releases/v1.51.15.md)
 
-[![Fire TV UI 1.51.14 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui15114-code154-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.51.15 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui15115-code155-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.51.14. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.51.15. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -59,7 +59,7 @@ Press **Back** or **Menu** to dismiss the Settings panel. **Home** returns to th
 
 Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Timers, the installation catalog and memory usage remain available.
 
-Choose **Startup and protection** in Settings to enable or disable Fire TV UI as the startup and Home app, protect selected settings from reversion, or block Amazon update traffic locally. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
+In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. If Android misses the launcher during startup, pressing Home checks again. You can also protect selected settings or block Amazon update traffic locally. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
 
 ## Features
 
@@ -188,9 +188,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Refresh my library cards in Plex setup in Fire TV UI 1.51.14 on Google TV](art/screenshots/plex-refresh-ui15114-code154-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Startup and protection with Home enabled in Fire TV UI 1.51.15 on Google TV](art/screenshots/startup-home-ui15115-code155-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Opening Plex cards in Fire TV UI 1.51.14](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Home button recovery in Fire TV UI 1.51.15](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

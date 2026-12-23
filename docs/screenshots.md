@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.15 (code 155) on Google TV API 34 at 1920x1080. The Startup and protection screen shows the saved Home choice. The option to disable it appears when it is on.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/startup-home-ui15115-code155-api34.png" alt="Fire TV UI 1.51.15 Startup and protection with Home enabled"><br>Startup and protection with Home enabled</td>
+    <td><img src="../art/screenshots/settings-menu-ui15115-code155-api34.png" alt="Fire TV UI 1.51.15 Startup and protection in the Settings menu"><br>Startup and protection in the Settings menu</td>
+    <td><img src="../art/screenshots/home-ui15115-code155-api34.png" alt="Fire TV UI 1.51.15 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15115-code155-provenance.json) include APK and image hashes. See [Startup and protection](device-controls.md#startup-and-protection) and the [upgrade guide](releases/v1.51.15.md).
+
+## Historical stable 1.51.14 interface
+
 Fire TV UI 1.51.14 (code 154) on Google TV API 34 at 1920x1080. These screens show where to refresh personal cards on a TV without a linked account.
 
 <table>
