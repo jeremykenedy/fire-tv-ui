@@ -50,6 +50,16 @@ public final class StagedUpdateTest {
         checks++;
     }
 
+    private static void requireResend() throws Exception {
+        try {
+            StagedUiUpdate.load(context);
+            throw new AssertionError("Unavailable computer update was offered");
+        } catch (IllegalStateException expected) {
+            if (!expected.getMessage().contains("send")) throw expected;
+            checks++;
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         File base=new File(args[0]);
         File cache=new File(base,"cache"); cache.mkdir(); context=new Context(cache);
@@ -81,6 +91,14 @@ public final class StagedUpdateTest {
         if(StagedUiUpdate.load(context)!=null)throw new AssertionError("Expired private metadata was offered"); checks++;
         Files.writeString(cached.toPath(),accepted);
         Files.delete(new File(Environment.folder,StagedUiUpdate.APK_NAME).toPath()); reject(release());
+        requireResend();
+        Files.write(StagedUiUpdate.apk().toPath(),new byte[]{4,5,7});
+        requireResend();
+        Files.write(StagedUiUpdate.apk().toPath(),APK);
+        BackupStore.access=false;
+        requireResend();
+        BackupStore.access=true;
+        if (StagedUiUpdate.load(context)==null) throw new AssertionError("Restored file not recognized");
         System.out.println("Private UI staging checks passed: "+checks);
     }
 }

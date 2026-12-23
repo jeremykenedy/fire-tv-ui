@@ -79,7 +79,15 @@ final class StagedUiUpdate {
             if (!UpdateVersions.cacheFresh(metadata.getLong("checked_at"), System.currentTimeMillis())) {
                 return null;
             }
-            return new Release(metadata, context.getPackageName());
+            Release release = new Release(metadata, context.getPackageName());
+            if (!BackupStore.hasAccess()) {
+                throw new IllegalStateException("Restore TV storage access, then send the update from your computer again.");
+            }
+            File file = apk();
+            if (!file.isFile() || !UpdateVersions.matchesInstalledApk(file, release.entry.bytes, release.entry.sha256)) {
+                throw new IllegalStateException("The update file is missing or changed. Please send it from your computer again.");
+            }
+            return release;
         }
     }
 
