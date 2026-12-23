@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.51.13 Plex activity users](releases/v1.51.13.md)
+
 - [Fire TV UI 1.51.12 Plex library refresh](releases/v1.51.12.md)
 
 - [Fire TV UI 1.51.11 Card source refresh](releases/v1.51.11.md)

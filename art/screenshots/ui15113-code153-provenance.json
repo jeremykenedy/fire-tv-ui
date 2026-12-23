@@ -1,0 +1,26 @@
+{
+  "version": "1.51.13",
+  "versionCode": 153,
+  "apkSha256": "c8b5924f9bf83e5caec581dc232e0f52388b6f7108b5b70f767603ae9a5162f4",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "db01099b35213e7323f325a87dbaabe1aed55d35",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.12 installation. These screens show the path to Plex activity settings before linking an account.",
+  "images": [
+    {
+      "file": "art/screenshots/plex-activity-users-ui15113-code153-api34.png",
+      "sha256": "f96da8ca650a5b25b2334ab3856449206188b1d4a3beb5cd76197459de18ac10",
+      "caption": "Library feeds and activity users in Plex setup"
+    },
+    {
+      "file": "art/screenshots/plex-setup-ui15113-code153-api34.png",
+      "sha256": "5b6cbcdb3ef4d65abb2ab186cd75e83f2f90058616d72e5a9bca105d1f460ab7",
+      "caption": "Connect your own Plex library in Featured cards"
+    },
+    {
+      "file": "art/screenshots/home-ui15113-code153-api34.png",
+      "sha256": "893153b4e3c1e3b6c08d6453058d308f3cc43b77e09f869cd01ba5cecefbdb19",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}
