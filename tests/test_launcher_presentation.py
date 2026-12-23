@@ -44,6 +44,11 @@ public class HomePresentationTest {
   if(replacement.resets!=1) throw new AssertionError("Rapid Home queued duplicate popup resets");
   Activity next=new Activity(); next.focused=false;
   HomePresentation.resumed(next); HomePresentation.closeTransientWindow(next);
+  HomePresentation.paused(next); HomePresentation.closeTransientWindow(next);
+  if(next.resets!=0) throw new AssertionError("Home before first focus recreated the replacement");
+  HomePresentation.resumed(next);
+  HomePresentation.focused(next);
+  HomePresentation.paused(next); HomePresentation.closeTransientWindow(next);
   if(next.resets!=1) throw new AssertionError("Replacement lost its own popup dismissal");
  }
 }''')

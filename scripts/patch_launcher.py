@@ -574,6 +574,11 @@ def patch(decoded):
         '    const/4 v1, 0x1\n'
         '    invoke-static {v1}, Lcom/jeremykenedy/firetv/ui/MenuBackgroundView;->resumed(Z)V')
     text = replace_method(text, resume_signature, resume)
+    text += '\n.method public onWindowFocusChanged(Z)V\n    .locals 0\n'
+    text += '    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V\n'
+    text += '    if-eqz p1, :done\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->focused(Landroid/app/Activity;)V\n'
+    text += '    :done\n    return-void\n.end method\n'
     text += '\n.method public onPause()V\n    .locals 1\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'

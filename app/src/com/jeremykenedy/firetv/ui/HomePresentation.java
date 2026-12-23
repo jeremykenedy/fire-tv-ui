@@ -7,11 +7,17 @@ import java.lang.ref.WeakReference;
 public final class HomePresentation {
     private static WeakReference<Activity> resumed = new WeakReference<>(null);
     private static WeakReference<Activity> pausedPopup = new WeakReference<>(null);
+    private static WeakReference<Activity> focused = new WeakReference<>(null);
 
     private HomePresentation() {}
 
+    public static void focused(Activity activity) {
+        focused = new WeakReference<>(activity);
+    }
+
     public static void resumed(Activity activity) {
         resumed = new WeakReference<>(activity);
+        if (activity.hasWindowFocus()) focused(activity);
         pausedPopup.clear();
     }
 
@@ -24,12 +30,14 @@ public final class HomePresentation {
     }
 
     public static void closeTransientWindow(Activity activity) {
+        // A replacement window waiting for its first focus is not a popup.
+        if (focused.get() != activity) return;
         // The pinned launcher has composition-local popup state. Retain its reset
         // only for a popup owning focus; normal Home and app returns keep the scene.
         if (pausedPopup.get() == activity
                 || (resumed.get() == activity && !activity.hasWindowFocus())) {
             // Recreation is asynchronous. Consume this popup before another Home or pause arrives.
-            if (resumed.get() == activity) resumed.clear();
+            focused.clear();
             pausedPopup.clear();
             activity.recreate();
         }
