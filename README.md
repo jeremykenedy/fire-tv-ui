@@ -20,9 +20,9 @@
 
 [Download Fire TV UI 1.73.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.73.3) | [Upgrade guide](docs/releases/v1.73.3.md)
 
-[![Fire TV UI 1.73.3 Home with Settings, YouTube and Play Store on Google TV](art/screenshots/home-ui1733-code202-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.73.3. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Original Home layout on a physical Fire TV, captured in 1.4.1.*
 
 ## Table of Contents
 
@@ -206,9 +206,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![UI settings with Layout and focus highlighted without zoom in Fire TV UI 1.73.3 on Google TV](art/screenshots/steady-selection-ui1733-code202-api34.png)](docs/screenshots.md#current-stable-interface)
-
-See [Reduced motion in Settings in Fire TV UI 1.73.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+[View the original Fire TV app grid](docs/screenshots.md#current-stable-interface). The apps, inputs and order depend on your setup.
 
 ## License
 

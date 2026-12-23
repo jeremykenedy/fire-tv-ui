@@ -2,17 +2,14 @@
 
 ## Current stable interface
 
-Fire TV UI 1.73.3 (code 202) on Google TV API 34 at 1920x1080. Reduce motion keeps the selected menu row the same width as its neighbors.
+![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](../art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)
 
-<table>
-  <tr>
-    <td><img src="../art/screenshots/steady-selection-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 UI settings with Layout and focus highlighted without zoom"><br>UI settings with Layout and focus highlighted without zoom</td>
-    <td><img src="../art/screenshots/motion-switch-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 Reduce motion enabled in Backgrounds and overlays"><br>Reduce motion enabled in Backgrounds and overlays</td>
-    <td><img src="../art/screenshots/home-ui1733-code202-api34.png" alt="Fire TV UI 1.73.3 Home after restoring the original motion setting"><br>Home after restoring the original motion setting</td>
-  </tr>
-</table>
+The original Home layout above was captured on a physical Fire TV running 1.4.1. Your installed apps, inputs and saved order determine which tiles appear.
 
-[Capture details](../art/screenshots/ui1733-code202-provenance.json) include APK and image hashes. See [Reduce motion](backgrounds-and-overlays.md#reduce-motion) and the [upgrade guide](releases/v1.73.3.md).
+[Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus)
+
+<details>
+<summary>Historical screenshots and test captures</summary>
 
 ## Historical stable 1.73.2 interface
 
@@ -2243,3 +2240,5 @@ Captured on Fire TV hardware and documented TV emulators. Existing launcher and 
 ## Existing catalog previews
 
 Earlier catalog images and their release provenance remain recorded in [screensaver previews](screensaver-previews.md). Listing an existing stable release is not a claim that its visual design has received new acceptance.
+
+</details>
