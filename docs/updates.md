@@ -7,9 +7,12 @@ Open **Settings > Updates** (also available through Advanced), or **Screensavers
 | Button | Action |
 | --- | --- |
 | Up or Down | Move to the main action on the previous or next row. |
-| Right | Move to **Release details** when an app has a checked release. |
+| Menu | Jump to the next available install button. From the last one, return to the first. |
+| Right | From **Check for updates**, jump to the first available update. On an app, move to **Release details** when a checked release is available. |
 | Left | Return to the main action on that row. |
 | Select | Run the focused action. Android asks for confirmation before installing. |
+
+The shortcuts move focus only. Press Select to start the focused action. Menu skips blocked releases, pending checks and apps without an update. If no install action is available, focus stays in place.
 
 The list keeps the selected app, result and action in view when a check finishes. With very large text, a row may be taller than the list. The focused action then takes priority.
 
