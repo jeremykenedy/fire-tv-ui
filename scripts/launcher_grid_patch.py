@@ -26,6 +26,13 @@ def patch_launcher_grid(paths):
                 '    move-result-object ' + register + '\n\n')
         path.write_text(once(path.read_text(), anchor, call + anchor))
 
+    grid = paths['LQ3/M7;']
+    move = '    invoke-virtual {p0, v4}, LQ3/T3;->P(Ljava/util/List;)V'
+    grid.write_text(once(grid.read_text(), move,
+                         '    invoke-static {p1, v4}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+                         '->movedOrder(Landroid/content/SharedPreferences;Ljava/util/List;)Ljava/util/ArrayList;\n'
+                         '    move-result-object v4\n\n' + move))
+
     destination = paths['LQ3/Z4;'].parent.parent / 'com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
 

@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical"; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:rows;} public String getString(String key,String fallback){return direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows; public boolean allApps; public boolean getBoolean(String key,boolean fallback){return allApps;} public String direction="vertical", order="", legacy=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:rows;} public String getString(String key,String fallback){return key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             activity.write_text('package android.app; public class Activity { public int recreates; public void recreate(){recreates++;} }')
@@ -78,6 +78,15 @@ public class LauncherLayoutTest {
   String[] invalid={"", "0", "1", "2", "13", "-3", "2.5", "abc", "999999999999999"};
   for(String value:invalid){try{LauncherLayout.parseColumns(value);throw new AssertionError(value);}catch(IllegalArgumentException expected){}}
   SharedPreferences prefs=new SharedPreferences(); prefs.value=6;
+  prefs.order="app.one,tvinput_name:HDMI 1,folder://media,app.one,missing.app";
+  java.util.List<String> moved=java.util.Arrays.asList("folder://media","app.one","app.new");
+  java.util.List<String> expected=java.util.Arrays.asList("folder://media","tvinput_name:HDMI 1","app.one","missing.app","app.new");
+  if(!LauncherLayout.movedOrder(prefs,moved).equals(expected))throw new AssertionError("Move lost a saved position");
+  prefs.legacy=prefs.order; prefs.order="";
+  if(!LauncherLayout.movedOrder(prefs,moved).equals(expected))throw new AssertionError("Lost legacy order");
+  prefs.order=String.join(",",expected);
+  moved=java.util.Arrays.asList("tvinput_name:HDMI 1","app.one","folder://media","missing.app","app.new");
+  if(!LauncherLayout.movedOrder(prefs,moved).equals(moved))throw new AssertionError("Returning input could not move");
   if(LauncherLayout.columns(prefs)!=6) throw new AssertionError("Existing choice changed");
   prefs.value=16;if(LauncherLayout.columns(prefs)!=16)throw new AssertionError("Legacy choice removed");
   prefs.value=0;if(LauncherLayout.columns(prefs)!=5)throw new AssertionError("Invalid grid fallback");

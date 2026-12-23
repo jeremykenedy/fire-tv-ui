@@ -3,6 +3,7 @@ package com.jeremykenedy.firetv.ui;
 import android.content.SharedPreferences;
 import android.app.Activity;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.WeakHashMap;
@@ -20,6 +21,20 @@ public final class LauncherLayout {
 
     public static List<String> uniqueOrder(List<String> saved) {
         return new ArrayList<>(new LinkedHashSet<>(saved));
+    }
+
+    public static ArrayList<String> movedOrder(SharedPreferences preferences, List<String> visible) {
+        String saved = preferences.getString("display_order", "");
+        if (saved.isEmpty()) saved = preferences.getString("app_order", "");
+        LinkedHashSet<String> available = new LinkedHashSet<>(visible);
+        ArrayList<String> result = new ArrayList<>();
+        int next = 0;
+        // Fill the visible slots in remote order, leaving unavailable tiles in place.
+        for (String id : uniqueOrder(Arrays.asList(saved.split(",")))) {
+            if (!id.isEmpty()) result.add(available.contains(id) ? visible.get(next++) : id);
+        }
+        result.addAll(visible.subList(next, visible.size()));
+        return result;
     }
 
     static int parseColumns(String value) {
