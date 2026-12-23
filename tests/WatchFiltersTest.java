@@ -1,0 +1,47 @@
+package com.jeremykenedy.firetv.ui;
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import com.jeremykenedy.firetv.ui.WatchFilters.Score;
+
+public final class WatchFiltersTest {
+    public static void main(String[] args) {
+        WatchFilters filters = new WatchFilters();
+        Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
+        if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");
+        filters.type = 1;
+        filters.source = "tv";
+        filters.minutes = 90;
+        filters.rating = 80;
+        filters.include.add("Drama");
+        filters.include.add("Family");
+        long limit = 90 * 60000L;
+        Score star = Score.parse(0, "4.0");
+        if (!filters.matches("tv", true, limit, genres, star)
+                || !filters.matches("tv", true, limit, genres, Score.parse(2, "80"))
+                || filters.matches("other", true, limit, genres, star)
+                || filters.matches("tv", false, limit, genres, star)
+                || filters.matches("tv", true, 0, genres, star)
+                || filters.matches("tv", true, limit + 1, genres, star)
+                || filters.matches("tv", true, limit, genres, null)
+                || filters.matches("tv", true, limit, genres, Score.parse(2, "79.9")))
+            throw new AssertionError("Source, movie, time or score");
+        filters.votes = 100;
+        Score vote = Score.parse(1, "80,20");
+        if (!filters.matches("tv", true, limit, genres, vote)
+                || filters.matches("tv", true, limit, genres, star)
+                || filters.matches("tv", true, limit, genres, Score.parse(1, "9,1")))
+            throw new AssertionError("Vote count");
+        filters.exclude.add("Comedy");
+        if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Excluded");
+        filters.exclude.clear();
+        genres.remove("Drama");
+        if (filters.matches("tv", true, limit, genres, vote)) throw new AssertionError("Not included");
+        if (Score.parse(0, "5.1") != null || Score.parse(2, "NaN") != null
+                || Score.parse(1, "0,0") != null || Score.parse(1, "99999999999999,1") != null
+                || Score.parse(2, "101") != null || Score.parse(-1, "99") != null)
+            throw new AssertionError("Bad source rating");
+        System.out.println("What to Watch genre, source, runtime, review score and vote checks passed.");
+    }
+}

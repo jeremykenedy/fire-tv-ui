@@ -24,6 +24,7 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/Horoscope.java \
   app/src/com/jeremykenedy/firetv/ui/Inspiration.java \
   app/src/com/jeremykenedy/firetv/ui/DailyWord.java \
+  app/src/com/jeremykenedy/firetv/ui/WatchFilters.java \
   tests/HoroscopeTest.java \
   app/src/com/jeremykenedy/firetv/ui/AgendaEntry.java \
   tests/AgendaEntryTest.java \
@@ -35,6 +36,7 @@ javac -encoding UTF-8 -d .build/tests \
   tests/OrbitTest.java \
   tests/InspirationTest.java \
   tests/DailyWordTest.java \
+  tests/WatchFiltersTest.java \
   app/src/com/jeremykenedy/firetv/ui/GuardReport.java \
   app/src/com/jeremykenedy/firetv/ui/SettingsFocusReturn.java \
   tests/SettingsFocusReturnTest.java \
@@ -59,6 +61,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.SunMoonTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.HoroscopeTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.InspirationTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.DailyWordTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.WatchFiltersTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.OrbitTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RadarRegionTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TriviaTest
