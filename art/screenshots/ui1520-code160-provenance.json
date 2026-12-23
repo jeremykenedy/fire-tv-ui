@@ -1,0 +1,26 @@
+{
+  "version": "1.52.0",
+  "versionCode": 160,
+  "apkSha256": "7057119964de648c60e0a6dfe2489057e37515d12bb55554c74d260d71f41739",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7d73ccbe4d620d716ff5889aa4fb78d487e9ef83",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.19 installation. Select the word on Home to read its definition and an example sentence. Show yesterday revisits the previous entry.",
+  "images": [
+    {
+      "file": "art/screenshots/daily-word-ui1520-code160-api34.png",
+      "sha256": "6be05d7fc8867f09c0c22e0de2956fe2024dfae00fad9704e16a92f1ffe9738a",
+      "caption": "Word of the Day with a definition and example"
+    },
+    {
+      "file": "art/screenshots/daily-word-yesterday-ui1520-code160-api34.png",
+      "sha256": "7feedfb5b2d463a6c0245b7218726fbab16068d5628ff9044320feca0ecd6e31",
+      "caption": "Yesterday\u2019s word and the return to today"
+    },
+    {
+      "file": "art/screenshots/home-ui1520-code160-api34.png",
+      "sha256": "29654116b0d4c7fae0b853601b072942984d885fd76bf747d3863d364065fb46",
+      "caption": "Home with Word of the Day, a clock and year progress"
+    }
+  ]
+}

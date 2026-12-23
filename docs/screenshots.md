@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.52.0 (code 160) on Google TV API 34 at 1920x1080. Select the word on Home to read its definition and an example sentence. Show yesterday revisits the previous entry.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-word-ui1520-code160-api34.png" alt="Fire TV UI 1.52.0 Word of the Day with a definition and example"><br>Word of the Day with a definition and example</td>
+    <td><img src="../art/screenshots/daily-word-yesterday-ui1520-code160-api34.png" alt="Fire TV UI 1.52.0 Yesterday’s word and the return to today"><br>Yesterday’s word and the return to today</td>
+    <td><img src="../art/screenshots/home-ui1520-code160-api34.png" alt="Fire TV UI 1.52.0 Home with Word of the Day, a clock and year progress"><br>Home with Word of the Day, a clock and year progress</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1520-code160-provenance.json) include APK and image hashes. See [Word of the Day](configuration.md#word-of-the-day) and the [upgrade guide](releases/v1.52.0.md).
+
+## Historical stable 1.51.19 interface
+
 Fire TV UI 1.51.19 (code 159) on Google TV API 34 at 1920x1080. Google TV shows the shared Home and settings protection controls. The Amazon update and Appstore options require a device that reports Fire TV hardware.
 
 <table>

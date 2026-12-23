@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.51.19](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.51.19) | [Upgrade guide](docs/releases/v1.51.19.md)
+[Download Fire TV UI 1.52.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.52.0) | [Upgrade guide](docs/releases/v1.52.0.md)
 
-[![Fire TV UI 1.51.19 Home with Settings, Play Store and YouTube on Google TV](art/screenshots/home-ui15119-code159-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.52.0 Home with Word of the Day, a clock and year progress on Google TV](art/screenshots/home-ui1520-code160-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.51.19. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.52.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -94,6 +94,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Sports Scoreboard | Follow soccer matchday results in six competitions, with separate choices for each tile. | [Sports Scoreboard](docs/configuration.md#sports-scoreboard) |
 | Daily Astronomy | Explore eight planetary orbits and see the featured planet’s distance from the Sun. | [Daily Astronomy](docs/configuration.md#daily-astronomy) |
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
+| Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -188,9 +189,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Startup and protection on Google TV in Fire TV UI 1.51.19 on Google TV](art/screenshots/startup-google-tv-ui15119-code159-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Word of the Day with a definition and example in Fire TV UI 1.52.0 on Google TV](art/screenshots/daily-word-ui1520-code160-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Startup controls by device in Fire TV UI 1.51.19](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Word of the Day in Fire TV UI 1.52.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

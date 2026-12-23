@@ -149,6 +149,14 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and 
 
 The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
 
+## Word of the Day
+
+Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Word of the Day**, then **Add** or **Add Small**.
+
+The tile shows the word and its part of speech. Select it to read the definition and an example sentence. Choose **Show yesterday** to revisit the previous entry or **Show today** to switch back. Press Back to return to the tile.
+
+The 60 English words repeat in order using the TV’s local date. The widget works offline without an account.
+
 ## Daily Inspiration
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Daily Inspiration**, then **Add** or **Add Small**.
