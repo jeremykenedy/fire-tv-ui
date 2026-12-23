@@ -1,0 +1,31 @@
+{
+  "version": "1.51.10",
+  "versionCode": 150,
+  "apkSha256": "0e59a1f1583c0484f0d712c2502401a051bd932f1dafa2c9270f2b668c9f5b5b",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "37e4e4b085fd863cee7f4e628a9aaab4bb5ae236",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.9 installation. The two artwork examples use a temporary test feed on the emulator. The feed was removed before capturing the main Home screen.",
+  "images": [
+    {
+      "file": "art/screenshots/featured-card-setup-ui15110-code150-api34.png",
+      "sha256": "24611a51c0a261228ef3b06541ec5f15a2512728cc9deda92270c150c682b6a3",
+      "caption": "Featured card setup with Fit entire image selected"
+    },
+    {
+      "file": "art/screenshots/home-ui15110-code150-api34.png",
+      "sha256": "af0fd174a71d7915e00da181816239861b75701e51de2d676615749ef9b2bfe4",
+      "caption": "Home with Settings, Play Store and YouTube"
+    },
+    {
+      "file": "art/screenshots/featured-fit-ui15110-code150-api34.png",
+      "sha256": "a6f335965851c922fc045a560cbf3ae377386843f76553d359dd349502a5c3d8",
+      "caption": "Fit keeps the entire test image visible"
+    },
+    {
+      "file": "art/screenshots/featured-fill-ui15110-code150-api34.png",
+      "sha256": "30a7f4a6db81c92bee285eaddc27eb747470b75288dec94e80d2295f4ae89269",
+      "caption": "Fill crops the top and bottom of the same image"
+    }
+  ]
+}

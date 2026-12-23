@@ -2,6 +2,23 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.10 (code 150) on Google TV API 34 at 1920x1080. The two artwork examples use a temporary test feed on the emulator. The feed was removed before capturing the main Home screen.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/featured-card-setup-ui15110-code150-api34.png" alt="Fire TV UI 1.51.10 Featured card setup with Fit entire image selected"><br>Featured card setup with Fit entire image selected</td>
+    <td><img src="../art/screenshots/home-ui15110-code150-api34.png" alt="Fire TV UI 1.51.10 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+  <tr>
+    <td><img src="../art/screenshots/featured-fit-ui15110-code150-api34.png" alt="Fire TV UI 1.51.10 Fit keeps the entire test image visible"><br>Fit keeps the entire test image visible</td>
+    <td><img src="../art/screenshots/featured-fill-ui15110-code150-api34.png" alt="Fire TV UI 1.51.10 Fill crops the top and bottom of the same image"><br>Fill crops the top and bottom of the same image</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui15110-code150-provenance.json) include APK and image hashes. See [Featured cards](featured-cards.md#choose-cards) and the [upgrade guide](releases/v1.51.10.md).
+
+## Historical stable 1.51.9 interface
+
 Fire TV UI 1.51.9 (code 149) on Google TV API 34 at 1920x1080. Save has a light background only when it has focus. The apps on Home depend on the device.
 
 <table>
