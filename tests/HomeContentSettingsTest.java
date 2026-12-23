@@ -50,6 +50,20 @@ public final class HomeContentSettingsTest {
         if (Handler.pending != null || !HomeContentOrder.saved(c).equals(previous)
                 || !HomeContentOrder.order(columns).get(0).equals(columns.get(1)))
             throw new AssertionError("Stop did not restore the regular order");
+        int[] starts = {840, 1320, 360};
+        if (DashboardRotation.mostRecent(starts, 3, 0) != 1 || DashboardRotation.mostRecent(starts, 3, 359) != 1
+                || DashboardRotation.mostRecent(starts, 3, 360) != 2 || DashboardRotation.mostRecent(starts, 3, 840) != 0)
+            throw new AssertionError("Local schedule did not wrap at midnight or switch at the start minute");
+        c.dashboards.values.put("mode", "A");
+        DashboardRotation.start(c, () -> refreshes[0]++);
+        DashboardRotation.postpone();
+        if (Handler.pending != null || !HomeContentOrder.order(columns).equals(columns))
+            throw new AssertionError("Manual choice started a timer or showed the wrong order");
+        DashboardRotation.stop();
+        c.dashboards.values.put("mode", DashboardRotation.DAILY);
+        c.dashboards.values.remove("A");
+        DashboardRotation.start(c, () -> refreshes[0]++);
+        if (Handler.pending != null) throw new AssertionError("Schedule ran without two dashboards");
         c.prefs.values.put("hide_watch_next", true);
         if (HomeContentOrder.slots(new String[]{FeaturedCardRules.key("feed.app",false,"a","")}).size()!=4) throw new AssertionError("Hidden cards shown");
         if (!Boolean.FALSE.equals(c.prefs.values.get("enable_widgets")) || !c.prefs.values.get("featured_feed_order").equals(new HashSet<>(Arrays.asList("unchanged")))) throw new AssertionError("Legacy choices changed");

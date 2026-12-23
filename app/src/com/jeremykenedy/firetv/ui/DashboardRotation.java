@@ -6,17 +6,23 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Set;
 
 public final class DashboardRotation implements Runnable {
     static final String[] NAMES = {"A", "B", "C"};
+    static final String REGULAR = "Regular order";
+    static final String TIMER = "Interval rotation";
+    static final String DAILY = "Daily schedule";
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static DashboardRotation current;
 
     private final Activity home;
     private final Runnable refresh;
     private final List<Set<String>> layouts = new ArrayList<>();
+    private final int[] times = new int[NAMES.length];
+    private final String mode;
     private final int seconds;
     private int position;
 
@@ -24,24 +30,40 @@ public final class DashboardRotation implements Runnable {
         return context.getSharedPreferences("dashboard_positions", Context.MODE_PRIVATE);
     }
 
-    private DashboardRotation(Activity home, Runnable refresh) {
+    static String mode(SharedPreferences prefs) {
+        return prefs.getString("mode", prefs.getBoolean("enabled", false) ? TIMER : REGULAR);
+    }
+
+    static int startMinute(SharedPreferences prefs, int index) {
+        return prefs.getInt("start_" + NAMES[index], (6 + 8 * index) * 60);
+    }
+
+    private DashboardRotation(Activity home, Runnable refresh, String mode) {
         this.home = home;
         this.refresh = refresh;
+        this.mode = mode;
         SharedPreferences prefs = prefs(home);
         seconds = prefs.getInt("seconds", 30);
-        for (String name : NAMES) {
-            Set<String> order = prefs.getStringSet(name, null);
-            if (order != null && HomeContentOrderRules.valid(order) && !layouts.contains(order)) layouts.add(order);
+        for (int i = 0; i < NAMES.length; i++) {
+            if (!TIMER.equals(mode) && !DAILY.equals(mode) && !NAMES[i].equals(mode)) continue;
+            Set<String> order = prefs.getStringSet(NAMES[i], null);
+            if (order != null && HomeContentOrderRules.valid(order) && !layouts.contains(order)) {
+                times[layouts.size()] = startMinute(prefs, i);
+                layouts.add(order);
+            }
         }
     }
 
     public static void start(Activity home, Runnable refresh) {
         stop();
-        if (!HomeContentOrder.enabled(home) || !prefs(home).getBoolean("enabled", false)) return;
-        DashboardRotation session = new DashboardRotation(home, refresh);
-        if (session.layouts.size() < 2) return;
+        if (!HomeContentOrder.enabled(home)) return;
+        String mode = mode(prefs(home));
+        if (REGULAR.equals(mode)) return;
+        DashboardRotation session = new DashboardRotation(home, refresh, mode);
+        if (session.layouts.size() < (DAILY.equals(mode) || TIMER.equals(mode) ? 2 : 1)) return;
         current = session;
-        postpone();
+        if (DAILY.equals(mode)) session.position = session.scheduledPosition();
+        else postpone();
     }
 
     public static void stop() {
@@ -50,7 +72,7 @@ public final class DashboardRotation implements Runnable {
     }
 
     public static void postpone() {
-        if (current == null) return;
+        if (current == null || !TIMER.equals(current.mode)) return;
         handler.removeCallbacks(current);
         handler.postDelayed(current, current.seconds * 1000L);
     }
@@ -59,10 +81,31 @@ public final class DashboardRotation implements Runnable {
         return current == null ? fallback : current.layouts.get(current.position);
     }
 
+    static int mostRecent(int[] starts, int count, int minute) {
+        int best = 0;
+        int age = 1440;
+        for (int i = 0; i < count; i++) {
+            int elapsed = (minute - starts[i] + 1440) % 1440;
+            if (elapsed < age) {
+                best = i;
+                age = elapsed;
+            }
+        }
+        return best;
+    }
+
+    private int scheduledPosition() {
+        Calendar now = Calendar.getInstance();
+        int minute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
+        handler.postDelayed(this, 60000 - now.get(Calendar.SECOND) * 1000L - now.get(Calendar.MILLISECOND));
+        return mostRecent(times, layouts.size(), minute);
+    }
+
     @Override public void run() {
         if (this != current) return;
-        if (home.hasWindowFocus() && HomeContentOrder.enabled(home)) {
-            position = (position + 1) % layouts.size();
+        int next = DAILY.equals(mode) ? scheduledPosition() : (position + 1) % layouts.size();
+        if (next != position && home.hasWindowFocus() && HomeContentOrder.enabled(home)) {
+            position = next;
             refresh.run();
         }
         postpone();
