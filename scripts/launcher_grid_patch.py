@@ -17,6 +17,15 @@ def method(text, name):
 
 
 def patch_launcher_grid(paths):
+    # App loading and the Home grid read the saved order independently.
+    for name, register, anchor in (
+            ('B7', 'v15', '    new-instance v10, Ljava/util/ArrayList;'),
+            ('G6', 'p1', '    invoke-virtual {v0, p1}, LQ3/T3;->P(Ljava/util/List;)V')):
+        path = paths['LQ3/' + name + ';']
+        call = ('    invoke-static {' + register + '}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->uniqueOrder(Ljava/util/List;)Ljava/util/List;\n'
+                '    move-result-object ' + register + '\n\n')
+        path.write_text(once(path.read_text(), anchor, call + anchor))
+
     destination = paths['LQ3/Z4;'].parent.parent / 'com/jeremykenedy/firetv/ui'
     destination.mkdir(parents=True, exist_ok=True)
 

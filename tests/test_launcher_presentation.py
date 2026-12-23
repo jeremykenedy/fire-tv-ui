@@ -71,6 +71,9 @@ public class HomePresentationTest {
 import android.content.SharedPreferences;
 public class LauncherLayoutTest {
  public static void main(String[] args) {
+  java.util.List<String> order = java.util.Arrays.asList("app.two", "tvinput_name:HDMI 1", "app.two", "missing.app", "app.one");
+  if (!LauncherLayout.uniqueOrder(order).equals(java.util.Arrays.asList("app.two", "tvinput_name:HDMI 1", "missing.app", "app.one")))
+    throw new AssertionError("Repeated shortcut displaced the first occurrence or removed an unavailable tile");
   for(int i=3;i<=12;i++) if(LauncherLayout.parseColumns(" "+i+" ")!=i) throw new AssertionError();
   String[] invalid={"", "0", "1", "2", "13", "-3", "2.5", "abc", "999999999999999"};
   for(String value:invalid){try{LauncherLayout.parseColumns(value);throw new AssertionError(value);}catch(IllegalArgumentException expected){}}

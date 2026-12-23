@@ -2,6 +2,9 @@ package com.jeremykenedy.firetv.ui;
 
 import android.content.SharedPreferences;
 import android.app.Activity;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.WeakHashMap;
 
 public final class LauncherLayout {
@@ -14,6 +17,10 @@ public final class LauncherLayout {
     private static final WeakHashMap<Activity, String> layouts = new WeakHashMap<>();
 
     private LauncherLayout() {}
+
+    public static List<String> uniqueOrder(List<String> saved) {
+        return new ArrayList<>(new LinkedHashSet<>(saved));
+    }
 
     static int parseColumns(String value) {
         int columns;
