@@ -26,6 +26,16 @@ def patch_launcher_grid(paths):
                 '    move-result-object ' + register + '\n\n')
         path.write_text(once(path.read_text(), anchor, call + anchor))
 
+    # App Manager only returns rows it could discover. Keep preferences for absent tiles.
+    manager = paths['LQ3/X3;']
+    save = '    invoke-virtual {v0, p1}, LQ3/T3;->O(Ljava/util/Map;)V'
+    manager.write_text(once(manager.read_text(), save,
+                            '    invoke-virtual {v0}, LQ3/T3;->e()Ljava/util/Map;\n'
+                            '    move-result-object v1\n'
+                            '    invoke-static {v1, p1}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+                            '->updatedVisibility(Ljava/util/Map;Ljava/util/Map;)Ljava/util/Map;\n'
+                            '    move-result-object p1\n\n' + save))
+
     # The first folder edit can run before the app loader migrates an older order.
     folders = paths['LQ3/G6;']
     folders.write_text(once(folders.read_text(),

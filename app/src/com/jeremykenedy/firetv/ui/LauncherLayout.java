@@ -4,8 +4,10 @@ import android.content.SharedPreferences;
 import android.app.Activity;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class LauncherLayout {
@@ -21,6 +23,12 @@ public final class LauncherLayout {
 
     public static List<String> uniqueOrder(List<String> saved) {
         return new ArrayList<>(new LinkedHashSet<>(saved));
+    }
+
+    public static <T> Map<String, T> updatedVisibility(Map<String, T> saved, Map<String, T> edited) {
+        Map<String, T> result = new LinkedHashMap<>(saved);
+        result.putAll(edited);
+        return result;
     }
 
     public static String savedOrder(SharedPreferences preferences) {

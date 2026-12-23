@@ -74,6 +74,10 @@ public class LauncherLayoutTest {
   java.util.List<String> order = java.util.Arrays.asList("app.two", "tvinput_name:HDMI 1", "app.two", "missing.app", "app.one");
   if (!LauncherLayout.uniqueOrder(order).equals(java.util.Arrays.asList("app.two", "tvinput_name:HDMI 1", "missing.app", "app.one")))
     throw new AssertionError("Repeated shortcut displaced the first occurrence or removed an unavailable tile");
+  java.util.Map<String,Boolean> saved=java.util.Map.of("tvinput_name:HDMI 1",true,"app.one",true);
+  java.util.Map<String,Boolean> edited=java.util.Map.of("app.one",false,"app.two",true);
+  if(!LauncherLayout.updatedVisibility(saved,edited).equals(java.util.Map.of("tvinput_name:HDMI 1",true,"app.one",false,"app.two",true)))
+    throw new AssertionError("App Manager lost a disconnected input or ignored a visibility change");
   for(int i=3;i<=12;i++) if(LauncherLayout.parseColumns(" "+i+" ")!=i) throw new AssertionError();
   String[] invalid={"", "0", "1", "2", "13", "-3", "2.5", "abc", "999999999999999"};
   for(String value:invalid){try{LauncherLayout.parseColumns(value);throw new AssertionError(value);}catch(IllegalArgumentException expected){}}
