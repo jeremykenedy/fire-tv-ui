@@ -45,3 +45,25 @@ def patch_settings_focus(paths):
         '    if-nez p1, :goto_1\n'
         '    iget-object p1, p0, LQ3/y6;->m:LQ3/T3;')
     path.write_text(text)
+
+
+def pin_settings_heading(menu):
+    # Keep the panel and title fixed. Reuse the native column setup for the
+    # scrolling rows so they keep the panel's spacing and focus behavior.
+    start = menu.index('    invoke-static {v10}, Ll4/j;->k(LN/p;)Ls/D0;')
+    end = menu.index('    invoke-static {v7}, Lg0/M;->c(I)J', start)
+    scroll = menu[start:end]
+    menu = menu[:start] + menu[end:]
+    start = menu.index('    sget-object v4, Lx/i;->a:Lx/a;')
+    end = menu.index('    const-wide v4, 0xff777777L', start)
+    column = menu[start:end].replace(':cond_', ':rows_cond_').replace(':goto_', ':rows_goto_')
+    column = replace_once(column, '    const/16 v4, 0x6', '    const/16 v4, 0x2')
+    anchor = '    const v4, -0xa3196e9'
+    menu = replace_once(menu, anchor,
+        '    sget-object v1, LZ/l;->a:LZ/l;\n' + scroll + column + '    const/4 v1, 0x0\n' + anchor)
+    close = '    invoke-virtual {v10, v0}, LN/p;->p(Z)V\n\n    :goto_9'
+    menu = replace_once(menu, close, '    invoke-virtual {v10, v0}, LN/p;->p(Z)V\n' + close)
+    menu = replace_once(menu, '    const-wide v4, 0xff777777L', '    const-wide v4, 0xffeeeeeeL')
+    menu = replace_once(menu, '    const/16 v1, 0x18\n\n    int-to-float v15, v1',
+                        '    const/16 v1, 0x8\n\n    int-to-float v15, v1')
+    return menu

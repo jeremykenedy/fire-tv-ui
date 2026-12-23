@@ -18,7 +18,7 @@ from menu_motion_patch import patch_menu_motion
 from tile_appearance_patch import patch_tile_appearance
 from card_controls_patch import patch_card_controls
 from featured_artwork_patch import patch_featured_artwork
-from settings_focus_patch import patch_settings_focus
+from settings_focus_patch import patch_settings_focus, pin_settings_heading
 from remote_buttons_patch import patch_remote_buttons
 from mixed_home_patch import patch_mixed_home
 
@@ -1145,13 +1145,19 @@ def patch(decoded):
         '    :native_settings_action_done\n'
         '    const/4 v11, 0x0\n\n'
         '    invoke-static/range {v4 .. v11}, LQ3/M7;->I')
-    text = replace_method(text, menu_signature, menu)
+    text = replace_method(text, menu_signature, pin_settings_heading(menu))
     label_signature = '.method public static final I(Ljava/lang/String;IZLe0/p;Ln4/c;Ln4/a;LN/p;I)V'
     label_method = re.search(r'^' + re.escape(label_signature) + r'\n.*?^\.end method', text, re.M | re.S).group(0)
     label_method = replace_once(label_method, '    move-object/from16 v1, p0\n\n    invoke-virtual {v10, v1}, LN/p;->f(Ljava/lang/Object;)Z',
         '    move-object/from16 v1, p0\n'
         '    invoke-static {v1}, Lcom/jeremykenedy/firetv/ui/UiMenuLabels;->display(Ljava/lang/String;)Ljava/lang/String;\n'
         '    move-result-object v1\n\n    invoke-virtual {v10, v1}, LN/p;->f(Ljava/lang/Object;)Z')
+    # Reserve vertical room for the focused row's 5% growth inside the scroll clip.
+    graphics = '    invoke-static {v0, v9}, Landroidx/compose/ui/graphics/a;->a(LZ/o;Ln4/c;)LZ/o;'
+    label_method = replace_once(label_method, graphics,
+        '    const/4 v7, 0x0\n    const/high16 v8, 0x40400000    # 3.0f\n'
+        '    invoke-static {v0, v7, v8}, Landroidx/compose/foundation/layout/a;->j(LZ/o;FF)LZ/o;\n'
+        '    move-result-object v0\n' + graphics)
     text = replace_method(text, label_signature, label_method)
     controls_signature = '.method public static final l(IZZZZZZLandroid/content/Context;Ln4/a;Ln4/a;Ljava/util/Map;Ln4/c;Ln4/c;Ln4/c;Ln4/c;Ln4/c;Ln4/c;LN/p;II)V'
     controls = re.search(r'^' + re.escape(controls_signature) + r'\n.*?^\.end method', text, re.M | re.S).group(0)

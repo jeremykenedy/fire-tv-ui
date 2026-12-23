@@ -155,6 +155,10 @@ class MenuNavigationChecks(unittest.TestCase):
                                 for n in self.screen().iter('node')))
             self.adb('shell', 'input', 'keyevent', '4')
             self.assertTrue(any(n.get('text') == 'Help' for n in self.screen().iter('node')))
+            self.adb('shell', 'input', 'keyevent', *(['20'] * 12))
+            labels = {node.get('text') for node in self.screen().iter('node')}
+            self.assertIn('Network and IP', labels)
+            self.assertIn('Settings', labels)
             self.adb('shell', 'input', 'keyevent', '4')
             self.assert_home()
         finally:
