@@ -6,6 +6,12 @@ Each layer has its own choice of effect, still or animated mode, speed, density 
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
 
+## Gradient previews
+
+Open **Settings > Theme and wallpaper > Custom Gradient**. Move to a swatch and press Select to see it across the screen. The preview blends nearby shades to reduce visible bands, especially in dark colors.
+
+Press **Back** to return to the same swatch without changing your saved gradient. Press **Select** to apply it. The checkmark shows the saved choice. If a separate background covers the gradient on Home, choose **Off: use my wallpaper** in **Backgrounds and overlays**.
+
 ## Custom wallpaper
 
 Open **Settings > Theme and wallpaper**. If another background covers your wallpaper, open **Backgrounds and overlays** and set the background to **Off: use my wallpaper**.
