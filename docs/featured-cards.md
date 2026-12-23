@@ -132,6 +132,16 @@ Choose **Open** in a personal card's controls. The launcher checks the server an
 
 The item screen shows available saved progress, **Request title details in Plex**, and **Hide this movie**, **Hide this show**, or **Hide this episode** when the server identifies the item type. **Hide this item** remains available while metadata loads or is unavailable. Hiding saves that exact published item and returns Home. For a verified Plex show or episode, **Hide entire show** also hides the show and its episodes, including episodes published later. The rule uses the Plex server and series identity, never a title match. Existing published episodes are checked before the rule is saved; if they cannot be verified, individual hiding remains available. **Hidden cards** lists the show by name even when its feed is unavailable. Restoring the entire show preserves episodes you hid individually. Other providers retain their individual-title controls. **Hide all cards from Plex** hides Plex recommendations and personal Plex feeds while preserving other services. **Plex feed settings** opens the existing feed controls. It does not offer an unverified automatic Resume action. Plex may request a household profile selection before opening the item. The installed Plex app may consume an external item request while selecting a household profile and return to Plex Home. Automatic card-to-item handoff and offset resume are not verified on that version. The original TV check confirmed playback only after manually choosing the matching Continue Watching item inside Plex. Other installed Plex versions may behave differently.
 
+## Check saved Plex access
+
+Open **Your Plex library cards** and choose **Check saved Plex access**. The check uses the server saved on this TV. Editing the address field alone does not change that connection. You can run this after an update without refreshing or replacing your Home cards.
+
+- **Server accessible** means the saved account or profile reached the expected server. Individual libraries and titles can have their own restrictions.
+- If the main account needs another sign-in, try **Refresh my library cards**. If a single profile needs authorization, open **Library feeds and activity users > Other users' Continue Watching** and authorize that profile again.
+- If the server is unavailable, check its address and network connection. If the server identity changed, the check stops before trying the saved accounts.
+
+Choose **Done** or press Back to return. A check keeps your cards and saved sign-ins. Account credentials stay on this installation and are excluded from both text and picture backups.
+
 ## Ratings and reviews
 
 Choose a personal Plex card on Home. Below **Request title details in Plex**, you can compare scores from Rotten Tomatoes, IMDb and TMDB when the server supplies them. Each score is out of ten. Critic and audience scores have separate labels when identified. Missing data leaves the usual controls in place.
