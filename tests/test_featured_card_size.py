@@ -33,7 +33,17 @@ class DeviceSettings {
 import android.content.Context; import java.util.*;
 public class FeaturedCardSizeTest {
  static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+ static long size(float w,float h){return ((long)Float.floatToIntBits(w)<<32)|(Float.floatToIntBits(h)&0xffffffffL);}
  public static void main(String[] args){Context c=new Context();
+ long card=size(400,210);
+ check(FeaturedCardSize.smartFill(size(800,450),card),"wide thumbnail fills");
+ check(!FeaturedCardSize.smartFill(size(400,500),card),"portrait stays whole");
+ check(!FeaturedCardSize.smartFill(size(1,1),card),"square stays whole");
+ check(FeaturedCardSize.smartFill(size(90,100),size(100,100)),"ten percent crop");
+ check(!FeaturedCardSize.smartFill(size(100,89),size(100,100)),"excessive horizontal crop");
+ check(!FeaturedCardSize.smartFill(size(800,450),size(240,300)),"custom portrait card");
+ for(float v:new float[]{0,-1,Float.NaN,Float.POSITIVE_INFINITY})
+ check(!FeaturedCardSize.smartFill(size(v,1),card),"invalid dimension");
  check(!FeaturedCardSize.configure(c),"initial default unchanged");
  for(float v:new float[]{0,154,210,242,293.3333f,400,480}){
  check(Float.floatToIntBits(FeaturedCardSize.width(v))==Float.floatToIntBits(v),"default width passes through exactly");
@@ -43,6 +53,10 @@ public class FeaturedCardSizeTest {
  FeaturedCardSize.save(c,600,300);FeaturedCardSize.configure(c);
  check(FeaturedCardSize.width(400)==600&&FeaturedCardSize.height(210)==300,"custom reaches renderer");
  check(!FeaturedCardSize.configure(c),"unchanged resume does not invalidate");
+ DeviceSettings.values.put("featured_artwork_smart",true);
+ check(FeaturedCardSize.configure(c)&&!FeaturedCardSize.configure(c),"Smart fit refreshes once");
+ DeviceSettings.values.remove("featured_artwork_smart");
+ check(FeaturedCardSize.configure(c),"return to Fit");
  DeviceSettings.values.put("featured_artwork_fit",false);
  check(FeaturedCardSize.configure(c),"Fill must refresh existing cards without resizing");
  check(!FeaturedCardSize.configure(c),"unchanged Fill does not invalidate");

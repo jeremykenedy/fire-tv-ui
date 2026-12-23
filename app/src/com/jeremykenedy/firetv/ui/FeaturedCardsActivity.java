@@ -21,6 +21,9 @@ import java.util.Map;
 public final class FeaturedCardsActivity extends CardActivity {
     private LinearLayout sources;
     private TextView enabled;
+    private static final String[] ARTWORK_MODES = {
+        "Fit entire image", "Fill card (crop edges)", "Smart fit (crop up to 10%)"
+    };
     private static final String[] TITLE_MODES = {"Over artwork", "Below artwork", "On focus only"};
     private static final String OUTSIDE = "text_outside_cards";
     private static final String HIDE_TITLES = "hide_watch_next_titles";
@@ -65,20 +68,9 @@ public final class FeaturedCardsActivity extends CardActivity {
                 startActivity(new Intent(FeaturedCardsActivity.this, FeedOrderActivity.class));
             }
         }));
-        artwork =
-                button(
-                        "",
-                        new android.view.View.OnClickListener() {
-                            @Override
-                            public void onClick(android.view.View view) {
-                                boolean fit = fit(FeaturedCardsActivity.this);
-                                if (DeviceSettings.prefs(FeaturedCardsActivity.this)
-                                        .edit()
-                                        .putBoolean(FeaturedCardSize.FIT, !fit)
-                                        .commit()) labels();
-                                else status.setText("The artwork setting could not be saved.");
-                            }
-                        });
+        artwork = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseArtwork(); }
+        });
         addButton(body, artwork);
         titles = button("", new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View view) { chooseTitles(); }
@@ -189,13 +181,36 @@ public final class FeaturedCardsActivity extends CardActivity {
                         + (DeviceSettings.prefs(this).getBoolean("hide_watch_next", false)
                                 ? "Off"
                                 : "On"));
-        artwork.setText("Artwork: " + (fit(this) ? "Fit entire image" : "Fill card (crop edges)"));
+        artwork.setText("Artwork: " + ARTWORK_MODES[artworkMode()]);
         titles.setText("Card titles: " + TITLE_MODES[titleMode()]);
         size.setText("Channel card size: " + FeaturedCardSize.label(this));
         rotation.setText(
                 "Card timers: "
                         + FeaturedCardTiming.label(
                                 DeviceSettings.prefs(this).getInt(FeaturedCardTiming.SETTING, 8)));
+    }
+
+    public static boolean smart(android.content.Context context) {
+        return DeviceSettings.prefs(context).getBoolean(FeaturedCardSize.SMART, false);
+    }
+
+    private int artworkMode() {
+        if (smart(this)) return 2;
+        return fit(this) ? 0 : 1;
+    }
+
+    private void chooseArtwork() {
+        new AlertDialog.Builder(this).setTitle("Artwork")
+                .setSingleChoiceItems(ARTWORK_MODES, artworkMode(), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        SharedPreferences.Editor edit = DeviceSettings.prefs(FeaturedCardsActivity.this).edit();
+                        edit.putBoolean(FeaturedCardSize.FIT, which != 1);
+                        edit.putBoolean(FeaturedCardSize.SMART, which == 2);
+                        if (edit.commit()) labels();
+                        else error(new IllegalStateException("The artwork setting could not be saved."));
+                    }
+                }).show();
     }
 
     private int titleMode() {

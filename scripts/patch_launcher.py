@@ -1083,7 +1083,13 @@ def patch(decoded):
     image_pattern = re.compile(r'^' + re.escape(image_signature) + r'\n.*?^\.end method', re.M | re.S)
     poster = image_pattern.search(image).group(0)
     poster = replace_once(poster, 'sget-object p0, Lw0/h;->a:Lw0/J;',
-        '''invoke-static/range {p6 .. p6}, Lcom/jeremykenedy/firetv/ui/FeaturedCardsActivity;->fit(Landroid/content/Context;)Z
+        '''invoke-static/range {p6 .. p6}, Lcom/jeremykenedy/firetv/ui/FeaturedCardsActivity;->smart(Landroid/content/Context;)Z
+    move-result p0
+    if-eqz p0, :featured_standard
+    sget-object p0, Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;->INSTANCE:Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;
+    goto :featured_scale_ready
+    :featured_standard
+    invoke-static/range {p6 .. p6}, Lcom/jeremykenedy/firetv/ui/FeaturedCardsActivity;->fit(Landroid/content/Context;)Z
     move-result p0
     if-eqz p0, :featured_fill_artwork
     sget-object p0, Lw0/h;->b:Lw0/J;
@@ -1549,6 +1555,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/CardSourcesAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/CardFocusAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/CardKeyAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/SmartArtworkScale.smali', destination)
     shutil.copy(ROOT / 'app/smali/FeedOrderBridge.smali', destination)
     shutil.copy(ROOT / 'app/smali/FeaturedGroupBridge.smali', destination)
     shutil.copy(ROOT / 'app/smali/FeaturedProgramMapper.smali', destination)

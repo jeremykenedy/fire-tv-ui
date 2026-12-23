@@ -8,6 +8,7 @@ import java.util.Objects;
 public final class FeaturedCardSize {
     public static final String WIDTH = "featured_card_width_dp";
     public static final String HEIGHT = "featured_card_height_dp";
+    static final String SMART = "featured_artwork_smart";
     static final String FIT = "featured_artwork_fit";
     public static final String[] LABELS = {"Default", "Compact", "Standard", "Large", "Custom size"};
     private static final int[][] PRESETS = {{0, 0}, {320, 168}, {400, 210}, {480, 252}};
@@ -15,6 +16,7 @@ public final class FeaturedCardSize {
     private static volatile int widgetGap = 16;
     private static volatile int width;
     private static volatile int height;
+    private static boolean smart;
     private static boolean fit = true;
 
     private FeaturedCardSize() {}
@@ -30,14 +32,30 @@ public final class FeaturedCardSize {
         Object w = values.get(WIDTH), h = values.get(HEIGHT);
         int nextWidth = valid(w, h) && w != null ? (Integer) w : 0;
         int nextHeight = valid(w, h) && h != null ? (Integer) h : 0;
+        boolean nextSmart = Boolean.TRUE.equals(values.get(SMART));
         boolean nextFit = !Boolean.FALSE.equals(values.get(FIT));
         int nextGap = spacing(values.get(WIDGET_GAP));
-        boolean changed = width != nextWidth || height != nextHeight || fit != nextFit || widgetGap != nextGap;
+        boolean changed = width != nextWidth || height != nextHeight
+                || fit != nextFit || smart != nextSmart || widgetGap != nextGap;
+        smart = nextSmart;
         widgetGap = nextGap;
         fit = nextFit;
         width = nextWidth;
         height = nextHeight;
         return changed;
+    }
+
+    // Compose packs width and height as two floats in each Size.
+    public static boolean smartFill(long image, long card) {
+        float width = Float.intBitsToFloat((int) (image >>> 32));
+        float height = Float.intBitsToFloat((int) image);
+        float cardWidth = Float.intBitsToFloat((int) (card >>> 32));
+        float cardHeight = Float.intBitsToFloat((int) card);
+        if (!(width > 0 && height > 0 && cardWidth > 0 && cardHeight > 0)) return false;
+        double across = (double) width * cardHeight;
+        double down = (double) height * cardWidth;
+        double larger = Math.max(across, down);
+        return Double.isFinite(larger) && Math.min(across, down) >= 0.9 * larger;
     }
 
     public static float widgetSpacing() { return widgetGap; }

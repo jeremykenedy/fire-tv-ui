@@ -185,6 +185,8 @@ public final class BackupStore {
         if (data.length() == 0) {
             throw new JSONException("This backup contains no settings.");
         }
+        if (data.has(FeaturedCardSize.SMART) && !(data.get(FeaturedCardSize.SMART) instanceof Boolean))
+            throw new JSONException("Invalid smart fit setting.");
         if (data.has(FeaturedCardSize.WIDGET_GAP)) {
             Object gap = data.get(FeaturedCardSize.WIDGET_GAP);
             if (!gap.equals(FeaturedCardSize.spacing(gap))) throw new JSONException("Invalid widget spacing.");
