@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.72.2 Scrolling the app menu](releases/v1.72.2.md)
+
 - [Fire TV UI 1.72.1 Names on fallback app tiles](releases/v1.72.1.md)
 
 - [Fire TV UI 1.72.0 App and folder PINs](releases/v1.72.0.md)

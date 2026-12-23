@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.2 (code 195) on Google TV API 34 at 1920x1080. The app menu captures use 200% system text. Home shows the original text size after the test.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/menu-pin-ui1722-code195-api34.png" alt="Fire TV UI 1.72.2 App PIN in focus at 200% text"><br>App PIN in focus at 200% text</td>
+    <td><img src="../art/screenshots/menu-top-ui1722-code195-api34.png" alt="Fire TV UI 1.72.2 Move App after returning to the top at 200% text"><br>Move App after returning to the top at 200% text</td>
+    <td><img src="../art/screenshots/home-ui1722-code195-api34.png" alt="Fire TV UI 1.72.2 Home with Settings, YouTube and Play Store"><br>Home with Settings, YouTube and Play Store</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1722-code195-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.72.2.md).
+
+## Historical stable 1.72.1 interface
+
 Fire TV UI 1.72.1 (code 194) on Google TV API 34 at 1920x1080. The signed upgrade went through one intermediate build. Trails and local.tv.missing are emulator test apps without TV artwork.
 
 <table>

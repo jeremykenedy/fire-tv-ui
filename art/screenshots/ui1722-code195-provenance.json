@@ -1,0 +1,26 @@
+{
+  "version": "1.72.2",
+  "versionCode": 195,
+  "apkSha256": "260fedf8886f4528e0e36736ff043fb9d2953689576b1af25ffe9145b50c4c3b",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "085947c660b7c300f750c8a8c218aef0f891483a",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.1 installation. The app menu captures use 200% system text. Home shows the original text size after the test.",
+  "images": [
+    {
+      "file": "art/screenshots/menu-pin-ui1722-code195-api34.png",
+      "sha256": "f61ab3070919e6f14ba7f996074798a8287f98de9eaf9d45121f98ee696db590",
+      "caption": "App PIN in focus at 200% text"
+    },
+    {
+      "file": "art/screenshots/menu-top-ui1722-code195-api34.png",
+      "sha256": "2a964eaa261b7c5185a93067bba9012aa20b71fce342152cb44daaaab56fb44c",
+      "caption": "Move App after returning to the top at 200% text"
+    },
+    {
+      "file": "art/screenshots/home-ui1722-code195-api34.png",
+      "sha256": "fa19fa85992c5e1bb3f79b0b627c1af81a4b5df3e676bbfc1ab7a622915284fb",
+      "caption": "Home with Settings, YouTube and Play Store"
+    }
+  ]
+}

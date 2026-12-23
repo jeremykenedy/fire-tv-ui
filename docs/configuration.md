@@ -43,6 +43,8 @@ You can read these notices offline. The screensaver media notices are in **Advan
 
 Home folders show a name and up to nine app images. A single app fills more of the preview. Longer names end in an ellipsis on the tile. Hold Select and choose **Rename Folder** to see or edit the stored name. On layouts with folders, Home leaves extra room around large tiles for the focus border and shadow.
 
+Hold Select on an app to open its menu. Use Up and Down to reach actions beyond the visible rows. As you approach either end, the menu scrolls immediately to show **Move App** or **Cancel**, including with larger system text.
+
 When an app has no TV banner, Home pairs its icon with the launch activity name. If that name is blank, the tile uses the application name or, as a last resort, its package name. Long titles may end in an ellipsis. To use other artwork, hold Select and choose **Change Icon**.
 
 To lock an app tile, hold Select on it and scroll past **Use theme icon** to **App PIN**. Enter four digits twice. Keep a separate record. There is no forgotten PIN recovery. Use **Delete** to correct a digit or Back to cancel. Use the same menu and the current PIN to change or remove it.
