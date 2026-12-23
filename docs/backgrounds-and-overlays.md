@@ -6,6 +6,20 @@ Each layer has its own choice of effect, still or animated mode, speed, density 
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
 
+## Custom wallpaper
+
+Open **Settings > Theme and wallpaper**. If another background covers your wallpaper, open **Backgrounds and overlays** and set the background to **Off: use my wallpaper**.
+
+| Source | Steps |
+| --- | --- |
+| Picture on the TV | Choose **Custom image**, allow photo access if prompted and select a picture. |
+| Video on the TV | Choose **Custom Video**, allow video access if prompted and select a video. Use a silent clip for a moving background. |
+| Picture from the web | Choose **Custom image from URL** and enter a direct HTTPS link to a picture. Close the keyboard with Back. Press Down, then Right to reach **Preview**. |
+
+Select **Use wallpaper** to save the picture on this TV. Choose **Cancel** or press Back in the preview to keep your existing picture. When prompted, choose a text color that contrasts with the picture.
+
+If the picture will not load, check that the link opens an image directly and contains no embedded username or password. You can also choose **Pick from device instead**.
+
 ## Reduce motion
 
 Open **Settings > Theme and wallpaper > Backgrounds and overlays** and select **Reduce motion**. Both decorative layers hold still, supported settings panels skip their transitions and app focus changes immediately. In Settings and UI settings the highlight moves without enlarging the row. Select Reduce motion again to restore the 5% menu zoom and resume your saved choices. A layer already set to Still stays still.
