@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.73.1 (code 200) on Google TV API 34 at 1920x1080. App Manager is shown at 200% and 100% with the first row focused.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/apps-large-ui1731-code200-api34.png" alt="Fire TV UI 1.73.1 App Manager with the Apps heading at 200% text"><br>App Manager with the Apps heading at 200% text</td>
+    <td><img src="../art/screenshots/apps-normal-ui1731-code200-api34.png" alt="Fire TV UI 1.73.1 App Manager at 100% text"><br>App Manager at 100% text</td>
+    <td><img src="../art/screenshots/home-ui1731-code200-api34.png" alt="Fire TV UI 1.73.1 Home after leaving App Manager"><br>Home after leaving App Manager</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1731-code200-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.73.1.md).
+
+## Historical stable 1.73.0 interface
+
 Fire TV UI 1.73.0 (code 199) on Google TV API 34 at 1920x1080. The picker and Layout and focus use 200% text. Home follows the TV at 100%.
 
 <table>

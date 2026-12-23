@@ -27,7 +27,7 @@ Saving keeps the visibility and icon choices of inputs and apps missing from the
 
 If Save fails, dismiss the message. Your checkmarks stay in App Manager. Select Save again to retry or press Back to discard pending changes. If the launcher cannot confirm the previous setting, check your choices after reopening the app.
 
-App Manager uses the launcher text size. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
+App Manager uses the launcher text size. The Apps heading stays visible above the first focused row at 200%. Save remains below the scrolling list. At 200%, **Hide Cards** wraps between words and **Pick** grows to fit its label. Checkmarks fit inside their boxes even when highlighted. See [both text sizes](screenshots.md#historical-stable-1518-interface).
 
 Move up or down to choose an app and left or right to choose **Hide** or **Hide Cards**. Press Select to toggle the checkmark. Move down to **Save**. When the button turns light with dark text, press Select to keep the changes. Press Up to return to the app list without saving. Back discards pending checkmark changes and returns focus to **Apps**. Press Select to reopen the panel or Back again to return Home.
 

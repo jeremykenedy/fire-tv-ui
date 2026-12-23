@@ -1,0 +1,26 @@
+{
+  "version": "1.73.1",
+  "versionCode": 200,
+  "apkSha256": "a7b07524d651109ba0ec9742c08cb691de13cebc891f6d18de6940f9b8f8c134",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "a061b892eafb1538bc30e33f659af2c3ec6baa33",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.73.0 installation. App Manager is shown at 200% and 100% with the first row focused.",
+  "images": [
+    {
+      "file": "art/screenshots/apps-large-ui1731-code200-api34.png",
+      "sha256": "347ea086143d42691c297f530301fded30701a213f3e6bcc142a2c5c15015f9b",
+      "caption": "App Manager with the Apps heading at 200% text"
+    },
+    {
+      "file": "art/screenshots/apps-normal-ui1731-code200-api34.png",
+      "sha256": "4ada9f09731f9811fda694b773332981f9846df1800627508970eee110d8a5d7",
+      "caption": "App Manager at 100% text"
+    },
+    {
+      "file": "art/screenshots/home-ui1731-code200-api34.png",
+      "sha256": "9e77dc3862fb0fc1929fe38b5faf7794520ee32596d103cdca512ad2fd57ad85",
+      "caption": "Home after leaving App Manager"
+    }
+  ]
+}
