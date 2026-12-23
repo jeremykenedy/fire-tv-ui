@@ -20,6 +20,8 @@ Active still wallpaper and icon images are copied into private app storage. An u
 
 ## What stays unchanged
 
+Setups created before card sizing was available leave your current channel card dimensions alone. A setup saved with **Default** removes a custom width and height. A setup saved with a custom size restores both dimensions together.
+
 TV power, sleep timers, screensaver selection, Home protection, account connections, Plex authorization and settings inside other apps are unchanged. Applying a setup does not switch a Plex household user or enable Android notification permissions.
 
 Saved setups are local to this Fire TV UI installation. They are not included in the existing portable preference backup. Clearing Fire TV UI app data or uninstalling the app removes the setup library and its copied images. Ordinary app updates preserve it.

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.1 Saved setup compatibility](releases/v1.71.1.md)
+
 - [Fire TV UI 1.71.0 Plex title details](releases/v1.71.0.md)
 
 - [Fire TV UI 1.70.0 Reserved card positions](releases/v1.70.0.md)

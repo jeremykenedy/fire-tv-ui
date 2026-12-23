@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.1 (code 183) on Google TV API 34 at 1920x1080. The settings screens show where to save a layout.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/saved-setups-ui1711-code183-api34.png" alt="Fire TV UI 1.71.1 Save current setup selected"><br>Save current setup selected</td>
+    <td><img src="../art/screenshots/theme-settings-ui1711-code183-api34.png" alt="Fire TV UI 1.71.1 Saved setups in Theme and wallpaper"><br>Saved setups in Theme and wallpaper</td>
+    <td><img src="../art/screenshots/home-ui1711-code183-api34.png" alt="Fire TV UI 1.71.1 Home with Settings, YouTube and Google Play"><br>Home with Settings, YouTube and Google Play</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1711-code183-provenance.json) include APK and image hashes. See [Saved setups](saved-setups.md) and the [upgrade guide](releases/v1.71.1.md).
+
+## Historical stable 1.71.0 interface
+
 Fire TV UI 1.71.0 (code 182) on Google TV API 34 at 1920x1080. The emulator has no linked Plex account. The library screen shows the setup path.
 
 <table>
