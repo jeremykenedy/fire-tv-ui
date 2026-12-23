@@ -22,6 +22,10 @@ import java.util.List;
 import java.util.Map;
 
 public final class RemoteButtonsActivity extends CardActivity {
+    private static final String[] BUTTON_NAMES = {
+        "Disney+", "Netflix", "Prime Video", "Hulu", "YouTube", "Amazon Music", "Peacock",
+        "Paramount+", "Max", "Other name"
+    };
     private final Handler handler = new Handler();
     private LinearLayout body;
     private TextView status;
@@ -88,7 +92,7 @@ public final class RemoteButtonsActivity extends CardActivity {
         status = text("Press and release a printed app button on your remote now.", 21, INK);
         status.setPadding(0, dp(12), 0, dp(8));
         body.addView(status);
-        body.addView(text(test ? "You’ll see what this button opens. Testing won’t change any shortcuts."
+        body.addView(text(test ? "Testing shows the current app. You can then assign a different app or leave the shortcut unchanged."
                 : "Next, name the button and choose the app it should open.", 18, MUTED));
         TextView hint = text("If the original app opens, your TV may control that button. Press Back to cancel.", 17, MUTED);
         hint.setPadding(0, dp(8), 0, dp(18));
@@ -111,11 +115,36 @@ public final class RemoteButtonsActivity extends CardActivity {
         else super.onBackPressed();
     }
 
-    private String testResult(RemoteButtons.Button button) {
+    private void offerShortcut(final RemoteButtons.Button button) {
         for (RemoteButtons.Button saved : RemoteButtons.saved(this)) {
-            if (saved.id.equals(button.id)) return saved.label + " on " + saved.device + " opens " + appLabel(saved.app) + " from Home.";
+            if (!saved.id.equals(button.id)) continue;
+            render(saved.label + " on " + saved.device + " opens " + appLabel(saved.app) + " from Home.");
+            edit(saved);
+            return;
         }
-        return "Shortcut detected on " + button.device + ". Choose Learn a button to assign an app.";
+        render("Shortcut detected on " + button.device + ".");
+        if (!testing) {
+            chooseName(button);
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle("App shortcut detected")
+                .setMessage("Assign an app to this button on " + button.device + " without pressing it again.")
+                .setNegativeButton("Done", null)
+                .setPositiveButton("Assign app", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        chooseName(button);
+                    }
+                }).show();
+    }
+
+    private void chooseName(final RemoteButtons.Button button) {
+        new AlertDialog.Builder(this).setTitle("Which name is printed on the button?")
+                .setItems(BUTTON_NAMES, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (which == BUTTON_NAMES.length - 1) name(button);
+                        else named(button, BUTTON_NAMES[which]);
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
@@ -139,8 +168,7 @@ public final class RemoteButtonsActivity extends CardActivity {
             cancelListening();
             return true;
         }
-        render(testing ? testResult(button) : "Shortcut detected on " + button.device + ".");
-        if (!testing) name(button);
+        offerShortcut(button);
         return true;
     }
 
@@ -158,12 +186,25 @@ public final class RemoteButtonsActivity extends CardActivity {
                         String label = name.getText().toString().trim();
                         if (label.isEmpty()) { name.setError("Enter a button name."); return; }
                         dialog.dismiss();
-                        chooseApp(button, label);
+                        named(button, label);
                     }
                 });
             }
         });
         dialog.show();
+    }
+
+    private void named(RemoteButtons.Button button, String label) {
+        if (button.app.isEmpty()) {
+            chooseApp(button, label);
+            return;
+        }
+        try {
+            RemoteButtons.save(this, button, label, button.app);
+            render(label + " opens " + appLabel(button.app) + " from Home.");
+        } catch (RuntimeException failed) {
+            error(failed);
+        }
     }
 
     private void chooseApp(final RemoteButtons.Button button, final String label) {
@@ -200,9 +241,11 @@ public final class RemoteButtonsActivity extends CardActivity {
     }
 
     private void edit(final RemoteButtons.Button button) {
-        new AlertDialog.Builder(this).setTitle(button.label).setItems(new String[]{"Choose another app", "Restore factory"}, new DialogInterface.OnClickListener() {
+        new AlertDialog.Builder(this).setTitle(button.label + " opens " + appLabel(button.app))
+                .setItems(new String[]{"Choose another app", "Change button name", "Restore factory"}, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 if (which == 0) chooseApp(button, button.label);
+                else if (which == 1) chooseName(button);
                 else restore(button);
             }
         }).setNegativeButton("Cancel", null).show();
@@ -224,7 +267,7 @@ public final class RemoteButtonsActivity extends CardActivity {
 
     @Override protected void onPause() {
         if (countdown != null) {
-            render("Listening stopped when you left. If the original app opened, try another button. Nothing changed.");
+            render("Listening stopped. If the factory app opened before detection, the TV handled that shortcut. No mapping was saved.");
         }
         super.onPause();
     }
