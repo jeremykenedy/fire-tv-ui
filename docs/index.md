@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.69.1 Rapid Home presses](releases/v1.69.1.md)
+
 - [Fire TV UI 1.69.0 Help reader](releases/v1.69.0.md)
 
 - [Fire TV UI 1.68.0 Genre discovery](releases/v1.68.0.md)

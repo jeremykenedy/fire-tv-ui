@@ -13,6 +13,12 @@
 | About | View the app name, version, credits, and privacy information. |
 | Help | Browse illustrated topics and software credits. |
 
+## Home button
+
+Open **Settings > Startup and protection** to check Home routing. With routing enabled, press **Home** to leave an app or dismiss an open launcher menu. Repeated presses while the app menu closes should return to the same Home screen. No additional setup is needed after the update.
+
+See [Home button on Fire TV](installation.md#home-button-on-fire-tv) for device setup.
+
 ## App Manager
 
 Open **Settings > UI settings > Apps**. If the launcher is still finding installed apps, wait for the list or press Back to leave. When the list appears, focus starts on the first **Hide** checkbox. If Android returns no apps, press Back to return to settings. Save is available only with a populated list.

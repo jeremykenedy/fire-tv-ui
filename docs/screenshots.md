@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.69.1 (code 178) on Google TV API 34 at 1920x1080. The signed upgrade went through a test build. The app menu and Home captures show the final build.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-menu-ui1691-code178-api34.png" alt="Fire TV UI 1.69.1 App menu before pressing Home"><br>App menu before pressing Home</td>
+    <td><img src="../art/screenshots/home-return-ui1691-code178-api34.png" alt="Fire TV UI 1.69.1 Home after three rapid presses"><br>Home after three rapid presses</td>
+    <td><img src="../art/screenshots/home-ui1691-code178-api34.png" alt="Fire TV UI 1.69.1 Home with Settings selected"><br>Home with Settings selected</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1691-code178-provenance.json) include APK and image hashes. See [Home button](configuration.md#home-button) and the [upgrade guide](releases/v1.69.1.md).
+
+## Historical stable 1.69.0 interface
+
 Fire TV UI 1.69.0 (code 177) on Google TV API 34 at 1920x1080. Help includes offline example images. Press Right on supported topics to reach live settings.
 
 <table>

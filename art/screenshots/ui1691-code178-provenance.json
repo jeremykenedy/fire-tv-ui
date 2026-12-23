@@ -1,0 +1,26 @@
+{
+  "version": "1.69.1",
+  "versionCode": 178,
+  "apkSha256": "54a4471903d60490040409fab46dc5bebc4d83afde15b2013687f17add107132",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "441100989c05c12eacc916407c59cf6aff8b52d0",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.69.0 installation. The signed upgrade went through a test build. The app menu and Home captures show the final build.",
+  "images": [
+    {
+      "file": "art/screenshots/app-menu-ui1691-code178-api34.png",
+      "sha256": "53fda52cfaa47513b48e472da93f3174ce15a3bd64fcad83e4d0c1b140861dca",
+      "caption": "App menu before pressing Home"
+    },
+    {
+      "file": "art/screenshots/home-return-ui1691-code178-api34.png",
+      "sha256": "7b7c31c5f2d13ac0f96fbf2540854b72cc1305749dd92cef7c7a0b70e0b511f4",
+      "caption": "Home after three rapid presses"
+    },
+    {
+      "file": "art/screenshots/home-ui1691-code178-api34.png",
+      "sha256": "7b7c31c5f2d13ac0f96fbf2540854b72cc1305749dd92cef7c7a0b70e0b511f4",
+      "caption": "Home with Settings selected"
+    }
+  ]
+}
