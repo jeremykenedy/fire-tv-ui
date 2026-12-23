@@ -23,9 +23,13 @@ public final class LauncherLayout {
         return new ArrayList<>(new LinkedHashSet<>(saved));
     }
 
-    public static ArrayList<String> movedOrder(SharedPreferences preferences, List<String> visible) {
+    public static String savedOrder(SharedPreferences preferences) {
         String saved = preferences.getString("display_order", "");
-        if (saved.isEmpty()) saved = preferences.getString("app_order", "");
+        return saved.isEmpty() ? preferences.getString("app_order", "") : saved;
+    }
+
+    public static ArrayList<String> movedOrder(SharedPreferences preferences, List<String> visible) {
+        String saved = savedOrder(preferences);
         LinkedHashSet<String> available = new LinkedHashSet<>(visible);
         ArrayList<String> result = new ArrayList<>();
         int next = 0;

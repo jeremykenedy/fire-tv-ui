@@ -84,7 +84,9 @@ public class LauncherLayoutTest {
   if(!LauncherLayout.movedOrder(prefs,moved).equals(expected))throw new AssertionError("Move lost a saved position");
   prefs.legacy=prefs.order; prefs.order="";
   if(!LauncherLayout.movedOrder(prefs,moved).equals(expected))throw new AssertionError("Lost legacy order");
+  if(!LauncherLayout.savedOrder(prefs).equals(prefs.legacy))throw new AssertionError("First edit ignored older layout");
   prefs.order=String.join(",",expected);
+  if(!LauncherLayout.savedOrder(prefs).equals(prefs.order))throw new AssertionError("Older layout replaced latest edit");
   moved=java.util.Arrays.asList("tvinput_name:HDMI 1","app.one","folder://media","missing.app","app.new");
   if(!LauncherLayout.movedOrder(prefs,moved).equals(moved))throw new AssertionError("Returning input could not move");
   if(LauncherLayout.columns(prefs)!=6) throw new AssertionError("Existing choice changed");

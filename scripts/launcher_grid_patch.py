@@ -26,6 +26,14 @@ def patch_launcher_grid(paths):
                 '    move-result-object ' + register + '\n\n')
         path.write_text(once(path.read_text(), anchor, call + anchor))
 
+    # The first folder edit can run before the app loader migrates an older order.
+    folders = paths['LQ3/G6;']
+    folders.write_text(once(folders.read_text(),
+                            '    invoke-interface {p1, v1, v2}, Landroid/content/SharedPreferences;'
+                            '->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;',
+                            '    invoke-static {p1}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+                            '->savedOrder(Landroid/content/SharedPreferences;)Ljava/lang/String;'))
+
     grid = paths['LQ3/M7;']
     move = '    invoke-virtual {p0, v4}, LQ3/T3;->P(Ljava/util/List;)V'
     grid.write_text(once(grid.read_text(), move,
