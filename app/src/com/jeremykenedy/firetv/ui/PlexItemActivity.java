@@ -23,6 +23,7 @@ public final class PlexItemActivity extends CardActivity {
     private String id;
     private long request;
     private boolean reading;
+    private boolean canOpen;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -38,7 +39,7 @@ public final class PlexItemActivity extends CardActivity {
                         new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
-                                readItem(true);
+                                readItem(canOpen);
                             }
                         });
         addButton(body, open);
@@ -93,14 +94,25 @@ public final class PlexItemActivity extends CardActivity {
                 startActivity(new Intent(PlexItemActivity.this, PlexFeedSettingsActivity.class));
             }
         }));
+        open.setVisibility(View.VISIBLE);
+        open.requestFocus();
         request = PlexSession.begin();
         readItem(false);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (request != 0 && !PlexSession.current(request)) recreate();
     }
 
     private void readItem(boolean launch) {
         if (reading || !PlexSession.current(request)) return;
         reading = true;
-        open.setVisibility(View.GONE);
+        currentItem = null;
+        canOpen = false;
+        hideShow.setVisibility(View.GONE);
+        open.setText("Checking Plex item...");
         new Thread(
                         new Runnable() {
                             @Override
@@ -158,18 +170,17 @@ public final class PlexItemActivity extends CardActivity {
                                                     hide.setText(PlexItemLinks.hideLabel(item));
                                                     hideShow.setVisibility(item.seriesId.isEmpty()
                                                             ? View.GONE : View.VISIBLE);
-                                                    open.setVisibility(
-                                                            detailsLink == null
-                                                                    ? View.GONE
-                                                                    : View.VISIBLE);
-                                                    if (detailsLink == null) {
+                                                    canOpen = detailsLink != null;
+                                                    if (!canOpen) {
+                                                        open.setText("Retry item check");
                                                         details.append(
                                                                 "\n\n"
                                                                     + "This item cannot be opened"
                                                                     + " in Plex. Refresh your"
                                                                     + " library cards.");
-                                                    } else if (launch) {
-                                                        openItem(detailsLink);
+                                                    } else {
+                                                        open.setText("Open item in Plex");
+                                                        if (launch && hasWindowFocus()) openItem(detailsLink);
                                                     }
                                                 }
                                             });
@@ -236,6 +247,8 @@ public final class PlexItemActivity extends CardActivity {
                             startActivity(
                                     new Intent(Intent.ACTION_VIEW, Uri.parse(link))
                                             .setPackage("com.plexapp.android"));
+                            details.append("\n\nIf choosing a profile took you to Plex Home, "
+                                    + "select Open item in Plex again.");
                         }
                     });
         } catch (ActivityNotFoundException unavailable) {
@@ -257,6 +270,7 @@ public final class PlexItemActivity extends CardActivity {
                         if (!active()) return;
                         reading = false;
                         hideShow.setEnabled(true);
+                        if (currentItem == null) open.setText("Retry item check");
                         details.setText(value);
                     }
                 });
