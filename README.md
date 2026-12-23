@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.69.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.69.3) | [Upgrade guide](docs/releases/v1.69.3.md)
+[Download Fire TV UI 1.70.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.70.0) | [Upgrade guide](docs/releases/v1.70.0.md)
 
-[![Fire TV UI 1.69.3 Home with YouTube focused on Google TV](art/screenshots/home-ui1693-code180-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.70.0 Home with a reserved card position on Google TV](art/screenshots/home-ui1700-code181-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.69.3. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.70.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -68,7 +68,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Illustrated Help | Press Left to read instructions, Select to enlarge an example or Right to open linked settings. | [Help](docs/configuration.md#help) |
 | App Manager | Hide apps and cards separately. A light highlight shows when Select will save your changes. | [App Manager](docs/configuration.md#app-manager) |
 | Home layout | Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
-| Featured cards | Check recommendation access and card counts by app. Open current recommendations, filter personal Plex activity by viewer, and adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
+| Featured cards | Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and card counts by app. Open current recommendations, filter personal Plex activity by viewer, and adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Reduce motion | Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Choose a background and focus border. High contrast adds yellow focus and black settings panels. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
@@ -201,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Change Icon selected in the app menu in Fire TV UI 1.69.3 on Google TV](art/screenshots/change-icon-action-ui1693-code180-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Reserve space for hidden or unavailable feeds in Fire TV UI 1.70.0 on Google TV](art/screenshots/reserved-setting-ui1700-code181-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [App menu selection in Fire TV UI 1.69.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Reserved card positions in Fire TV UI 1.70.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

@@ -36,6 +36,8 @@ Choose **Arrange widgets and cards** in Featured card setup or the selected card
 
 Turn the option On to place widget columns and channel cards in one horizontal row. Move left and Move right change their shared order. Each column keeps the existing packing of one large widget or two small widgets; use the existing widget controls to change individual widgets. This mode shows widget columns even when the separate Widgets setting is Off, without changing that saved setting. Turning mixed mode Off restores the separate layout and its original feed order.
 
+After moving a feed into place, turn on **Reserve space for hidden or unavailable feeds** to keep its position visible. Home shows **Reserved space** without a name, artwork or action. The D-pad skips the tile. When the same feed returns, its card fills the space again. This option starts off. Switch it off to close gaps while keeping the saved order. Hiding all cards also hides reserved spaces.
+
 This is separate from Move up and Move down inside a feed. Existing card timers, title hiding, source visibility, artwork and card size controls remain available. Hidden or unavailable feeds retain their saved shared positions. Reset shared order resets only the mixed order; Reset top-level order remains available with mixed mode Off. Shared order and the mode choice are included in portable backups and named setups.
 
 See the [current native screenshots](screenshots.md#current-stable-interface) for the shared row and arrangement controls.

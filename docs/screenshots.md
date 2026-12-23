@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.70.0 (code 181) on Google TV API 34 at 1920x1080. The signed upgrade included an intermediate test build. Sample TV is a test provider.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/reserved-setting-ui1700-code181-api34.png" alt="Fire TV UI 1.70.0 Reserve space for hidden or unavailable feeds"><br>Reserve space for hidden or unavailable feeds</td>
+    <td><img src="../art/screenshots/returned-feed-ui1700-code181-api34.png" alt="Fire TV UI 1.70.0 Sample TV back in its saved position"><br>Sample TV back in its saved position</td>
+    <td><img src="../art/screenshots/home-ui1700-code181-api34.png" alt="Fire TV UI 1.70.0 Home with a reserved card position"><br>Home with a reserved card position</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1700-code181-provenance.json) include APK and image hashes. See [Arrange widgets and cards](featured-cards.md#arrange-widgets-and-cards) and the [upgrade guide](releases/v1.70.0.md).
+
+## Historical stable 1.69.3 interface
+
 Fire TV UI 1.69.3 (code 180) on Google TV API 34 at 1920x1080. The menu opens with a long press. The icon picker opens with the next Select.
 
 <table>

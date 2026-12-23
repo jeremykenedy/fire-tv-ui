@@ -1,6 +1,6 @@
 # Build and source layout
 
-Fire TV UI 1.69.3 (code 180) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
+Fire TV UI 1.70.0 (code 181) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
 
 ## Build requirements
 
@@ -12,7 +12,7 @@ python3 scripts/build.py --unsigned
 bash scripts/test.sh
 ```
 
-The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.69.3) for installation.
+The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.70.0) for installation.
 
 ## Signing
 
@@ -20,7 +20,7 @@ Running `python3 scripts/build.py` without `--unsigned` signs the APK. Set `FIRE
 
 ## Reproduce a published build
 
-For 1.69.3, use the [tagged source](https://github.com/jeremykenedy/fire-tv-ui/tree/v1.69.3) and the build commands above. The historical maintenance recipes cover versions through 1.25.2.
+For 1.70.0, use the [tagged source](https://github.com/jeremykenedy/fire-tv-ui/tree/v1.70.0) and the build commands above. The historical maintenance recipes cover versions through 1.25.2.
 
 ### Historical maintenance builds
 

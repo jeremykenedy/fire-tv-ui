@@ -1,0 +1,26 @@
+{
+  "version": "1.70.0",
+  "versionCode": 181,
+  "apkSha256": "f63357778a9c4ae3b350092e9bde8272a4c76376403be93d85e6a745250081d1",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "4d9f8159d97df18b4cd796d65c4b20317292e661",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.69.3 installation. The signed upgrade included an intermediate test build. Sample TV is a test provider.",
+  "images": [
+    {
+      "file": "art/screenshots/reserved-setting-ui1700-code181-api34.png",
+      "sha256": "f76ca3ec70ad8dcadc409a9e9977f8b6ad3808a7efb44fd0a60ecfa6b6f61935",
+      "caption": "Reserve space for hidden or unavailable feeds"
+    },
+    {
+      "file": "art/screenshots/returned-feed-ui1700-code181-api34.png",
+      "sha256": "3f900c3e15fa89532c52fc2f7966e3bb311420c58cb027e997acb6ad267aacbc",
+      "caption": "Sample TV back in its saved position"
+    },
+    {
+      "file": "art/screenshots/home-ui1700-code181-api34.png",
+      "sha256": "6f4fa64c098a5e6e24babeb3a34796e6895d2bf86a90beab3848cf154e42f7fa",
+      "caption": "Home with a reserved card position"
+    }
+  ]
+}
