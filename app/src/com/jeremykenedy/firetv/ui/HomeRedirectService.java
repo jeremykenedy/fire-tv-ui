@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -36,6 +37,7 @@ public class HomeRedirectService extends AccessibilityService {
 
     private static final String TARGET_LAUNCHER = "com.jeremykenedy.firetv.ui";
 
+    private static final long DUPLICATE_WINDOW_MS = 250;
     private static final long SETTLE_MS = 550;
     private static final long RETRY_MS = 6000;
 
@@ -54,6 +56,7 @@ public class HomeRedirectService extends AccessibilityService {
     private boolean settingsMayFollow;
 
     private String homePackage;
+    private long lastLaunchAt = -1;
 
     private final Runnable retry = new Runnable() {
         @Override
@@ -137,6 +140,11 @@ public class HomeRedirectService extends AccessibilityService {
         if (waiting) {
             return;
         }
+        // A single Home press can raise the same launcher window twice during handoff.
+        if (lastLaunchAt >= 0 && homePackage != null && homePackage.contentEquals(pkg)
+                && SystemClock.uptimeMillis() - lastLaunchAt < DUPLICATE_WINDOW_MS) {
+            return;
+        }
         homePackage = pkg.toString();
         if (settingsMayFollow) {
             waiting = true;
@@ -149,6 +157,7 @@ public class HomeRedirectService extends AccessibilityService {
     private void cancelWait() {
         waiting = false;
         homePackage = null;
+        lastLaunchAt = -1;
         handler.removeCallbacks(redirect);
         handler.removeCallbacks(retry);
     }
@@ -167,6 +176,7 @@ public class HomeRedirectService extends AccessibilityService {
                     | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                     | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             startActivity(launch);
+            lastLaunchAt = SystemClock.uptimeMillis();
             Log.i(TAG, "Window Home launch requested");
             // Another Home press can cancel Fire OS's queued activity start.
             handler.removeCallbacks(retry);

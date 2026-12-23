@@ -32,6 +32,10 @@ public final class HomeRedirectTest {
         home(service);
         if(service.launches!=3||service.attempts!=4)throw new AssertionError("A transient failure broke the next Home");
 
+        android.os.SystemClock.now+=120;
+        home(service);
+        if(service.attempts!=4||Handler.pending==null)throw new AssertionError("Repeated window event launched Home twice or canceled recovery");
+        android.os.SystemClock.now+=500;
         PackageManager.missing=true;
         home(service);
         if(service.attempts!=4||!Log.entries.contains("Window Home unavailable"))throw new AssertionError("Missing launcher did not retain system Home");
