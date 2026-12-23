@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.69.3 (code 180) on Google TV API 34 at 1920x1080. The menu opens with a long press. The icon picker opens with the next Select.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/change-icon-action-ui1693-code180-api34.png" alt="Fire TV UI 1.69.3 Change Icon selected in the app menu"><br>Change Icon selected in the app menu</td>
+    <td><img src="../art/screenshots/single-select-ui1693-code180-api34.png" alt="Fire TV UI 1.69.3 Icon picker after one Select press"><br>Icon picker after one Select press</td>
+    <td><img src="../art/screenshots/home-ui1693-code180-api34.png" alt="Fire TV UI 1.69.3 Home with YouTube focused"><br>Home with YouTube focused</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1693-code180-provenance.json) include APK and image hashes. See [App hover and focus](configuration.md#app-hover-and-focus) and the [upgrade guide](releases/v1.69.3.md).
+
+## Historical stable 1.69.2 interface
+
 Fire TV UI 1.69.2 (code 179) on Google TV API 34 at 1920x1080. The example uses a personal image from the emulator. The moved tile keeps its position after restoring the original artwork.
 
 <table>

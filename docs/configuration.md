@@ -47,6 +47,8 @@ Enable **UI settings > Favorites > All Apps button** to put the drawer shortcut 
 
 ### App hover and focus
 
+Hold Select on an app to open its menu. Release the button, move to an action and press Select or Enter once. **Cancel** closes the menu without changing the app. The focus animation speed does not set a waiting period before selection.
+
 Open **UI settings > App Icons > App hover and focus**. The same controls remain in **Layout and focus**. **App focus growth** offers Default (18%), Off, 6%, 12%, 24% and 30%. Off removes enlargement while keeping the other focus styling. **App focus shadow** offers Off, Default (18 dp), Large (28 dp) and Extra large (38 dp). Existing installations keep their current choices; without an override, growth and shadow retain the original 18% and 18 dp behavior. A saved disabled shadow stays disabled until you change it.
 
 Growth and shadow changes apply on return with Back, including when focusing the same app tile again; a process restart is not required. Returning from Settings restores the previously focused app when it is still visible. If that app was hidden or removed during the visit, focus moves to a remaining app at the nearest valid position. Reordering or hiding an earlier app does not change the selected app identity.

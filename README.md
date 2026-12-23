@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.69.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.69.2) | [Upgrade guide](docs/releases/v1.69.2.md)
+[Download Fire TV UI 1.69.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.69.3) | [Upgrade guide](docs/releases/v1.69.3.md)
 
-[![Fire TV UI 1.69.2 Home after restoring the YouTube icon in its new position on Google TV](art/screenshots/home-ui1692-code179-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.69.3 Home with YouTube focused on Google TV](art/screenshots/home-ui1693-code180-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.69.2. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.69.3. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -129,7 +129,7 @@ The [48 HD icons](docs/icons.md) cover audio brands, consoles, media players, VR
 
 Open **Settings > Updates > Shared icons** to restore missing files. If prompted, choose **Allow icon file access**, select **Fire TV UI** in Android settings and press Back after granting access. Existing images stay unchanged. The release icon ZIP and standalone icon script remain available; see the [icon guide](docs/icons.md).
 
-Hold Select on an app or input tile. Choose **Use factory icon** to restore its original artwork without moving the tile. Choose **Change Icon** to pick an image, or **Cancel** to leave the tile unchanged. For LTvLauncher, use **Set Custom Banner** on an app. See the [icon guide](docs/icons.md) for the full catalog and standalone installation.
+Hold Select on an app or input tile, move to an action and press Select once. Choose **Use factory icon** to restore its original artwork without moving the tile. Choose **Change Icon** to pick an image, or **Cancel** to leave the tile unchanged. For LTvLauncher, use **Set Custom Banner** on an app. See the [icon guide](docs/icons.md) for the full catalog and standalone installation.
 
 ## Configuration
 
@@ -201,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Use factory icon selected for a customized tile in Fire TV UI 1.69.2 on Google TV](art/screenshots/restore-factory-ui1692-code179-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Change Icon selected in the app menu in Fire TV UI 1.69.3 on Google TV](art/screenshots/change-icon-action-ui1693-code180-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Tile layout retention in Fire TV UI 1.69.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [App menu selection in Fire TV UI 1.69.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

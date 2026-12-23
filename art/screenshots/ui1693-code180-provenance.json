@@ -1,0 +1,26 @@
+{
+  "version": "1.69.3",
+  "versionCode": 180,
+  "apkSha256": "06f94815c35d335e165f3ca2e4baa2aa670bee5551036369336b065d30aa85f8",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "d1aea8dff59249cf7708f5f729ffbf1db227ba4b",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.69.2 installation. The menu opens with a long press. The icon picker opens with the next Select.",
+  "images": [
+    {
+      "file": "art/screenshots/change-icon-action-ui1693-code180-api34.png",
+      "sha256": "b0c144978a1853d5319a14879726ab46c246ab15b350c07f01c463fa43074ea4",
+      "caption": "Change Icon selected in the app menu"
+    },
+    {
+      "file": "art/screenshots/single-select-ui1693-code180-api34.png",
+      "sha256": "261dec8ac3b910f8c3ed4a8868dae11bff57936749537f321da31fce054824eb",
+      "caption": "Icon picker after one Select press"
+    },
+    {
+      "file": "art/screenshots/home-ui1693-code180-api34.png",
+      "sha256": "38ef4e218c2feea061f5d7d9536859b0fbe6d529c29b91c7cac8e91c0f0b0b5d",
+      "caption": "Home with YouTube focused"
+    }
+  ]
+}

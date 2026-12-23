@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.69.3 App menu selection](releases/v1.69.3.md)
+
 - [Fire TV UI 1.69.2 Tile layout retention](releases/v1.69.2.md)
 
 - [Fire TV UI 1.69.1 Rapid Home presses](releases/v1.69.1.md)
