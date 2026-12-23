@@ -87,6 +87,15 @@ public final class BackupMigrationTest {
         BackupStore.freshSetup(upgrade);
         check(upgradeBefore.equals(upgrade.prefs.values));
         android.content.pm.PackageManager.info.lastUpdateTime = 1;
+        Context restored = new Context();
+        restored.prefs.values.put("app_order", "tv.two,tv.one");
+        Map<String,Object> savedOrder = new HashMap<>(restored.prefs.values);
+        BackupStore.freshSetup(restored);
+        check(savedOrder.equals(restored.prefs.values));
+        Context namedInput = new Context();
+        namedInput.prefs.values.put("input_names", new JSONObject().put("tvinput_name:HDMI 1", "Console").toString());
+        BackupStore.freshSetup(namedInput);
+        check(!namedInput.prefs.values.containsKey("app_visibility"));
         Context fresh = new Context();
         fresh.prefs.values.put(REMOTE, "destination-identity");
         fresh.prefs.values.put("fire_tv_ui_home_enabled", false);

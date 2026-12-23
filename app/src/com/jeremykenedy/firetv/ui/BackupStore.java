@@ -106,8 +106,10 @@ public final class BackupStore {
             throw new IOException("The initial installation could not be identified.", unavailable);
         }
         Map<String, ?> existing = preferences(context).getAll();
-        for (String key : new String[] {"app_visibility", "display_order", "apps_per_row",
-                "mode", "custom_gradient", "widgets_config"}) {
+        // A restored installation can have fresh timestamps and only part of its layout.
+        for (String key : new String[] {"app_visibility", "app_order", "display_order", "apps_per_row",
+                "folders", "folder_lock_pin", InputNameValues.SETTING, "factory_icon_packages",
+                "icon_pack_package", "mode", "custom_gradient", "widgets_config"}) {
             if (existing.containsKey(key)) return;
         }
         try (java.io.InputStream stream = context.getAssets().open("simple-setup.json")) {
