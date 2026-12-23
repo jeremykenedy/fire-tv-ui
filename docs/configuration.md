@@ -43,6 +43,12 @@ You can read these notices offline. The screensaver media notices are in **Advan
 
 Home folders show a name and up to nine app images. A single app fills more of the preview. Longer names end in an ellipsis on the tile. Hold Select and choose **Rename Folder** to see or edit the stored name. On layouts with folders, Home leaves extra room around large tiles for the focus border and shadow.
 
+To lock an app tile, hold Select on it and scroll past **Use theme icon** to **App PIN**. Enter four digits twice. Keep a separate record. There is no forgotten PIN recovery. Use **Delete** to correct a digit or Back to cancel. Use the same menu and the current PIN to change or remove it.
+
+The PIN follows the package into a folder. To lock the folder too, hold Select on the folder and choose **Lock Folder**. The folder PIN opens the folder and each protected app still asks for its own PIN. Keep backups private. The older folder PIN is part of the settings backup. App PINs stay on this device, survive a settings restore and are lost if you clear launcher data.
+
+This control covers app tiles that open an explicit app in Fire TV UI. It does not restrict other launchers, Android settings, physical app buttons, voice commands or links from other apps. It does not replace parental controls.
+
 Open a folder and hold Select on an app. **Move App** changes its position in the folder. **Remove from Folder** puts it on Home beside the folder. Removing the last member replaces the folder with that app.
 
 **Hide App** keeps the app in the folder and focuses the first visible member. Hiding the last visible member closes the panel and hides the folder. To recover it, open **Settings > UI settings > Apps**, clear **Hide** for a member and select **Save**. The folder returns with its saved name and order.

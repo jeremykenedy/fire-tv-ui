@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.72.0 App and folder PINs](releases/v1.72.0.md)
+
 - [Fire TV UI 1.71.10 Recovering a hidden folder](releases/v1.71.10.md)
 
 - [Fire TV UI 1.71.9 Folder previews](releases/v1.71.9.md)

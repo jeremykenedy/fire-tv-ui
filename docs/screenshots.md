@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.0 (code 193) on Google TV API 34 at 1920x1080. The signed upgrade went through one intermediate build. The keypad shows a test app on the emulator. The folder prompt uses a separate PIN.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-pin-ui1720-code193-api34.png" alt="Fire TV UI 1.72.0 App PIN keypad for the TV entry test app"><br>App PIN keypad for the TV entry test app</td>
+    <td><img src="../art/screenshots/folder-pin-ui1720-code193-api34.png" alt="Fire TV UI 1.72.0 Separate PIN prompt for the Media folder"><br>Separate PIN prompt for the Media folder</td>
+    <td><img src="../art/screenshots/home-ui1720-code193-api34.png" alt="Fire TV UI 1.72.0 Home with Settings, YouTube and Play Store"><br>Home with Settings, YouTube and Play Store</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1720-code193-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.72.0.md).
+
+## Historical stable 1.71.10 interface
+
 Fire TV UI 1.71.10 (code 192) on Google TV API 34 at 1920x1080. The signed upgrade included one intermediate build. The Media folder returned when the two Hide checkmarks were cleared and saved.
 
 <table>

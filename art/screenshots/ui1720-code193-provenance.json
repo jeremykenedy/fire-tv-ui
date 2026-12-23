@@ -1,0 +1,26 @@
+{
+  "version": "1.72.0",
+  "versionCode": 193,
+  "apkSha256": "45b2cdf8d4a0a42981d1da35597e7f2e1f20ac481acae6c46a997c50d6bfb36d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "83581120d59b0e6396c6c5fea838e3010c562b69",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.10 installation. The signed upgrade went through one intermediate build. The keypad shows a test app on the emulator. The folder prompt uses a separate PIN.",
+  "images": [
+    {
+      "file": "art/screenshots/app-pin-ui1720-code193-api34.png",
+      "sha256": "4c78009b322042d255bd9bb94dee149122737e2adc9ef28b261aced63919aa19",
+      "caption": "App PIN keypad for the TV entry test app"
+    },
+    {
+      "file": "art/screenshots/folder-pin-ui1720-code193-api34.png",
+      "sha256": "e5f8b382f4921ed6b643f1bc421711382caf9cc1138b898042c90962e9b2693e",
+      "caption": "Separate PIN prompt for the Media folder"
+    },
+    {
+      "file": "art/screenshots/home-ui1720-code193-api34.png",
+      "sha256": "d4e714385d8fed06b7b6a9195ea642bea6deefae6a22a6dc63f5a7b29528fcfa",
+      "caption": "Home with Settings, YouTube and Play Store"
+    }
+  ]
+}
