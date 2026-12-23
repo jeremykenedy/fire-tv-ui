@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.71.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.71.2) | [Upgrade guide](docs/releases/v1.71.2.md)
+[Download Fire TV UI 1.71.3](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.71.3) | [Upgrade guide](docs/releases/v1.71.3.md)
 
-[![Fire TV UI 1.71.2 Home with Settings, YouTube and Google Play on Google TV](art/screenshots/home-ui1712-code184-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.71.3 Home with Settings, YouTube and Google Play on Google TV](art/screenshots/home-ui1713-code185-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.71.2. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.71.3. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -119,7 +119,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
-| Persistent backups | Check the backup filename before restoring and get help with missing files or permissions. | [Backups](docs/device-controls.md#persistent-tv-backups) |
+| Persistent backups | Check the backup filename before restoring. If saving fails, the launcher tries to restore your previous settings. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Input icons
 
@@ -201,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Custom Video and Saved setups in the wallpaper menu in Fire TV UI 1.71.2 on Google TV](art/screenshots/wallpaper-menu-ui1712-code184-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Confirmation for a backup sent from a computer in Fire TV UI 1.71.3 on Google TV](art/screenshots/transfer-check-ui1713-code185-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Video wallpaper checks in Fire TV UI 1.71.2](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Backup restore recovery in Fire TV UI 1.71.3](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

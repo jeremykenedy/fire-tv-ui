@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.3 (code 185) on Google TV API 34 at 1920x1080. The confirmation shows which Downloads file will be used.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/transfer-check-ui1713-code185-api34.png" alt="Fire TV UI 1.71.3 Confirmation for a backup sent from a computer"><br>Confirmation for a backup sent from a computer</td>
+    <td><img src="../art/screenshots/local-check-ui1713-code185-api34.png" alt="Fire TV UI 1.71.3 Confirmation for the saved TV backup"><br>Confirmation for the saved TV backup</td>
+    <td><img src="../art/screenshots/home-ui1713-code185-api34.png" alt="Fire TV UI 1.71.3 Home with Settings, YouTube and Google Play"><br>Home with Settings, YouTube and Google Play</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1713-code185-provenance.json) include APK and image hashes. See [Persistent TV backups](device-controls.md#persistent-tv-backups) and the [upgrade guide](releases/v1.71.3.md).
+
+## Historical stable 1.71.2 interface
+
 Fire TV UI 1.71.2 (code 184) on Google TV API 34 at 1920x1080. The wallpaper menu contains the video selection and the saved layout controls.
 
 <table>

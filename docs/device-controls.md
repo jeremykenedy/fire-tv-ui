@@ -84,6 +84,8 @@ Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Downloa
 
 Choose **Restore saved TV backup** for `fire-tv-ui-backup.txt` or **Restore backup sent from computer** for `fire-tv-ui-import.txt`. The confirmation shows the filename. If the file is missing, save a TV copy or send the original from your computer. If the app reports an access problem, choose **Allow TV backup access**. Empty files and files larger than 8 MB need a replacement before you can continue.
 
+If saving the imported settings fails, Fire TV UI tries to put the previous values back. A warning tells you if the TV cannot confirm that recovery was saved. Keep your original backup file, check free space on the TV and retry. Avoid saving a new backup over your original until you have checked the layout.
+
 Changing the text size keeps the selected action highlighted. Back cancels a restore prompt. Dismissing a result keeps you on the same action. A successful restore reopens Home with the saved layout.
 
 ADB can export a fresh backup or transfer a reviewed Fire TV UI backup. These commands require the app's existing storage setup and Android's shell access; they do not grant new permissions. Every broadcast must finish with `result=0` and `data="ok"` before continuing.

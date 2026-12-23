@@ -1,0 +1,26 @@
+{
+  "version": "1.71.3",
+  "versionCode": 185,
+  "apkSha256": "6133f1cdb72fbbec756b0a6d97740bc7906396bb75d8173dcab9d57562b66ea9",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7d274491ea64eba2c943271c0b1133940aa66f82",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.2 installation. The confirmation shows which Downloads file will be used.",
+  "images": [
+    {
+      "file": "art/screenshots/transfer-check-ui1713-code185-api34.png",
+      "sha256": "bda078517ada9c6b558bf2b1c78d8a93e0debd2e24b419467e1590897051a87a",
+      "caption": "Confirmation for a backup sent from a computer"
+    },
+    {
+      "file": "art/screenshots/local-check-ui1713-code185-api34.png",
+      "sha256": "f45a9e2020e6dc123b00cd79f27185c4ecfd37b5244db998d1f33cd7133b71fc",
+      "caption": "Confirmation for the saved TV backup"
+    },
+    {
+      "file": "art/screenshots/home-ui1713-code185-api34.png",
+      "sha256": "93b77fced758990ac203babefd3d51b547a797e6c96b771d064c16a44c4e3733",
+      "caption": "Home with Settings, YouTube and Google Play"
+    }
+  ]
+}
