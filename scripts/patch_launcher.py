@@ -71,6 +71,30 @@ def patch_app_manager(text):
         '    const/16 v9, 0x20\n\n    int-to-float v9, v9\n\n'
         '    const/high16 v15, 0x7fc00000\n'
         '    invoke-static {v0, v9, v15}, Landroidx/compose/foundation/layout/d;->h(LZ/o;FF)LZ/o;')
+    # Treat the checkmark as a 20 dp icon inside the 32 dp box, using LocalDensity.toSp.
+    mark = ('    sget-wide v11, Lg0/v;->f:J\n\n'
+            '    const/16 v0, 0x14\n\n    invoke-static {v0}, Lq0/c;->E(I)J\n\n'
+            '    move-result-wide v0\n\n    sget-object v15, LM0/t;->q:LM0/t;\n\n'
+            '    const/16 v26, 0x0\n\n    const v28, 0x30d86\n\n    const-string v9, "\\u2713"')
+    text = replace_once(text, mark,
+        '    sget-object v0, Lz0/h0;->f:LN/S0;\n'
+        '    invoke-virtual {v12, v0}, LN/p;->k(LN/m0;)Ljava/lang/Object;\n'
+        '    move-result-object v0\n'
+        '    check-cast v0, LT0/b;\n'
+        '    const/high16 v1, 0x41a00000\n'
+        '    invoke-interface {v0, v1}, LT0/b;->K(F)J\n'
+        '    move-result-wide v0\n'
+        '    sget-wide v11, Lg0/v;->f:J\n'
+        '    sget-object v15, LM0/t;->q:LM0/t;\n'
+        '    const/16 v26, 0x0\n'
+        '    const v28, 0x30186\n'
+        '    const-string v9, "\\u2713"')
+    # Override the inherited line height too, or the baseline still drops out of the box.
+    baseline = '    const v30, 0x1ffd2\n\n    move-wide/from16 v31, v0'
+    text = replace_once(text, baseline,
+        '    const v30, 0x1fbd2\n'
+        '    move-wide/from16 v20, v0\n'
+        '    move-wide/from16 v31, v0')
     # Home also requests focus when the first app arrives. Leave it with the open editor.
     request = '    new-instance v0, LQ3/h1;'
     text = replace_once(text, request,

@@ -77,6 +77,21 @@ class MenuNavigationChecks(unittest.TestCase):
             self.assertEqual(height('Icon'), height('App'))
             self.assertEqual(height('Settings'), height('App'))
             self.assertGreaterEqual(height('Pick'), height('Save'))
+
+            focused = ".//node[@focused='true']"
+            mark = ".//node[@text='✓']"
+            box = panel.find(focused)
+            self.assertIsNotNone(box)
+            if box.find(mark) is None:
+                self.adb('shell', 'input', 'keyevent', '23')
+                box = self.screen().find(focused)
+                self.assertIsNotNone(box)
+            tick = box.find(mark)
+            self.assertIsNotNone(tick)
+            _, top, _, bottom = map(int, re.findall(r'\d+', box.get('bounds')))
+            _, tick_top, _, tick_bottom = map(int, re.findall(r'\d+', tick.get('bounds')))
+            self.assertGreaterEqual(tick_top, top)
+            self.assertLessEqual(tick_bottom, bottom)
             self.adb('shell', 'input', 'keyevent', '4')
             self.adb('shell', 'input', 'keyevent', '4')
             self.assert_home()
