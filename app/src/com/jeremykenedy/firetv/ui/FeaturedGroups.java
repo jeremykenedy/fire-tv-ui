@@ -105,6 +105,20 @@ public final class FeaturedGroups {
         return changed;
     }
 
+    static synchronized List<String> titles(String feed) {
+        Group group = feeds.get(feed);
+        return group == null ? new ArrayList<String>() : new ArrayList<>(group.ids);
+    }
+
+    static synchronized boolean select(String feed, String id) {
+        Group group = feeds.get(feed);
+        if (group == null || id == null) return false;
+        int position = group.ids.indexOf(id);
+        if (position < 0) return false;
+        group.index = position;
+        return true;
+    }
+
     static synchronized boolean move(String feed, int direction) {
         Group group = feeds.get(feed);
         if (group == null || group.cards.size() < 2) return false;

@@ -90,6 +90,9 @@ public class HiddenCards {
  static String channelName(android.content.Context c,String s,long id){return id==7?"Movies":null;}
  static String appName(android.content.Context c,String s){return "Player";}static String key(android.content.Context c,String s,long f){return s+f;}
 }''',
+            'com/jeremykenedy/firetv/ui/FeedBrowser.java': '''package com.jeremykenedy.firetv.ui;
+class FeedBrowser {static FeedBrowser forCard(HiddenCards.Card c){return null;} void show(android.app.AlertDialog d){}}
+''',
             'com/jeremykenedy/firetv/ui/FeaturedGroups.java': '''package com.jeremykenedy.firetv.ui;public class FeaturedGroups {static void move(String f,int d){}}''',
             'com/jeremykenedy/firetv/ui/ChannelCardsActivity.java': '''package com.jeremykenedy.firetv.ui;public class ChannelCardsActivity {
  static void open(android.content.Context c,String t,String s,java.util.List<Long> f){}

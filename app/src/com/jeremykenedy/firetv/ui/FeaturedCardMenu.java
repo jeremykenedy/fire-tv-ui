@@ -43,9 +43,11 @@ public final class FeaturedCardMenu {
         if (card != null) choices.add("Hide this title");
         if (feed >= 0 && validSource(source)) choices.add("Hide this feed");
         if (sourceOption != null) choices.add(sourceOption);
+        final FeedBrowser browser = card == null ? null : FeedBrowser.forCard(card);
         if (card != null) {
             choices.add("Next title in this feed");
             choices.add("Previous title in this feed");
+            if (browser != null) choices.add("Browse titles in this feed");
             if (feed >= 0) choices.add("Manage this feed and card order");
         }
         choices.add("Choose feeds and card settings");
@@ -54,9 +56,13 @@ public final class FeaturedCardMenu {
         final String[] options = choices.toArray(new String[0]);
         class MenuClose implements android.content.DialogInterface.OnDismissListener {
             boolean previewing;
+            boolean browsing;
 
             @Override public void onDismiss(android.content.DialogInterface dialog) {
-                if (previewing) {
+                if (browsing) {
+                    browsing = false;
+                    browser.show((AlertDialog) dialog);
+                } else if (previewing) {
                     previewing = false;
                     preview.show((AlertDialog) dialog, title, open);
                 } else FeaturedCardClock.resume();
@@ -73,6 +79,10 @@ public final class FeaturedCardMenu {
                             @Override
                             public void onClick(android.content.DialogInterface dialog, int which) {
                                 String action = options[which];
+                                if (action.equals("Browse titles in this feed")) {
+                                    close.browsing = true;
+                                    return;
+                                }
                                 if (action.equals("Full-screen artwork")) {
                                     close.previewing = true;
                                     return;

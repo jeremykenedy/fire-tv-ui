@@ -41,6 +41,15 @@ public final class FeaturedGroupsTest {
         check(slots.size()==1, "Many items cannot flood top-level slots");
         for (int i=0; i<74; i++) FeaturedGroups.advance();
         check(FeaturedGroups.current(slots.get(0)).equals("Title74"), "No old ten-title cap");
+        List<String> choices = FeaturedGroups.titles("one-app");
+        check(choices.size() == 75 && FeaturedGroups.select("one-app", choices.get(36))
+                && FeaturedGroups.current(slots.get(0)).equals("Title36"), "Jump directly to a title");
+        slots = FeaturedGroups.group(Arrays.asList("Title52", "Title36"), Arrays.asList("one-app", "one-app"),
+                Arrays.asList("id52", "id36"));
+        check(FeaturedGroups.select("one-app", choices.get(52))
+                && FeaturedGroups.current(slots.get(0)).equals("Title52"), "Selection survives reordering");
+        check(!FeaturedGroups.select("one-app", choices.get(3)) && !FeaturedGroups.select("other", "id52")
+                && FeaturedGroups.current(slots.get(0)).equals("Title52"), "A stale choice leaves the feed alone");
         FeaturedGroups.prepare();
         String registered = FeaturedGroups.feedKey(new android.content.Context(), "app", 1);
         FeaturedGroups.group(Arrays.<Object>asList("First", "Second"),
