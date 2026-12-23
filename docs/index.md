@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.88.0 Backups with wallpaper and custom icons](releases/v1.88.0.md)
+
 - [Fire TV UI 1.87.0 Plex ratings and review links](releases/v1.87.0.md)
 
 - [Fire TV UI 1.86.0 Library filters for What to Watch](releases/v1.86.0.md)

@@ -80,7 +80,7 @@ Configure IP in TV settings opens an available native network settings screen. U
 
 Each installation remembers whether it has shown the welcome notice. Starting with 1.25.5, TV backups omit this flag, and restoring an older file ignores its copy. Simple setup preserves the local value. Android accessibility permissions remain under system control.
 
-Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Download/fire-tv-ui-backup.txt` atomically. Restore validates every value before replacing preferences. This Downloads file survives uninstall/reinstall. External wallpaper images and videos must remain accessible separately.
+Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Download/fire-tv-ui-backup.txt` atomically. Restore validates every value before replacing preferences. This Downloads file survives uninstall/reinstall. This text file only stores references to external images and videos. To include pictures, use the ZIP option below.
 
 Choose **Restore saved TV backup** for `fire-tv-ui-backup.txt` or **Restore backup sent from computer** for `fire-tv-ui-import.txt`. The confirmation shows the filename. If the file is missing, save a TV copy or send the original from your computer. If the app reports an access problem, choose **Allow TV backup access**. Empty files and files larger than 8 MB need a replacement before you can continue.
 
@@ -105,6 +105,17 @@ adb -s DESTINATION_TV_IP:5555 shell am broadcast --include-stopped-packages -n c
 ```
 
 Restore replaces validated launcher preferences. The import file remains separate from the canonical backup. Backups can contain private widget, weather or other user-entered values; keep transferred files private. Android permissions, VPN consent, external media and other apps' settings are not included. Recheck the selected screensaver, timers and Home routing on the destination. Do not uninstall or overwrite a source backup until the destination is verified.
+
+## Backups with pictures
+
+1. Open **Settings > Backup/Restore > Manage TV backups**. Choose **Allow TV backup access** if needed.
+2. Choose **Save settings with pictures** and confirm. Check the picture count. The launcher replaces `/sdcard/Download/fire-tv-ui-images.zip` only after it finishes saving. Your text backup stays separate.
+3. Keep the ZIP private. It contains personal settings and original picture files, including any embedded metadata. For another TV, copy the ZIP to that TV’s Downloads folder with the same filename.
+4. Choose **Restore settings with pictures** and confirm to replace the active layout and settings. Back cancels the prompt. Home reopens with private copies of the pictures. Keep the ZIP until you have checked your layout.
+
+The ZIP includes the still wallpaper file and custom icons for apps and inputs. It can hold up to 512 distinct images, 20 MB per file and 96 MB of pictures total. Each picture must be readable, up to 64 megapixels and 16,384 pixels per side. A shared file counts once. Choose missing pictures again before saving. If you have no custom pictures, use **Save backup on TV**.
+
+Keep original videos, rotating collections and other external media separately. The ZIP carries the active settings. Named setups stay on their original TV. Restore only a trusted ZIP, and use a fresh copy if the app reports damage.
 
 ## Privacy
 

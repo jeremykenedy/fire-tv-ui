@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.87.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.87.0) | [Upgrade guide](docs/releases/v1.87.0.md)
+[Download Fire TV UI 1.88.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.88.0) | [Upgrade guide](docs/releases/v1.88.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -132,7 +132,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
-| Persistent backups | Check the backup filename before restoring. If saving fails, the launcher tries to restore your previous settings. | [Backups](docs/device-controls.md#persistent-tv-backups) |
+| Persistent backups | Save settings alone or include your still wallpaper and custom icons in a ZIP. Restore the layout even after the original pictures are gone. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Input icons
 
