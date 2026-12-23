@@ -37,6 +37,7 @@ abstract class HomeWidget extends LinearLayout {
             case "History": screen = HistoryActivity.class; break;
             case "DailyWord": screen = DailyWordActivity.class; break;
             case "WhatToWatch": screen = WhatToWatchActivity.class; break;
+            case "DailyArt": screen = DailyArtActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
@@ -81,6 +82,7 @@ abstract class HomeWidget extends LinearLayout {
             picks.detail.setText("Watch Next");
             return picks;
         }
+        if (type.equals("DailyArt")) return new DailyArtView(context);
         return new NowPlayingView(context);
     }
 

@@ -1,0 +1,10 @@
+Daily Art
+
+The Metropolitan Museum of Art, New York
+Open Access, CC0 1.0
+https://www.metmuseum.org/hubs/open-access
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The museum marked each object as public domain in its Collection API.
+The catalog lists artists, dates, museum records and original JPEG URLs.
+Display titles for 10497 and 45434 use the shorter names of the works.
