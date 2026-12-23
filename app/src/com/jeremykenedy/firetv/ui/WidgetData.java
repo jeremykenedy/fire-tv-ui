@@ -13,6 +13,11 @@ final class WidgetData {
     }
 
     static String get(String url, int maxBytes) throws Exception {
+        return get(url, maxBytes, 0);
+    }
+
+    static String get(String url, int maxBytes, int maxMillis) throws Exception {
+        long start = System.nanoTime();
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(7000);
         connection.setReadTimeout(10000);
@@ -26,6 +31,8 @@ final class WidgetData {
                 byte[] buffer = new byte[4096];
                 int count;
                 while ((count = input.read(buffer)) != -1) {
+                    if (maxMillis > 0 && System.nanoTime() - start > maxMillis * 1000000L)
+                        throw new IOException("Download timed out");
                     if (output.size() + count > maxBytes) throw new IOException("Response too large");
                     output.write(buffer, 0, count);
                 }

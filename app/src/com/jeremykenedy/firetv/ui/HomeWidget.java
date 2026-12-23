@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "CustomFeed": screen = CustomFeedActivity.class; break;
             case "Ambient": screen = AmbientActivity.class; break;
             case "BreathingBreak": screen = BreathingActivity.class; break;
             case "DailyPuzzle": screen = DailyPuzzleActivity.class; break;
@@ -63,6 +64,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
+        if (type.equals("CustomFeed")) return new CustomFeedView(context, id);
         if (type.equals("Ambient")) {
             HomeWidget prompt = new HomeWidget(context) {};
             prompt.status.setText("Offline sounds");
