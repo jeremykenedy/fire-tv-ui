@@ -74,6 +74,19 @@ public final class PlexLibraryTest {
                 PlexLibrary.items(new JSONObject("{\"MediaContainer\":{\"Metadata\":[]}}"))
                         .isEmpty(),
                 "A successful empty library stays empty.");
+        check(PlexLibrary.items(new JSONObject("{\"MediaContainer\":{\"size\":0}}")).isEmpty(),
+                "Plex can omit Metadata for an empty library.");
+        for (String invalid : new String[] {
+                "{}", "{\"MediaContainer\":{\"size\":1}}",
+                "{\"MediaContainer\":{\"Metadata\":{}}}",
+                "{\"MediaContainer\":{\"Hub\":[{\"size\":1}]}}"
+        }) {
+            try {
+                PlexLibrary.items(new JSONObject(invalid));
+                throw new AssertionError("An incomplete response must not clear saved cards.");
+            } catch (IllegalArgumentException expected) {
+            }
+        }
     }
 
     private static void check(boolean value, String message) {

@@ -19,18 +19,28 @@ final class PlexLibrary {
         if (limit < 1 || limit > 12) throw new IllegalArgumentException("Invalid Plex card limit.");
         Map<String, Item> result = new LinkedHashMap<>();
         JSONObject container = response.optJSONObject("MediaContainer");
-        if (container != null) {
-            collect(container.optJSONArray("Metadata"), result, acceptedType, limit);
-            JSONArray hubs = container.optJSONArray("Hub");
-            if (hubs != null) {
-                for (int i = 0; i < hubs.length() && result.size() < limit; i++) {
-                    JSONObject hub = hubs.optJSONObject(i);
-                    if (hub != null)
-                        collect(hub.optJSONArray("Metadata"), result, acceptedType, limit);
-                }
+        JSONArray hubs = container == null ? null : container.optJSONArray("Hub");
+        if (container == null || (container.has("Hub") && hubs == null))
+            throw new IllegalArgumentException("Invalid Plex library response.");
+        collect(metadata(container, hubs != null && hubs.length() > 0), result, acceptedType, limit);
+        if (hubs != null) {
+            for (int i = 0; i < hubs.length() && result.size() < limit; i++) {
+                collect(metadata(hubs.optJSONObject(i), false), result, acceptedType, limit);
             }
         }
         return new ArrayList<>(result.values());
+    }
+
+    private static JSONArray metadata(JSONObject container, boolean hasHubs) {
+        if (container == null) throw new IllegalArgumentException("Invalid Plex hub.");
+        JSONArray rows = container.optJSONArray("Metadata");
+        if (rows == null && container.has("Metadata"))
+            throw new IllegalArgumentException("Invalid Plex metadata.");
+        boolean explicitList = rows != null || container.has("Hub");
+        if (!hasHubs && (rows == null || rows.length() == 0)
+                && container.optInt("size", explicitList ? 0 : -1) != 0)
+            throw new IllegalArgumentException("Missing Plex library entries.");
+        return rows;
     }
 
     private static void collect(
