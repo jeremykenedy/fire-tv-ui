@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.77.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.77.0) | [Upgrade guide](docs/releases/v1.77.0.md)
+[Download Fire TV UI 1.78.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.78.0) | [Upgrade guide](docs/releases/v1.78.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -73,7 +73,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Folders | See folder names and up to nine previews. Move or remove members with the remote. Restore hidden folders in App Manager. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Home layout | Move apps and folders with the remote. Keep positions for returning apps and unavailable inputs, including in older layouts. Choose columns, scrolling, app focus speed, growth, shadow and border opacity. | [Configuration](docs/configuration.md) |
 | Title order | Move titles with the remote or switch one channel back to publisher order without unhiding anything. | [Title order](docs/featured-cards.md#title-order) |
-| Featured cards | Keep channel positions when feeds go offline. Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and card counts by app. Filter personal Plex activity by viewer. Request title details or open Plex to find a title manually. Adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
+| Featured cards | Hide a single feed from Home or hide every feed from an app. Keep channel positions when feeds go offline. Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and card counts by app. Filter personal Plex activity by viewer. Request title details or open Plex to find a title manually. Adjust card size, artwork and timers. | [Featured cards](docs/featured-cards.md) |
 | Gradient previews | See the colors across the TV before applying a gradient. | [Gradient previews](docs/backgrounds-and-overlays.md#gradient-previews) |
 | Custom wallpaper | Preview a picture from an HTTPS link or choose a local picture or video for Home. | [Wallpaper setup](docs/backgrounds-and-overlays.md#custom-wallpaper) |
 | Backgrounds and overlays | Add independent animation over your wallpaper, with still choices, holiday scenes and palettes. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |

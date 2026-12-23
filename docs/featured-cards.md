@@ -10,11 +10,13 @@ Select **Refresh sources** to check for published cards. The button shows the nu
 
 Hiding a source keeps its app tile visible. **Reload home cards** closes setup and rebuilds Home.
 
-Select a card on Home, press Enter, or press the remote Menu button to open its controls. The menu names the exact current title and offers **Open**, **Hide this title**, and **Hide all cards from &lt;app&gt;**, alongside feed navigation, ordering and settings. The visible `Menu: Card options` suffix has been removed.
+Select a card on Home, press Enter, or press the remote Menu button to open its controls. The menu names the exact current title and offers **Open**, **Hide this title**, **Hide this feed** for channels, and **Hide all cards from &lt;app&gt;**, alongside feed navigation, ordering and settings. The visible `Menu: Card options` suffix has been removed.
 
 **Open** runs the card's original provider action. Opening the controls does not launch the provider. **Hide this title** saves the exact selected item identity; another title sharing its playback link stays available. If the provider supplies no usable item identity, Open remains available and title hiding is omitted.
 
-**Hide all cards from &lt;app&gt;** applies to the entire publishing app, including its other channels and Watch Next feeds. Its app tile remains visible. For personal Plex cards published by Fire TV UI, the publishing app can be Fire TV UI; that source choice covers its other published feeds too. This action does not infer a movie, show or series identity. Restore the source in Featured card setup, then choose **Reload home cards** to show its feeds again.
+**Hide this feed** removes the selected channel from Home. For example, hide a movie channel and leave the same app’s sports channel visible. To restore a feed, open **Preferences > UI settings > Cards > Channel Cards**, check its box and choose **Save**. This setting follows the app and Android channel ID. A replacement channel with a new ID can appear again. System Watch Next has no individual channel to hide.
+
+**Hide all cards from &lt;app&gt;** applies to the entire publishing app, including its other channels and Watch Next feeds. Its app tile remains visible. For personal Plex cards published by Fire TV UI, the publishing app can be Fire TV UI; that source choice covers its other published feeds too. This action does not infer a movie, show or series identity. Restore the source in Featured card setup, then choose **Reload home cards** to show its feeds again. Channels you hid separately stay hidden.
 
 Turning cards Off also removes the reserved card band when widgets are disabled. Enabled widgets keep their row and remain available.
 

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.78.0 Hide one channel on Home](releases/v1.78.0.md)
+
 - [Fire TV UI 1.77.0 Channel title controls](releases/v1.77.0.md)
 
 - [Fire TV UI 1.76.1 Saved channel positions](releases/v1.76.1.md)
