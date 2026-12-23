@@ -25,7 +25,7 @@ public final class MenuBackgroundOptions {
             "scene_sukkot", "scene_purim", "scene_holi", "scene_navratri", "scene_janmashtami",
             "scene_ganesh_chaturthi", "scene_vaisakhi", "scene_gurpurab", "scene_vesak", "scene_losar",
             "scene_obon", "scene_mahavir_jayanti", "scene_paryushan", "scene_naw_ruz", "scene_ridvan",
-            "scene_nowruz", "scene_mehrgan", "scene_independence", "scene_juneteenth"};
+            "scene_nowruz", "scene_mehrgan", "scene_independence", "scene_juneteenth", "moonlit_lake"};
     static final String[] LABELS = {"Off: use my wallpaper", "Quiet particles", "Aurora ribbons",
             "Connected lights", "Prism light", "Flowing silk", "Soft bokeh", "Drifting stars",
             "Warm embers", "Ocean ribbons", "Gentle rain", "Orbital arcs", "Light rays",
@@ -40,7 +40,8 @@ public final class MenuBackgroundOptions {
             "Sukkot scene", "Purim scene", "Holi scene", "Navratri scene", "Janmashtami scene",
             "Ganesh Chaturthi scene", "Vaisakhi scene", "Gurpurab scene", "Vesak scene", "Losar scene",
             "Obon scene", "Mahavir Jayanti scene", "Paryushan scene", "Naw-Ruz scene", "Ridvan scene",
-            "Nowruz scene", "Mehregan scene", "Independence Day scene", "Juneteenth scene"};
+            "Nowruz scene", "Mehregan scene", "Independence Day scene", "Juneteenth scene", "Moonlit Lake"};
+    static final int LAKE = style("moonlit_lake");
     static final int[] SPEEDS = {25, 50, 100};
     static final int[] LEVELS = {25, 50, 75, 100};
 
@@ -49,6 +50,15 @@ public final class MenuBackgroundOptions {
     static int style(String value) {
         for (int i = 0; i < STYLES.length; i++) if (STYLES[i].equals(value)) return i;
         return 0;
+    }
+
+    // Keep the renderer IDs stable while placing the new scene next to Off.
+    static int[] pickerOrder() {
+        int[] order = new int[STYLES.length];
+        order[1] = LAKE;
+        int next = 2;
+        for (int i = 1; i < order.length; i++) if (i != LAKE) order[next++] = i;
+        return order;
     }
 
     static boolean animated(int style) {

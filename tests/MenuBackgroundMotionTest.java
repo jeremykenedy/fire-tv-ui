@@ -79,6 +79,11 @@ public final class MenuBackgroundMotionTest {
             check(selected >= 26 && MenuBackgroundOptions.animated(selected));
             check(id.equals(MenuBackgroundOptions.holidayScene(selected)));
         }
+        int[] picker = MenuBackgroundOptions.pickerOrder();
+        check(picker[0] == 0 && MenuBackgroundOptions.STYLES[picker[1]].equals("moonlit_lake"));
+        check(MenuBackgroundOptions.animated(picker[1]) && MenuBackgroundOptions.holidayScene(picker[1]) == null);
+        java.util.Arrays.sort(picker);
+        for (int i = 0; i < picker.length; i++) check(picker[i] == i);
         check(MenuBackgroundOptions.style("contours") == 24);
         check(MenuBackgroundOptions.style("fireflies") == 25);
         check(MenuBackgroundOptions.animated(MenuBackgroundOptions.style("contours")));

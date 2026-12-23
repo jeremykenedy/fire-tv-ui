@@ -277,7 +277,7 @@ public final class MenuBackgroundView extends View {
             if (!overlay) shade(canvas, w, h);
             return;
         }
-        if (style == 24 || style == 25) {
+        if (style == 24 || style == 25 || style == MenuBackgroundOptions.LAKE) {
             drawAmbientScene(canvas, w, h);
             if (!overlay) shade(canvas, w, h);
             return;
@@ -521,31 +521,39 @@ public final class MenuBackgroundView extends View {
 
     private void prepareAmbientScene() {
         int w = getWidth(), h = getHeight();
-        if (style != 24 && style != 25) { releaseAmbientScene(); return; }
+        boolean lake = style == MenuBackgroundOptions.LAKE;
+        if (style != 24 && style != 25 && !lake) { releaseAmbientScene(); return; }
         if (w <= 0 || h <= 0) return;
         if (ambientScene != null && sceneStyle == style && sceneIntensity == intensity
                 && sceneBrightness == brightness && sceneWidth == w && sceneHeight == h
                 && scenePalette.equals(paletteId)) return;
-        float scale = Math.min(1f, Math.min(640f / w, 360f / h));
+        float scale = Math.min(1f, Math.min((lake ? 960f : 640f) / w, (lake ? 540f : 360f) / h));
         int width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        if (ambientScene != null && (ambientScene.getWidth() != width || ambientScene.getHeight() != height)) {
+            releaseAmbientScene();
+        }
         if (ambientScene == null) {
             ambientScene = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
         }
         ambientScene.eraseColor(Color.TRANSPARENT);
         android.graphics.Bitmap scene = ambientScene;
         Canvas cached = new Canvas(scene);
-        cached.scale(scene.getWidth() / (w * 1.24f), scene.getHeight() / (h * 1.24f));
-        cached.translate(w * .12f, h * .12f);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setAlpha(255);
-        if (!overlay) {
-            paint.setShader(holidayBase == null ? (style == 25 ? fireflyBase : base) : holidayBase);
+        if (lake) {
+            MoonlitLake.landscape(cached, palette, intensity, overlay);
+        } else {
+            cached.scale(scene.getWidth() / (w * 1.24f), scene.getHeight() / (h * 1.24f));
+            cached.translate(w * .12f, h * .12f);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setAlpha(255);
+            if (!overlay) {
+                paint.setShader(holidayBase == null ? (style == 25 ? fireflyBase : base) : holidayBase);
+                cached.drawRect(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f, paint);
+            }
+            paint.setShader(holidayGlow == null ? (style == 24 ? contourLight : fireflyLight) : holidayGlow);
+            paint.setAlpha((style == 24 ? 18 : 10) + intensity / 5);
             cached.drawRect(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f, paint);
+            if (style == 24) cacheContours(cached, w, h, scale);
         }
-        paint.setShader(holidayGlow == null ? (style == 24 ? contourLight : fireflyLight) : holidayGlow);
-        paint.setAlpha((style == 24 ? 18 : 10) + intensity / 5);
-        cached.drawRect(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f, paint);
-        if (style == 24) cacheContours(cached, w, h, scale);
         paint.setStyle(Paint.Style.FILL);
         paint.setShader(null);
         ambientScene = scene;
@@ -583,7 +591,8 @@ public final class MenuBackgroundView extends View {
         alpha(255);
         boolean filtered = paint.isFilterBitmap();
         paint.setFilterBitmap(true);
-        ambientBounds.set(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f);
+        if (style == MenuBackgroundOptions.LAKE) ambientBounds.set(0, 0, w, h);
+        else ambientBounds.set(-w * .12f, -h * .12f, w * 1.12f, h * 1.12f);
         canvas.save();
         if (style == 24) {
             canvas.translate((float) Math.sin(phase * .7) * w * .025f,
@@ -596,6 +605,9 @@ public final class MenuBackgroundView extends View {
         canvas.restore();
         paint.setFilterBitmap(filtered);
         if (style == 25) drawFireflies(canvas, w, h);
+        if (style == MenuBackgroundOptions.LAKE) {
+            MoonlitLake.ripples(canvas, paint, w, h, light(0xffffedce), intensity, phase);
+        }
     }
 
     private void drawFireflies(Canvas canvas, float w, float h) {

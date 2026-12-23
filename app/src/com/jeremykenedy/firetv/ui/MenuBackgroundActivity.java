@@ -90,10 +90,17 @@ public final class MenuBackgroundActivity extends CardActivity {
         TextView control = button(title, new View.OnClickListener() {
             @Override public void onClick(final View view) {
                 int selected = MenuBackgroundOptions.style(DeviceSettings.prefs(MenuBackgroundActivity.this).getString(key, "off"));
+                final int[] order = MenuBackgroundOptions.pickerOrder();
+                String[] choices = new String[order.length];
+                int current = 0;
+                for (int i = 0; i < order.length; i++) {
+                    choices[i] = labels[order[i]];
+                    if (order[i] == selected) current = i;
+                }
                 new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(title)
-                        .setSingleChoiceItems(labels, selected, new DialogInterface.OnClickListener() {
+                        .setSingleChoiceItems(choices, current, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
-                        if (commit(DeviceSettings.prefs(MenuBackgroundActivity.this).edit().putString(key, values[which]))) {
+                        if (commit(DeviceSettings.prefs(MenuBackgroundActivity.this).edit().putString(key, values[order[which]]))) {
                             dialog.dismiss(); view.requestFocus();
                         }
                     }
