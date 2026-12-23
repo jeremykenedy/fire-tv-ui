@@ -30,7 +30,7 @@ The global interval also controls Big picture artwork. Individual channel overri
 
 ## Browse a feed
 
-Select a Home card and choose **Browse titles in this feed**. The list shows the visible titles from that feed and marks the current one. Rotation pauses while you browse. Press Back to return to card options or select a title to show it on Home. Select the updated card and choose **Open** to launch the provider’s action.
+Select a Home card and choose **Browse titles in this feed**. The list shows the visible titles from that feed and marks the current one. Rotation pauses while you browse. In a long list, press Left or Right to move by a page. Use Up or Down for one title at a time. Press Back to return to card options or select a title to show it on Home. Select the updated card and choose **Open** to launch the provider’s action.
 
 The picker appears for feeds with two or more visible titles. Hidden titles and other channels from the same app stay out of the list. If a title disappears during a refresh, reopen the list to choose another.
 

@@ -2,6 +2,8 @@
 
 Open **Theme and wallpaper > Backgrounds and overlays**. The page separates the full background from a transparent overlay. Setting the background to **Off: use my wallpaper** preserves the launcher wallpaper. The overlay is drawn above that wallpaper and below Home's cards and controls. Removing an overlay does not change the wallpaper.
 
+In the background, overlay, color and holiday lists, press Left or Right to move a page at a time. Press Up or Down for one row. Select confirms your choice. Back leaves the saved choice in place.
+
 Each layer has its own choice of effect, still or animated mode, speed, density and colors. The full background has a brightness control; the transparent overlay has opacity. Still mode keeps a fixed composition without a frame callback. Paused, hidden and detached layers stop their animation clock and resume without jumping forward.
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
