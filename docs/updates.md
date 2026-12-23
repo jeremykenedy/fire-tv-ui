@@ -73,7 +73,7 @@ If repository access is required or the published release is inaccessible, an au
 
 On a computer, sign in to GitHub with access to the repository and use Toolkit's **Check for updates** action or `firetv-updates --ip TV_IP --check`. Choose the checked `fire-tv-ui` update. Toolkit downloads and checksum-verifies the published APK, reads its compiled package/version metadata, and sends only the APK and reviewed release metadata to fixed files in TV Downloads. The protected receiver verifies the current signer and higher version code before acknowledging the handoff. Open the TV's Updates screen again and confirm installation there.
 
-The metadata expires after six hours. APK bytes are checked again immediately before installation. The handoff does not contain credentials, change settings, grant permissions or silently install the UI.
+The metadata expires after six hours. Before offering the computer transfer, Fire TV UI checks that it can still read the APK and that its size and SHA-256 match. If the file is missing or changed, send it again. If access was revoked, restore TV storage access first. APK bytes are checked again immediately before installation. The handoff does not contain credentials, change settings, grant permissions or silently install the UI.
 
 ## Platform limits
 

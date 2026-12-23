@@ -1,0 +1,26 @@
+{
+  "version": "1.71.4",
+  "versionCode": 186,
+  "apkSha256": "c72d9f5f476c099b9086d1fa2291f985eb10a4485c8cc601253d6f1093051891",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "33c111aac1958bbce3ffc5ffdea7bda56f3f18dc",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.3 installation. The test device checked Fire TV UI and Aerial Views individually before publication. The launcher was newer than the published version at capture time.",
+  "images": [
+    {
+      "file": "art/screenshots/update-list-ui1714-code186-api34.png",
+      "sha256": "1d40d1618c2d69d738949f646eea524416892ef7e0e3abb475019b7dd5b4f341",
+      "caption": "Individual app checks in Updates"
+    },
+    {
+      "file": "art/screenshots/update-focus-ui1714-code186-api34.png",
+      "sha256": "83b8a80d720070f21ed066fd38b49cc37de53959c4b50aac06ba814b2f6e8196",
+      "caption": "Install update selected after an individual check"
+    },
+    {
+      "file": "art/screenshots/home-ui1714-code186-api34.png",
+      "sha256": "987a5a5d35908ea7c5b522e1719d1e6c1cccd12f7c3ca4b2f6bbfc1bd51a2a03",
+      "caption": "Home with Settings, YouTube and Google Play"
+    }
+  ]
+}

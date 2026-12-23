@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.4 (code 186) on Google TV API 34 at 1920x1080. The test device checked Fire TV UI and Aerial Views individually before publication. The launcher was newer than the published version at capture time.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/update-list-ui1714-code186-api34.png" alt="Fire TV UI 1.71.4 Individual app checks in Updates"><br>Individual app checks in Updates</td>
+    <td><img src="../art/screenshots/update-focus-ui1714-code186-api34.png" alt="Fire TV UI 1.71.4 Install update selected after an individual check"><br>Install update selected after an individual check</td>
+    <td><img src="../art/screenshots/home-ui1714-code186-api34.png" alt="Fire TV UI 1.71.4 Home with Settings, YouTube and Google Play"><br>Home with Settings, YouTube and Google Play</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1714-code186-provenance.json) include APK and image hashes. See [Fire TV UI releases](updates.md#fire-tv-ui-releases) and the [upgrade guide](releases/v1.71.4.md).
+
+## Historical stable 1.71.3 interface
+
 Fire TV UI 1.71.3 (code 185) on Google TV API 34 at 1920x1080. The confirmation shows which Downloads file will be used.
 
 <table>
