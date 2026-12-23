@@ -3,6 +3,7 @@ package com.jeremykenedy.firetv.ui;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.text.InputType;
 import android.widget.EditText;
 import android.database.Cursor;
@@ -20,7 +21,11 @@ import java.util.Map;
 public final class FeaturedCardsActivity extends CardActivity {
     private LinearLayout sources;
     private TextView enabled;
+    private static final String[] TITLE_MODES = {"Over artwork", "Below artwork", "On focus only"};
+    private static final String OUTSIDE = "text_outside_cards";
+    private static final String HIDE_TITLES = "hide_watch_next_titles";
     private TextView artwork;
+    private TextView titles;
     private TextView size;
     private TextView rotation;
     private TextView status;
@@ -75,6 +80,10 @@ public final class FeaturedCardsActivity extends CardActivity {
                             }
                         });
         addButton(body, artwork);
+        titles = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseTitles(); }
+        });
+        addButton(body, titles);
         size = button("", new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View view) { chooseSize(); }
         });
@@ -181,11 +190,32 @@ public final class FeaturedCardsActivity extends CardActivity {
                                 ? "Off"
                                 : "On"));
         artwork.setText("Artwork: " + (fit(this) ? "Fit entire image" : "Fill card (crop edges)"));
+        titles.setText("Card titles: " + TITLE_MODES[titleMode()]);
         size.setText("Channel card size: " + FeaturedCardSize.label(this));
         rotation.setText(
                 "Card timers: "
                         + FeaturedCardTiming.label(
                                 DeviceSettings.prefs(this).getInt(FeaturedCardTiming.SETTING, 8)));
+    }
+
+    private int titleMode() {
+        SharedPreferences prefs = DeviceSettings.prefs(this);
+        if (prefs.getBoolean(OUTSIDE, false)) return 1;
+        return prefs.getBoolean(HIDE_TITLES, false) ? 2 : 0;
+    }
+
+    private void chooseTitles() {
+        new AlertDialog.Builder(this).setTitle("Card titles")
+                .setSingleChoiceItems(TITLE_MODES, titleMode(), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        SharedPreferences.Editor edit = DeviceSettings.prefs(FeaturedCardsActivity.this).edit();
+                        edit.putBoolean(HIDE_TITLES, which == 2);
+                        edit.putBoolean(OUTSIDE, which == 1);
+                        if (edit.commit()) labels();
+                        else error(new IllegalStateException("The title setting could not be saved."));
+                    }
+                }).show();
     }
 
     private void chooseSize() {

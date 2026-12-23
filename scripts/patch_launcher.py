@@ -1147,15 +1147,20 @@ def patch(decoded):
     text += '''
 .method public final refreshCardVisibility()V
     .locals 3
+'''
+    for key, field in (('hide_watch_next', 'C'), ('hide_watch_next_titles', 'D'), ('text_outside_cards', 'E')):
+        text += f'''
     iget-object v0, p0, LQ3/T3;->a:Landroid/content/SharedPreferences;
-    const-string v1, "hide_watch_next"
+    const-string v1, "{key}"
     const/4 v2, 0x0
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-interface {{v0, v1, v2}}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
     move-result v0
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-static {{v0}}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
     move-result-object v0
-    iget-object v1, p0, LQ3/T3;->C:LN/g0;
-    invoke-virtual {v1, v0}, LN/g0;->setValue(Ljava/lang/Object;)V
+    iget-object v1, p0, LQ3/T3;->{field}:LN/g0;
+    invoke-virtual {{v1, v0}}, LN/g0;->setValue(Ljava/lang/Object;)V
+'''
+    text += '''
     new-instance v0, LQ3/F6;
     iget-object v1, p0, LQ3/T3;->a:Landroid/content/SharedPreferences;
     const/4 v2, 0x0
