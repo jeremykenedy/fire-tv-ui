@@ -1,0 +1,26 @@
+{
+  "version": "1.65.0",
+  "versionCode": 173,
+  "apkSha256": "ac7e5f3738d538f6882c6f6c47e6c33b77259e4e6f7afb86a05a1f76cda3ed6d",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7ea6a872954ce9bf65698087562ec66d86fe55d7",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.64.0 installation. These examples use a test calendar, sample tasks and the public release feed. Opening a widget still reveals its details.",
+  "images": [
+    {
+      "file": "art/screenshots/widget-privacy-ui1650-code173-api34.png",
+      "sha256": "b8444abdf2824651fb198e8e422771bde25a013d03f7a37bbe2a793db88f9c42",
+      "caption": "Widget privacy choices in Layout and focus"
+    },
+    {
+      "file": "art/screenshots/hidden-widgets-ui1650-code173-api34.png",
+      "sha256": "7c76ee440d7442381c058ba034a4df0be476e7c750070808ada6d8bd8ee477eb",
+      "caption": "Personal widgets with details hidden after restart"
+    },
+    {
+      "file": "art/screenshots/home-ui1650-code173-api34.png",
+      "sha256": "5c3c36ab1c93a42747753c8a11b8a85036988fa4a376e31f29ffdaad63083773",
+      "caption": "Home showing counts for feeds, calendars and reminders"
+    }
+  ]
+}

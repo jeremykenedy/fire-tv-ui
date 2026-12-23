@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.64.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.64.0) | [Upgrade guide](docs/releases/v1.64.0.md)
+[Download Fire TV UI 1.65.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.65.0) | [Upgrade guide](docs/releases/v1.65.0.md)
 
-[![Fire TV UI 1.64.0 Home with the GitHub release feed on Google TV](art/screenshots/home-ui1640-code172-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.65.0 Home showing counts for feeds, calendars and reminders on Google TV](art/screenshots/home-ui1650-code173-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.64.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.65.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -99,6 +99,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
+| Widget privacy | Show counts or hide details for personal widgets on Home. | [Widget privacy](docs/configuration.md#widget-privacy) |
 | Custom feed | Show public RSS, Atom or JSON titles and keep the last successful list on this TV. | [Custom feed](docs/configuration.md#custom-feed) |
 | Ambient audio | Play three offline sounds with an independent volume control and stop timer. | [Ambient audio](docs/configuration.md#ambient-audio) |
 | Breathing break | Start a silent one-minute timer with text cues and an optional moving circle. | [Breathing break](docs/configuration.md#breathing-break) |
@@ -200,9 +201,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Custom feed showing GitHub release titles in Fire TV UI 1.64.0 on Google TV](art/screenshots/custom-feed-ui1640-code172-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Widget privacy choices in Layout and focus in Fire TV UI 1.65.0 on Google TV](art/screenshots/widget-privacy-ui1650-code173-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Custom feed in Fire TV UI 1.64.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Widget privacy in Fire TV UI 1.65.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

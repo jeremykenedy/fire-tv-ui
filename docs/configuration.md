@@ -173,6 +173,20 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Widget privacy
+
+Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choice applies across Home layouts on this TV.
+
+| Mode | Home preview |
+| --- | --- |
+| Standard | Keep the usual widget display. |
+| Counts only | Show event, reminder, note, watchlist and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
+| Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
+
+The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
+
+**Anyone using the remote can open the widget and read its contents.** This setting only changes the Home preview. App tiles, channel cards, other widgets and the screens inside each widget keep their normal behavior.
+
 ## Custom feed
 
 Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Custom feed**. Both sizes show the first headline. Open the tile and choose **Enter feed address** or **Use Fire TV UI releases from GitHub**. Each tile has a separate address and list.

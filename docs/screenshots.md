@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.65.0 (code 173) on Google TV API 34 at 1920x1080. These examples use a test calendar, sample tasks and the public release feed. Opening a widget still reveals its details.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/widget-privacy-ui1650-code173-api34.png" alt="Fire TV UI 1.65.0 Widget privacy choices in Layout and focus"><br>Widget privacy choices in Layout and focus</td>
+    <td><img src="../art/screenshots/hidden-widgets-ui1650-code173-api34.png" alt="Fire TV UI 1.65.0 Personal widgets with details hidden after restart"><br>Personal widgets with details hidden after restart</td>
+    <td><img src="../art/screenshots/home-ui1650-code173-api34.png" alt="Fire TV UI 1.65.0 Home showing counts for feeds, calendars and reminders"><br>Home showing counts for feeds, calendars and reminders</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1650-code173-provenance.json) include APK and image hashes. See [Widget privacy](configuration.md#widget-privacy) and the [upgrade guide](releases/v1.65.0.md).
+
+## Historical stable 1.64.0 interface
+
 Fire TV UI 1.64.0 (code 172) on Google TV API 34 at 1920x1080. The 1.63.0 headline was the latest published release when these 1.64.0 screenshots were taken.
 
 <table>
