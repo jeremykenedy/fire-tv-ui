@@ -40,9 +40,10 @@ public final class BackupMigrationTest {
         check(context.broadcasts.get(0).pkg.equals(context.getPackageName()));
         check(context.valuesAtBroadcast.equals(context.prefs.values));
         context.prefs.values.put(NOTICE, false);
+        context.prefs.values.put("fire_tv_ui_preset_undo", "local");
         BackupStore.save(context);
         JSONObject exported = new JSONObject(Files.readString(BackupStore.file(false).toPath()));
-        check(!exported.has(NOTICE));
+        check(!exported.has(NOTICE) && !exported.has("fire_tv_ui_preset_undo"));
         check(!exported.has(REMOTE) && exported.getString("theme").equals("new"));
         context.prefs.values.remove(REMOTE);
         BackupStore.restore(context, true);

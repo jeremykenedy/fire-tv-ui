@@ -31,6 +31,27 @@ public class AppearancePresetsTest {
         SavedSetupStore store = new SavedSetupStore(context);
         owner.put("icon_focus_border_opacity", 0);
         owner.put("menu_animation", "aurora");
+        Map<String, Object> original = new LinkedHashMap<>(owner);
+        PresetUndo.apply(context.prefs, 5);
+        PresetUndo.apply(context.prefs, 5);
+        check(PresetUndo.available(context.prefs), "Reapplying a preset lost the original appearance");
+        owner.put("menu_animation", "moonlit_lake");
+        check(!PresetUndo.available(context.prefs), "Undo would overwrite later changes");
+        owner.put("menu_animation", "still_graphite");
+        owner.put("apps_per_row", 4);
+        context.prefs.failures = 1;
+        try { PresetUndo.restore(context.prefs); throw new AssertionError("Failed undo accepted"); }
+        catch (java.io.IOException expected) {}
+        check(PresetUndo.available(context.prefs), "Failed undo lost the previous appearance");
+        PresetUndo.restore(context.prefs);
+        check(owner.remove("apps_per_row").equals(4), "Undo changed the layout");
+        check(original.equals(owner) && !PresetUndo.available(context.prefs), "Undo failed to restore exact values and absent keys");
+        PresetUndo.apply(context.prefs, 4);
+        PresetUndo.apply(context.prefs, 0);
+        PresetUndo.restore(context.prefs);
+        check(owner.get("color_settings_focus_argb").equals(0xff81edda), "Undo Default did not recover Lagoon");
+        owner.clear();
+        owner.putAll(original);
         String saved = store.save("My original appearance", null);
         for (int choice = 1; choice < AppearancePresets.NAMES.length; choice++) {
             SavedSetupSettings.apply(context.prefs, AppearancePresets.values(choice));

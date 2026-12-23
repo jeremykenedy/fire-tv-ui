@@ -91,6 +91,7 @@ final class DeviceSettings {static android.content.SharedPreferences prefs(andro
             subprocess.run(['javac', '-cp', str(jar), '-d', temp, *files,
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupSettings.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AppearancePresets.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PresetUndo.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupStore.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/ImageBackup.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/FeaturedCardTiming.java'),

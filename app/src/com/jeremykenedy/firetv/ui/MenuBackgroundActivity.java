@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MenuBackgroundActivity extends CardActivity {
-    private TextView reduceMotion, style, motion, speed, intensity, brightness, palette;
+    private TextView undoPreset, reduceMotion, style, motion, speed, intensity, brightness, palette;
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;
     private LinearLayout body;
@@ -36,11 +36,25 @@ public final class MenuBackgroundActivity extends CardActivity {
         LinearLayout.LayoutParams previewSize = new LinearLayout.LayoutParams(dp(320), dp(180));
         previewSize.topMargin = dp(10); previewSize.bottomMargin = dp(10);
         body.addView(sample, previewSize);
-        TextView presets = button("Appearance presets", new View.OnClickListener() {
+        final TextView presets = button("Appearance presets", new View.OnClickListener() {
             @Override public void onClick(final View view) { choosePreset(view); }
         });
         presets.setTag("appearance_presets");
         addButton(body, presets);
+        undoPreset = button("Undo last preset", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle("Undo last preset?")
+                        .setMessage("Restore the background, overlay and focus settings from before the last preset. Your layout stays in place.")
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Undo", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface dialog, int which) {
+                                changePreset(presets, null);
+                            }
+                        }).show();
+            }
+        });
+        undoPreset.setTag("undo_preset");
+        addButton(body, undoPreset);
         reduceMotion = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 SharedPreferences prefs = DeviceSettings.prefs(MenuBackgroundActivity.this);
@@ -199,24 +213,30 @@ public final class MenuBackgroundActivity extends CardActivity {
                     @Override public void onClick(DialogInterface dialog, final int choice) {
                         new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(AppearancePresets.NAMES[choice])
                                 .setMessage(AppearancePresets.DETAILS[choice]
-                                        + "\n\nLayout and motion choices stay saved. Save this setup first to restore it later.")
+                                        + "\n\nLayout and motion choices stay saved. Use Undo last preset before customizing this look.")
                                 .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) { control.requestFocus(); }
                                 }).setNeutralButton("Save current setup first", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) { SavedSetupsActivity.open(MenuBackgroundActivity.this); }
                                 }).setPositiveButton("Apply", new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface dialog, int which) {
-                                        try {
-                                            int oldFocus = selectedPanelFocus();
-                                            SavedSetupSettings.apply(DeviceSettings.prefs(MenuBackgroundActivity.this), AppearancePresets.values(choice));
-                                            control.requestFocus();
-                                            if (oldFocus != selectedPanelFocus()) recreate();
-                                            else refresh();
-                                        } catch (java.io.IOException failed) { error(failed); }
+                                        changePreset(control, choice);
                                     }
                                 }).show();
                     }
                 }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void changePreset(View control, Integer choice) {
+        SharedPreferences prefs = DeviceSettings.prefs(this);
+        int oldFocus = selectedPanelFocus();
+        try {
+            if (choice == null) PresetUndo.restore(prefs);
+            else PresetUndo.apply(prefs, choice);
+            control.requestFocus();
+            if (oldFocus != selectedPanelFocus()) recreate();
+            else refresh();
+        } catch (java.io.IOException failed) { error(failed); }
     }
 
     private void configureHoliday(final HolidayThemes.Theme theme) {
@@ -250,6 +270,7 @@ public final class MenuBackgroundActivity extends CardActivity {
     private void refresh() {
         refreshMenuBackground(); preview.refresh(); overlayPreview.refresh();
         SharedPreferences prefs = DeviceSettings.prefs(this);
+        undoPreset.setVisibility(PresetUndo.available(prefs) ? View.VISIBLE : View.GONE);
         reduceMotion.setText("Reduce motion: " + (prefs.getBoolean(MenuMotionOptions.REDUCED, false) ? "On" : "Off"));
         int baseStyle = MenuBackgroundOptions.style(prefs.getString(MenuBackgroundOptions.STYLE, "off"));
         int overlayStyle = MenuBackgroundOptions.style(prefs.getString(MenuBackgroundOptions.OVERLAY, "off"));
