@@ -149,6 +149,14 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and 
 
 The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
 
+## Tonight watchlist
+
+Select a movie or show in [What to Watch](#what-to-watch) and choose **Save to Tonight**. Saving requires a link the publishing app can open. Open **Tonight watchlist** from the results or add it to Home with **Add Widget > Tonight watchlist**. Both **Add** and **Add Small** are supported.
+
+The tile shows how many selections you saved. The list checks Watch Next again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh Watch Next** to check again. A link can open an app that still requires a subscription.
+
+Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
+
 ## What to Watch
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What to Watch**. Select the tile to browse movies and shows from Watch Next. If featured cards are off, enable them in UI settings. A TV or app that does not share Watch Next entries may have no titles to display.

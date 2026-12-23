@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.55.0 (code 163) on Google TV API 34 at 1920x1080. The list and movie use titles shared by Sample TV, a local test app. Home shows the widget after the test app and saved examples were removed.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/tonight-list-ui1550-code163-api34.png" alt="Fire TV UI 1.55.0 Tonight watchlist with two titles from the Sample TV test app"><br>Tonight watchlist with two titles from the Sample TV test app</td>
+    <td><img src="../art/screenshots/tonight-save-ui1550-code163-api34.png" alt="Fire TV UI 1.55.0 Save to Tonight from a sample movie"><br>Save to Tonight from a sample movie</td>
+    <td><img src="../art/screenshots/home-ui1550-code163-api34.png" alt="Fire TV UI 1.55.0 Home with Tonight watchlist and Word of the Day"><br>Home with Tonight watchlist and Word of the Day</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1550-code163-provenance.json) include APK and image hashes. See [Tonight watchlist](configuration.md#tonight-watchlist) and the [upgrade guide](releases/v1.55.0.md).
+
+## Historical stable 1.54.0 interface
+
 Fire TV UI 1.54.0 (code 162) on Google TV API 34 at 1920x1080. Daily Art shows a different work each day from The Metropolitan Museum of Art. The images and credits are available offline through the museum’s Open Access program (CC0).
 
 <table>

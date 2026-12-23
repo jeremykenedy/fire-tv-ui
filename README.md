@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.54.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.54.0) | [Upgrade guide](docs/releases/v1.54.0.md)
+[Download Fire TV UI 1.55.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.55.0) | [Upgrade guide](docs/releases/v1.55.0.md)
 
-[![Fire TV UI 1.54.0 Home with Daily Art and Word of the Day on Google TV](art/screenshots/home-ui1540-code162-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.55.0 Home with Tonight watchlist and Word of the Day on Google TV](art/screenshots/home-ui1550-code163-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.54.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.55.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -94,6 +94,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Sports Scoreboard | Follow soccer matchday results in six competitions, with separate choices for each tile. | [Sports Scoreboard](docs/configuration.md#sports-scoreboard) |
 | Daily Astronomy | Explore eight planetary orbits and see the featured planet’s distance from the Sun. | [Daily Astronomy](docs/configuration.md#daily-astronomy) |
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
+| Tonight watchlist | Save titles from Watch Next and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
@@ -191,9 +192,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Daily Art showing Wheat Field with Cypresses by Vincent van Gogh in Fire TV UI 1.54.0 on Google TV](art/screenshots/daily-art-ui1540-code162-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Tonight watchlist with two titles from the Sample TV test app in Fire TV UI 1.55.0 on Google TV](art/screenshots/tonight-list-ui1550-code163-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Daily Art in Fire TV UI 1.54.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Tonight watchlist in Fire TV UI 1.55.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
