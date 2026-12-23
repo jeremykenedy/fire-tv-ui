@@ -95,6 +95,41 @@ def patch_app_manager(text):
         '    const v30, 0x1fbd2\n'
         '    move-wide/from16 v20, v0\n'
         '    move-wide/from16 v31, v0')
+    # Remember the same focus listener as the checkboxes and match the settings row highlight.
+    save = ('    const-wide v4, 0xff4caf50L\n\n    invoke-static {v4, v5}, Lg0/M;->d(J)J\n\n'
+            '    move-result-wide v4\n\n    sget-wide v6, Lg0/v;->f:J')
+    text = replace_once(text, save,
+        '    const v4, 0x4a5110\n'
+        '    invoke-virtual {v11, v4}, LN/p;->V(I)V\n'
+        '    invoke-virtual {v11}, LN/p;->K()Ljava/lang/Object;\n'
+        '    move-result-object v4\n'
+        '    sget-object v5, LN/l;->a:LN/T;\n'
+        '    if-ne v4, v5, :save_listener\n'
+        '    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n'
+        '    sget-object v6, LN/T;->l:LN/T;\n'
+        '    invoke-static {v5, v6}, LN/d;->M(Ljava/lang/Object;LN/I0;)LN/g0;\n'
+        '    move-result-object v5\n'
+        '    new-instance v4, LQ3/G;\n'
+        '    const/4 v6, 0x5\n'
+        '    invoke-direct {v4, v5, v6}, LQ3/G;-><init>(LN/Z;I)V\n'
+        '    invoke-virtual {v11, v4}, LN/p;->f0(Ljava/lang/Object;)V\n'
+        '    :save_listener\n'
+        '    check-cast v4, LQ3/G;\n'
+        '    invoke-virtual {v11, v12}, LN/p;->p(Z)V\n'
+        '    invoke-static {v3, v4}, Landroidx/compose/ui/focus/a;->c(LZ/o;Ln4/c;)LZ/o;\n'
+        '    move-result-object v3\n'
+        '    iget-object v4, v4, LQ3/G;->h:LN/Z;\n'
+        '    invoke-interface {v4}, LN/R0;->getValue()Ljava/lang/Object;\n'
+        '    move-result-object v4\n'
+        '    check-cast v4, Ljava/lang/Boolean;\n'
+        '    invoke-virtual {v4}, Ljava/lang/Boolean;->booleanValue()Z\n'
+        '    move-result v4\n'
+        '    if-eqz v4, :save_idle\n'
+        '    sget-wide v4, Lg0/v;->f:J\n'
+        '    sget-wide v6, Lg0/v;->b:J\n'
+        '    goto :save_colors\n'
+        '    :save_idle\n' + save.replace('0xff4caf50L', '0xff236738L') + '\n'
+        '    :save_colors')
     # Home also requests focus when the first app arrives. Leave it with the open editor.
     request = '    new-instance v0, LQ3/h1;'
     text = replace_once(text, request,
