@@ -95,11 +95,20 @@ Open **Preferences > UI settings > Cards > Featured card setup > Arrange widgets
 
 1. Open **Dashboard rotation** and choose **Save current order as A**.
 2. Go back, move a widget column or card left or right, then save that order as B. You can save a third order as C.
-3. Select the interval to cycle through 30, 60, 300 and 15 seconds. Turn on **Rotate on Home**.
+3. Select **Home layout** and choose how Home uses the saved positions.
 
-Home starts with the first saved dashboard each time you return. A remote press restarts the timer. Rotation changes positions only. Your widgets, feeds, hidden items and app order keep their settings. New feeds appear at the end and missing feeds return to their saved positions when available.
+| Home layout | What happens |
+| --- | --- |
+| Regular order | Use the order from **Arrange widgets and cards**. |
+| Interval rotation | Start with the first saved dashboard when you return to Home. A remote press restarts the interval. Choose 15, 30, 60 or 300 seconds under **Rotation interval**. |
+| Daily schedule | Show the dashboard whose start time most recently passed in the TV’s time zone. The last dashboard of the day stays on Home through midnight until the next start. |
+| Keep dashboard A, B or C | Use one saved dashboard across restarts. Choose **Daily schedule** again to resume the saved times. |
 
-Select a saved dashboard to replace it with the current order or remove it. Turn rotation off to use the regular order from **Arrange widgets and cards**. Removing all but one dashboard also turns rotation off. These orders stay on this TV and are excluded from portable backups.
+For a daily schedule, select each saved dashboard and choose **Set daily start**. Use Left and Right to change the hour and minute in 24-hour time. Choose **Save daily start** or press Back to cancel. Each saved dashboard needs a different time. Home checks the local clock when you return and at each minute while open. It never wakes the TV.
+
+Interval rotation and daily scheduling require two different orders. Removing a dashboard leaves the regular order in effect if there are too few orders left or you removed the fixed dashboard. Select a saved dashboard to replace its positions with the current order or remove it.
+
+Only positions change. Widgets, feeds, hidden items and app order keep their settings. New feeds appear at the end and missing feeds return to their saved positions when available. Dashboard orders and start times stay on this TV and are excluded from portable backups.
 
 ## Household slideshow
 

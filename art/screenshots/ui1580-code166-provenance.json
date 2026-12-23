@@ -1,0 +1,26 @@
+{
+  "version": "1.58.0",
+  "versionCode": 166,
+  "apkSha256": "f79368b994a9e43bd17585e91ff8c3fec1970f6580cb829c640667da833015fa",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "5d272cc8091bb0b894c739c68a02dfca018fe3f4",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.57.0 installation. Home switched at 20:03 local time without remote input.",
+  "images": [
+    {
+      "file": "art/screenshots/daily-schedule-ui1580-code166-api34.png",
+      "sha256": "c8ca886d9bfd4db512841ad4336f2124a401b099edb5e6e094df8eba21986d0f",
+      "caption": "Daily schedule with two start times in the TV time zone"
+    },
+    {
+      "file": "art/screenshots/daily-before-ui1580-code166-api34.png",
+      "sha256": "c6ad9299d65fd73822deedfedb59bbf229662c5fe7fdd8ab6d4c65c49635668d",
+      "caption": "Dashboard B before the evening change"
+    },
+    {
+      "file": "art/screenshots/home-ui1580-code166-api34.png",
+      "sha256": "a5270e149366daac065d0420e47ad2780549ca0ea5ddaacf7864d8ae4f398a6e",
+      "caption": "Home after the scheduled switch to dashboard A"
+    }
+  ]
+}

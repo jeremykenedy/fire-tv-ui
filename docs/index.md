@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.58.0 Dashboard schedules](releases/v1.58.0.md)
+
 - [Fire TV UI 1.57.0 Dashboard rotation](releases/v1.57.0.md)
 
 - [Fire TV UI 1.56.0 Household slideshow](releases/v1.56.0.md)

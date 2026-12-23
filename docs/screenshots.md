@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.58.0 (code 166) on Google TV API 34 at 1920x1080. Home switched at 20:03 local time without remote input.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-schedule-ui1580-code166-api34.png" alt="Fire TV UI 1.58.0 Daily schedule with two start times in the TV time zone"><br>Daily schedule with two start times in the TV time zone</td>
+    <td><img src="../art/screenshots/daily-before-ui1580-code166-api34.png" alt="Fire TV UI 1.58.0 Dashboard B before the evening change"><br>Dashboard B before the evening change</td>
+    <td><img src="../art/screenshots/home-ui1580-code166-api34.png" alt="Fire TV UI 1.58.0 Home after the scheduled switch to dashboard A"><br>Home after the scheduled switch to dashboard A</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1580-code166-provenance.json) include APK and image hashes. See [Dashboard schedules](configuration.md#dashboard-rotation) and the [upgrade guide](releases/v1.58.0.md).
+
+## Historical stable 1.57.0 interface
+
 Fire TV UI 1.57.0 (code 165) on Google TV API 34 at 1920x1080. The two dashboards use the same four widget columns. The daily word moves to the first position on dashboard B.
 
 <table>
