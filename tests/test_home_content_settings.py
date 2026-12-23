@@ -21,7 +21,7 @@ class HomeContentSettingsChecks(unittest.TestCase):
             'android/content/SharedPreferences.java': '''package android.content;
 import java.util.*; public interface SharedPreferences {
  int getInt(String k,int d); boolean contains(String k); boolean getBoolean(String k,boolean d); String getString(String k,String d); Set<String> getStringSet(String k,Set<String>d); Editor edit();
- interface Editor {Editor putBoolean(String k,boolean v); Editor putStringSet(String k,Set<String>v); Editor remove(String k); boolean commit();}}''',
+ interface Editor {void apply();Editor putString(String k,String v);Editor putBoolean(String k,boolean v); Editor putStringSet(String k,Set<String>v); Editor remove(String k); boolean commit();}}''',
             'android/content/Context.java': '''package android.content;
 import java.util.*; public class Context {
  public static final int MODE_PRIVATE=0;
@@ -34,6 +34,7 @@ import java.util.*; public class Context {
   public boolean contains(String k){return values.containsKey(k);} public boolean getBoolean(String k,boolean d){return values.containsKey(k)?(Boolean)values.get(k):d;}
   public String getString(String k,String d){return values.containsKey(k)?(String)values.get(k):d;} public Set<String> getStringSet(String k,Set<String>d){return values.containsKey(k)?(Set<String>)values.get(k):d;}
   public Editor edit(){return new Editor(){final Map<String,Object> changes=new HashMap<>();
+   public void apply(){commit();}public Editor putString(String k,String v){changes.put(k,v);return this;}
    public Editor putBoolean(String k,boolean v){changes.put(k,v);return this;} public Editor putStringSet(String k,Set<String>v){changes.put(k,new HashSet<>(v));return this;}
    public Editor remove(String k){changes.put(k,null);return this;}
    public boolean commit(){for(Map.Entry<String,Object> e:changes.entrySet()){if(e.getValue()==null)values.remove(e.getKey());else values.put(e.getKey(),e.getValue());}return failures--<=0;}};}

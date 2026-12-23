@@ -85,8 +85,26 @@ public final class HomeContentSettingsTest {
         if (Handler.pending != null || !HomeContentOrder.order(columns).equals(columns))
             throw new AssertionError("Manual choice started a timer or showed the wrong order");
         DashboardRotation.stop();
+        c.dashboards.values.put("start_B", 450);
+        DashboardRotation.select(c.dashboards, DashboardRotation.TIMER);
+        DashboardRotation.select(c.dashboards, DashboardRotation.DAILY);
+        if (!"A".equals(DashboardRotation.manual(c.dashboards))) throw new AssertionError("Lost manual dashboard");
+        DashboardRotation.select(c.dashboards, DashboardRotation.manual(c.dashboards));
+        if (!DashboardRotation.DAILY.equals(DashboardRotation.schedule(c.dashboards))
+                || DashboardRotation.startMinute(c.dashboards, 1) != 450)
+            throw new AssertionError("Returning to A lost the last schedule or start time");
+        DashboardRotation.select(c.dashboards, DashboardRotation.schedule(c.dashboards));
+        DashboardRotation.removeDashboard(c.dashboards, "B");
+        if (!"A".equals(DashboardRotation.mode(c.dashboards)) || !c.dashboards.contains(DashboardRotation.hiddenKey("A")))
+            throw new AssertionError("Removing B did not restore A and its feed choices");
+        c.dashboards.values.put("B", previous);
+        DashboardRotation.select(c.dashboards, DashboardRotation.TIMER);
+        DashboardRotation.removeDashboard(c.dashboards, "A");
+        if (!DashboardRotation.REGULAR.equals(DashboardRotation.mode(c.dashboards))
+                || !DashboardRotation.REGULAR.equals(DashboardRotation.manual(c.dashboards))
+                || c.dashboards.contains(DashboardRotation.hiddenKey("A")))
+            throw new AssertionError("Deleted manual dashboard retained");
         c.dashboards.values.put("mode", DashboardRotation.DAILY);
-        c.dashboards.values.remove("A");
         DashboardRotation.start(c, () -> refreshes[0]++);
         if (Handler.pending != null) throw new AssertionError("Schedule ran without two dashboards");
         c.prefs.values.put("hide_watch_next", true);

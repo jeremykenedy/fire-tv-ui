@@ -36,6 +36,47 @@ public final class DashboardRotation implements Runnable {
         return prefs.getString("mode", prefs.getBoolean("enabled", false) ? TIMER : REGULAR);
     }
 
+    static boolean automatic(String mode) {
+        return TIMER.equals(mode) || DAILY.equals(mode);
+    }
+
+    static String manual(SharedPreferences prefs) {
+        String saved = prefs.getString("manual", REGULAR);
+        for (String name : NAMES) {
+            if (name.equals(saved) && prefs.contains(name)) return name;
+        }
+        return REGULAR;
+    }
+
+    static String schedule(SharedPreferences prefs) {
+        String saved = prefs.getString("schedule", null);
+        return automatic(saved) ? saved : null;
+    }
+
+    static void select(SharedPreferences prefs, String selected) {
+        String previous = mode(prefs);
+        SharedPreferences.Editor edit = prefs.edit().putString("mode", selected);
+        if (automatic(selected) != automatic(previous))
+            edit.putString(automatic(previous) ? "schedule" : "manual", previous);
+        edit.apply();
+    }
+
+    static void removeDashboard(SharedPreferences prefs, String name) {
+        SharedPreferences.Editor edit = prefs.edit().remove(name).remove(hiddenKey(name));
+        int remaining = 0;
+        for (String other : NAMES) if (!other.equals(name) && prefs.contains(other)) remaining++;
+        String active = mode(prefs);
+        String fallback = manual(prefs);
+        if (name.equals(fallback)) {
+            edit.remove("manual");
+            fallback = REGULAR;
+        }
+        if (name.equals(active)) edit.putString("mode", REGULAR);
+        if (remaining < 2 && automatic(active))
+            edit.putString("mode", fallback).putString("schedule", active);
+        edit.apply();
+    }
+
     static int startMinute(SharedPreferences prefs, int index) {
         return prefs.getInt("start_" + NAMES[index], (6 + 8 * index) * 60);
     }

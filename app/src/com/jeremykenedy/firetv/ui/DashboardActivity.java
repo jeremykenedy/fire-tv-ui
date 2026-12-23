@@ -89,6 +89,18 @@ public final class DashboardActivity extends CardActivity {
                 }
             }));
         }
+        final String target = automatic(mode) ? manual(prefs) : schedule(prefs);
+        if (target != null && (!automatic(target) || count() >= 2)) {
+            String action = REGULAR.equals(target) ? "Return to regular order"
+                    : DAILY.equals(target) ? "Resume daily schedule"
+                    : TIMER.equals(target) ? "Resume interval rotation" : "Return to dashboard " + target;
+            addButton(body, button(action, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    select(prefs, target);
+                    render(0);
+                }
+            }));
+        }
         addButton(body, button("Back to arrange widgets and cards", new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         }));
@@ -109,11 +121,11 @@ public final class DashboardActivity extends CardActivity {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         dialog.dismiss();
                         String selected = modes.get(which);
-                        if ((TIMER.equals(selected) || DAILY.equals(selected)) && count() < 2) {
+                        if (automatic(selected) && count() < 2) {
                             message.setText("Save two different orders first. You can keep a single saved dashboard on Home.");
                             return;
                         }
-                        prefs.edit().putString("mode", selected).apply();
+                        select(prefs, selected);
                         render(0);
                     }
                 }).show();
@@ -240,11 +252,7 @@ public final class DashboardActivity extends CardActivity {
                                 if (which == 1) editStart(index);
                                 if (which == 2) save(index);
                                 if (which == 3) {
-                                    SharedPreferences.Editor edit = prefs.edit().remove(name).remove(hiddenKey(name));
-                                    String mode = mode(prefs);
-                                    if (name.equals(mode) || (count() <= 2 && (DAILY.equals(mode) || TIMER.equals(mode))))
-                                        edit.putString("mode", REGULAR);
-                                    edit.apply();
+                                    removeDashboard(prefs, name);
                                     render(index + 2);
                                 }
                             }
