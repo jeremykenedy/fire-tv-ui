@@ -1,0 +1,26 @@
+{
+  "version": "1.59.0",
+  "versionCode": 167,
+  "apkSha256": "de71b22021ff88029397cb3a34d295a038cc5fb4b92213129348bd4e00571893",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "b7c82b1d35befbf59589f972e34fccdeb3ef0d79",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.58.0 installation. The example tasks are local to the emulator. The signed upgrade included an earlier test build of 1.59.0. All captures show the final build.",
+  "images": [
+    {
+      "file": "art/screenshots/household-reminders-ui1590-code167-api34.png",
+      "sha256": "9cb07149f416c40e75996cebf84bce73c28050bd70d425c1b5e52ed38db4eafb",
+      "caption": "Recurring tasks with completed, due and upcoming dates"
+    },
+    {
+      "file": "art/screenshots/reminder-editor-ui1590-code167-api34.png",
+      "sha256": "608c67453b95d1e023c069180367f377f368d2b730b94a23445ee2f90613ff78",
+      "caption": "Setting a custom reminder with the remote"
+    },
+    {
+      "file": "art/screenshots/home-ui1590-code167-api34.png",
+      "sha256": "7570c38cb115f36fb60ca32adbc29fc509de0d81afa9564a7798db845cc07ed0",
+      "caption": "Home with the next household reminder"
+    }
+  ]
+}

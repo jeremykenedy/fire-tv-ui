@@ -173,6 +173,18 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Daily Horo
 
 The widget is for entertainment only. It rotates through 31 original readings using the sign and local date on your TV. A given sign repeats its reading after 31 days. Lucky colors rotate separately. Each tile remembers its own sign on the TV. No birth date, account or internet connection is needed.
 
+## Household reminders
+
+Enable **Preferences > UI settings > Widgets**, then choose **Add Widget > Household reminders** on Home. Both sizes share the same list of up to 32 reminders. Anyone using this TV can see task names, make changes and mark tasks done.
+
+1. Open the widget and choose **Add reminder**. Pick a preset for trash, pets, plants or cleaning, or enter a custom task.
+2. Use Up and Down to select a field and Left and Right to change the first day, repeat interval, hour and minute. Times use the TV’s time zone and a 24-hour clock. Choose a repeat interval of 1 to 31 days.
+3. Choose **Save reminder**. Back cancels the edit.
+
+Home shows the earliest outstanding task and the number due. Select a due task and choose **Mark done** to show its next date. **Undo completion** is available until the next occurrence. A missed task appears once, even if several dates have passed. Changing a schedule clears its completion.
+
+Select a task to edit or delete it. Deleting requires confirmation. Reminders stay on this TV and are excluded from portable launcher backups. They appear in the widget and never wake the TV or interrupt playback.
+
 ## Notes and Lists
 
 Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and Lists** on Home. Both **Add** and **Add Small** show counts. All tiles on this TV open the same list.

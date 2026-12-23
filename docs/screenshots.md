@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.59.0 (code 167) on Google TV API 34 at 1920x1080. The example tasks are local to the emulator. The signed upgrade included an earlier test build of 1.59.0. All captures show the final build.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/household-reminders-ui1590-code167-api34.png" alt="Fire TV UI 1.59.0 Recurring tasks with completed, due and upcoming dates"><br>Recurring tasks with completed, due and upcoming dates</td>
+    <td><img src="../art/screenshots/reminder-editor-ui1590-code167-api34.png" alt="Fire TV UI 1.59.0 Setting a custom reminder with the remote"><br>Setting a custom reminder with the remote</td>
+    <td><img src="../art/screenshots/home-ui1590-code167-api34.png" alt="Fire TV UI 1.59.0 Home with the next household reminder"><br>Home with the next household reminder</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1590-code167-provenance.json) include APK and image hashes. See [Household reminders](configuration.md#household-reminders) and the [upgrade guide](releases/v1.59.0.md).
+
+## Historical stable 1.58.0 interface
+
 Fire TV UI 1.58.0 (code 166) on Google TV API 34 at 1920x1080. Home switched at 20:03 local time without remote input.
 
 <table>

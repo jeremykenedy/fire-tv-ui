@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.58.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.58.0) | [Upgrade guide](docs/releases/v1.58.0.md)
+[Download Fire TV UI 1.59.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.59.0) | [Upgrade guide](docs/releases/v1.59.0.md)
 
-[![Fire TV UI 1.58.0 Home after the scheduled switch to dashboard A on Google TV](art/screenshots/home-ui1580-code166-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.59.0 Home with the next household reminder on Google TV](art/screenshots/home-ui1590-code167-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.58.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.59.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -84,6 +84,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Quick Actions | Group apps and TV settings in a shortcut menu on Home. | [Quick Actions](docs/configuration.md#quick-actions) |
 | Sun and Moon | See estimated sunrise, sunset and moon phase for a city you choose. | [Sun and Moon](docs/configuration.md#sun-and-moon) |
 | Daily Horoscope | Choose a sign for an offline daily reading, just for entertainment. | [Daily Horoscope](docs/configuration.md#daily-horoscope) |
+| Household reminders | Schedule recurring chores, see what is due and mark tasks done. | [Household reminders](docs/configuration.md#household-reminders) |
 | Notes and Lists | Keep notes and check off household tasks on this TV. Home shows counts only. | [Notes and Lists](docs/configuration.md#notes-and-lists) |
 | Daily Inspiration | Read an original daily prompt or revisit yesterday’s idea offline. | [Daily Inspiration](docs/configuration.md#daily-inspiration) |
 | Weather setup | Select a weather tile with no location to choose a city and temperature unit. | [Weather setup](docs/configuration.md#weather-setup) |
@@ -194,9 +195,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Daily schedule with two start times in the TV time zone in Fire TV UI 1.58.0 on Google TV](art/screenshots/daily-schedule-ui1580-code166-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Recurring tasks with completed, due and upcoming dates in Fire TV UI 1.59.0 on Google TV](art/screenshots/household-reminders-ui1590-code167-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Dashboard schedules in Fire TV UI 1.58.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Household reminders in Fire TV UI 1.59.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 
