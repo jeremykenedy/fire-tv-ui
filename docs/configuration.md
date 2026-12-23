@@ -89,6 +89,18 @@ Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > World
 
 Add a separate clock for each time zone. The date and time follow the TV’s clock, 12-hour or 24-hour preference and installed time zone rules. The launcher leaves the TV’s system time zone unchanged. If a saved zone becomes unavailable, select another city. City choices stay on this TV and are excluded from portable backups.
 
+## Dashboard rotation
+
+Open **Preferences > UI settings > Cards > Featured card setup > Arrange widgets and cards**. Turn on **Show widgets and cards together**. Enable widgets in **UI settings > Widgets** if you want to see widget columns.
+
+1. Open **Dashboard rotation** and choose **Save current order as A**.
+2. Go back, move a widget column or card left or right, then save that order as B. You can save a third order as C.
+3. Select the interval to cycle through 30, 60, 300 and 15 seconds. Turn on **Rotate on Home**.
+
+Home starts with the first saved dashboard each time you return. A remote press restarts the timer. Rotation changes positions only. Your widgets, feeds, hidden items and app order keep their settings. New feeds appear at the end and missing feeds return to their saved positions when available.
+
+Select a saved dashboard to replace it with the current order or remove it. Turn rotation off to use the regular order from **Arrange widgets and cards**. Removing all but one dashboard also turns rotation off. These orders stay on this TV and are excluded from portable backups.
+
 ## Household slideshow
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Household slideshow**, then **Add** or **Add Small**. Select the tile and choose **Add or remove a photo**.

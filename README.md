@@ -18,11 +18,11 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.56.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.56.0) | [Upgrade guide](docs/releases/v1.56.0.md)
+[Download Fire TV UI 1.57.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.57.0) | [Upgrade guide](docs/releases/v1.57.0.md)
 
-[![Fire TV UI 1.56.0 Home with the household slideshow and Word of the Day on Google TV](art/screenshots/home-ui1560-code164-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Fire TV UI 1.57.0 Home with the photo widgets first on dashboard A on Google TV](art/screenshots/home-ui1570-code165-api34.png)](docs/screenshots.md#current-stable-interface)
 
-*Home on the Google TV test device, captured in 1.56.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
+*Home on the Google TV test device, captured in 1.57.0. [Current launcher settings](docs/screenshots.md#current-stable-interface).*
 
 ## Table of Contents
 
@@ -99,6 +99,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | What to Watch | Filter Watch Next movies and shows by genre, app, runtime, rating and vote count. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Daily Art | Browse 28 public-domain works from The Met offline, with artist and museum credits. | [Daily Art](docs/configuration.md#daily-art) |
+| Dashboard rotation | Save up to three widget and card orders and switch between them while Home is idle. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Learn a supported button, see its assigned app or restore the original action. | [Remote buttons](docs/device-controls.md#remote-buttons) |
@@ -193,9 +194,9 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[![Household slideshow controls with two selected photos in Fire TV UI 1.56.0 on Google TV](art/screenshots/slideshow-controls-ui1560-code164-api34.png)](docs/screenshots.md#current-stable-interface)
+[![Dashboard rotation with two saved orders and a 15 second interval in Fire TV UI 1.57.0 on Google TV](art/screenshots/dashboard-rotation-ui1570-code165-api34.png)](docs/screenshots.md#current-stable-interface)
 
-See [Household slideshow in Fire TV UI 1.56.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
+See [Dashboard rotation in Fire TV UI 1.57.0](docs/screenshots.md#current-stable-interface), captured on Google TV. Your apps, inputs and saved appearance determine your Home layout.
 
 ## License
 

@@ -1,0 +1,26 @@
+{
+  "version": "1.57.0",
+  "versionCode": 165,
+  "apkSha256": "16be839fd8655e6f4acbc1dd63edf72fbc4c4debd21c2cacb963d94f0549411c",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "194b99854433e06caee89596f607831eb70173c7",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.56.0 installation. The two dashboards use the same four widget columns. The daily word moves to the first position on dashboard B.",
+  "images": [
+    {
+      "file": "art/screenshots/dashboard-rotation-ui1570-code165-api34.png",
+      "sha256": "467cc85cc35b73bb6c53048f38ac282d4f19eed47c9ecefd73bfbcf12a0b4535",
+      "caption": "Dashboard rotation with two saved orders and a 15 second interval"
+    },
+    {
+      "file": "art/screenshots/dashboard-b-ui1570-code165-api34.png",
+      "sha256": "5bf7a907abb9d12458bac39fb2d6f42ab5f15ad4d83f9334cc22c7ff594873c2",
+      "caption": "Dashboard B with the daily word first"
+    },
+    {
+      "file": "art/screenshots/home-ui1570-code165-api34.png",
+      "sha256": "c8467d7d1bbbffce36a668873c785d4b41589b8daae64d0fe1fd4a8ae516c4bc",
+      "caption": "Home with the photo widgets first on dashboard A"
+    }
+  ]
+}

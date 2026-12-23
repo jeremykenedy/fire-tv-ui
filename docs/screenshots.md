@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.57.0 (code 165) on Google TV API 34 at 1920x1080. The two dashboards use the same four widget columns. The daily word moves to the first position on dashboard B.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/dashboard-rotation-ui1570-code165-api34.png" alt="Fire TV UI 1.57.0 Dashboard rotation with two saved orders and a 15 second interval"><br>Dashboard rotation with two saved orders and a 15 second interval</td>
+    <td><img src="../art/screenshots/dashboard-b-ui1570-code165-api34.png" alt="Fire TV UI 1.57.0 Dashboard B with the daily word first"><br>Dashboard B with the daily word first</td>
+    <td><img src="../art/screenshots/home-ui1570-code165-api34.png" alt="Fire TV UI 1.57.0 Home with the photo widgets first on dashboard A"><br>Home with the photo widgets first on dashboard A</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1570-code165-provenance.json) include APK and image hashes. See [Dashboard rotation](configuration.md#dashboard-rotation) and the [upgrade guide](releases/v1.57.0.md).
+
+## Historical stable 1.56.0 interface
+
 Fire TV UI 1.56.0 (code 164) on Google TV API 34 at 1920x1080. These captures use two local test images from The Metropolitan Museum of Art’s Open Access collection (CC0), Wheat Field with Cypresses by Vincent van Gogh and The Great Wave by Katsushika Hokusai.
 
 <table>
