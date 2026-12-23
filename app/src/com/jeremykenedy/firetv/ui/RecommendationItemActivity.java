@@ -20,7 +20,7 @@ public final class RecommendationItemActivity extends CardActivity {
         if (valid && RecommendationService.open(this, parts.get(1))) { finish(); return; }
         title("Recommendation unavailable");
         LinearLayout body = scrollBody();
-        body.addView(text("The app has withdrawn this card, or recommendation access is disconnected."
+        body.addView(text("The app changed or withdrew this card, or recommendation access is disconnected."
                 + " Refresh app recommendations and choose a current card.", 18, INK));
         addButton(body, button("App recommendation setup", new View.OnClickListener() {
             @Override public void onClick(View view) {

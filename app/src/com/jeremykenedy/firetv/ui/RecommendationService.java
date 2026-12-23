@@ -70,25 +70,15 @@ public final class RecommendationService extends NotificationListenerService {
         RecommendationService service = connected;
         if (service == null || !service.active || !enabled(context)
                 || !RecommendationRules.validIdentity(id)) return false;
-        synchronized (service.actions) { if (!service.actions.containsKey(id)) return false; }
-        PendingIntent action = null;
+        PendingIntent action;
+        synchronized (service.actions) { action = service.actions.get(id); }
+        if (action == null) return false;
         try {
-            StatusBarNotification[] current = service.getActiveNotifications();
-            if (current == null) return false;
-            for (StatusBarNotification posted : current) {
-                Notification notification = posted.getNotification();
-                if (notification == null || notification.contentIntent == null) continue;
-                CharSequence value = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
-                String title = value == null ? "" : value.toString().trim();
-                if (RecommendationRules.eligible(posted.getPackageName(), notification.category,
-                        notification.contentIntent.getCreatorPackage(), title)
-                        && id.equals(RecommendationRules.identity(posted.getPackageName(), posted.getKey(), title))) {
-                    action = notification.contentIntent;
-                    break;
-                }
+            if (!isCurrent(id, action, service.getActiveNotifications())) {
+                service.refresh();
+                return false;
             }
-        } catch (Exception unavailable) { return false; }
-        if (action == null) { service.refresh(); return false; }
+        } catch (RuntimeException unavailable) { return false; }
         try {
             if (android.os.Build.VERSION.SDK_INT >= 34) {
                 ActivityOptions options = ActivityOptions.makeBasic();
@@ -99,10 +89,31 @@ public final class RecommendationService extends NotificationListenerService {
                 action.send();
             }
             return true;
-        } catch (PendingIntent.CanceledException unavailable) {
+        } catch (PendingIntent.CanceledException | SecurityException unavailable) {
             service.refresh();
             return false;
         }
+    }
+
+    static boolean isCurrent(String id, PendingIntent action, StatusBarNotification[] current) {
+        if (current == null || action == null) return false;
+        for (StatusBarNotification posted : current) {
+            if (posted == null) continue;
+            try {
+                Notification notification = posted.getNotification();
+                if (notification == null || !action.equals(notification.contentIntent)) continue;
+                String source = posted.getPackageName();
+                CharSequence value = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
+                String title = value == null ? "" : value.toString().trim();
+                if (RecommendationRules.eligible(source, notification.category,
+                        action.getCreatorPackage(), title)
+                        && id.equals(RecommendationRules.identity(source, posted.getKey(), title)))
+                    return true;
+            } catch (RuntimeException malformed) {
+                // One unreadable notification must not prevent opening another app's card.
+            }
+        }
+        return false;
     }
 
     @Override
