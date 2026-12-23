@@ -117,6 +117,7 @@ public final class HomeContentOrder {
         if ("DailyWord".equals(type)) return "Word of the Day";
         if ("WhatToWatch".equals(type)) return "What to Watch";
         if ("Tonight".equals(type)) return "Tonight watchlist";
+        if ("Ambient".equals(type)) return "Ambient audio";
         if ("Recipe".equals(type)) return "Recipe of the Day";
         if ("Reminders".equals(type)) return "Household reminders";
         if ("Slideshow".equals(type)) return "Household slideshow";
