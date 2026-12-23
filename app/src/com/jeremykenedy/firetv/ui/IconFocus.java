@@ -11,6 +11,9 @@ import java.util.WeakHashMap;
 public final class IconFocus {
     public static final String GROWTH = "icon_focus_growth";
     public static final String DURATION = "icon_focus_duration_ms";
+    public static final String BORDER_WIDTH = "icon_focus_border_width";
+    public static final int DEFAULT_BORDER_WIDTH = 2;
+    public static final int MAX_BORDER_WIDTH = 6;
     public static final String BORDER_OPACITY = "icon_focus_border_opacity";
     public static final int FAST_MS = 120;
     public static final int NORMAL_MS = 180;
@@ -91,6 +94,21 @@ public final class IconFocus {
         if (milliseconds != FAST_MS && milliseconds != NORMAL_MS && milliseconds != SLOW_MS)
             throw new IllegalArgumentException("Choose a supported app focus speed.");
         saveSize(context, DURATION, milliseconds == FAST_MS ? null : milliseconds, null);
+    }
+
+    public static int borderWidth(Context context) {
+        return number(DeviceSettings.prefs(context), BORDER_WIDTH, DEFAULT_BORDER_WIDTH, 1, MAX_BORDER_WIDTH);
+    }
+
+    public static void setBorderWidth(Context context, int width) {
+        if (width < 1 || width > MAX_BORDER_WIDTH)
+            throw new IllegalArgumentException("Choose a focus border from 1 through 6 dp.");
+        saveSize(context, BORDER_WIDTH, width == DEFAULT_BORDER_WIDTH ? null : width, null);
+    }
+
+    public static float borderWidth(float animatedWidth) {
+        return animatedWidth * number(preferences, BORDER_WIDTH, DEFAULT_BORDER_WIDTH, 1, MAX_BORDER_WIDTH)
+                / DEFAULT_BORDER_WIDTH;
     }
 
     public static int borderOpacity(Context context) {

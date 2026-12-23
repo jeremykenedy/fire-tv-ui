@@ -106,9 +106,21 @@ def patch_icon_focus(class_paths):
         '    iget-wide v6, v0, LQ3/C1;->t:J\n\n'
         '    invoke-static {v6, v7, v11}, Lg0/v;->c(JF)J',
         '    iget-wide v6, v0, LQ3/C1;->t:J\n'
+        '    invoke-static {v6, v7}, Lcom/jeremykenedy/firetv/ui/IconFocus;->border(J)J\n'
+        '    move-result-wide v6\n'
         '    invoke-static {v11}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderAlpha(F)F\n'
         '    move-result v11\n\n'
         '    invoke-static {v6, v7, v11}, Lg0/v;->c(JF)J')
+    folder_text = replace_once(folder_text,
+        '    iget-boolean v7, v0, LQ3/C1;->j:Z\n\n    if-eqz v6, :cond_15',
+        '    iget-boolean v7, v0, LQ3/C1;->j:Z\n'
+        '    invoke-static {v7}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderEnabled(Z)Z\n'
+        '    move-result v7\n\n    if-eqz v6, :cond_15')
+    folder_text = replace_once(folder_text,
+        '    invoke-static {v1, v10, v6, v7, v2}, Lm1/b;->e(LZ/o;FJLC/d;)LZ/o;',
+        '    invoke-static {v10}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderWidth(F)F\n'
+        '    move-result v10\n'
+        '    invoke-static {v1, v10, v6, v7, v2}, Lm1/b;->e(LZ/o;FJLC/d;)LZ/o;')
     folder.write_text(folder_text)
 
     focus_motion = class_paths['LQ3/i1;']
@@ -190,6 +202,10 @@ def patch_icon_focus(class_paths):
         '    mul-float/2addr v2, v4\n'
         '    invoke-static {v2}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderAlpha(F)F\n'
         '    move-result v2')
+    text = replace_once(text, '    mul-float/2addr v3, v2',
+        '    mul-float/2addr v3, v2\n'
+        '    invoke-static {v3}, Lcom/jeremykenedy/firetv/ui/IconFocus;->borderWidth(F)F\n'
+        '    move-result v3')
     border.write_text(text)
 
 

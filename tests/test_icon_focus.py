@@ -147,7 +147,13 @@ public class IconFocusTest {
   check(IconFocus.borderEnabled(true)==(opacity!=0),"Off suppresses original border toggle");
  }
  IconFocus.setStyle(context,"border");IconFocus.setBorderOpacity(context,0);
- check(!IconFocus.borderEnabled(false),"Off suppresses custom focus styles too");
+ for(int width=1;width<=6;width++){
+  IconFocus.setBorderWidth(context,width);
+  check(IconFocus.borderWidth(0f)==0f&&IconFocus.borderWidth(1f)==width/2f&&IconFocus.borderWidth(2f)==width,"Border tracks focus animation");
+  check(!IconFocus.borderEnabled(false),"Wider borders respect opacity Off");
+ }
+ IconFocus.setBorderWidth(context,2);
+ check(!DeviceSettings.values.containsKey(IconFocus.BORDER_WIDTH),"Default clears width override");
  IconFocus.setBorderOpacity(context,null);
  check(!DeviceSettings.values.containsKey(IconFocus.BORDER_OPACITY)&&IconFocus.borderAlpha(0.9f)==0.9f,"Default removes opacity override");
  IconFocus.setStyle(context,"default");

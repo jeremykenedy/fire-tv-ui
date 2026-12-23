@@ -33,7 +33,7 @@ final class SavedSetupSettings {
                 "menu_animation_frozen", "menu_overlay_frozen");
         add(result, "Int", FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
-                "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "menu_overlay_speed",
+                "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
         add(result, "StringSet", "home_content_order", "featured_card_order", "featured_feed_order", "hidden_featured_cards", "hidden_featured_series_labels",
                 "featured_feed_rotation_seconds", "factory_icon_packages");
@@ -155,6 +155,7 @@ final class SavedSetupSettings {
         if ("icon_focus_growth".equals(key) && ((Integer) value < 0 || (Integer) value > 30)) throw invalid();
         if ("icon_focus_shadow_size".equals(key) && ((Integer) value < 1 || (Integer) value > 38)) throw invalid();
         if ("icon_focus_duration_ms".equals(key) && !Arrays.asList(120, 180, 300).contains(value)) throw invalid();
+        if ("icon_focus_border_width".equals(key) && ((Integer) value < 1 || (Integer) value > 6)) throw invalid();
         if ("icon_focus_border_opacity".equals(key) && ((Integer) value < 0 || (Integer) value > 100)) throw invalid();
         if ("app_max_rows".equals(key) && ((Integer) value < 0 || (Integer) value > 6)) throw invalid();
         if ("app_scroll_direction".equals(key) && !Arrays.asList("vertical", "horizontal").contains(value)) throw invalid();

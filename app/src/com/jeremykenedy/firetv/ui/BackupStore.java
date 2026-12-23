@@ -247,6 +247,10 @@ public final class BackupStore {
                     && (!(value instanceof Integer) || !java.util.Arrays.asList(120, 180, 300).contains(value))) {
                 throw new JSONException("Invalid app focus speed.");
             }
+            if ("icon_focus_border_width".equals(key)
+                    && (!(value instanceof Integer) || (Integer) value < 1 || (Integer) value > 6)) {
+                throw new JSONException("Invalid app focus border width.");
+            }
             if ("icon_focus_border_opacity".equals(key)
                     && (!(value instanceof Integer) || (Integer) value < 0 || (Integer) value > 100)) {
                 throw new JSONException("Invalid app focus border opacity.");

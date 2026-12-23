@@ -233,8 +233,9 @@ public final class BackupMigrationTest {
             try { BackupStore.restore(context, true); throw new AssertionError("Invalid rotation accepted"); }
             catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
         }
-        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
-            int[] choices = key.endsWith("_ms") ? new int[]{120, 180, 300} : new int[]{0, 25, 50, 75, 90, 100};
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width"}) {
+            int[] choices = key.endsWith("_ms") ? new int[]{120, 180, 300}
+                    : key.endsWith("_width") ? new int[]{1, 2, 4, 6} : new int[]{0, 25, 50, 75, 90, 100};
             for (int value : choices) {
                 Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, value).toString());
                 BackupStore.restore(context, true);
@@ -244,6 +245,7 @@ public final class BackupMigrationTest {
             }
             Map<String,Object> focusBefore = new HashMap<>(context.prefs.values);
             Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : key.endsWith("_width") ? new Object[]{0, 7, "2", 2.5, false}
                     : new Object[]{-1, 101, "50", 50.5, false};
             for (Object invalid : invalids) {
                 Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).put(key, invalid).toString());

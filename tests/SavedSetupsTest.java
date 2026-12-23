@@ -58,6 +58,7 @@ public class SavedSetupsTest {
         c.prefs.values.put("icon_shadow", false);
         c.prefs.values.put("icon_focus_duration_ms", 300);
         c.prefs.values.put("icon_focus_border_opacity", 0);
+        c.prefs.values.put("icon_focus_border_width", 5);
         c.prefs.values.put("apps_per_row", 7);
         c.prefs.values.put("mix_widgets_and_cards", true);
         Set<String> sharedOrder = HomeContentOrderRules.move(java.util.Collections.<String>emptySet(),
@@ -107,9 +108,11 @@ public class SavedSetupsTest {
                 rejects(() -> SavedSetupSettings.validate(malformed), "invalid focus size rejected");
             }
         }
+        check(saved.get("icon_focus_border_width").equals(5), "focus border width round trip");
         check(saved.get("icon_focus_duration_ms").equals(300) && saved.get("icon_focus_border_opacity").equals(0), "focus speed and border Off round trip");
-        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity"}) {
+        for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width"}) {
             Object[] invalids = key.endsWith("_ms") ? new Object[]{0, 121, 301, "120", 120.5, true}
+                    : key.endsWith("_width") ? new Object[]{0, 7, "2", 2.5, false}
                     : new Object[]{-1, 101, "50", 50.5, false};
             for (Object invalid : invalids) {
                 JSONObject malformed = new JSONObject(capture.toString());
