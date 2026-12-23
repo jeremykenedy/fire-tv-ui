@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.9 (code 191) on Google TV API 34 at 1920x1080. These captures show one app inside Media and two inside Utilities. The signed upgrade included two intermediate test builds.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/folder-open-ui1719-code191-api34.png" alt="Fire TV UI 1.71.9 Utilities open with Settings and Google Play"><br>Utilities open with Settings and Google Play</td>
+    <td><img src="../art/screenshots/folder-return-ui1719-code191-api34.png" alt="Fire TV UI 1.71.9 Focus back on Utilities after closing the folder"><br>Focus back on Utilities after closing the folder</td>
+    <td><img src="../art/screenshots/home-ui1719-code191-api34.png" alt="Fire TV UI 1.71.9 Home with labeled Media and Utilities folders"><br>Home with labeled Media and Utilities folders</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1719-code191-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.71.9.md).
+
+## Historical stable 1.71.8 interface
+
 Fire TV UI 1.71.8 (code 190) on Google TV API 34 at 1920x1080. The same Google TV emulator shows the app before saving, after hiding and after restoring it. HDMI entries were in the saved layout only.
 
 <table>

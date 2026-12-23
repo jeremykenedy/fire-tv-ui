@@ -1,0 +1,26 @@
+{
+  "version": "1.71.9",
+  "versionCode": 191,
+  "apkSha256": "064a9d6b75789f8e76855079a32f4c0c30dfd8c225f51d602cf04029ef660873",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "ecb626e2d9d6577289fa1ad1274e5fed57f3f69c",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.8 installation. These captures show one app inside Media and two inside Utilities. The signed upgrade included two intermediate test builds.",
+  "images": [
+    {
+      "file": "art/screenshots/folder-open-ui1719-code191-api34.png",
+      "sha256": "22db1d8091b4ee5959f9f54dec95e5cc3258155c0b8f6cf65bdf0468edf3e708",
+      "caption": "Utilities open with Settings and Google Play"
+    },
+    {
+      "file": "art/screenshots/folder-return-ui1719-code191-api34.png",
+      "sha256": "2449130d2f5f6b75eb2d9f9e04cdd34befaa54db71157ffd7d2e1df62e4be526",
+      "caption": "Focus back on Utilities after closing the folder"
+    },
+    {
+      "file": "art/screenshots/home-ui1719-code191-api34.png",
+      "sha256": "e2e90cebd658e076aa999382bd1def32f3f06a92b55a7df02817618b46e0b0ba",
+      "caption": "Home with labeled Media and Utilities folders"
+    }
+  ]
+}
