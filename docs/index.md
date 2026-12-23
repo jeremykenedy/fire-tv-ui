@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.94.0 Adjust the focus border on apps and folders](releases/v1.94.0.md)
+
 - [Fire TV UI 1.93.0 Browse titles in a Home feed](releases/v1.93.0.md)
 
 - [Fire TV UI 1.92.0 Assign a detected app button directly from Test](releases/v1.92.0.md)

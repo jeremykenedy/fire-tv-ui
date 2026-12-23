@@ -87,6 +87,8 @@ Growth and shadow changes apply on return with Back, including when focusing the
 
 **App focus speed** offers Fast (Default), Normal and Slow. These set the app and folder focus animation to 120, 180 and 300 milliseconds respectively. Fast is the new default; Normal retains the previous duration. Rapid direction changes retarget the existing focus animation. Settings-page transitions are a separate control.
 
+**Focused border width** ranges from 1 to 6 dp. Choose **2 dp (Default)** to restore the original thickness. For a visible outline, choose **Focus style > Border only** or **Color and border** and keep opacity above Off. Default style follows **Enable icon focus border** in App Icons. To change the custom border color, open **Layout and focus**. The outline follows the focused app or folder as you move.
+
 **Focused border opacity** offers Default (90%), Off, 25%, 50%, 75% and 100%. It changes only the focus border, preserving artwork, fill color, growth, shadow and the existing border-enabled choice. Off removes the border while retaining other focus effects.
 
 These choices are validated preferences included in launcher backups and saved setups. No new permissions or migration are required.
