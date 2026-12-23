@@ -1,0 +1,26 @@
+{
+  "version": "1.72.1",
+  "versionCode": 194,
+  "apkSha256": "44b4d86e143557eee33021b719e7f33f3de401e0bcb25c1a5d4c04df9f17947f",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "04da52f747787289fbc09b2326c90690da844a6c",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.72.0 installation. The signed upgrade went through one intermediate build. Trails and local.tv.missing are emulator test apps without TV artwork.",
+  "images": [
+    {
+      "file": "art/screenshots/fallback-name-ui1721-code194-api34.png",
+      "sha256": "361f5a5fd5f72a86627bd7b3a890e97b5cb954ad4a781da9305ed0ecc7b10808",
+      "caption": "Trails using its application name beside the default icon"
+    },
+    {
+      "file": "art/screenshots/package-name-ui1721-code194-api34.png",
+      "sha256": "2649bade1e79aacab9be51e49382ceb22cbaedfc6837086970f14b21a5d32cf1",
+      "caption": "A package name in place of two blank labels"
+    },
+    {
+      "file": "art/screenshots/home-ui1721-code194-api34.png",
+      "sha256": "5ac8458ba154667ae25ea5fc59c08df49e46b9cafe21afbb03a323b1961b6e76",
+      "caption": "Home with Settings, YouTube and Play Store"
+    }
+  ]
+}

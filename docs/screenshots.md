@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.72.1 (code 194) on Google TV API 34 at 1920x1080. The signed upgrade went through one intermediate build. Trails and local.tv.missing are emulator test apps without TV artwork.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/fallback-name-ui1721-code194-api34.png" alt="Fire TV UI 1.72.1 Trails using its application name beside the default icon"><br>Trails using its application name beside the default icon</td>
+    <td><img src="../art/screenshots/package-name-ui1721-code194-api34.png" alt="Fire TV UI 1.72.1 A package name in place of two blank labels"><br>A package name in place of two blank labels</td>
+    <td><img src="../art/screenshots/home-ui1721-code194-api34.png" alt="Fire TV UI 1.72.1 Home with Settings, YouTube and Play Store"><br>Home with Settings, YouTube and Play Store</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1721-code194-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.72.1.md).
+
+## Historical stable 1.72.0 interface
+
 Fire TV UI 1.72.0 (code 193) on Google TV API 34 at 1920x1080. The signed upgrade went through one intermediate build. The keypad shows a test app on the emulator. The folder prompt uses a separate PIN.
 
 <table>
