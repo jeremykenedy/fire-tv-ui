@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.5 (code 187) on Google TV API 34 at 1920x1080. The signed upgrade included an intermediate test build. The two Home layouts show distinct saved orders on the same emulator.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/shortcut-menu-ui1715-code187-api34.png" alt="Fire TV UI 1.71.5 Move App selected on the YouTube tile"><br>Move App selected on the YouTube tile</td>
+    <td><img src="../art/screenshots/original-order-ui1715-code187-api34.png" alt="Fire TV UI 1.71.5 Home after restoring the initial order"><br>Home after restoring the initial order</td>
+    <td><img src="../art/screenshots/home-ui1715-code187-api34.png" alt="Fire TV UI 1.71.5 Home with YouTube in the first saved position"><br>Home with YouTube in the first saved position</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1715-code187-provenance.json) include APK and image hashes. See [Layout and focus](configuration.md#layout-and-focus) and the [upgrade guide](releases/v1.71.5.md).
+
+## Historical stable 1.71.4 interface
+
 Fire TV UI 1.71.4 (code 186) on Google TV API 34 at 1920x1080. The test device checked Fire TV UI and Aerial Views individually before publication. The launcher was newer than the published version at capture time.
 
 <table>

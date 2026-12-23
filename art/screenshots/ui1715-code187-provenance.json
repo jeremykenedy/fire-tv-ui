@@ -1,0 +1,26 @@
+{
+  "version": "1.71.5",
+  "versionCode": 187,
+  "apkSha256": "fac2b71feae22cb1c28c217f0332b8f4dd25b6c15dfb84a0c59b1f67154eb615",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "6c081567155825abad0e1ff94511670aaec68518",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.4 installation. The signed upgrade included an intermediate test build. The two Home layouts show distinct saved orders on the same emulator.",
+  "images": [
+    {
+      "file": "art/screenshots/shortcut-menu-ui1715-code187-api34.png",
+      "sha256": "8834bf16e522d21f9524d102d0b5bbe7d357a92688058c0fa5a99d51b6f5676a",
+      "caption": "Move App selected on the YouTube tile"
+    },
+    {
+      "file": "art/screenshots/original-order-ui1715-code187-api34.png",
+      "sha256": "aea48a762b64bc2a11f57c0c0f56d2acff7f912242dbdb7c634f135f7121daef",
+      "caption": "Home after restoring the initial order"
+    },
+    {
+      "file": "art/screenshots/home-ui1715-code187-api34.png",
+      "sha256": "6aa77d734d7ea4b6b83c36fdc40a55f28d9effcfd629ca6d15f44fa6dc1a91da",
+      "caption": "Home with YouTube in the first saved position"
+    }
+  ]
+}

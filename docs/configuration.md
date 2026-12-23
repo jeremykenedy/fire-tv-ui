@@ -39,6 +39,8 @@ You can read these notices offline. The screensaver media notices are in **Advan
 
 ## Layout and focus
 
+Home groups launcher shortcuts from the same app package into one tile. When an app offers a TV shortcut and a phone shortcut, Home uses the TV shortcut. If a saved layout lists an app more than once, its first position wins. Hold Select on a tile and choose **Move App** to change its position.
+
 Open **UI settings > Layout and focus**. Apps per row offers presets and a custom whole number from 3 to 12. Auto/default uses five columns. Existing saved values remain unchanged until you choose a new value. Changing columns preserves app order. Vertical scrolling remains the default. Choose Horizontal to scroll apps sideways, then select Auto (one row) or a maximum of one to six rows. In horizontal mode, Visible apps per row controls tile size; additional apps remain reachable by scrolling. Large tiles can also require vertical scrolling; remote focus brings the selected app into view. Changing direction or maximum rows rebuilds Home once when returning from settings. Your app order, favorites and existing All apps button choice are preserved.
 
 Focus style offers Default, Border only, and Color and border. Choose a preset color or enter a six-digit RGB hex color for the fill and border. Default preserves the existing focus behavior while correcting a low-contrast focused background behind transparent icon-pack artwork. The artwork itself is not recolored. Border only leaves the resting tile background visible.

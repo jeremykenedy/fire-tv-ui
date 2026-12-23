@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.5 App shortcut order](releases/v1.71.5.md)
+
 - [Fire TV UI 1.71.4 Computer update checks](releases/v1.71.4.md)
 
 - [Fire TV UI 1.71.3 Backup restore recovery](releases/v1.71.3.md)
