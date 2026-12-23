@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.71.2 Video wallpaper checks](releases/v1.71.2.md)
+
 - [Fire TV UI 1.71.1 Saved setup compatibility](releases/v1.71.1.md)
 
 - [Fire TV UI 1.71.0 Plex title details](releases/v1.71.0.md)

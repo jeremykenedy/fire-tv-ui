@@ -1,0 +1,26 @@
+{
+  "version": "1.71.2",
+  "versionCode": 184,
+  "apkSha256": "b4c4b3fda7e96fb403c4ee0cd6527b248dd81e760a3e5dd52c17988d048ca939",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "f034f8083aaa43a4ac8a8d0300d5863cf97fb8ae",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.71.1 installation. The wallpaper menu contains the video selection and the saved layout controls.",
+  "images": [
+    {
+      "file": "art/screenshots/wallpaper-menu-ui1712-code184-api34.png",
+      "sha256": "d43f7ba2279fd891ae326cfa5fbfe9e4dbe7a3439ad741ebd01111e7fda82971",
+      "caption": "Custom Video and Saved setups in the wallpaper menu"
+    },
+    {
+      "file": "art/screenshots/save-layout-ui1712-code184-api34.png",
+      "sha256": "bf0c88b73f3059d6fb39648142f97a047de70c0d3bcdb4c8d70f923fcca46b6e",
+      "caption": "Save current setup selected"
+    },
+    {
+      "file": "art/screenshots/home-ui1712-code184-api34.png",
+      "sha256": "dc338e0e15427439d15a16c02f43e6795a17694ac6bb4e1e2eb3fd510929d0e4",
+      "caption": "Home with Settings, YouTube and Google Play"
+    }
+  ]
+}

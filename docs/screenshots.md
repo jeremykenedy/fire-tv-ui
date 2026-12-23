@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.71.2 (code 184) on Google TV API 34 at 1920x1080. The wallpaper menu contains the video selection and the saved layout controls.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/wallpaper-menu-ui1712-code184-api34.png" alt="Fire TV UI 1.71.2 Custom Video and Saved setups in the wallpaper menu"><br>Custom Video and Saved setups in the wallpaper menu</td>
+    <td><img src="../art/screenshots/save-layout-ui1712-code184-api34.png" alt="Fire TV UI 1.71.2 Save current setup selected"><br>Save current setup selected</td>
+    <td><img src="../art/screenshots/home-ui1712-code184-api34.png" alt="Fire TV UI 1.71.2 Home with Settings, YouTube and Google Play"><br>Home with Settings, YouTube and Google Play</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1712-code184-provenance.json) include APK and image hashes. See [Saved setups](saved-setups.md) and the [upgrade guide](releases/v1.71.2.md).
+
+## Historical stable 1.71.1 interface
+
 Fire TV UI 1.71.1 (code 183) on Google TV API 34 at 1920x1080. The settings screens show where to save a layout.
 
 <table>
