@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.93.0 Browse titles in a Home feed](releases/v1.93.0.md)
+
 - [Fire TV UI 1.92.0 Assign a detected app button directly from Test](releases/v1.92.0.md)
 
 - [Fire TV UI 1.91.0 Restore a layout from another room](releases/v1.91.0.md)

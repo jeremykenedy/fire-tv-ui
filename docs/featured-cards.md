@@ -28,6 +28,12 @@ Each app or logical channel keeps one fixed card on Home. Open **Cards > Card ti
 
 The global interval also controls Big picture artwork. Individual channel overrides control only the titles inside their fixed cards. Timers follow the stable channel identity when cards are reordered, and publishing fresh titles does not restart unchanged timers. An absent channel does not cause another channel to inherit its timer. Timer overrides are included in portable backups. Changing it applies when you return from settings. The focused card supplies its current child artwork when that wallpaper mode is selected. Existing item visibility, item order, feed order and source choices are preserved.
 
+## Browse a feed
+
+Select a Home card and choose **Browse titles in this feed**. The list shows the visible titles from that feed and marks the current one. Rotation pauses while you browse. Press Back to return to card options or select a title to show it on Home. Select the updated card and choose **Open** to launch the provider’s action.
+
+The picker appears for feeds with two or more visible titles. Hidden titles and other channels from the same app stay out of the list. If a title disappears during a refresh, reopen the list to choose another.
+
 ## Card titles
 
 Open **Preferences > UI settings > Cards > Featured card setup > Card titles**. Press Select to apply a mode or Back to cancel.
