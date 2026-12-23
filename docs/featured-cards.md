@@ -130,7 +130,14 @@ System Watch Next, Android preview channels and app recommendation notifications
 
 Connect your server in Plex setup and approve the displayed code at plex.tv/link. Credentials are encrypted in device storage and excluded from portable backups. Existing connections can recheck their approved registration without requesting another code.
 
-Open **Library feeds and activity users**. The default feeds are Continue Watching, New movies and New TV episodes. For a single feed in server order, turn **Recently Added** on and switch off New movies and New TV episodes. Keeping all three can show a title twice. Return to **Refresh my library cards**, then reload Home.
+Open **Library feeds and activity users**. The default feeds are Continue Watching, New movies and New TV episodes. Select **New titles** to change how additions appear.
+
+- **Recently Added** combines new movies and episodes in server order.
+- **Separate movies and episodes** restores the two feeds.
+- **Movies only** or **TV episodes only** shows one type of addition.
+- **Off** hides all three new-title feeds and leaves Continue Watching and activity feeds alone.
+
+Individual switches remain available. If you turn on Recently Added alongside either separate feed, the chooser shows **Custom** and a title can appear twice. Press Back in the chooser to keep your current settings. Return to **Refresh my library cards**, then reload Home.
 
 If Plex sends an incomplete library response, the refresh stops before replacing the cards. Check the server and select **Refresh my library cards** again. A successful empty response clears the old titles for that feed.
 

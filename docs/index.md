@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.102.0 Choose how Plex groups new titles](releases/v1.102.0.md)
+
 - [Fire TV UI 1.101.0 Retry failed update checks together](releases/v1.101.0.md)
 
 - [Fire TV UI 1.100.0 Smart fit for featured artwork](releases/v1.100.0.md)
