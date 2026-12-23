@@ -10,11 +10,11 @@ from patch_launcher import patch_hidden_card_widget_row
 SOURCE = (ROOT / 'tests/fixtures/hidden-card-widget-row.smali').read_text()
 
 
-def selected_row(source, hidden, widgets, picture):
+def selected_row(source, hidden, widgets, picture, cards=True):
     lines = [line.strip() for line in source.splitlines() if line.strip()]
     labels = {line: index for index, line in enumerate(lines) if line.startswith(':')}
     values = {'v39': picture}
-    methods = {'m': hidden, 'j': widgets}
+    methods = {'m': hidden, 'j': widgets, 'b': ['card'] if cards else []}
     exits = {':goto_17': None, ':cond_2e': 'cards'}
     index = 0
     while index < len(lines):
@@ -23,7 +23,9 @@ def selected_row(source, hidden, widgets, picture):
         target = None
         if operation == 'invoke-virtual':
             result = methods[re.search(r'->(\w)\(', line).group(1)]
-        elif operation == 'move-result':
+        elif operation == 'invoke-interface' and '->isEmpty()' in line:
+            result = not values['v2']
+        elif operation in ('move-result', 'move-result-object'):
             values[line.split()[1]] = result
         elif operation in ('if-eqz', 'if-nez'):
             register, label = line.split(' ', 1)[1].split(', ')
@@ -45,6 +47,9 @@ def selected_row(source, hidden, widgets, picture):
 class HiddenCardWidgetRowChecks(unittest.TestCase):
     def test_original_gate_only_loses_widgets_when_cards_hidden(self):
         patched = patch_hidden_card_widget_row(SOURCE)
+        self.assertIsNone(selected_row(patched, False, False, False, cards=False))
+        self.assertEqual(selected_row(patched, False, True, False, cards=False), 'widgets')
+        self.assertEqual(selected_row(patched, False, False, True, cards=False), 'cards')
         cases = (
             # hidden, widgets, picture, original row, patched row
             (False, False, False, 'cards', 'cards'),

@@ -72,7 +72,7 @@ public final class FeaturedCardMenu {
                                     try {
                                         if (action.equals("Hide this feed")) hideFeed(context, source, feed);
                                         else hideSource(context, original);
-                                        reload(context);
+                                        reloadAfterHide(context);
                                     } catch (IllegalStateException error) {
                                         new AlertDialog.Builder(context).setTitle("Cards could not be hidden")
                                                 .setMessage(error.getMessage()).setPositiveButton("OK", null).show();
@@ -101,7 +101,7 @@ public final class FeaturedCardMenu {
                                 if (!action.equals("Hide this title") || card == null) return;
                                 try {
                                     HiddenCards.hide(context, card.key);
-                                    reload(context);
+                                    reloadAfterHide(context);
                                 } catch (IllegalStateException error) {
                                     new AlertDialog.Builder(context)
                                             .setTitle("Card could not be hidden")
@@ -157,6 +157,13 @@ public final class FeaturedCardMenu {
         if (!rollback.commit() || !java.util.Objects.equals(previous, preferences.getAll().get(setting)))
             throw new IllegalStateException("The app card settings could not be recovered. Please try again.");
         throw new IllegalStateException("The app card setting could not be saved. Existing settings were kept.");
+    }
+
+    private static void reloadAfterHide(Context context) {
+        Runnable restore = SettingsFocusReturn.leavingCard();
+        reload(context);
+        // The refreshed Home needs new focus requesters before it can select the previous tile.
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(restore, 350);
     }
 
     static void reload(Context context) {

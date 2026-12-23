@@ -356,7 +356,14 @@ def patch_hidden_card_widget_row(text):
             '    goto :goto_f\n\n'
             '    :cond_1e\n')
     return replace_once(text, gate, gate.replace(
-            '    if-eqz v39, :cond_1e',
+            '    if-eqz v2, :cond_1f\n\n    if-eqz v39, :cond_1e',
+            '    if-nez v2, :check_remaining_widgets\n'
+            '    invoke-virtual {v1}, LQ3/T3;->b()Ljava/util/List;\n'
+            '    move-result-object v2\n'
+            '    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z\n'
+            '    move-result v2\n'
+            '    if-eqz v2, :cond_1f\n'
+            '    :check_remaining_widgets\n'
             '    invoke-virtual {v1}, LQ3/T3;->j()Z\n\n'
             '    move-result v2\n\n'
             '    if-nez v2, :cond_1f\n\n'

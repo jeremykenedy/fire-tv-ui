@@ -102,6 +102,19 @@ public final class SettingsFocusReturnTest {
         SettingsFocusReturn.closing().run();
         SettingsFocusReturn.opened();
         if (SettingsFocusReturn.setupId() != null) throw new AssertionError("Stale setup after leaving Settings");
+        SettingsFocusReturn.reset();
+        SettingsFocusReturn.register(home, home);
+        SettingsFocusReturn.selected("last");
+        Runnable restore = SettingsFocusReturn.leavingCard();
+        SettingsFocusReturn.register(replacement, replacement);
+        SettingsFocusReturn.selected("first");
+        restore.run();
+        expect(2, replacement);
+        replacement.focused = -1;
+        restore = SettingsFocusReturn.leavingCard();
+        SettingsFocusReturn.navigation();
+        restore.run();
+        expect(-1, replacement);
         System.out.println("Settings return identity, fallback and cancellation checks passed");
     }
 }

@@ -2,7 +2,7 @@ package com.jeremykenedy.firetv.ui;
 
 import java.lang.ref.WeakReference;
 
-/** Retains Home selection only for the lifetime of a Settings visit. */
+/** Returns focus to a Home tile after settings or a card action. */
 public final class SettingsFocusReturn {
     public interface Target {
         String[] identities();
@@ -14,6 +14,7 @@ public final class SettingsFocusReturn {
     private static WeakReference<Object> owner = new WeakReference<>(null);
     private static Target target;
     private static String selected;
+    private static int cardVisit;
     private static String returning;
     private static String setupId;
     private static int setupOffset;
@@ -34,6 +35,23 @@ public final class SettingsFocusReturn {
 
     public static void selected(String identity) {
         if (!pending && identity != null) selected = identity;
+    }
+
+    static Runnable leavingCard() {
+        final String app = selected;
+        final int visit = ++cardVisit;
+        return new Runnable() {
+            @Override public void run() {
+                if (visit != cardVisit || app == null || pending || target == null || target.settingsOpen()) return;
+                String[] apps = target.identities();
+                for (int i = 0; i < apps.length; i++) {
+                    if (app.equals(apps[i])) {
+                        target.focus(i);
+                        return;
+                    }
+                }
+            }
+        };
     }
 
     static void rememberSetup(String id, int offset) {
@@ -86,6 +104,7 @@ public final class SettingsFocusReturn {
     }
 
     public static void navigation() {
+        cardVisit++;
         if (queued) clearPending();
     }
 

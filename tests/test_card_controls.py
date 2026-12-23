@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class CardControlChecks(unittest.TestCase):
     def test_select_menu_open_exact_hide_and_source_write_recovery(self):
         sources = {
+            'android/os/Looper.java': 'package android.os; public class Looper {public static Looper getMainLooper(){return null;}}',
+            'android/os/Handler.java': 'package android.os; public class Handler {public Handler(Looper l){}public void postDelayed(Runnable r,long d){r.run();}}',
+            'com/jeremykenedy/firetv/ui/SettingsFocusReturn.java': 'package com.jeremykenedy.firetv.ui; class SettingsFocusReturn { static Runnable leavingCard(){return ()->{};} }',
             'com/jeremykenedy/firetv/ui/RecommendationSources.java': 'package com.jeremykenedy.firetv.ui; class RecommendationSources { static String mapped; static String channel(android.content.Context c,String p,long id){return mapped==null?p:mapped;} }',
             'com/jeremykenedy/firetv/ui/RecommendationRules.java': 'package com.jeremykenedy.firetv.ui; class RecommendationRules { static String label(String p){return "com.hulu.plus".equals(p)?"Hulu":null;} }',
             'android/net/Uri.java': 'package android.net; public class Uri {}',
