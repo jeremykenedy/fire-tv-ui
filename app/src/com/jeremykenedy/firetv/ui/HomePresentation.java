@@ -11,6 +11,10 @@ public final class HomePresentation {
 
     private HomePresentation() {}
 
+    static Activity current() {
+        return resumed.get();
+    }
+
     public static void focused(Activity activity) {
         focused = new WeakReference<>(activity);
     }

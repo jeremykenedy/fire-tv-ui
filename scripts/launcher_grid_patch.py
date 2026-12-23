@@ -108,6 +108,57 @@ def patch_folder_removal(text):
     return once(text, action, changed)
 
 
+def patch_manager_save(paths):
+    # Reuse the original visibility serializer for both explicit and automatic saves.
+    serializer = paths['LA3/a;']
+    text = serializer.read_text()
+    original = method(text, 'e0')
+    start = original.index('    const-string v0, "appVisibilityMap"')
+    end = original.index('    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()', start)
+    write = original.index('    invoke-interface {p0, p1, v0}', end)
+    encode = '    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;'
+    helper = ('.method public static visibilityJson(Ljava/util/Map;)Ljava/lang/String;\n'
+              '    .locals 7\n' + original[start:end].replace('p1', 'p0') + encode +
+              '\n    move-result-object v0\n    return-object v0\n.end method\n\n')
+    delegate = ('    invoke-static {p1}, LA3/a;->visibilityJson(Ljava/util/Map;)Ljava/lang/String;\n'
+                '    move-result-object v0\n')
+    changed = original[:start] + delegate + original[end:original.index(encode)] + original[write:]
+    serializer.write_text(once(text, original, helper + changed))
+
+    # App Manager only returns rows it could discover. Keep preferences for absent tiles.
+    manager = paths['LQ3/X3;']
+    save = '    invoke-virtual {v0, p1}, LQ3/T3;->O(Ljava/util/Map;)V'
+    manager.write_text(once(manager.read_text(), save,
+                            '    invoke-virtual {v0}, LQ3/T3;->e()Ljava/util/Map;\n'
+                            '    move-result-object v1\n'
+                            '    invoke-static {v1, p1}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
+                            '->updatedVisibility(Ljava/util/Map;Ljava/util/Map;)Ljava/util/Map;\n'
+                            '    move-result-object p1\n'
+                            '    iget-object v1, v0, LQ3/T3;->a:Landroid/content/SharedPreferences;\n'
+                            '    invoke-static {p1}, LA3/a;->visibilityJson(Ljava/util/Map;)Ljava/lang/String;\n'
+                            '    move-result-object v2\n'
+                            '    invoke-static {v1, v2}, Lcom/jeremykenedy/firetv/ui/LayoutSave;'
+                            '->visibility(Landroid/content/SharedPreferences;Ljava/lang/String;)Z\n'
+                            '    move-result v1\n'
+                            '    if-nez v1, :visibility_saved\n'
+                            '    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n'
+                            '    return-object v1\n'
+                            '    :visibility_saved\n' + save))
+
+    # Leave the draft open and skip refresh/dismiss callbacks on failure.
+    callback = paths['LQ3/R1;']
+    call = ('    iget-object v0, p0, LQ3/R1;->k:Ljava/lang/Object;\n\n'
+            '    check-cast v0, Ln4/c;\n\n'
+            '    invoke-interface {v0, p1}, Ln4/c;->b(Ljava/lang/Object;)Ljava/lang/Object;')
+    callback.write_text(once(callback.read_text(), call, call +
+                             '\n    move-result-object v2\n'
+                             '    sget-object v3, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n'
+                             '    if-ne v2, v3, :app_settings_ready\n'
+                             '    sget-object p1, Lb4/n;->a:Lb4/n;\n'
+                             '    return-object p1\n'
+                             '    :app_settings_ready'))
+
+
 def patch_launcher_grid(paths):
     patch_folder_focus(paths)
     folders = paths['LQ3/A2;']
@@ -122,15 +173,7 @@ def patch_launcher_grid(paths):
                 '    move-result-object ' + register + '\n\n')
         path.write_text(once(path.read_text(), anchor, call + anchor))
 
-    # App Manager only returns rows it could discover. Keep preferences for absent tiles.
-    manager = paths['LQ3/X3;']
-    save = '    invoke-virtual {v0, p1}, LQ3/T3;->O(Ljava/util/Map;)V'
-    manager.write_text(once(manager.read_text(), save,
-                            '    invoke-virtual {v0}, LQ3/T3;->e()Ljava/util/Map;\n'
-                            '    move-result-object v1\n'
-                            '    invoke-static {v1, p1}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;'
-                            '->updatedVisibility(Ljava/util/Map;Ljava/util/Map;)Ljava/util/Map;\n'
-                            '    move-result-object p1\n\n' + save))
+    patch_manager_save(paths)
 
     # The first folder edit can run before the app loader migrates an older order.
     folders = paths['LQ3/G6;']

@@ -176,10 +176,7 @@ public final class UiSettingsActivity extends CardActivity {
                 .setSingleChoiceItems(labels, LauncherLayout.horizontal(DeviceSettings.prefs(this)) ? 1 : 0,
                         new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
-                        SharedPreferences.Editor edit = DeviceSettings.prefs(UiSettingsActivity.this).edit();
-                        if (which == 0) edit.remove(LauncherLayout.DIRECTION);
-                        else edit.putString(LauncherLayout.DIRECTION, "horizontal");
-                        if (saveLayout(edit)) {
+                        if (saveLayout(LauncherLayout.DIRECTION, which == 0 ? null : "horizontal")) {
                             dialog.dismiss();
                             direction.requestFocus();
                         }
@@ -194,10 +191,7 @@ public final class UiSettingsActivity extends CardActivity {
         new AlertDialog.Builder(this).setTitle("Maximum rows")
                 .setSingleChoiceItems(labels, selected, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
-                        SharedPreferences.Editor edit = DeviceSettings.prefs(UiSettingsActivity.this).edit();
-                        if (which == 0) edit.remove(LauncherLayout.MAX_ROWS);
-                        else edit.putInt(LauncherLayout.MAX_ROWS, which);
-                        if (saveLayout(edit)) {
+                        if (saveLayout(LauncherLayout.MAX_ROWS, which == 0 ? null : which)) {
                             dialog.dismiss();
                             maximumRows.requestFocus();
                         }
@@ -205,9 +199,11 @@ public final class UiSettingsActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
     }
 
-    private boolean saveLayout(SharedPreferences.Editor edit) {
-        if (!edit.commit()) {
-            error(new IllegalStateException("The layout could not be saved. Please try again."));
+    private boolean saveLayout(String key, Object value) {
+        try {
+            LayoutSave.save(DeviceSettings.prefs(this), key, value);
+        } catch (IllegalStateException failure) {
+            error(failure);
             return false;
         }
         refreshColumns();
@@ -216,18 +212,24 @@ public final class UiSettingsActivity extends CardActivity {
 
     private void chooseColumns() {
         final String[] labels = new String[LauncherLayout.PRESETS.length + 2];
+        SharedPreferences prefs = DeviceSettings.prefs(this);
+        int current = prefs.getInt(LauncherLayout.COLUMNS, 0);
+        int selected = current == 0 ? 0 : labels.length - 1;
         labels[0] = "Auto / default (5)";
         for (int i = 0; i < LauncherLayout.PRESETS.length; i++) {
             labels[i + 1] = Integer.toString(LauncherLayout.PRESETS[i]);
+            if (LauncherLayout.PRESETS[i] == current) selected = i + 1;
         }
         labels[labels.length - 1] = "Custom...";
-        new AlertDialog.Builder(this).setTitle(LauncherLayout.horizontal(DeviceSettings.prefs(this))
-                ? "Visible apps per row" : "Apps per row").setItems(labels, new DialogInterface.OnClickListener() {
+        new AlertDialog.Builder(this).setTitle(LauncherLayout.horizontal(prefs)
+                ? "Visible apps per row" : "Apps per row")
+                .setSingleChoiceItems(labels, selected, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int index) {
                 if (index == labels.length - 1) {
+                    dialog.dismiss();
                     customColumns();
-                } else {
-                    saveColumns(index == 0 ? null : LauncherLayout.PRESETS[index - 1]);
+                } else if (saveColumns(index == 0 ? null : LauncherLayout.PRESETS[index - 1])) {
+                    dialog.dismiss();
                 }
             }
         }).setNegativeButton("Cancel", null).show();
@@ -261,14 +263,7 @@ public final class UiSettingsActivity extends CardActivity {
     }
 
     private boolean saveColumns(Integer value) {
-        SharedPreferences.Editor edit = DeviceSettings.prefs(this).edit();
-        if (value == null) edit.remove(LauncherLayout.COLUMNS);
-        else edit.putInt(LauncherLayout.COLUMNS, value);
-        if (!edit.commit()) {
-            error(new IllegalStateException("The layout could not be saved. Please try again."));
-            return false;
-        }
-        refreshColumns();
+        if (!saveLayout(LauncherLayout.COLUMNS, value)) return false;
         columns.requestFocus();
         return true;
     }
