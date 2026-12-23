@@ -39,12 +39,54 @@ public final class HomeControl {
     }
 
     public static boolean wanted(Context context) {
-        return DeviceSettings.prefs(context).getBoolean(PREFERENCE, true);
+        return wanted(DeviceSettings.prefs(context));
+    }
+
+    private static boolean wanted(SharedPreferences prefs) {
+        return prefs.getBoolean(PREFERENCE, prefs.getBoolean("override_home_button", true)
+                && prefs.getBoolean("start_on_boot", true));
+    }
+
+    static void initialize(Context context) {
+        SharedPreferences prefs = DeviceSettings.prefs(context);
+        if (prefs.contains(PREFERENCE)) return;
+        if (prefs.contains("start_on_boot") || prefs.contains("override_home_button")
+                || prefs.contains("better_home_detection")) {
+            rememberEnabledPreference(context, wanted(prefs));
+        } else {
+            remember(context, true);
+        }
+    }
+
+    static String startupStatus(Context context) {
+        SharedPreferences prefs = DeviceSettings.prefs(context);
+        List<String> services = services(Settings.Secure.getString(context.getContentResolver(), SERVICES));
+        boolean enabled = Settings.Secure.getInt(context.getContentResolver(), ENABLED, 0) == 1;
+        boolean route = enabled && services.contains(redirect(context));
+        boolean keys = enabled && services.contains(controls(context));
+        boolean wanted = wanted(prefs);
+        boolean canWrite = DeviceSettings.canWrite(context);
+        String summary = "Startup and Home choice: " + onOff(wanted)
+                + "\nHome redirect service: " + onOff(route)
+                + "\nRemote control service: " + onOff(keys)
+                + "\nHome key detection: " + onOff(useHomeKey(prefs))
+                + "\nSettings protection choice: " + onOff(prefs.getBoolean(DeviceSettings.PROTECT, false))
+                + "\nSecure settings permission: " + (canWrite ? "Granted" : "Missing");
+        if (wanted && (!route || !keys)) {
+            return summary + "\n\nCheck the two Fire TV UI services in Accessibility.";
+        }
+        if (!wanted && (route || keys)) {
+            return summary + "\n\nHome is off, but an accessibility service is still enabled.";
+        }
+        return summary;
+    }
+
+    private static String onOff(boolean enabled) {
+        return enabled ? "On" : "Off";
     }
 
     public static boolean useHomeKey(SharedPreferences prefs) {
-        return prefs.getBoolean(PREFERENCE, prefs.getBoolean("override_home_button", true))
-                && prefs.getBoolean("better_home_detection", true);
+        return wanted(prefs) && prefs.getBoolean("better_home_detection", true);
     }
 
     public static void remember(Context context, boolean enabled) {

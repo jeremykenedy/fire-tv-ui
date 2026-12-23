@@ -87,10 +87,30 @@ public final class SystemControlsActivity extends CardActivity {
             help += " Update protection discards traffic only from Amazon update packages. "
                     + "It sends no data to a VPN server. Android allows one active VPN.";
         }
+        addButton(body, button("Check startup status", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                showStartupStatus();
+            }
+        }));
         TextView hint = text(help, 16, MUTED);
         hint.setPadding(0, dp(12), 0, dp(12));
         body.addView(hint);
         home.requestFocus();
+    }
+
+    private void showStartupStatus() {
+        new AlertDialog.Builder(this).setTitle("Startup status")
+                .setMessage(HomeControl.startupStatus(this))
+                .setNegativeButton("Back", null)
+                .setPositiveButton("Open Accessibility", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                            error(new IllegalStateException("Open Accessibility in the TV settings."));
+                        }
+                    }
+                }).show();
     }
 
     private void addAmazonControls(LinearLayout body) {

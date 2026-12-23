@@ -100,6 +100,21 @@ public final class BootReceiverTest {
   HomeControl.remember(fresh,true);
   if(!HomeControl.useHomeKey(fresh.prefs)||HomeControl.useHomeKey(mixed(true).prefs))throw new AssertionError("Saved key detection choice ignored");
   DeviceBootReceiver receiver=new DeviceBootReceiver();
+  for(String legacy:new String[]{"override_home_button","start_on_boot"}){
+   settings(OTHER);Context prior=new Context();prior.prefs.values.put(legacy,false);
+   prior.prefs.values.put("better_home_detection",false);
+   receiver.onReceive(prior,new Intent(Intent.ACTION_MY_PACKAGE_REPLACED));
+   if(Settings.Secure.writes!=0||HomeControl.wanted(prior))throw new AssertionError("Legacy off became active");
+   HomeControl.initialize(prior);
+   if(HomeControl.wanted(prior)||prior.prefs.getBoolean("better_home_detection",true)
+       ||prior.prefs.values.size()!=3)throw new AssertionError("Startup migration rewrote other choices");
+   if(!HomeControl.startupStatus(prior).contains("Startup and Home choice: Off"))
+       throw new AssertionError("Wrong migrated status");
+  }
+  settings(OTHER);Context partial=new Context();DeviceSettings.writable=false;
+  String report=HomeControl.startupStatus(partial);
+  if(!report.contains("Secure settings permission: Missing")||!report.contains("Check the two")
+      ||Settings.Secure.writes!=0||partial.prefs.commits!=0)throw new AssertionError("Status read changed settings");
   settings(OTHER+":"+OWN);Context c=mixed(true);Map<String,Boolean> before=new HashMap<>(c.prefs.values);
   receiver.onReceive(c,new Intent(Intent.ACTION_MY_PACKAGE_REPLACED));
   same(c.prefs.values,before,"Update rewrote saved Home choices");same(c.prefs.commits,0,"Update wrote preferences");

@@ -56,9 +56,7 @@ public final class DeviceSettings {
             prefs.edit().putBoolean(KEEP_ADB, true).commit();
         }
         ScreensaverPreview.restore(context);
-        if (!prefs.contains(HomeControl.PREFERENCE)) {
-            HomeControl.remember(context, true);
-        }
+        HomeControl.initialize(context);
         if (!prefs.contains(PROTECT)) {
             capture(context);
             prefs.edit().putBoolean(PROTECT, true).commit();
