@@ -10,7 +10,7 @@ Select **Refresh sources** to check for published cards. The button shows the nu
 
 Hiding a source keeps its app tile visible. **Reload home cards** closes setup and rebuilds Home.
 
-Select a card on Home, press Enter, or press the remote Menu button to open its controls. The menu names the exact current title and offers **Open**, **Hide this title**, **Hide this feed** for channels, and **Hide all cards from &lt;app&gt;**, alongside feed navigation, ordering and settings. The visible `Menu: Card options` suffix has been removed.
+Select a card on Home, press Enter, or press the remote Menu button to open its controls. The menu names the exact current title and offers **Open**, **Full-screen artwork** when available, **Hide this title**, **Hide this feed** for channels, and **Hide all cards from &lt;app&gt;**, alongside feed navigation, ordering and settings. The visible `Menu: Card options` suffix has been removed.
 
 **Open** runs the card's original provider action. Opening the controls does not launch the provider. **Hide this title** saves the exact selected item identity; another title sharing its playback link stays available. If the provider supplies no usable item identity, Open remains available and title hiding is omitted.
 
@@ -41,6 +41,15 @@ Open **Preferences > UI settings > Cards > Featured card setup > Card titles**. 
 **Artwork** controls how the image fits. **Fit entire image** preserves the edges. **Fill card** crops to the card shape. Changing title placement keeps that choice and the original image proportions.
 
 The **Hide featured cards titles** and **Text outside cards** switches in Cards reflect your choice. If both switches were enabled, the picker shows **Below artwork**. Choose **On focus only** to clear the outside label.
+
+## Full-screen artwork
+
+Highlight a Home card and press Select or Menu. Choose **Full-screen artwork** to see the entire image. The title and controls disappear after four seconds. Rotation stays paused.
+
+- Press Select to open the selected title with the provider’s original action.
+- Press Back to return to the same title and its menu. Close the menu to resume rotation.
+
+Home uses its loaded picture, so a small thumbnail can look soft at full size. If the picture is missing or cannot be reused, the menu omits this option. The preview leaves your wallpaper and card cropping settings unchanged.
 
 ## Playback progress
 
