@@ -18,7 +18,7 @@ Select a card on Home, press Enter, or press the remote Menu button to open its 
 
 **Hide all cards from &lt;app&gt;** applies to the entire publishing app, including its other channels and Watch Next feeds. Its app tile remains visible. For personal Plex cards published by Fire TV UI, the publishing app can be Fire TV UI; that source choice covers its other published feeds too. This action does not infer a movie, show or series identity. Restore the source in Featured card setup, then choose **Reload home cards** to show its feeds again. Channels you hid separately stay hidden.
 
-Turning cards Off also removes the reserved card band when widgets are disabled. Enabled widgets keep their row and remain available.
+When there are no visible cards and both widgets and Big picture mode are off, Home moves the app grid up. Enabled widgets keep their row. After hiding a title, feed or app’s cards, focus returns to the app tile you came from if it is still available. Moving the remote first cancels that focus change.
 
 With titles hidden, a card whose artwork is missing or fails to load shows its feed or app name. Focusing it still shows the current title. Successful artwork keeps the existing presentation; a late response for an older image does not replace the currently displayed image.
 

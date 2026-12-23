@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.79.1 Home focus after the last card](releases/v1.79.1.md)
+
 - [Fire TV UI 1.79.0 Dashboard feed choices](releases/v1.79.0.md)
 
 - [Fire TV UI 1.78.0 Hide one channel on Home](releases/v1.78.0.md)
