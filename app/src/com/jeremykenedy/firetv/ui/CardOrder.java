@@ -56,6 +56,14 @@ public final class CardOrder {
         for (HiddenCards.Card card : cards)
             if (card.channel == chosen.channel && card.key != null) keys.add(card.key);
         Set<String> next = CardOrderRules.move(saved(context), group, keys, chosen.key, direction);
+        save(context, next);
+    }
+
+    static void reset(Context context, Set<String> feeds) {
+        save(context, CardOrderRules.withoutFeeds(saved(context), feeds));
+    }
+
+    private static void save(Context context, Set<String> next) {
         if (!DeviceSettings.prefs(context).edit().putStringSet(CardOrderRules.SETTING, next).commit())
             throw new IllegalStateException("The card order could not be saved.");
     }

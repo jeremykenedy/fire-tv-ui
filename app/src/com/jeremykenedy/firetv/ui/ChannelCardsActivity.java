@@ -1,6 +1,8 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.LinearLayout;
@@ -14,6 +16,9 @@ public final class ChannelCardsActivity extends CardActivity {
     private LinearLayout body;
     private boolean changed;
     private String focusKey;
+    private int focusDirection;
+    private AlertDialog resetDialog;
+    private final Set<String> feeds = new HashSet<>();
 
     public static void open(Context context, String name, String source, List<Long> ids) {
         long[] channels = new long[ids.size()];
@@ -36,11 +41,14 @@ public final class ChannelCardsActivity extends CardActivity {
                             @Override
                             public void run() {
                                 try {
+                                    String source = getIntent().getStringExtra("source");
+                                    long[] ids = getIntent().getLongArrayExtra("channels");
                                     final List<HiddenCards.Card> cards =
-                                            ChannelCards.read(
-                                                    ChannelCardsActivity.this,
-                                                    getIntent().getStringExtra("source"),
-                                                    getIntent().getLongArrayExtra("channels"));
+                                            ChannelCards.read(ChannelCardsActivity.this, source, ids);
+                                    for (long id : ids) {
+                                        String feed = CardOrder.feed(ChannelCardsActivity.this, source, id);
+                                        if (feed != null) feeds.add(feed);
+                                    }
                                     runOnUiThread(
                                             new Runnable() {
                                                 @Override
@@ -72,21 +80,20 @@ public final class ChannelCardsActivity extends CardActivity {
                 .start();
     }
 
-    private void render(List<HiddenCards.Card> cards) {
-        cards = CardOrder.sorted(this, cards);
-        final List<HiddenCards.Card> ordered = cards;
+    private void render(final List<HiddenCards.Card> cards) {
+        final List<HiddenCards.Card> ordered = CardOrder.sorted(this, cards);
         body.removeAllViews();
         body.addView(
                 text(
                         cards.isEmpty()
                                 ? "This channel has no published cards."
-                                : "Choose which cards appear and their order. Move a card up to show"
-                                      + " it first on Home. Hidden cards stay here for restoration;"
-                                      + " your watch history and other feeds stay unchanged.",
+                                : "Move titles up or down to change their order on Home."
+                                      + " Missing titles keep their places. Hidden titles stay here"
+                                      + " so you can restore them.",
                         18,
                         MUTED));
         final Set<String> channelKeys = new HashSet<>();
-        for (final HiddenCards.Card card : cards) {
+        for (final HiddenCards.Card card : ordered) {
             if (card.key == null) {
                 body.addView(
                         text(
@@ -119,6 +126,7 @@ public final class ChannelCardsActivity extends CardActivity {
             LinearLayout actions = new LinearLayout(this);
             actions.setOrientation(LinearLayout.HORIZONTAL);
             actions.addView(action, new LinearLayout.LayoutParams(0, -2, 3));
+            TextView focusedMove = null;
             for (final int direction : new int[]{-1, 1}) {
                 TextView move = button(direction < 0 ? "Move up" : "Move down",
                         new android.view.View.OnClickListener() {
@@ -127,7 +135,8 @@ public final class ChannelCardsActivity extends CardActivity {
                                     CardOrder.move(ChannelCardsActivity.this, ordered, card, direction);
                                     changed = true;
                                     focusKey = card.key;
-                                    render(ordered);
+                                    focusDirection = direction;
+                                    render(cards);
                                 } catch (RuntimeException failure) { error(failure); }
                             }
                         });
@@ -138,10 +147,13 @@ public final class ChannelCardsActivity extends CardActivity {
                     count++;
                 }
                 move.setEnabled(direction < 0 ? position > 0 : position + 1 < count);
+                if (move.isEnabled() && (direction == focusDirection || focusedMove == null))
+                    focusedMove = move;
                 actions.addView(move, new LinearLayout.LayoutParams(0, -2, 1));
             }
             body.addView(actions);
-            if (card.key.equals(focusKey)) action.requestFocus();
+            if (card.key.equals(focusKey) && focusedMove != null) focusedMove.requestFocus();
+            else if (focusKey == null && channelKeys.size() == 1) action.requestFocus();
         }
         if (!channelKeys.isEmpty())
             addButton(
@@ -154,12 +166,40 @@ public final class ChannelCardsActivity extends CardActivity {
                                     try {
                                         HiddenCards.restore(ChannelCardsActivity.this, channelKeys);
                                         changed = true;
-                                        render(ordered);
+                                        render(cards);
                                     } catch (IllegalStateException failure) {
                                         error(failure);
                                     }
                                 }
                             }));
+        Set<String> saved = CardOrder.saved(this);
+        if (saved.size() != CardOrderRules.withoutFeeds(saved, feeds).size()) {
+            addButton(body, button("Use publisher order", new android.view.View.OnClickListener() {
+                @Override public void onClick(android.view.View view) {
+                    confirmReset(cards);
+                }
+            }));
+        }
+    }
+
+    private void confirmReset(final List<HiddenCards.Card> cards) {
+        if (resetDialog != null && resetDialog.isShowing()) return;
+        resetDialog = new AlertDialog.Builder(this).setTitle("Use publisher order for this channel?")
+                .setMessage("Clear saved positions, including missing titles. Hidden titles stay hidden."
+                        + " Other channels keep their order.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Use publisher order", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            dialog.dismiss();
+                            CardOrder.reset(ChannelCardsActivity.this, feeds);
+                            changed = true;
+                            focusKey = null;
+                            render(cards);
+                        } catch (IllegalStateException failure) { error(failure); }
+                    }
+                }).show();
+        resetDialog.getButton(DialogInterface.BUTTON_NEGATIVE).requestFocus();
     }
 
     private String label(HiddenCards.Card card) {

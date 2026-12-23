@@ -38,6 +38,13 @@ final class CardOrderRules {
         return result;
     }
 
+    static Set<String> withoutFeeds(Set<String> saved, Set<String> feeds) {
+        Set<String> result = new HashSet<>(saved);
+        for (String record : saved)
+            if (valid(record) && feeds.contains(record.substring(0, 64))) result.remove(record);
+        return result;
+    }
+
     static Set<String> move(Set<String> saved, String feed, List<String> published,
             String item, int direction) {
         if (!FeaturedCardRules.validKey(feed) || (direction != -1 && direction != 1))
