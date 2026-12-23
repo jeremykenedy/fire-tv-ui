@@ -49,15 +49,28 @@ public final class BackupMigrationTest {
         check(!context.prefs.values.containsKey(REMOTE));
         check(Boolean.FALSE.equals(context.prefs.values.get(NOTICE)));
         context.prefs.values.put(REMOTE, "destination-identity");
+        context.prefs.values.put("custom_wallpaper_uri", "content://wallpapers/42");
+        context.prefs.values.put("apps_per_row", 6);
+        context.prefs.values.put("last_refresh", 1234567890123L);
+        context.prefs.values.put("alpha", 0.75f);
+        context.prefs.values.put("categories", new java.util.HashSet<>(java.util.Arrays.asList("news", "films")));
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("theme", "replacement").put("new_field", "incoming").toString());
         Map<String,Object> before = new HashMap<>(context.prefs.values);
         int notificationsBefore = context.broadcasts.size();
-        context.prefs.failCommit = true;
+        context.prefs.failures = 1;
         try { BackupStore.restore(context, true); throw new AssertionError("Failed commit accepted"); }
         catch (java.io.IOException expected) {
             check(before.equals(context.prefs.values));
             check(context.broadcasts.size() == notificationsBefore);
         }
-        context.prefs.failCommit = false;
+        context.prefs.failures = 2;
+        try { BackupStore.restore(context, true); throw new AssertionError("Double failure accepted"); }
+        catch (java.io.IOException expected) {
+            check(expected.getMessage().contains("could not confirm"));
+            check(before.equals(context.prefs.values) && context.broadcasts.size() == notificationsBefore);
+        }
+        context.prefs.failures = 0;
         Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
                 .put(REMOTE, "source-identity").put("theme", 123).toString());
         try { BackupStore.restore(context, true); throw new AssertionError("Invalid backup accepted"); }

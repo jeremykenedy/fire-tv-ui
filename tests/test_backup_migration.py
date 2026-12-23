@@ -66,7 +66,7 @@ public class Context {
  public SharedPreferences getSharedPreferences(String name,int mode) { return prefs; }
  public android.content.res.AssetManager getAssets() { return new android.content.res.AssetManager(); }
  public static class Prefs implements SharedPreferences {
-  public final Map<String,Object> values=new HashMap<>(); public boolean failCommit;
+  public final Map<String,Object> values=new HashMap<>(); public int failures;
   public Map<String,?> getAll() { return values; }
   public String getString(String k,String fallback) { return (String)values.getOrDefault(k,fallback); }
   public Editor edit() { return new Editor() {
@@ -79,7 +79,7 @@ public class Context {
    public Editor putFloat(String k,float v){pending.put(k,v);return this;}
    public Editor putString(String k,String v){pending.put(k,v);return this;}
    public Editor putStringSet(String k,Set<String> v){pending.put(k,v);return this;}
-   public boolean commit(){if(failCommit)return false;if(clear)values.clear();values.putAll(pending);return true;}
+   public boolean commit(){if(clear)values.clear();values.putAll(pending);return failures-- <= 0;}
   }; }
  }
 }''',

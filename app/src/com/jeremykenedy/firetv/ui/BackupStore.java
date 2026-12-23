@@ -17,6 +17,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
@@ -347,8 +348,14 @@ public final class BackupStore {
             editor.putString(EquipmentControl.REMOTE, localRemote);
         }
         editor.putBoolean("is_premium", true);
+        // A failed disk write can still publish the new values in memory.
+        Map<String, ?> previous = new HashMap<>(prefs.getAll());
         if (!editor.commit()) {
-            throw new IOException("The TV could not save the restored settings.");
+            if (!rollback(prefs, previous)) {
+                throw new IOException("The TV could not confirm your previous settings were saved. "
+                        + "Check available storage before trying again.");
+            }
+            throw new IOException("The TV could not save the restored settings. Your previous settings were kept.");
         }
         try {
             context.sendBroadcast(new Intent("com.jeremykenedy.firetv.ui.PREFS_CHANGED")
@@ -356,6 +363,23 @@ public final class BackupStore {
         } catch (RuntimeException ignored) {
             // Restored settings remain saved if notification delivery is unavailable.
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static boolean rollback(SharedPreferences prefs, Map<String, ?> previous) {
+        SharedPreferences.Editor editor = prefs.edit().clear();
+        for (Map.Entry<String, ?> entry : previous.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof String) editor.putString(key, (String) value);
+            else if (value instanceof Boolean) editor.putBoolean(key, (Boolean) value);
+            else if (value instanceof Integer) editor.putInt(key, (Integer) value);
+            else if (value instanceof Long) editor.putLong(key, (Long) value);
+            else if (value instanceof Float) editor.putFloat(key, (Float) value);
+            else if (value instanceof Set) editor.putStringSet(key, (Set<String>) value);
+            else return false;
+        }
+        return editor.commit() && previous.equals(prefs.getAll());
     }
 
     private static SharedPreferences preferences(Context context) {
