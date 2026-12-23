@@ -2,6 +2,20 @@
 
 ## Current stable interface
 
+Fire TV UI 1.51.7 (code 147) on Google TV API 34 at 1920x1080. App Manager is shown at 200% and 100% system text. The apps on Home depend on the device.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-manager-large-text-ui1517-code147-api34.png" alt="Fire TV UI 1.51.7 App Manager with system text at 200%"><br>App Manager with system text at 200%</td>
+    <td><img src="../art/screenshots/app-manager-ui1517-code147-api34.png" alt="Fire TV UI 1.51.7 App Manager at the default text size"><br>App Manager at the default text size</td>
+    <td><img src="../art/screenshots/home-ui1517-code147-api34.png" alt="Fire TV UI 1.51.7 Home with Settings, Play Store and YouTube"><br>Home with Settings, Play Store and YouTube</td>
+  </tr>
+</table>
+
+[Capture details](../art/screenshots/ui1517-code147-provenance.json) include APK and image hashes. See [App Manager](configuration.md#app-manager) and the [upgrade guide](releases/v1.51.7.md).
+
+## Historical stable 1.51.6 interface
+
 Fire TV UI 1.51.6 (code 146) on Google TV API 34 at 1920x1080. The list and Home shortcuts reflect the apps on this test device.
 
 <table>

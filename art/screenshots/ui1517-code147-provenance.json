@@ -1,0 +1,26 @@
+{
+  "version": "1.51.7",
+  "versionCode": 147,
+  "apkSha256": "11bb30114c3687490bc93c269a6d46ea606a9d3ddc2213c37d6e7728fc4455e9",
+  "platform": "Google TV API 34",
+  "viewport": "1920x1080",
+  "sourceCommit": "7c4070a10d56d632a9f16f343e6dcf622e3f3c83",
+  "capture": "Unmodified emulator captures after upgrading the signed 1.51.6 installation. App Manager is shown at 200% and 100% system text. The apps on Home depend on the device.",
+  "images": [
+    {
+      "file": "art/screenshots/app-manager-large-text-ui1517-code147-api34.png",
+      "sha256": "7f0f3db443b2c356fbb4047319630f5cc0eba53023c73cfc5cdfb2bfdd8c17a5",
+      "caption": "App Manager with system text at 200%"
+    },
+    {
+      "file": "art/screenshots/app-manager-ui1517-code147-api34.png",
+      "sha256": "1fdb62174543bcae4f804394d6bc473e341f161da29178e3b31c047463d29bc3",
+      "caption": "App Manager at the default text size"
+    },
+    {
+      "file": "art/screenshots/home-ui1517-code147-api34.png",
+      "sha256": "ebf2560b351cac57305418e6cb4dd1938ee6c14b6ab9dab7faac9d6572edb458",
+      "caption": "Home with Settings, Play Store and YouTube"
+    }
+  ]
+}
