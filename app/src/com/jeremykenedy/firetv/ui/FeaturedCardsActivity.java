@@ -22,7 +22,8 @@ public final class FeaturedCardsActivity extends CardActivity {
     private LinearLayout sources;
     private TextView enabled;
     private static final String[] ARTWORK_MODES = {
-        "Fit entire image", "Fill card (crop edges)", "Smart fit (crop up to 10%)"
+        "Fit entire image", "Fill card (crop edges)", "Smart fit (crop up to 5%)",
+        "Smart fit (crop up to 10%)", "Smart fit (crop up to 20%)"
     };
     private static final String[] TITLE_MODES = {"Over artwork", "Below artwork", "On focus only"};
     private static final String OUTSIDE = "text_outside_cards";
@@ -195,7 +196,10 @@ public final class FeaturedCardsActivity extends CardActivity {
     }
 
     private int artworkMode() {
-        if (smart(this)) return 2;
+        if (smart(this)) {
+            int limit = FeaturedCardSize.limit(DeviceSettings.prefs(this).getAll().get(FeaturedCardSize.CROP_LIMIT));
+            return limit == 5 ? 2 : limit == 20 ? 4 : 3;
+        }
         return fit(this) ? 0 : 1;
     }
 
@@ -206,7 +210,9 @@ public final class FeaturedCardsActivity extends CardActivity {
                         dialog.dismiss();
                         SharedPreferences.Editor edit = DeviceSettings.prefs(FeaturedCardsActivity.this).edit();
                         edit.putBoolean(FeaturedCardSize.FIT, which != 1);
-                        edit.putBoolean(FeaturedCardSize.SMART, which == 2);
+                        edit.putBoolean(FeaturedCardSize.SMART, which >= 2);
+                        if (which == 2 || which == 4) edit.putInt(FeaturedCardSize.CROP_LIMIT, which == 2 ? 5 : 20);
+                        else edit.remove(FeaturedCardSize.CROP_LIMIT);
                         if (edit.commit()) labels();
                         else error(new IllegalStateException("The artwork setting could not be saved."));
                     }

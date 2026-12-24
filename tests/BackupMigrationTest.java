@@ -247,6 +247,12 @@ public final class BackupMigrationTest {
                 .put(FeaturedCardSize.SMART, "true").toString());
         try { BackupStore.restore(context, true); throw new AssertionError("Invalid Smart fit accepted"); }
         catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
+        for (Object invalid : new Object[]{-1, 21, "5", true}) {
+            Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore)
+                    .put(FeaturedCardSize.CROP_LIMIT, invalid).toString());
+            try { BackupStore.restore(context, true); throw new AssertionError("Invalid crop limit accepted"); }
+            catch (org.json.JSONException expected) { check(hiddenBefore.equals(context.prefs.values)); }
+        }
         for (String key : new String[]{"icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width"}) {
             int[] choices = key.endsWith("_ms") ? new int[]{120, 180, 300}
                     : key.endsWith("_width") ? new int[]{1, 2, 4, 6} : new int[]{0, 25, 50, 75, 90, 100};

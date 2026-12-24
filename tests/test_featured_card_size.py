@@ -55,6 +55,13 @@ public class FeaturedCardSizeTest {
  check(!FeaturedCardSize.configure(c),"unchanged resume does not invalidate");
  DeviceSettings.values.put("featured_artwork_smart",true);
  check(FeaturedCardSize.configure(c)&&!FeaturedCardSize.configure(c),"Smart fit refreshes once");
+ DeviceSettings.values.put(FeaturedCardSize.CROP_LIMIT,5);
+ check(FeaturedCardSize.configure(c)&&!FeaturedCardSize.configure(c),"crop limit changes refresh once");
+ check(FeaturedCardSize.smartFill(size(95,100),size(100,100))&&!FeaturedCardSize.smartFill(size(94,100),size(100,100)),"five percent limit");
+ DeviceSettings.values.put(FeaturedCardSize.CROP_LIMIT,20);
+ check(FeaturedCardSize.configure(c)&&FeaturedCardSize.smartFill(size(100,80),size(100,100))&&!FeaturedCardSize.smartFill(size(100,79),size(100,100)),"twenty percent limit");
+ DeviceSettings.values.remove(FeaturedCardSize.CROP_LIMIT);
+ check(FeaturedCardSize.configure(c)&&!FeaturedCardSize.smartFill(size(89,100),size(100,100)),"restore legacy limit");
  DeviceSettings.values.remove("featured_artwork_smart");
  check(FeaturedCardSize.configure(c),"return to Fit");
  DeviceSettings.values.put("featured_artwork_fit",false);

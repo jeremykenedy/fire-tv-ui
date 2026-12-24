@@ -42,6 +42,7 @@
     invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/FeaturedCardSize;->configure(Landroid/content/Context;)Z
     move-result v0
     if-eqz v0, :unchanged
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;->refresh()V
     invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardSizeRevision;->changed()V
     :unchanged
     return-void

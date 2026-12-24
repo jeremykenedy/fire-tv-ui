@@ -8,7 +8,16 @@ Enable cards and select which published sources appear. Open **Artwork** and cho
 
 - **Fit entire image** shows the whole picture and may leave space around it. This is the default.
 - **Fill card (crop edges)** covers the card and crops the edges as needed.
-- **Smart fit (crop up to 10%)** fills the card only when the total crop is at most 10% of the image width or height. For example, a widescreen thumbnail can fill a standard card while a portrait poster in the next card stays whole.
+- **Smart fit** fills the card if the image fits within your crop limit. Choose **5%** to protect more of the edges, **10%** for the original behavior or **20%** to fill more cards. Smart fit shows the whole picture if filling the card would exceed the limit.
+
+For example, a picture that needs an 8% crop to fill the card stays whole at 5% and fills the card at 10% or 20%. The percentage counts both edges together.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/smart-crop-fivechoice-code258-api34.png" alt="Choose the maximum crop"><br>Choose the maximum crop</td>
+    <td><img src="../art/screenshots/smart-crop-twentysaved-code258-api34.png" alt="Smart fit with a 20% limit"><br>Smart fit with a 20% limit</td>
+  </tr>
+</table>
 
 All three keep the original proportions. Press Back to cancel or select a mode and return to Home to see the change. [Compare Fit and Fill](screenshots.md#historical-stable-15110-interface).
 

@@ -213,6 +213,10 @@ public final class BackupStore {
         }
         if (data.has(FeaturedCardSize.SMART) && !(data.get(FeaturedCardSize.SMART) instanceof Boolean))
             throw new JSONException("Invalid smart fit setting.");
+        if (data.has(FeaturedCardSize.CROP_LIMIT)) {
+            Object limit = data.get(FeaturedCardSize.CROP_LIMIT);
+            if (!limit.equals(FeaturedCardSize.limit(limit))) throw new JSONException("Invalid artwork crop limit.");
+        }
         if (data.has(FeaturedCardSize.WIDGET_GAP)) {
             Object gap = data.get(FeaturedCardSize.WIDGET_GAP);
             if (!gap.equals(FeaturedCardSize.spacing(gap))) throw new JSONException("Invalid widget spacing.");
@@ -226,6 +230,8 @@ public final class BackupStore {
         String localRemote = prefs.getString(EquipmentControl.REMOTE, null);
         SharedPreferences.Editor editor = prefs.edit();
         if (mode == Mode.REPLACE) editor.clear();
+        if (mode == Mode.LAYOUT && data.optBoolean(FeaturedCardSize.SMART)
+                && !data.has(FeaturedCardSize.CROP_LIMIT)) editor.remove(FeaturedCardSize.CROP_LIMIT);
         JSONObject schema;
         try (java.io.InputStream stream = context.getAssets().open("preference-types.json")) {
             schema = new JSONObject(read(stream));

@@ -31,7 +31,7 @@ final class SavedSetupSettings {
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
                 "text_outside_cards", "tinted_status_bar", "use_24h_clock", "white_border",
                 "menu_animation_frozen", "menu_overlay_frozen");
-        add(result, "Int", FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
+        add(result, "Int", FeaturedCardSize.CROP_LIMIT, FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
                 "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
@@ -119,6 +119,11 @@ final class SavedSetupSettings {
         }
         for (java.util.Iterator<String> i = values.keys(); i.hasNext();) {
             if (!result.containsKey(i.next())) throw invalid();
+        }
+        Object limit = result.get(FeaturedCardSize.CROP_LIMIT);
+        if (limit != null && !limit.equals(FeaturedCardSize.limit(limit))) throw invalid();
+        if (Boolean.TRUE.equals(result.get(FeaturedCardSize.SMART)) && limit == null) {
+            result.put(FeaturedCardSize.CROP_LIMIT, null);
         }
         Object gap = result.get(FeaturedCardSize.WIDGET_GAP);
         if (gap != null && !gap.equals(FeaturedCardSize.spacing(gap))) throw invalid();

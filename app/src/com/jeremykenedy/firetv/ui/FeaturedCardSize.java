@@ -8,6 +8,8 @@ import java.util.Objects;
 public final class FeaturedCardSize {
     public static final String WIDTH = "featured_card_width_dp";
     public static final String HEIGHT = "featured_card_height_dp";
+    static final String CROP_LIMIT = "featured_artwork_crop_percent";
+    private static volatile int cropLimit = 10;
     static final String SMART = "featured_artwork_smart";
     static final String FIT = "featured_artwork_fit";
     public static final String[] LABELS = {"Default", "Compact", "Standard", "Large", "Custom size"};
@@ -32,17 +34,23 @@ public final class FeaturedCardSize {
         Object w = values.get(WIDTH), h = values.get(HEIGHT);
         int nextWidth = valid(w, h) && w != null ? (Integer) w : 0;
         int nextHeight = valid(w, h) && h != null ? (Integer) h : 0;
+        int nextLimit = limit(values.get(CROP_LIMIT));
         boolean nextSmart = Boolean.TRUE.equals(values.get(SMART));
         boolean nextFit = !Boolean.FALSE.equals(values.get(FIT));
         int nextGap = spacing(values.get(WIDGET_GAP));
         boolean changed = width != nextWidth || height != nextHeight
-                || fit != nextFit || smart != nextSmart || widgetGap != nextGap;
+                || fit != nextFit || smart != nextSmart || widgetGap != nextGap || cropLimit != nextLimit;
+        cropLimit = nextLimit;
         smart = nextSmart;
         widgetGap = nextGap;
         fit = nextFit;
         width = nextWidth;
         height = nextHeight;
         return changed;
+    }
+
+    static int limit(Object value) {
+        return Integer.valueOf(5).equals(value) || Integer.valueOf(20).equals(value) ? (Integer) value : 10;
     }
 
     // Compose packs width and height as two floats in each Size.
@@ -55,7 +63,7 @@ public final class FeaturedCardSize {
         double across = (double) width * cardHeight;
         double down = (double) height * cardWidth;
         double larger = Math.max(across, down);
-        return Double.isFinite(larger) && Math.min(across, down) >= 0.9 * larger;
+        return Double.isFinite(larger) && Math.min(across, down) * 100 >= (100 - cropLimit) * larger;
     }
 
     public static float widgetSpacing() { return widgetGap; }

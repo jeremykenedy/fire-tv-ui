@@ -2,9 +2,16 @@
 .super Ljava/lang/Object;
 .implements Lw0/i;
 
-.field public static final INSTANCE:Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;
+.field public static INSTANCE:Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;
 
 .method static constructor <clinit>()V
+    .locals 0
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;->refresh()V
+    return-void
+.end method
+
+# Compose compares the scale object when deciding whether to redraw loaded artwork.
+.method public static refresh()V
     .locals 1
     new-instance v0, Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;
     invoke-direct {v0}, Lcom/jeremykenedy/firetv/ui/SmartArtworkScale;-><init>()V
