@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.112.0 Home server status](releases/v1.112.0.md)
+
 - [Fire TV UI 1.111.0 Movie and game release dates](releases/v1.111.0.md)
 
 - [Fire TV UI 1.110.0 Commute and transit](releases/v1.110.0.md)

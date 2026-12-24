@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -471,6 +471,22 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 **Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
+## Home server
+
+Enable **Preferences > UI settings > Widgets**, then **Add Widget > Home server**. Choose either size and open **Add server**. Enter the address of a web service you manage and choose **Save and check**. Each widget has its own address. The examples show a test service on an emulator.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-server-empty-code244-api34.png" alt="Add a service to check"><br>Add a service to check</td>
+    <td><img src="../art/screenshots/home-server-online-code244-api34.png" alt="Successful check on a test service"><br>Successful check on a test service</td>
+    <td><img src="../art/screenshots/home-server-failure-code244-api34.png" alt="The test service returned a server error"><br>The test service returned a server error</td>
+  </tr>
+</table>
+
+Use HTTPS with a certificate the TV trusts. For an unencrypted local check, HTTP also works with private IPv4 addresses in the 10, 172.16 through 172.31 and 192.168 ranges. Credentials, query strings and fragments are rejected. Keep secrets out of the path. Home shows the host. Anyone using the remote can see the full address in the widget. Either restricted [Widget privacy](#widget-privacy) mode covers the preview.
+
+The TV requests headers with HTTP HEAD about once a minute while active. Online means the endpoint returned a successful response. A redirect stops at the first response. If the server reports that HEAD is unsupported, use a different endpoint. **Check now** retries immediately. **Remove server** stops checks for that tile.
 
 ## Movie and game releases
 
