@@ -323,7 +323,17 @@ The list holds up to 100 entries. Anyone using the TV can read and edit them. Ke
 
 Select a movie or show in [What to Watch](#what-to-watch) and choose **Save to Tonight**. Saving requires a link the publishing app can open. Open **Tonight watchlist** from the results or add it to Home with **Add Widget > Tonight watchlist**. Both **Add** and **Add Small** are supported.
 
-The tile shows how many selections you saved. The list checks Watch Next again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh Watch Next** to check again. A link can open an app that still requires a subscription.
+The tile shows how many selections you saved. The list checks Watch Next again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh titles** to check again. A link can open an app that still requires a subscription.
+
+With at least two available titles, open a saved title and select **Move in Tonight**. Choose its new position with Up or Down and press Select. The other visible titles shift and the moved title keeps focus. Back cancels the move. Unavailable titles keep their saved positions while you rearrange the rest. Choose **Restore app order** below the list to clear custom positions while keeping your selections.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/tonight-order-before-code237-api34.png" alt="Three saved titles in Tonight"><br>Three saved titles in Tonight</td>
+    <td><img src="../art/screenshots/tonight-order-dest-code237-api34.png" alt="Choosing a numbered position for Ocean Trail"><br>Choosing a numbered position for Ocean Trail</td>
+    <td><img src="../art/screenshots/tonight-order-first-code237-api34.png" alt="Ocean Trail first in the watchlist"><br>Ocean Trail first in the watchlist</td>
+  </tr>
+</table>
 
 Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next or a shared library. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
 

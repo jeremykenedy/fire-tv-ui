@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.105.0 Arrange your Tonight watchlist](releases/v1.105.0.md)
+
 - [Fire TV UI 1.104.0 Plex recent additions widget](releases/v1.104.0.md)
 
 - [Fire TV UI 1.103.0 Separate Plex viewer filters by feed](releases/v1.103.0.md)
