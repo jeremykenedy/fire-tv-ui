@@ -3,7 +3,12 @@ package com.jeremykenedy.firetv.ui;
 public final class PlexSessionTest {
     public static void main(String[] args) throws Exception {
         long previous = PlexSession.begin();
+        long preview = PlexSession.snapshot();
+        if (!PlexSession.current(previous) || !PlexSession.current(preview))
+            throw new AssertionError("Reading a widget must not interrupt a connection change.");
         long disconnect = PlexSession.begin();
+        if (PlexSession.current(preview))
+            throw new AssertionError("A disconnected library preview is stale.");
         final int[] saved = {0};
         if (PlexSession.commit(previous, () -> saved[0]++))
             throw new AssertionError("A late pairing request must not reconnect after disconnect.");

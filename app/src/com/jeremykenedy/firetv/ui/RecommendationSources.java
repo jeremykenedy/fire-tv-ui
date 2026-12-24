@@ -45,6 +45,10 @@ final class RecommendationSources {
     static boolean visible(Context context, Cursor row) {
         String source = row(context, row);
         if (source == null || source.equals(value(row, "package_name"))) return true;
+        return sourceVisible(context, source);
+    }
+
+    static boolean sourceVisible(Context context, String source) {
         try {
             JSONObject app = new JSONObject(DeviceSettings.prefs(context)
                     .getString("app_visibility", "{}")).optJSONObject(source);

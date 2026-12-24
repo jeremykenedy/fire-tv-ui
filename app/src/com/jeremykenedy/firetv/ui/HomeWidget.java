@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "PlexRecent": screen = PlexRecentActivity.class; break;
             case "CustomFeed": screen = CustomFeedActivity.class; break;
             case "Ambient": screen = AmbientActivity.class; break;
             case "BreathingBreak": screen = BreathingActivity.class; break;
@@ -69,6 +70,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
+        if (type.equals("PlexRecent")) return new PlexRecentView(context, false);
         if (type.equals("CustomFeed")) return new CustomFeedView(context, id, false);
         if (type.equals("Ambient")) {
             HomeWidget prompt = new HomeWidget(context) {};

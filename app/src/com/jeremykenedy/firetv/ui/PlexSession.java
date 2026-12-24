@@ -6,6 +6,10 @@ final class PlexSession {
 
     private PlexSession() {}
 
+    static synchronized long snapshot() {
+        return generation;
+    }
+
     static synchronized long begin() {
         return ++generation;
     }

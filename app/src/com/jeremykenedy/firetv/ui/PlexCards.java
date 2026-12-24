@@ -15,6 +15,12 @@ import java.util.List;
 final class PlexCards {
     private PlexCards() {}
 
+    static Intent itemIntent(Context context, String source, String id) {
+        Uri uri = new Uri.Builder().scheme("firetvui").authority("plex")
+                .appendPath("item").appendPath(source).appendPath(id).build();
+        return new Intent(Intent.ACTION_VIEW, uri).setClass(context, PlexItemActivity.class);
+    }
+
     static int publish(
             Context context,
             PlexApi api,
@@ -242,17 +248,7 @@ final class PlexCards {
                             ? TvContract.PreviewPrograms.ASPECT_RATIO_16_9
                             : TvContract.PreviewPrograms.ASPECT_RATIO_2_3);
             if (art != null) row.put("poster_art_uri", art.toString());
-            Intent launch =
-                    new Intent(
-                            Intent.ACTION_VIEW,
-                            new Uri.Builder()
-                                    .scheme("firetvui")
-                                    .authority("plex")
-                                    .appendPath("item")
-                                    .appendPath(connection.sourceKey())
-                                    .appendPath(item.id)
-                                    .build());
-            launch.setClassName(context, context.getPackageName() + ".PlexItemActivity");
+            Intent launch = itemIntent(context, connection.sourceKey(), item.id);
             row.put("intent_uri", launch.toUri(Intent.URI_INTENT_SCHEME));
             row.put("weight", items.size() - values.size());
             values.add(row);
