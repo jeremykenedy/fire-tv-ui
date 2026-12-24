@@ -48,6 +48,7 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/ServerCheck.java \
   app/src/com/jeremykenedy/firetv/ui/LightAddress.java \
   app/src/com/jeremykenedy/firetv/ui/MusicLevels.java \
+  app/src/com/jeremykenedy/firetv/ui/DailyComic.java \
   app/src/com/jeremykenedy/firetv/ui/PublicEvents.java \
   app/src/com/jeremykenedy/firetv/ui/ParkCamera.java \
   app/src/com/jeremykenedy/firetv/ui/RadarRegion.java \
@@ -56,6 +57,7 @@ javac -encoding UTF-8 -d .build/tests \
   tests/ServerCheckTest.java \
   tests/LightAddressTest.java \
   tests/MusicLevelsTest.java \
+  tests/DailyComicTest.java \
   tests/PublicEventsTest.java \
   tests/ParkCameraTest.java \
   tests/RadarRegionTest.java \
@@ -106,6 +108,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.CommuteTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.ServerCheckTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.LightAddressTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.MusicLevelsTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.DailyComicTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.PublicEventsTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.ParkCameraTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RadarRegionTest

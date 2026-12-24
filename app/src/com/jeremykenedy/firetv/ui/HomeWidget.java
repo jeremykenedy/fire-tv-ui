@@ -57,6 +57,7 @@ abstract class HomeWidget extends LinearLayout {
             case "SharedTitles":
             case "Tonight":
             case "WhatToWatch": screen = WhatToWatchActivity.class; break;
+            case "DailyComic": screen = DailyComicActivity.class; break;
             case "DailyArt": screen = DailyArtActivity.class; break;
             default: screen = NowPlayingActivity.class;
         }
@@ -137,6 +138,7 @@ abstract class HomeWidget extends LinearLayout {
             picks.detail.setText("Watch Next");
             return picks;
         }
+        if (type.equals("DailyComic")) return new DailyComicView(context);
         if (type.equals("DailyArt")) return new DailyArtView(context);
         if (type.equals("MusicVisualizer")) {
             HomeWidget music = new HomeWidget(context) {};

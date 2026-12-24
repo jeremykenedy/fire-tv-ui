@@ -312,6 +312,27 @@ Choose **Hide headline** to remove that story from the list and Home. The next v
 
 Use **Next titles** to move through three at a time. **First titles** returns to the start. Home checks for updates about every 15 minutes while visible. Choose **Refresh** to check now. If the request fails, the widget labels saved titles and offers **Retry**. Changing the address or selecting **Forget feed and saved titles** clears the previous list and hidden choices. The address, titles, links and hidden choices stay out of portable backups.
 
+## Daily comic
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Daily comic**, then open the widget to read *Sprout & Socket*. Sprout is the plant on the left. Socket is the robot on the right.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/daily-comic-today-code270-api34.png" alt="The full strip"><br>The full strip</td>
+    <td><img src="../art/screenshots/daily-comic-middle-code270-api34.png" alt="Enlarged second panel"><br>Enlarged second panel</td>
+    <td><img src="../art/screenshots/daily-comic-next-code270-api34.png" alt="Another day’s comic"><br>Another day’s comic</td>
+  </tr>
+</table>
+
+| Remote button | Full strip | Enlarged panel |
+| --- | --- | --- |
+| Left or Right | Previous or next day | Previous or next panel, continuing across days |
+| Select | Enlarge the first panel | Show the full strip |
+| Play/Pause | Return to today | Return to today’s full strip |
+| Back | Return to Home | Show the full strip |
+
+The TV’s local date picks the strip. The 31 original strips repeat in order and work offline. The artwork and dialogue are included under the [MIT license](../LICENSE).
+
 ## Music visualizer
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Music visualizer**. Open the tile and select **Choose audio file**. Pick your own unprotected audio, then press **Play**. The widget only visualizes files played here. It cannot listen to the microphone or another app.
