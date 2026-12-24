@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.143.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.143.0) | [Upgrade guide](docs/releases/v1.143.0.md)
+[Download Fire TV UI 1.144.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.144.0) | [Upgrade guide](docs/releases/v1.144.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -123,7 +123,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Shared titles | Check visible title and app counts on Home. Select the widget to browse by app. | [Shared titles](docs/configuration.md#shared-titles) |
 | What to Watch | Browse [all shared titles](docs/configuration.md#all-shared-titles) together. Filter by genre, rating or votes and see why a pick appeared. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
-| Widget privacy | Show counts or hide Home previews for all personal widgets or just the types you choose. | [Widget privacy](docs/configuration.md#widget-privacy) |
+| Widget privacy | Show counts or hide previews, including [city names and radar maps](docs/configuration.md#location-widgets). | [Widget privacy](docs/configuration.md#widget-privacy) |
 | Custom feed | Open or hide individual stories from a public RSS, Atom or JSON feed. | [Custom feed](docs/configuration.md#custom-feed) |
 | Daily comic | Read Sprout & Socket offline, one strip or one enlarged panel at a time. | [Daily comic](docs/configuration.md#daily-comic) |
 | Music visualizer | Play a local file and see left and right channel peaks. | [Music visualizer](docs/configuration.md#music-visualizer) |

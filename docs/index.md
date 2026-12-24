@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.144.0 Hide city and radar previews](releases/v1.144.0.md)
+
 - [Fire TV UI 1.143.0 Replace a favorite title in place](releases/v1.143.0.md)
 
 - [Fire TV UI 1.142.0 Personal movie and game release calendar](releases/v1.142.0.md)

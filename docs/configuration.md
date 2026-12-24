@@ -265,7 +265,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show calendar and local event, reminder, note, watchlist, shared title, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
+| Counts only | Show calendar and local event, reminder, note, watchlist, shared title, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status, Now Playing and the five [location widgets](#location-widgets). |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 To limit one widget type, move down past **Hide details** to **Individual widgets**. Choose a type and select **Counts only** or **Hide details**. Widgets without a count offer **Hide details**. Set **Use global** to clear that choice.
@@ -283,6 +283,20 @@ The stricter setting applies. With **Standard** selected, you can keep Countdown
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
 
 **Anyone using the remote can open the widget and read its contents.** This setting only changes the Home preview. App tiles, channel cards, other widgets and the screens inside each widget keep their normal behavior.
+
+### Location widgets
+
+To hide a saved city or radar region on Home, choose **Individual widgets**, select **World Clock**, **Sun and Moon**, **Hourly Forecast**, **Air Quality and UV** or **Weather Radar**, then select **Hide details**. The tile keeps its name. The city, local time, conditions and map stay off Home. Press Select to open the widget.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/location-privacy-locations-code276-api34.png" alt="Choose a location widget"><br>Choose a location widget</td>
+    <td><img src="../art/screenshots/location-privacy-individual-code276-api34.png" alt="Only World Clock hidden"><br>Only World Clock hidden</td>
+    <td><img src="../art/screenshots/location-privacy-counts-code276-api34.png" alt="All five location previews covered"><br>All five location previews covered</td>
+  </tr>
+</table>
+
+Both **Counts only** and **Hide details** cover these five previews. To show a city again, choose **Standard** globally and **Use global** for that widget type. These controls apply to the five listed widgets. Other weather and clock tiles keep their normal display.
 
 ## Custom feed
 

@@ -132,6 +132,10 @@ public final class HomeContentOrder {
     }
 
     static String widgetName(String type) {
+        if ("AirQuality".equals(type)) return "Air Quality and UV";
+        if ("Hourly".equals(type)) return "Hourly Forecast";
+        if ("SunMoon".equals(type)) return "Sun and Moon";
+        if ("Radar".equals(type)) return "Weather Radar";
         if ("Agenda".equals(type)) return "Calendar Agenda";
         if ("Network".equals(type)) return "Network Status";
         if ("Notes".equals(type)) return "Notes and Lists";

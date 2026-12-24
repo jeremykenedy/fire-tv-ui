@@ -17,7 +17,8 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
     private static final List<String> TYPES = Arrays.asList(
             "Agenda", "Commute", "Countdown", "CustomFeed", "FavoriteTitles", "ServerStatus",
             "Reminders", "Slideshow", "LiveFavorites", "LocalEvents", "ReleaseDates", "Network",
-            "Notes", "NowPlaying", "Deliveries", "PhotoFrame", "PlexRecent", "Tonight", "SharedTitles");
+            "Notes", "NowPlaying", "Deliveries", "PhotoFrame", "PlexRecent", "Tonight", "SharedTitles",
+            "AirQuality", "Hourly", "SunMoon", "Radar", "WorldClock");
     private final String type, id;
     private final SharedPreferences prefs;
     private int displayed = -1;
@@ -77,6 +78,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
         switch (type) {
             case "PhotoFrame": case "Slideshow": case "Countdown": case "Network":
             case "NowPlaying": case "ServerStatus": case "ReleaseDates": case "Commute":
+            case "AirQuality": case "Hourly": case "SunMoon": case "Radar": case "WorldClock":
                 countable = false;
                 break;
             default:
