@@ -7,6 +7,14 @@
     "source_project": "Fire TV UI device verification",
     "source_sha256": "f7a3d77082ed6ba950623dfef09eed4091bf028aad6ded0e1a5a94c0e7fb6410"
   },
+  "com.jeremykenedy.aquariumlive/com.jeremykenedy.aquariumlive.AquariumDream": {
+    "capture_note": "Clownfish frame at 2.1 seconds from the filmed reef by Horcrux92, resized to 384x216 under CC BY-SA 4.0. See licenses/aquarium-live-NOTICE.txt.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "030d123aeb41846614c40cb916eee974a4332ab66a5a8ed2fd0ba22baaccd63e",
+    "source_file": "res/raw/reef.mp4",
+    "source_project": "jeremykenedy/aquarium-live v1.1.0",
+    "source_sha256": "96f4995d4e42ace34842f13869c0b4d6d7a2cc425def91325eeb443b13a9678c"
+  },
   "com.jeremykenedy.aquasurfacedrift/com.jeremykenedy.aquasurfacedrift.AquaSurfaceDreamService": {
     "capture_note": "Actual Aqua Surface Drift Android TV emulator preview from the published screensaver project.",
     "captured_on": "2026-10-08",

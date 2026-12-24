@@ -215,8 +215,10 @@ class BuildChecks(unittest.TestCase):
     def test_idle_uses_selected_saver_and_reviewed_preview_mappings(self):
         entries = json.loads((ROOT / 'app/screensavers.json').read_text())
         mapped = {item['id']: item for item in entries if 'preview' in item}
-        self.assertEqual(len(mapped), 28)
-        private_or_missing = {'androsaver', 'aquarium-4k', 'aquarium-live', 'contour-flow',
+        self.assertEqual(len(mapped), 29)
+        self.assertEqual(mapped['aquarium-live']['preview'],
+                         'com.jeremykenedy.aquariumlive/.PreviewActivity')
+        private_or_missing = {'androsaver', 'aquarium-4k', 'contour-flow',
                               'nebula-drift', 'skyburst-nocturne', 'snoozy', 'split-flap-drift'}
         self.assertFalse(private_or_missing.intersection(mapped))
         controls = {item['id']: item['previewControls'] for item in entries if 'previewControls' in item}

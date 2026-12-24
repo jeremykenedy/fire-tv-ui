@@ -10,13 +10,15 @@ The picker distinguishes the sample image from the live preview action. **Previe
 
 **Preview controls** opens the app's own accessible Dream settings or launcher when its full-screen preview is private or missing. Select the app's Preview or Show aquarium button to continue. Aquarium 4K initially shows its settings panel with Show aquarium focused. This extra step is deliberate; opening settings is not counted as a full-screen preview.
 
-The existing apps use these in-app controls:
+Aquarium Live 1.1.0 opens full screen directly. Its bundled sample is a resized frame from the edited [clownfish footage by Horcrux92](https://commons.wikimedia.org/wiki/File:Aquarium_of_Cattolica_-_Clownfishes.webm), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [source list and edits](https://github.com/jeremykenedy/aquarium-live/blob/v1.1.0/docs/FOOTAGE.md).
+
+These apps use in-app controls:
 
 | App | Choose inside the app |
 | --- | --- |
 | AndroSaver | Start Now |
 | Aquarium 4K | Show aquarium |
-| Aquarium Live | Preview |
+| Aquarium Live before 1.1.0 | Preview |
 | Contour Flow, Nebula Drift, Split-Flap Drift | Open full-screen preview |
 | Skyburst Nocturne | Preview animation |
 | Snoozy | Preview screensaver |
@@ -27,7 +29,7 @@ Direct app previews and preview controls do not change the system's selected scr
 
 ## Image sources
 
-Amazon screensaver, AndroSaver, Aquarium 4K, Aquarium Live, and Colors were captured from the connected Fire TV on October 8, 2026. AndroSaver's [full screenshot](../art/screenshots/androsaver-tv-1920.png) shows a colorful visualizer after cycling through its animation modes with the remote. They remain the property of their respective app and content owners.
+Amazon screensaver, AndroSaver, Aquarium 4K and Colors were captured from the connected Fire TV on October 8, 2026. AndroSaver's [full screenshot](../art/screenshots/androsaver-tv-1920.png) shows a colorful visualizer after cycling through its animation modes with the remote. They remain the property of their respective app and content owners.
 
 Aerial Views and Snoozy use clear screenshots maintained in the Fire TV CLI project's `docs/screenshots/screensaver-*.jpg` collection. New captures were also checked after 45 seconds. Aerial Views' hardware video remained absent from ADB screenshots. The existing screenshots show recognizable rendered scenes. All app and video content remains the property of its respective owners.
 

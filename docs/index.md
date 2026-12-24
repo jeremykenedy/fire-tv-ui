@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.146.1 Open the Aquarium Live preview directly](releases/v1.146.1.md)
+
 - [Fire TV UI 1.146.0 Assign apps to Fire TV remote shortcuts](releases/v1.146.0.md)
 
 - [Fire TV UI 1.145.7 Keep focus when backing out of Layout and focus](releases/v1.145.7.md)

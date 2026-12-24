@@ -39,10 +39,11 @@
     "package": "com.jeremykenedy.aquariumlive",
     "dream": "com.jeremykenedy.aquariumlive/.AquariumDream",
     "repo": "jeremykenedy/aquarium-live",
-    "tag": "v1.0.3",
-    "url": "https://github.com/jeremykenedy/aquarium-live/releases/download/v1.0.3/aquarium-live.apk",
-    "bytes": 107269,
-    "sha256": "4fd6d949f2a6090787b00b1584510307260133361248fbfb77ada01b5841db4a"
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/aquarium-live/releases/download/v1.1.0/aquarium-live.apk",
+    "bytes": 29991817,
+    "sha256": "86c51dcc567cd9c2f12787a2691c271dfc518dd44bc53a4e8877ba26ba1cd1aa",
+    "preview": "com.jeremykenedy.aquariumlive/.PreviewActivity"
   },
   {
     "id": "aquarium-4k",

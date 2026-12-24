@@ -60,6 +60,18 @@ Use **Left** and **Right** to move across a single screensaver's actions. Pressi
 
 Settings > Screensavers opens the picker directly. The current name appears at the top and its row is labeled Active. Each installed saver offers **Configure**, **Preview** and **Set active**. Configure opens that saver's options without changing the active saver. Preview opens a reviewed, accessible full-screen preview provided by the app. **Preview controls** opens the app's own settings or launcher instead; choose its Preview or Show aquarium control there. Back returns to the picker. These app routes leave the system selection, enabled state and timers unchanged. A callable system preview starter is used only when an app preview is unavailable; that temporary system selection is restored after the preview or a failed launch.
 
+Choose **Aquarium Live > Preview** with [Aquarium Live 1.1.0](https://github.com/jeremykenedy/aquarium-live/releases/tag/v1.1.0) installed. Back returns to Preview. Choose **Configure > Start with** to select the opening shot. **Set active** is a separate action.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/reef-picker-code286-api34.png" alt="Aquarium Live Preview with Colors active"><br>Aquarium Live Preview with Colors active</td>
+    <td><img src="../art/screenshots/reef-film-code286-api34.png" alt="Filmed reef in full screen"><br>Filmed reef in full screen</td>
+    <td><img src="../art/screenshots/reef-settings-code286-api34.png" alt="Opening shot choices"><br>Opening shot choices</td>
+  </tr>
+</table>
+
+Google TV 14 emulator at 1920 by 1080. [Filmed reef sources and license](https://github.com/jeremykenedy/aquarium-live/blob/v1.1.0/docs/FOOTAGE.md).
+
 Configure opens the installed dream's `settingsActivity` declared in its dream metadata, falling back to its launcher activity when no dedicated settings screen is declared. Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Cloud Drift Clock, and Earthbound Orbit each open their own settings screen from this control. The app controls which options and permissions it offers. On Fire TV, System timers lets you set or cancel the TV's one-time Sleep Timer directly from the page, alongside the screensaver delay, Deep Sleep toggle, and Deep Sleep timer. The one-time timer uses Fire TV's own sleep timer service and supports its built-in durations from 5 minutes to 4 hours. The Deep Sleep toggle controls Fire TV's Alexa auto-wake behavior (`secure str.auto_wake_up_enabled`), which determines whether Alexa can wake the TV after it enters deep sleep. The Deep Sleep timer controls the idle countdown before Fire TV enters deep sleep (`secure sleep_timeout`); choose Never to disable that automatic timer. Screensaver delay uses `system screen_off_timeout`.
 
 Deep sleep defaults to Off in the app code. This toggle allows Alexa auto-wake; it does not cancel the separately saved Deep Sleep timer. Set that timer to Never to disable automatic idle sleep. Fire TV UI stores the deep sleep toggle and idle timer separately in persistent preferences and includes both in the TV backup. It reapplies the toggle and timer independently at startup and when Fire OS changes them, even if general settings protection is Off. Enabling general protection on the TV first captures the current selected screensaver, enabled state and idle delay. Both CLI backup receiver operations `protection-on` and `protection-off` also capture these values. Saved sleep and deep-sleep choices remain separate. Updates and restored backups retain the saved app choice.
