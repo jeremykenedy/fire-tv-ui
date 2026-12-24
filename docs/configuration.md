@@ -716,7 +716,23 @@ The widget sorts up to 50 chart entries by their listed release date. It covers 
 
 Select a title to see the category, open its Apple listing or pin it to Home. If a pinned title leaves the chart, the latest dated title appears instead. **Use newest release on Home** removes the pin. Switching charts and **Turn off chart** also clear the pin.
 
-The TV checks Apple about every six hours while Home is active. Use **Refresh chart** to check now. If a check fails, the widget labels any previously loaded list and offers **Retry**. Check the TV’s date, time and internet connection before trying again. Both restricted [Widget privacy](#widget-privacy) modes cover the preview.
+In chart mode, the TV checks Apple about every six hours while Home is active. Use **Refresh chart** to check now. If a check fails, the widget labels any previously loaded list and offers **Retry**. Check the TV’s date, time and internet connection before trying again. Both restricted [Widget privacy](#widget-privacy) modes cover the preview.
+
+### My release calendar
+
+Open **Movie and game releases** and choose **Use my release calendar**. Choose **Add release**, select **Movie**, **PlayStation**, **Xbox**, **Nintendo**, **PC** or **Other game**, then enter a title. Choose **Next**, the release month and the day. Selecting the day saves the entry. Dates start today and cover 36 calendar months including the current month.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/release-calendar-platform-code274-api34.png" alt="Choose a movie or game platform"><br>Choose a movie or game platform</td>
+    <td><img src="../art/screenshots/release-calendar-both-code274-api34.png" alt="Upcoming releases in date order"><br>Upcoming releases in date order</td>
+    <td><img src="../art/screenshots/release-calendar-home-code274-api34.png" alt="Next release on Home"><br>Next release on Home</td>
+  </tr>
+</table>
+
+The examples use fictional titles. The widget shows the nearest upcoming release and counts down in the TV’s time zone. Past dates stay in the list. Select an entry to rename it, change its date or confirm removal. Update dates yourself if a launch moves.
+
+Each widget keeps its own calendar on the TV. Calendar mode works offline. **Return to Apple charts** restores your previous chart and pin, if any. Switching back to your calendar restores the entries. Both restricted [Widget privacy](#widget-privacy) modes cover the Home preview.
 
 ## Commute and transit
 

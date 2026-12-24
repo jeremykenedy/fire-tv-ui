@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.142.0 Personal movie and game release calendar](releases/v1.142.0.md)
+
 - [Fire TV UI 1.141.0 Transit station departures](releases/v1.141.0.md)
 
 - [Fire TV UI 1.140.0 Track packages on your phone](releases/v1.140.0.md)

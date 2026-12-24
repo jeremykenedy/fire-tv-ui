@@ -47,7 +47,11 @@ public final class ReleaseDatesActivity extends CardActivity implements ReleaseD
 
     @Override public void display(final ReleaseChart chart, List<ReleaseChart.Item> items, boolean failed) {
         if (isFinishing() || isDestroyed()) return;
-        status.setText(chart == null ? "Choose an Apple US chart. This TV will check it every six hours while Home is active."
+        if (dates.calendar()) {
+            calendar();
+            return;
+        }
+        status.setText(chart == null ? "Use your own dates or select a US chart. Charts refresh every six hours while Home is active."
                 : chart.label + "   |   Apple US   |   " + (items.isEmpty() ? "Chart unavailable"
                 : failed ? "Refresh failed. Showing saved dates." : "Newest release dates first"));
         TextView focus = null;
@@ -82,6 +86,15 @@ public final class ReleaseDatesActivity extends CardActivity implements ReleaseD
                     load(false);
                 }
             }));
+        }
+        addButton(body, button("Use my release calendar", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dates.useCalendar(true);
+                load(false);
+            }
+        }));
+        if (chart != null) {
+            String pinned = dates.pinned();
             for (final ReleaseChart.Item item : items) {
                 String label = ReleaseChart.DATE.format(item.date) + "    " + item.title
                         + (item.id.equals(pinned) ? "    |    Pinned" : "");
@@ -96,6 +109,37 @@ public final class ReleaseDatesActivity extends CardActivity implements ReleaseD
             }
         }
         if (focus != null) focus.requestFocus();
+    }
+
+    private void calendar() {
+        status.setText("My release calendar   |   Dates saved on this TV. Home shows the next release.");
+        final ReleaseEditor editor = new ReleaseEditor(this, dates, new Runnable() {
+            @Override public void run() { load(false); }
+        });
+        List<CalendarRelease> saved = dates.releases();
+        TextView add = button("Add release", new View.OnClickListener() {
+            @Override public void onClick(View v) { editor.add(); }
+        });
+        addButton(body, add);
+        addButton(body, button("Return to Apple charts", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dates.useCalendar(false);
+                load(false);
+            }
+        }));
+        java.time.LocalDate today = java.time.LocalDate.now();
+        CalendarRelease next = CalendarRelease.next(saved, today);
+        TextView focus = add;
+        for (final CalendarRelease item : saved) {
+            String label = ReleaseChart.DATE.format(item.date) + "   |   " + item.type + "   |   "
+                    + item.title + "   |   " + item.countdown(today);
+            TextView row = button(label, new View.OnClickListener() {
+                @Override public void onClick(View v) { editor.options(item); }
+            });
+            if (item == next) focus = row;
+            addButton(body, row);
+        }
+        focus.requestFocus();
     }
 
     private void details(final ReleaseChart chart, final ReleaseChart.Item item) {

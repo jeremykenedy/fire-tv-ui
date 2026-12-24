@@ -1,6 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.content.Context;
+import java.time.LocalDate;
 import java.util.List;
 
 final class ReleaseDatesView extends StatusWidget implements ReleaseDates.Listener {
@@ -21,9 +22,17 @@ final class ReleaseDatesView extends StatusWidget implements ReleaseDates.Listen
     }
 
     @Override public void display(ReleaseChart chart, List<ReleaseChart.Item> items, boolean failed) {
+        if (dates.calendar()) {
+            LocalDate today = LocalDate.now();
+            CalendarRelease next = CalendarRelease.next(dates.releases(), today);
+            status.setText(next == null ? "My release calendar" : next.type + "   |   " + next.countdown(today));
+            title.setText(next == null ? "No upcoming dates" : next.title);
+            detail.setText(next == null ? "Select to add" : ReleaseChart.DATE.format(next.date));
+            return;
+        }
         status.setText(chart == null ? "Release dates" : chart.label);
         if (items.isEmpty()) {
-            title.setText(chart == null ? "Choose a chart" : "Chart unavailable");
+            title.setText(chart == null ? "Calendar or chart" : "Chart unavailable");
             detail.setText(chart == null ? "Select to set up" : "Select to retry");
             return;
         }

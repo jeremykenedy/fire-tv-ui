@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.141.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.141.0) | [Upgrade guide](docs/releases/v1.141.0.md)
+[Download Fire TV UI 1.142.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.142.0) | [Upgrade guide](docs/releases/v1.142.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -108,7 +108,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Local events | Browse the next 30 days from a public community or venue calendar. | [Local events](docs/configuration.md#local-events) |
 | Smart-home favorites | Check a Home Assistant light and confirm before turning it on or off. | [Light setup](docs/configuration.md#smart-home-favorites) |
 | Home server | Check the response code and time for a web service you manage. | [Server setup](docs/configuration.md#home-server) |
-| Movie and game releases | Browse Apple US chart titles by release date and pin one to Home. | [Release dates](docs/configuration.md#movie-and-game-releases) |
+| Movie and game releases | Count down to [movies and console games](docs/configuration.md#my-release-calendar) or pin an Apple US chart title. | [Release dates](docs/configuration.md#movie-and-game-releases) |
 | Commute and transit | Count down to a trip, open directions or [check station departures](docs/configuration.md#station-departures). | [Trip setup](docs/configuration.md#commute-and-transit) |
 | Package tracking | Save deliveries, set expected dates and track them on the TV or [on your phone](docs/configuration.md#track-on-phone). | [Package tracking](docs/configuration.md#package-tracking) |
 | Nature webcams | See recent snapshots from four Glacier National Park cameras. | [Nature webcams](docs/configuration.md#nature-webcams) |

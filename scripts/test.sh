@@ -16,12 +16,14 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/DailyPuzzle.java \
   app/src/com/jeremykenedy/firetv/ui/Recipe.java \
   app/src/com/jeremykenedy/firetv/ui/HouseholdReminder.java \
+  app/src/com/jeremykenedy/firetv/ui/CalendarRelease.java \
   app/src/com/jeremykenedy/firetv/ui/Countdown.java \
   tests/AmbientSignalTest.java \
   tests/BreathingBreakTest.java \
   tests/DailyPuzzleTest.java \
   tests/RecipeTest.java \
   tests/HouseholdReminderTest.java \
+  tests/CalendarReleaseTest.java \
   tests/CountdownTest.java \
   app/src/com/jeremykenedy/firetv/ui/WorldClock.java \
   tests/WorldClockTest.java \
@@ -92,6 +94,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.BreathingBreakTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.DailyPuzzleTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RecipeTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.HouseholdReminderTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.CalendarReleaseTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.CountdownTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.WorldClockTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.PhotoSampleTest

@@ -7,7 +7,9 @@ import android.os.Looper;
 import android.os.SystemClock;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -40,7 +42,28 @@ final class ReleaseDates {
     ReleaseChart chart() { return ReleaseChart.from(prefs.getString("chart", null)); }
 
     void choose(ReleaseChart chart) {
-        if (chart != chart()) prefs.edit().clear().putString("chart", chart == null ? null : chart.name()).apply();
+        if (chart != chart()) prefs.edit().remove("pinned").putString("chart", chart == null ? null : chart.name()).apply();
+    }
+
+    boolean calendar() { return prefs.getBoolean("calendar", false); }
+
+    void useCalendar(boolean enabled) {
+        cancel();
+        prefs.edit().putBoolean("calendar", enabled).apply();
+    }
+
+    private Set<String> entries() {
+        return prefs.getStringSet("entries", Collections.<String>emptySet());
+    }
+
+    List<CalendarRelease> releases() { return CalendarRelease.read(entries()); }
+
+    boolean change(CalendarRelease old, CalendarRelease replacement) {
+        Set<String> items = new HashSet<>(entries());
+        if (old != null) items.remove(old.stored());
+        if (replacement != null && !items.add(replacement.stored())) return false;
+        prefs.edit().putStringSet("entries", items).apply();
+        return true;
     }
 
     String pinned() { return prefs.getString("pinned", ""); }
@@ -52,7 +75,7 @@ final class ReleaseDates {
     void load(final boolean force, final Listener listener) {
         final ReleaseChart chart = chart();
         final int current = ++request;
-        if (chart == null) {
+        if (calendar() || chart == null) {
             listener.display(null, Collections.<ReleaseChart.Item>emptyList(), false);
             return;
         }
@@ -69,7 +92,7 @@ final class ReleaseDates {
                 final Result result = CACHE.get(chart);
                 MAIN.post(new Runnable() {
                     @Override public void run() {
-                        if (current == request && chart == chart()) listener.display(chart, result.items, result.failed);
+                        if (current == request && !calendar() && chart == chart()) listener.display(chart, result.items, result.failed);
                     }
                 });
             }
