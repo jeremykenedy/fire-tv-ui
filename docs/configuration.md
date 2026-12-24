@@ -411,6 +411,24 @@ Choose **Search all titles** to look across Watch Next and every visible shared 
 
 Searching temporarily replaces the library selection. Your app, genre, runtime and rating filters still apply. Select **Search** again to edit the words. **Clear search** or Back from the search results restores your library. Choosing a different library also ends the search. The launcher does not save your search history.
 
+Use **Sort** to change the order across libraries, searches and genre collections. The TV remembers this setting. It leaves your Tonight watchlist in its own order.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/title-ratings-orders-code249-api34.png" alt="Choose a sort order"><br>Choose a sort order</td>
+    <td><img src="../art/screenshots/title-ratings-rated-code249-api34.png" alt="Highest rated first"><br>Highest rated first</td>
+    <td><img src="../art/screenshots/title-ratings-votes-code249-api34.png" alt="Most votes first"><br>Most votes first</td>
+  </tr>
+</table>
+
+| Order | How matches are ranked |
+| --- | --- |
+| Recommended | Use shared genres from your likes, then the order supplied by the apps. |
+| Highest rated | Compare star ratings, percentages and positive vote shares as percentages. Zero comes before an unavailable rating. |
+| Most votes | Add the up and down votes. Star and percentage ratings have no vote count and follow titles with counts. |
+
+Ties keep the order supplied by the apps. Choose **Recommended** to use your likes for ranking again.
+
 - Open **Filters > Library** to choose Watch Next or a library feed that an app shares with the TV. Only feeds with visible movies or shows appear. This list covers shared titles, which can be a subset of a service’s catalog.
 - Combine the library choice with the app and other filters. Select **Show matches** or press Back to return. If you choose an app that does not supply that library, there are no matches.
 - The library choice stays on this TV. If a feed goes away, choose another one or use **Refresh titles** after it returns. **Clear filters** returns to Watch Next.
@@ -422,7 +440,7 @@ Searching temporarily replaces the library selection. Your app, genre, runtime a
 - Open a title to see the publishing app and rating. Four out of five stars counts as 80%. Thumbs ratings show both vote counts and the positive share, rounded down to one decimal place. Star and percentage ratings have no vote count here. The launcher does not guess who rated a title.
 - Select a match to open a supported title link in the publishing app. The app controls playback and may require a subscription. **Refresh Watch Next** checks for changes.
 - Choose **Why this pick?** on a match to see which app shared it, which limits it passed and whether your likes helped it rank higher. If you chose a genre collection, that appears too. The explanation shows up to three visible liked titles with genres in common. It describes how Fire TV UI sorts the results. Each streaming app decides what to share.
-- Choose **Like for similar picks** on a title with genres. Each genre shared with a visible liked title moves a match up. For example, liking a comedy drama puts a match with both genres ahead of a match with just one. The list shows the shared genres and keeps ties in their original order.
+- Choose **Like for similar picks** on a title with genres. In **Recommended**, each genre shared with a visible liked title moves a match up. For example, liking a comedy drama puts a match with both genres ahead of a match with just one. The list shows the shared genres and keeps ties in their original order.
 - Likes apply to everyone using this TV. They leave Tonight and your streaming accounts unchanged. Use **Remove like** on a liked title or **Filters > Clear likes on this TV**. Clearing filters keeps your likes.
 - **Not interested** hides the card from matches and Home and removes its like. **Restore hidden cards** brings the card back without the like.
 

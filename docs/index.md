@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.117.0 Sort movies and shows by rating or vote count](releases/v1.117.0.md)
+
 - [Fire TV UI 1.116.0 Search shared movies and shows](releases/v1.116.0.md)
 
 - [Fire TV UI 1.115.0 Individual widget privacy](releases/v1.115.0.md)
