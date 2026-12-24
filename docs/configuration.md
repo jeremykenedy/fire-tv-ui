@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -471,6 +471,24 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 **Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
+## Movie and game releases
+
+Enable **Preferences > UI settings > Widgets**. Add **Movie and game releases** to Home in either size. Open the tile to choose Apple’s US [top movies](https://itunes.apple.com/us/rss/topmovies/limit=50/json) or [top free iOS games](https://itunes.apple.com/us/rss/topfreeapplications/limit=50/genre=6014/json). Each widget can use a different chart.
+
+The widget sorts up to 50 chart entries by their listed release date. It covers titles on those charts only. The dates can differ from local theater openings or releases on other platforms.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/release-dates-empty-code243-api34.png" alt="Choose a US chart"><br>Choose a US chart</td>
+    <td><img src="../art/screenshots/release-dates-movies-code243-api34.png" alt="Movies sorted by release date"><br>Movies sorted by release date</td>
+    <td><img src="../art/screenshots/release-dates-games-code243-api34.png" alt="Free iOS games sorted by release date"><br>Free iOS games sorted by release date</td>
+  </tr>
+</table>
+
+Select a title to see the category, open its Apple listing or pin it to Home. If a pinned title leaves the chart, the latest dated title appears instead. **Use newest release on Home** removes the pin. Switching charts and **Turn off chart** also clear the pin.
+
+The TV checks Apple about every six hours while Home is active. Use **Refresh chart** to check now. If a check fails, the widget labels any previously loaded list and offers **Retry**. Check the TV’s date, time and internet connection before trying again. Both restricted [Widget privacy](#widget-privacy) modes cover the preview.
 
 ## Commute and transit
 
