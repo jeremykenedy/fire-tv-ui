@@ -9,7 +9,8 @@ Open **Settings > Updates** (also available through Advanced), or **Screensavers
 | Up or Down | Move to the main action on the previous or next row. |
 | Menu | Jump to the next available install button. From the last one, return to the first. |
 | Right | From **Check for updates**, jump to the first available update. On an app, move to **Release details** when a checked release is available. |
-| Left | Return to the main action on that row. |
+| Left | On Check for updates, switch views when an update is available. On an app, return to its main action. |
+| Play/Pause | Switch between available updates and the full list after checking. |
 | Select | Run the focused action. Android asks for confirmation before installing. |
 
 The shortcuts move focus only. Press Select to start the focused action. Menu skips blocked releases, pending checks and apps without an update. If no install action is available, focus stays in place.
@@ -21,6 +22,22 @@ Changing the TV text size keeps completed results and the selected control on th
 Choose **Check this app** to check one app without waiting for the rest of the list. Individual checks request current release information, even if you just reopened Updates. A full scan always refreshes Fire TV UI and can reuse a verified result for other apps for up to six hours. Cached rows show the original check time. **Check again** and **Retry check** request fresh results. Open **Release details** for the published tag, original check time, download size, source and SHA-256.
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
+
+## Updates only
+
+After a check finds an update, focus **Check for updates** and press **Left**. The number tells you how many apps are ready. You can also press **Play/Pause** from any row while the list is idle.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/update-filter-single-code259-api34.png" alt="An individual check finds an update"><br>An individual check finds an update</td>
+    <td><img src="../art/screenshots/update-filter-filtered-code259-api34.png" alt="Show only available updates"><br>Show only available updates</td>
+    <td><img src="../art/screenshots/update-filter-large-code259-api34.png" alt="Release details at larger text size"><br>Release details at larger text size</td>
+  </tr>
+</table>
+
+The first update receives focus. Use **Right** for release details. To return to all apps and shared icons, press **Up** from the first update and **Left** on the top button. You can still review earlier results and retry failures. Switching views does not contact a publisher or install anything.
+
+Starting a new check or leaving Updates restores the full list. The filter is unavailable while checking or installing and when there are no installable updates.
 
 ## Release notes
 

@@ -45,6 +45,7 @@ public final class UpdatesActivity extends CardActivity {
     private int scanId;
     private TextView iconStatus, iconAction;
     private boolean iconsBusy;
+    private boolean updatesOnly;
     private boolean busy;
     private Row pending;
     private File installing;
@@ -77,6 +78,10 @@ public final class UpdatesActivity extends CardActivity {
             this.pkg = pkg;
             this.bundled = bundled;
             sourceRepo = bundled == null ? null : bundled.repo;
+        }
+
+        boolean installable() {
+            return canInstall && !checking && blockedTag == null;
         }
 
         void copyResult(Row from) {
@@ -204,6 +209,7 @@ public final class UpdatesActivity extends CardActivity {
                 }
             }
         }
+        updatesOnly = restored && state != null && state.getBoolean("updatesOnly");
         render();
         if (restored) showSummary(individual);
         View target = check;
@@ -224,6 +230,7 @@ public final class UpdatesActivity extends CardActivity {
 
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putString("summaryPackage", summaryPackage);
+        state.putBoolean("updatesOnly", updatesOnly);
         state.putBoolean("icons", iconAction.hasFocus());
         state.putBoolean("retryFailed", retryFailed.hasFocus());
         for (Row app : apps) {
@@ -280,7 +287,7 @@ public final class UpdatesActivity extends CardActivity {
     private static Row nextUpdate(List<Row> apps, int current) {
         for (int offset = 1; offset <= apps.size(); offset++) {
             Row app = apps.get((current + offset) % apps.size());
-            if (app.canInstall && !app.checking && app.blockedTag == null) return app;
+            if (app.installable()) return app;
         }
         return null;
     }
@@ -307,6 +314,20 @@ public final class UpdatesActivity extends CardActivity {
         // Android's geometric focus search can skip the install button when rows wrap.
         View.OnKeyListener navigation = new View.OnKeyListener() {
             @Override public boolean onKey(View view, int code, KeyEvent event) {
+                if (code == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+                        || (primary == check && code == KeyEvent.KEYCODE_DPAD_LEFT)) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0
+                            && !busy && nextUpdate(apps, -1) != null) {
+                        updatesOnly = !updatesOnly;
+                        filterRows();
+                        if (updatesOnly) {
+                            if (summaryPackage != null) showSummary(null);
+                            nextUpdate(apps, -1).action.requestFocus();
+                        }
+                        revealFocusedRow();
+                    }
+                    return true;
+                }
                 if (code == KeyEvent.KEYCODE_MENU || (primary == check && code == KeyEvent.KEYCODE_DPAD_RIGHT)) {
                     if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) jumpToUpdate();
                     return true;
@@ -421,10 +442,6 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private void render() {
-        int failures = busy ? 0 : failedChecks(apps).size();
-        retryFailed.setVisibility(failures == 0 ? View.GONE : View.VISIBLE);
-        if (failures > 0) retryFailed.setText("Retry failed checks (" + failures + ")");
-        check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : "Check for updates");
         for (Row app : apps) {
             if (app.action == null) addRow(app);
             app.canInstall = false;
@@ -462,10 +479,29 @@ public final class UpdatesActivity extends CardActivity {
                 app.verification.setVisibility(View.INVISIBLE);
             }
         }
+        filterRows();
+    }
+
+    private void filterRows() {
+        int count = 0;
+        for (Row app : apps) if (app.installable()) count++;
+        if (count == 0) updatesOnly = false;
+        int failures = busy || updatesOnly ? 0 : failedChecks(apps).size();
+        retryFailed.setVisibility(failures == 0 ? View.GONE : View.VISIBLE);
+        if (failures > 0) retryFailed.setText("Retry failed checks (" + failures + ")");
+        ((View) iconAction.getParent()).setVisibility(updatesOnly ? View.GONE : View.VISIBLE);
+        for (Row app : apps) {
+            View row = (View) app.action.getParent();
+            row.setVisibility(updatesOnly && !app.installable() ? View.GONE : View.VISIBLE);
+        }
+        String label = "Check for updates";
+        if (updatesOnly) label += "   |   Updates only (" + count + ")   |   Left for all";
+        else if (count > 0) label += "   |   Left for updates only (" + count + ")";
+        check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : label);
     }
 
     private void restoreFocus() {
-        if (pending != null) pending.action.requestFocus();
+        if (pending != null && !pending.action.requestFocus()) check.requestFocus();
         pending = null;
     }
 
@@ -558,6 +594,7 @@ public final class UpdatesActivity extends CardActivity {
         if (busy) return;
         final List<Row> targets = failedOnly ? failedChecks(apps) : apps;
         if (targets.isEmpty()) return;
+        updatesOnly = false;
         busy = true;
         summaryPackage = null;
         final int total;

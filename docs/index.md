@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.127.0 Show only available updates](releases/v1.127.0.md)
+
 - [Fire TV UI 1.126.0 Smart fit crop limits](releases/v1.126.0.md)
 
 - [Fire TV UI 1.125.0 Dusk and Ember themes](releases/v1.125.0.md)

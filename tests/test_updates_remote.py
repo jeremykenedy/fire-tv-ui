@@ -55,6 +55,25 @@ class UpdatesRemoteChecks(unittest.TestCase):
             self.assertTrue(any(n.get('text') == 'Aerial Views  |  Update available.'
                                 for n in root.iter('node')))
 
+    def test_updates_only_keeps_checked_results_and_returns_to_all_apps(self):
+        self.open_updates()
+        self.keys(20, 20, 20, 23)
+        self.focused('Aerial Views: Install update')
+        self.keys(19, 19, 19, 21)
+        filtered = self.focused('Aerial Views: Install update')
+        labels = [n.get('text', '') for n in filtered.iter('node')]
+        self.assertTrue(any('Updates only (1)' in item for item in labels))
+        self.assertNotIn('Shared icons', labels)
+        self.assertNotIn('Fire TV UI', labels)
+        self.keys(22)
+        self.focused('Aerial Views release details')
+        self.keys(19, 21)
+        self.focused('Check for updates')
+        self.keys(20)
+        self.focused('Add missing icon files')
+        self.keys(20, 20)
+        self.focused('Aerial Views: Install update')
+
     def test_launcher_result_survives_text_size_change(self):
         self.open_updates()
         self.keys(20, 20, 20, 23)
