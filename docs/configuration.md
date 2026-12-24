@@ -399,6 +399,18 @@ Choices stay on this TV until removed. Tonight stores a fingerprint of the selec
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > What to Watch**. Select the tile to browse movies and shows from Watch Next. If featured cards are off, enable them in UI settings. A TV or app that does not share Watch Next entries may have no titles to display.
 
+Choose **Search all titles** to look across Watch Next and every visible shared library. Enter part of a title and select **Search**. Each word must appear somewhere in the title. For example, “lake north” finds “North Lake”. The results show where each title came from. The pictures use a sample TV app.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/title-search-start-code248-api34.png" alt="Search all titles in What to Watch"><br>Search all titles in What to Watch</td>
+    <td><img src="../art/screenshots/title-search-list-code248-api34.png" alt="Watch Next and app library matches"><br>Watch Next and app library matches</td>
+    <td><img src="../art/screenshots/title-search-detail-code248-api34.png" alt="Open a result from a shared library"><br>Open a result from a shared library</td>
+  </tr>
+</table>
+
+Searching temporarily replaces the library selection. Your app, genre, runtime and rating filters still apply. Select **Search** again to edit the words. **Clear search** or Back from the search results restores your library. Choosing a different library also ends the search. The launcher does not save your search history.
+
 - Open **Filters > Library** to choose Watch Next or a library feed that an app shares with the TV. Only feeds with visible movies or shows appear. This list covers shared titles, which can be a subset of a service’s catalog.
 - Combine the library choice with the app and other filters. Select **Show matches** or press Back to return. If you choose an app that does not supply that library, there are no matches.
 - The library choice stays on this TV. If a feed goes away, choose another one or use **Refresh titles** after it returns. **Clear filters** returns to Watch Next.
