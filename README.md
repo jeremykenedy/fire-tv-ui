@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.145.7](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.145.7) | [Upgrade guide](docs/releases/v1.145.7.md)
+[Download Fire TV UI 1.146.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.146.0) | [Upgrade guide](docs/releases/v1.146.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -135,7 +135,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Dashboard rotation | Choose feeds per dashboard. Return to your manual layout and resume a daily schedule or interval rotation. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
-| Remote app buttons | Test and assign app buttons the launcher receives. Fire TV can reserve branded buttons for the factory app. Home has separate controls. | [Remote buttons](docs/device-controls.md#remote-buttons) |
+| Remote app buttons | Choose which app each branded button opens on supported remotes. Amazon remotes need one-time setup. Home stays separate. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
 | Screensavers | Move across a screensaver’s actions with Left and Right. Use Up and Down to change rows. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |

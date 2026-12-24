@@ -64,6 +64,24 @@ def patch_remote_buttons(class_paths):
                 '    :remote_buttons_paused')
     main.write_text(text)
 
+    service = class_paths['Lcom/overdevs/at4k/Hra;']
+    disabled = '    and-int/lit8 v0, v0, -0x21'
+    service_text = once(service.read_text(), disabled, """    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/RemoteButtonsActivity;->hasFireMappings(Landroid/content/Context;)Z
+    move-result v1
+    if-eqz v1, :no_app_shortcuts
+    or-int/2addr v0, v3
+    goto :app_shortcuts_ready
+    :no_app_shortcuts
+    and-int/lit8 v0, v0, -0x21
+    :app_shortcuts_ready""")
+    home = '    invoke-static {p1}, Lcom/jeremykenedy/firetv/ui/FactoryHome;->homeKey(Landroid/view/KeyEvent;)V'
+    service.write_text(once(service_text, home, """    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/RemoteButtonsActivity;->filterShortcut(Landroid/content/Context;Landroid/view/KeyEvent;)Z
+    move-result v0
+    if-eqz v0, :normal_key
+    return v0
+    :normal_key
+""" + home))
+
     menu = class_paths['LQ3/M7;']
     text = menu.read_text()
     anchor = '    const-string v4, "Controls_OverrideBack"'

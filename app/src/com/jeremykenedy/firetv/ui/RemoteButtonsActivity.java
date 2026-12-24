@@ -1,6 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
@@ -8,6 +9,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.text.InputFilter;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.EditText;
@@ -26,6 +28,28 @@ public final class RemoteButtonsActivity extends CardActivity {
         "Disney+", "Netflix", "Prime Video", "Hulu", "YouTube", "Amazon Music", "Peacock",
         "Paramount+", "Max", "Other name"
     };
+    private static final RemoteButtons shortcuts = new RemoteButtons();
+    private static boolean listening;
+
+    public static boolean filterShortcut(Context context, KeyEvent event) {
+        if (listening || event == null || !RemoteButtons.eligible(event)
+                || !RemoteButtons.fireRemote(event.getDevice())) return false;
+        return shortcuts.dispatch(context, event, true);
+    }
+
+    public static boolean hasFireMappings(Context context) {
+        for (RemoteButtons.Button button : RemoteButtons.saved(context)) {
+            if (button.vendor == 0x0171 && button.product == 0x0424) return true;
+        }
+        return false;
+    }
+
+    private void refreshFilter() {
+        shortcuts.cancel();
+        if (!HomeControl.useHomeKey(DeviceSettings.prefs(this)))
+            sendBroadcast(new Intent(getPackageName() + ".PREFS_CHANGED").setPackage(getPackageName()));
+    }
+
     private final Handler handler = new Handler();
     private LinearLayout body;
     private TextView status;
@@ -53,7 +77,30 @@ public final class RemoteButtonsActivity extends CardActivity {
         render("Learn a shortcut to choose its app, or test a button without making changes.");
     }
 
+    private void addSlots(InputDevice device, List<RemoteButtons.Button> mappings) {
+        for (int i = 0; i < 4; i++) {
+            final RemoteButtons.Button slot = RemoteButtons.slot(device, i);
+            final String label = "App button " + (i + 1);
+            boolean assigned = false;
+            for (final RemoteButtons.Button saved : mappings) {
+                if (!saved.id.equals(slot.id)) continue;
+                String name = label.equals(saved.label) ? label : label + "  |  " + saved.label;
+                addButton(body, button(name + " opens " + appLabel(saved.app), new View.OnClickListener() {
+                    @Override public void onClick(View view) { edit(saved); }
+                }));
+                assigned = true;
+                break;
+            }
+            if (!assigned) {
+                addButton(body, button(label + "  |  Choose app", new View.OnClickListener() {
+                    @Override public void onClick(View view) { chooseApp(slot, label); }
+                }));
+            }
+        }
+    }
+
     private void render(String message) {
+        listening = false;
         handler.removeCallbacks(tick);
         countdown = null;
         pressed = null;
@@ -70,7 +117,19 @@ public final class RemoteButtonsActivity extends CardActivity {
         });
         addButton(body, test);
         List<RemoteButtons.Button> mappings = RemoteButtons.saved(this);
+        List<String> active = new ArrayList<>();
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice device = InputDevice.getDevice(id);
+            if (!RemoteButtons.fireRemote(device)) continue;
+            if (!FireRemoteLayout.active(device)) {
+                status.setText("Fire TV app buttons need one-time setup. Enable the shortcut layout with ADB before pressing a branded key.");
+                continue;
+            }
+            active.add(device.getDescriptor());
+            addSlots(device, mappings);
+        }
         for (final RemoteButtons.Button saved : mappings) {
+            if (active.contains(saved.descriptor)) continue;
             addButton(body, button(saved.label + " (" + saved.device + ") opens " + appLabel(saved.app), new View.OnClickListener() {
                 @Override public void onClick(View view) { edit(saved); }
             }));
@@ -80,12 +139,15 @@ public final class RemoteButtonsActivity extends CardActivity {
                 @Override public void onClick(View view) { restore(null); }
             }));
         }
-        body.addView(text("Shortcuts work on Fire TV UI Home with menus closed. Some TVs handle branded buttons themselves.", 17, MUTED));
+        body.addView(text(!active.isEmpty() ? "Use Learn to identify a printed button. Unassigned buttons keep their original action."
+                : "Other supported remotes work on Fire TV UI Home with menus closed.", 17, MUTED));
         (testing ? test : learn).requestFocus();
     }
 
     private void begin(boolean test) {
         testing = test;
+        shortcuts.cancel();
+        listening = true;
         body.removeAllViews();
         countdown = text("", 24, focusColor());
         body.addView(countdown);
@@ -94,7 +156,7 @@ public final class RemoteButtonsActivity extends CardActivity {
         body.addView(status);
         body.addView(text(test ? "Testing shows the current app. You can then assign a different app or leave the shortcut unchanged."
                 : "Next, name the button and choose the app it should open.", 18, MUTED));
-        TextView hint = text("If the original app opens, your TV may control that button. Press Back to cancel.", 17, MUTED);
+        TextView hint = text("Back cancels without changing your shortcuts.", 17, MUTED);
         hint.setPadding(0, dp(8), 0, dp(18));
         body.addView(hint);
         TextView cancel = button("Cancel", new View.OnClickListener() {
@@ -118,7 +180,7 @@ public final class RemoteButtonsActivity extends CardActivity {
     private void offerShortcut(final RemoteButtons.Button button) {
         for (RemoteButtons.Button saved : RemoteButtons.saved(this)) {
             if (!saved.id.equals(button.id)) continue;
-            render(saved.label + " on " + saved.device + " opens " + appLabel(saved.app) + " from Home.");
+            render(saved.label + " on " + saved.device + " opens " + appLabel(saved.app) + ".");
             edit(saved);
             return;
         }
@@ -201,7 +263,7 @@ public final class RemoteButtonsActivity extends CardActivity {
         }
         try {
             RemoteButtons.save(this, button, label, button.app);
-            render(label + " opens " + appLabel(button.app) + " from Home.");
+            render(label + " opens " + appLabel(button.app) + ".");
         } catch (RuntimeException failed) {
             error(failed);
         }
@@ -217,10 +279,15 @@ public final class RemoteButtonsActivity extends CardActivity {
                     apps.put(info.activityInfo.packageName, info);
             }
         }
-        final List<String> packages = new ArrayList<>(apps.keySet());
-        Collections.sort(packages, new Comparator<String>() {
+        final List<String> packages = new ArrayList<>();
+        for (String id : LauncherLayout.savedOrder(DeviceSettings.prefs(this)).split(",")) {
+            if (apps.remove(id) != null) packages.add(id);
+        }
+        List<String> remaining = new ArrayList<>(apps.keySet());
+        Collections.sort(remaining, new Comparator<String>() {
             @Override public int compare(String left, String right) { return appLabel(left).compareToIgnoreCase(appLabel(right)); }
         });
+        packages.addAll(remaining);
         if (packages.isEmpty()) { status.setText("No launchable apps found. Nothing was saved."); return; }
         String[] labels = new String[packages.size()];
         for (int i = 0; i < labels.length; i++) labels[i] = appLabel(packages.get(i));
@@ -228,7 +295,8 @@ public final class RemoteButtonsActivity extends CardActivity {
             @Override public void onClick(DialogInterface dialog, int which) {
                 try {
                     RemoteButtons.save(RemoteButtonsActivity.this, button, label, packages.get(which));
-                    render(label + " now opens " + appLabel(packages.get(which)) + " from Home.");
+                    refreshFilter();
+                    render(label + " now opens " + appLabel(packages.get(which)) + ".");
                 }
                 catch (RuntimeException failed) { error(failed); }
             }
@@ -259,6 +327,7 @@ public final class RemoteButtonsActivity extends CardActivity {
                         try {
                             if (button == null) RemoteButtons.restoreAll(RemoteButtonsActivity.this);
                             else RemoteButtons.restore(RemoteButtonsActivity.this, button);
+                            refreshFilter();
                             render(button == null ? "All shortcuts removed." : button.label + " shortcut removed.");
                         } catch (RuntimeException failed) { error(failed); }
                     }

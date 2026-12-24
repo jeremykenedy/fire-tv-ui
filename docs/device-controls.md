@@ -24,19 +24,35 @@ From **Layout and focus**, press **Back** to highlight the same row in UI settin
 
 ## Remote buttons
 
-Open **Settings > Remote controls > Remote buttons** to choose an app for a supported physical app shortcut. Mappings apply while Fire TV UI Home has focus and its menus are closed. They do not remap buttons inside other apps or provide system-wide interception. Some TVs handle branded buttons before the launcher can receive them.
+Open **Settings > Remote controls > Remote buttons**. Use **Learn a button** when you know the printed name, or choose **App button 1** through **App button 4** if you know the slot. The numbers refer to the remote's app keys. Printed names and positions can vary.
 
-1. Select **Test a button**. During the 15-second countdown, press and release a printed app button. If the button is available, choose **Assign app** or **Done**. If it already has an app, you can change the app, rename the button or restore the original action.
-2. Choose the name printed on the button or **Other name** to type it. Choose an installed app to save your assignment. For example, a detected Disney+ button can open Plex if Plex is installed. The printed name only labels the detected button. You can also start with **Learn a button**.
-3. Close the menus and press the button from Home. Check that only your chosen app opens.
+<table>
+  <tr>
+    <td><img src="../art/screenshots/remote-buttons-code285-fire-tv-1920.png" alt="Four app buttons with Disney+ assigned to Plex"><br>Choose a button</td>
+    <td><img src="../art/screenshots/remote-picker-code285-fire-tv-1920.png" alt="Installed apps for the Disney+ button with Plex selected"><br>Choose an app</td>
+    <td><img src="../art/screenshots/remote-assignment-code285-fire-tv-1920.png" alt="Test shows Disney+ opens Plex with options to change or restore it"><br>Test or change the assignment</td>
+  </tr>
+</table>
 
-**Cancel** and Back return to the action you selected. If the original app opens before the launcher detects the press, the TV handled that button. Picking a name cannot override it. If the countdown expires, try another app button. Listening stops without changing your shortcuts.
+### One-time setup for Amazon remotes
 
-Select a saved button to choose another app, **Change button name** or **Restore factory**. **Restore all** appears after you save a shortcut and removes only the launcher's button mappings. Both leave original apps and other settings in place; verify the original button action afterward. Mappings are local to that remote/device and are outside portable backups and named appearance setups. Power, volume, voice, Home and navigation buttons are not repurposed.
+Fire OS normally opens the factory app before Learn or Test can see the press. The optional layout supports the four APP keys on Amazon remotes with vendor ID `0171` and product ID `0424`. It leaves Home, voice, power, volume, navigation and media controls alone. It requires a paired, awake remote, Fire TV UI 1.146.0 or later and an authorized ADB connection. Run this on a computer with the TV connected. Replace `YOUR_TV_IP` with its address.
 
-The launcher recognizes Android app shortcut keys. On the Google Reference RCU (vendor 0957, product 0031), it also recognizes the YouTube and Netflix buttons when Android delivers them as BUTTON_3 and BUTTON_4. Those button numbers on other controllers remain unchanged.
+```sh
+adb -s YOUR_TV_IP:5555 shell 'CLASSPATH=$(pm path com.jeremykenedy.firetv.ui | head -1 | cut -d: -f2) app_process /system/bin com.jeremykenedy.firetv.ui.FireRemoteLayout enable'
+```
 
-Tests with a simulated remote on Android TV verified learning, launch from Home, persistence after restart and both reset options. On a Fire OS 8 TV, a simulated Disney+ press opened the Amazon Appstore during both Learn and Test. The launcher never received the press. [Amazon documents this limitation for branded buttons](https://developer.amazon.com/docs/fire-tv/remote-input#buttons). A physical Disney+ to Plex remap remains unverified.
+Wait for `Fire TV app shortcuts enabled`, then reopen Remote buttons. No computer connection is needed during use. Replace `enable` with `status` to check the layout or `disable` to remove it without deleting your saved assignments. The setup leaves another selected layout in place. If the TV cannot apply the layout or you only see a setup message, do not press a branded key to learn it. The TV can still open its original app.
+
+### Choose and check an app
+
+1. Choose **Learn a button**. Press and release the shortcut within 15 seconds. Choose the printed name, such as **Disney+**, or type a name. Choose an installed app, such as **Plex**. The name labels the button you pressed.
+2. Choose **Test a button** and press the same shortcut. The current assignment appears without launching either app. **Back** cancels. To change a saved shortcut, choose **Choose another app**, **Change button name** or **Restore factory**.
+3. Return to Home and press the shortcut. With the launcher's accessibility key service active, mapped Fire TV buttons can also open apps outside Home. When the service is off, use Fire TV UI Home with menus closed. An unassigned key falls back to its original action if the foreground app does not handle it.
+
+**Restore all** clears the launcher's button assignments. It keeps the optional layout available for Learn and Test. Mappings are local to each remote on each TV and are excluded from portable backups and named setups.
+
+Other Android TV remotes can still use app keys delivered to Fire TV UI Home. The Google Reference RCU (0957:0031) also supports YouTube and Netflix when delivered as BUTTON_3 and BUTTON_4. These controls do not reassign gamepad buttons.
 
 ## Screensavers
 

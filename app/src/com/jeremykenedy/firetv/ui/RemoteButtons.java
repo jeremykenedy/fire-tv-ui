@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Foreground shortcuts for app keys actually delivered by a hardware device. */
+/** App shortcuts are tied to the hardware that sent them. */
 public final class RemoteButtons {
     private static final String PREFIX = "button:";
     private static final String[] FIELDS = {"app", "label", "descriptor", "device", "vendor", "product", "code"};
@@ -47,15 +47,31 @@ public final class RemoteButtons {
         return code == KeyEvent.KEYCODE_BUTTON_3 || code == KeyEvent.KEYCODE_BUTTON_4;
     }
 
+    private static boolean fireCode(int code) {
+        return code >= KeyEvent.KEYCODE_F9 && code <= KeyEvent.KEYCODE_F12;
+    }
+
+    public static boolean fireRemote(InputDevice device) {
+        return device != null && !device.isVirtual() && device.getVendorId() == 0x0171
+                && device.getProductId() == 0x0424;
+    }
+
     private static boolean supported(int code, int vendor, int product) {
+        if (vendor == 0x0171 && product == 0x0424) return fireCode(code);
         return standardShortcut(code) || (referenceShortcut(code) && vendor == 0x0957 && product == 0x0031);
     }
 
     public static boolean eligible(KeyEvent event) {
         int code = event.getKeyCode();
-        if (!referenceShortcut(code)) return standardShortcut(code);
+        if (!standardShortcut(code) && !referenceShortcut(code) && !fireCode(code)) return false;
         InputDevice device = event.getDevice();
+        if (fireCode(code)) return fireRemote(device) && event.getScanCode() == 744 + code - KeyEvent.KEYCODE_F9;
         return device != null && supported(code, device.getVendorId(), device.getProductId());
+    }
+
+    public static Button slot(InputDevice device, int index) {
+        if (!fireRemote(device) || index < 0 || index >= 4) throw new IllegalArgumentException("Unknown shortcut");
+        return identify(device, KeyEvent.KEYCODE_F9 + index);
     }
 
     public static Button received(KeyEvent event) {
@@ -64,11 +80,15 @@ public final class RemoteButtons {
         InputDevice device = event.getDevice();
         if (device == null || device.isVirtual() || device.getDescriptor() == null
                 || device.getDescriptor().trim().isEmpty()) return null;
+        return identify(device, event.getKeyCode());
+    }
+
+    private static Button identify(InputDevice device, int code) {
         String descriptor = device.getDescriptor();
         int vendor = device.getVendorId(), product = device.getProductId();
         String identity = descriptor + ":" + vendor + ":" + product;
-        return new Button(PREFIX + hash(identity) + ":" + event.getKeyCode() + ":",
-                descriptor, device.getName(), vendor, product, event.getKeyCode());
+        return new Button(PREFIX + hash(identity) + ":" + code + ":",
+                descriptor, device.getName(), vendor, product, code);
     }
 
     private static String hash(String value) {

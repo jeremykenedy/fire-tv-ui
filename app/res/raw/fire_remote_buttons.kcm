@@ -1,0 +1,24 @@
+type OVERLAY
+
+# Only the four APP keys on the Amazon 0171:0424 remote.
+map key 744 F9
+map key 745 F10
+map key 746 F11
+map key 747 F12
+
+key F9 {
+    label: '1'
+    base: fallback APP_1
+}
+key F10 {
+    label: '2'
+    base: fallback APP_2
+}
+key F11 {
+    label: '3'
+    base: fallback APP_3
+}
+key F12 {
+    label: '4'
+    base: fallback APP_4
+}

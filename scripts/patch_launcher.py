@@ -1716,6 +1716,21 @@ def patch_manifest(decoded):
         ANDROID + 'screenOrientation': 'landscape',
         ANDROID + 'theme': '@android:style/Theme.Translucent.NoTitleBar',
     })
+    for resource in ('xml/fire_remote_layouts.xml', 'raw/fire_remote_buttons.kcm'):
+        target = decoded / 'res' / resource
+        target.parent.mkdir(exist_ok=True)
+        shutil.copy(ROOT / 'app/res' / resource, target)
+    layouts = ET.SubElement(app, 'receiver', {
+        ANDROID + 'name': CONFIG['package'] + '.FireRemoteLayout',
+        ANDROID + 'exported': 'true',
+    })
+    ET.SubElement(ET.SubElement(layouts, 'intent-filter'), 'action', {
+        ANDROID + 'name': 'android.hardware.input.action.QUERY_KEYBOARD_LAYOUTS',
+    })
+    ET.SubElement(layouts, 'meta-data', {
+        ANDROID + 'name': 'android.hardware.input.metadata.KEYBOARD_LAYOUTS',
+        ANDROID + 'resource': '@xml/fire_remote_layouts',
+    })
     for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,

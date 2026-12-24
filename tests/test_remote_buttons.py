@@ -44,8 +44,8 @@ public class InputDevice {public int id=9,vendor=100,product=200;public boolean 
 ''',
             'android/view/KeyEvent.java': '''package android.view;
 public class KeyEvent {
- public static final int KEYCODE_BUTTON_3=190,KEYCODE_BUTTON_4=191,KEYCODE_VIDEO_APP_1=289,KEYCODE_FEATURED_APP_4=300,FLAG_FROM_SYSTEM=8,ACTION_DOWN=0,ACTION_UP=1;
- public int code,action,repeat,flags=8;public long time=10;public boolean canceled;public InputDevice device;
+ public static final int KEYCODE_F9=139,KEYCODE_F12=142,KEYCODE_BUTTON_3=190,KEYCODE_BUTTON_4=191,KEYCODE_VIDEO_APP_1=289,KEYCODE_FEATURED_APP_4=300,FLAG_FROM_SYSTEM=8,ACTION_DOWN=0,ACTION_UP=1;
+ public int code,action,repeat,flags=8,scan;public int getScanCode(){return scan;}public long time=10;public boolean canceled;public InputDevice device;
  public KeyEvent(InputDevice d,int c,int a){device=d;code=c;action=a;}public int getKeyCode(){return code;}public int getAction(){return action;}public int getDeviceId(){return device==null?-1:device.id;}public int getFlags(){return flags;}public InputDevice getDevice(){return device;}public int getRepeatCount(){return repeat;}public long getDownTime(){return time;}public boolean isCanceled(){return canceled;}
 }''',
             'android/widget/Toast.java': '''package android.widget;
@@ -63,6 +63,24 @@ public class RemoteButtonsTest {
  for(int code:new int[]{3,4,19,20,21,22,23,24,25,26,79,82,84,85,164,177,219,231,288,301,308}){
   KeyEvent key=new KeyEvent(a,code,0);check(RemoteButtons.received(key)==null,"Protected key was learned: "+code);check(!dispatch.dispatch(context,key,true),"Protected key consumed: "+code);
  }
+ InputDevice fire=new InputDevice();fire.vendor=0x0171;fire.product=0x0424;
+ for(int i=0;i<4;i++){
+  KeyEvent start=new KeyEvent(fire,139+i,0),end=new KeyEvent(fire,139+i,1);
+  start.scan=end.scan=744+i;
+  RemoteButtons.Button slot=RemoteButtons.slot(fire,i);
+  check(slot.id.equals(RemoteButtons.received(start).id),"Manual and learned buttons differ");
+  check(!dispatch.dispatch(context,start,true),"Unassigned app key swallowed");
+  RemoteButtons.save(context,slot,"App "+i,i==2?"app.two":"app.one");
+  check(dispatch.dispatch(context,start,true)&&dispatch.dispatch(context,end,true),"App button missed");
+  start.scan=748;check(RemoteButtons.received(start)==null,"Recents intercepted");
+  start.scan=744+i;start.device=a;check(RemoteButtons.received(start)==null,"Keyboard F key intercepted");
+  start.device=fire;
+  for(int other:new int[]{3,4,24,26,82,219,290+i,293+i,139+(i+1)%4}){
+   start.code=other;check(RemoteButtons.received(start)==null,"Incorrect code accepted on Fire remote");
+  }
+ }
+ check(context.launched.equals(Arrays.asList("app.one","app.one","app.two","app.one")),"Wrong branded app");
+ RemoteButtons.restoreAll(context);context.launched.clear();
  InputDevice reference=new InputDevice();reference.vendor=0x0957;reference.product=0x0031;
  for(int code:new int[]{190,191}){
   KeyEvent start=new KeyEvent(reference,code,0),end=new KeyEvent(reference,code,1);
