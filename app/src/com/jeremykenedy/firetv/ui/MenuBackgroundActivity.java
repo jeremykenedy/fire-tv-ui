@@ -1,12 +1,15 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -19,6 +22,7 @@ public final class MenuBackgroundActivity extends CardActivity {
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;
     private LinearLayout body;
+    private Dialog fullPreview;
 
     public static void open(Context context) {
         context.startActivity(new Intent(context, MenuBackgroundActivity.class));
@@ -118,20 +122,93 @@ public final class MenuBackgroundActivity extends CardActivity {
                     choices[i] = labels[order[i]];
                     if (order[i] == selected) current = i;
                 }
-                AlertDialog picker = new AlertDialog.Builder(MenuBackgroundActivity.this).setTitle(title + " (Left/Right to page)")
-                        .setSingleChoiceItems(choices, current, new DialogInterface.OnClickListener() {
+                final DialogInterface.OnClickListener apply = new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         if (commit(DeviceSettings.prefs(MenuBackgroundActivity.this).edit().putString(key, values[order[which]]))) {
                             dialog.dismiss(); view.requestFocus();
                         }
                     }
-                }).setNegativeButton("Cancel", null).show();
+                };
+                final AlertDialog picker = new AlertDialog.Builder(MenuBackgroundActivity.this)
+                        .setTitle(title + " (Menu to preview, Left/Right to page)")
+                        .setSingleChoiceItems(choices, current, apply)
+                        .setNegativeButton("Cancel", null).show();
                 RemotePaging.enable(picker);
+                picker.setOnKeyListener(new DialogInterface.OnKeyListener() {
+                    @Override public boolean onKey(DialogInterface dialog, int code, KeyEvent event) {
+                        if (code != KeyEvent.KEYCODE_MENU && code != KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) return false;
+                        int row = picker.getListView().getSelectedItemPosition();
+                        if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && row >= 0) {
+                            browse(picker, row, MenuBackgroundOptions.OVERLAY.equals(key), choices, order, apply);
+                        }
+                        return true;
+                    }
+                });
             }
         });
         control.setTag(key);
         addButton(body, control);
         return control;
+    }
+
+    private void browse(final AlertDialog picker, final int row, final boolean isOverlay,
+            final String[] choices, final int[] order, final DialogInterface.OnClickListener apply) {
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Material_NoActionBar_Fullscreen);
+        fullPreview = dialog;
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(Color.rgb(34, 40, 51));
+        MenuBackgroundView base = new MenuBackgroundView(this, false);
+        MenuBackgroundView top = new MenuBackgroundView(this, false, true);
+        screen.addView(base);
+        screen.addView(top);
+        final MenuBackgroundView layer = isOverlay ? top : base;
+        (isOverlay ? base : top).menuResumed(true);
+        final TextView caption = text("", 18, Color.WHITE);
+        caption.setGravity(Gravity.CENTER);
+        caption.setBackground(background(0xe010141a, 12));
+        caption.setPadding(dp(24), dp(10), dp(24), dp(10));
+        FrameLayout.LayoutParams placement = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        placement.bottomMargin = dp(24);
+        screen.addView(caption, placement);
+
+        class Browser implements View.OnClickListener, View.OnKeyListener {
+            int index = row;
+
+            void show(int next) {
+                index = (next + order.length) % order.length;
+                layer.previewStyle(order[index]);
+                caption.setText((isOverlay ? "Overlay" : "Background") + "   " + (index + 1) + " / " + order.length
+                        + "     " + choices[index] + "\nLeft/Right to browse     Select to apply     Back to cancel");
+            }
+
+            @Override public boolean onKey(View view, int code, KeyEvent event) {
+                if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    show(index + (code == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1));
+                }
+                return true;
+            }
+
+            @Override public void onClick(View view) {
+                dialog.dismiss();
+                apply.onClick(picker, index);
+            }
+        }
+        final Browser browser = new Browser();
+        browser.show(row);
+        screen.setFocusable(true);
+        screen.setOnKeyListener(browser);
+        screen.setOnClickListener(browser);
+        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override public void onDismiss(DialogInterface dismissed) {
+                fullPreview = null;
+                if (picker.isShowing()) picker.getListView().setSelection(browser.index);
+            }
+        });
+        dialog.setContentView(screen);
+        dialog.getWindow().setLayout(-1, -1);
+        dialog.show();
+        screen.requestFocus();
     }
 
     private TextView motion(LinearLayout body, final String key) {
@@ -338,6 +415,7 @@ public final class MenuBackgroundActivity extends CardActivity {
         super.onResume(); preview.menuResumed(true); overlayPreview.menuResumed(true);
     }
     @Override protected void onPause() {
+        if (fullPreview != null) fullPreview.dismiss();
         preview.menuResumed(false); overlayPreview.menuResumed(false); super.onPause();
     }
 }

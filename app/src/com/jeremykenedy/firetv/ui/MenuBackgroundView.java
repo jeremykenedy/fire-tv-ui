@@ -110,9 +110,19 @@ public final class MenuBackgroundView extends View {
         updateRunning();
     }
 
+    void previewStyle(int choice) {
+        settingsResumed = true;
+        reload(choice);
+        updateRunning();
+    }
+
     private void reload() {
+        reload(-1);
+    }
+
+    private void reload(int choice) {
         android.content.SharedPreferences prefs = DeviceSettings.prefs(getContext());
-        style = MenuBackgroundOptions.style(prefs.getString(overlay
+        style = choice >= 0 ? choice : MenuBackgroundOptions.style(prefs.getString(overlay
                 ? MenuBackgroundOptions.OVERLAY : MenuBackgroundOptions.STYLE, "off"));
         speed = MenuBackgroundOptions.speed(prefs.getInt(overlay
                 ? MenuBackgroundOptions.OVERLAY_SPEED : MenuBackgroundOptions.SPEED, 50));

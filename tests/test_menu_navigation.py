@@ -103,6 +103,14 @@ class MenuNavigationChecks(unittest.TestCase):
         direction = '21' if first.find(".//node[@text='Juneteenth scene']") is not None else '22'
         self.adb('shell', 'input', 'keyevent', direction)
         after = self.screen()
+        self.adb('shell', 'input', 'keyevent', '82')
+        caption = self.screen().find(".//node[@class='android.widget.TextView']").get('text')
+        self.assertIn('Select to apply', caption)
+        self.adb('shell', 'input', 'keyevent', '22')
+        changed = self.screen().find(".//node[@class='android.widget.TextView']").get('text')
+        self.assertNotEqual(caption, changed)
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.assertNotIn('Select to apply', ' '.join(n.get('text', '') for n in self.screen().iter('node')))
         self.assertNotEqual([n.get('text') for n in first.iter('node')],
                             [n.get('text') for n in after.iter('node')])
         self.adb('shell', 'input', 'keyevent', '4')

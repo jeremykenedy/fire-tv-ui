@@ -8,6 +8,22 @@ Each layer has its own choice of effect, still or animated mode, speed, density 
 
 The animated effects are also available as overlays. Contour field adds softly moving contour lines; Firefly drift adds small warm lights over a dark green background. Additional motifs are falling snow, drifting snowflakes, falling leaves, falling hearts, floating hearts, drifting petals and floating lights. These are native vector and light effects scaled to the display, with independent particle positions and motion. There is no text or watermark in a rendered scene.
 
+## Full screen previews
+
+Highlight a **Background** or **Overlay** and press **Menu**. If your remote has no Menu button, try **Play/Pause**. Left and Right cycle through the effects. The number at the bottom shows your position in the list.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/background-preview-picker-code254-api34.png" alt="Highlight an effect and press Menu"><br>Highlight an effect and press Menu</td>
+    <td><img src="../art/screenshots/background-preview-lake-code254-api34.png" alt="Preview Moonlit Lake"><br>Preview Moonlit Lake</td>
+    <td><img src="../art/screenshots/background-preview-combined-code254-api34.png" alt="Quiet particles over Moonlit Lake"><br>Quiet particles over Moonlit Lake</td>
+  </tr>
+</table>
+
+Press **Select** to apply the effect you see. **Back** returns to its row without saving. The checkmark stays on the saved choice. Press Back again to leave the list.
+
+The preview uses your current colors, motion settings and other layer. When the background is Off, a neutral color takes the place of your wallpaper.
+
 ## Moonlit Lake
 
 Choose **Background > Moonlit Lake** for a dusk sky, mountains and pine trees reflected in the lake. To see your own wallpaper through the scene, set **Background** to Off and choose **Overlay > Moonlit Lake**. Set **Overlay opacity** to control how much of the scene you see.

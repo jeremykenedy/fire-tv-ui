@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.122.0 Full screen background previews](releases/v1.122.0.md)
+
 - [Fire TV UI 1.121.0 Read release notes in Updates](releases/v1.121.0.md)
 
 - [Fire TV UI 1.120.0 App PINs in Quick Actions](releases/v1.120.0.md)
