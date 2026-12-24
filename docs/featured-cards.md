@@ -153,6 +153,22 @@ Choose **Open** in a personal card's controls. The launcher checks the server an
 
 The item screen shows available saved progress, **Request title details in Plex**, and **Hide this movie**, **Hide this show**, or **Hide this episode** when the server identifies the item type. **Hide this item** remains available while metadata loads or is unavailable. Hiding saves that exact published item and returns Home. For a verified Plex show or episode, **Hide entire show** also hides the show and its episodes, including episodes published later. The rule uses the Plex server and series identity, never a title match. Existing published episodes are checked before the rule is saved; if they cannot be verified, individual hiding remains available. **Hidden cards** lists the show by name even when its feed is unavailable. Restoring the entire show preserves episodes you hid individually. Other providers retain their individual-title controls. **Hide all cards from Plex** hides Plex recommendations and personal Plex feeds while preserving other services. **Plex feed settings** opens the existing feed controls. It does not offer an unverified automatic Resume action. Plex may request a household profile selection before opening the item. The installed Plex app may consume an external item request while selecting a household profile and return to Plex Home. Automatic card-to-item handoff and offset resume are not verified on that version. The original TV check confirmed playback only after manually choosing the matching Continue Watching item inside Plex. Other installed Plex versions may behave differently.
 
+## Plex recent additions widget
+
+Enable **Preferences > UI settings > Widgets** and return to Home. Choose **Add Widget > Plex recent additions** and select **Add** or **Add Small**. If this TV needs a connection, open the widget and select **Plex setup**. Follow the [personal server instructions](#personal-plex-server).
+
+The widget checks the saved server account independently of the Recently Added card feed. It shows the first visible title and the number of visible results from the latest 12 entries. Select the widget to browse them in server order. Choose an item to see its details. Press Back to return to the list.
+
+Home checks once a minute while active. **Refresh additions** requests a fresh list. If the server is unavailable or its identity changes, verify the saved connection and select **Retry**. Home respects hidden titles, hidden shows and the Plex card visibility setting. Use **Widget privacy** to display counts or hide the preview.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-recent-picker-code236-api34.png" alt="Plex recent additions in Add a widget"><br>Plex recent additions in Add a widget</td>
+    <td><img src="../art/screenshots/plex-recent-noaccount-code236-api34.png" alt="Plex setup selected on a TV with no saved server"><br>Plex setup selected on a TV with no saved server</td>
+    <td><img src="../art/screenshots/plex-recent-setup-code236-api34.png" alt="Connect your Plex server"><br>Connect your Plex server</td>
+  </tr>
+</table>
+
 ## Check saved Plex access
 
 Open **Your Plex library cards** and choose **Check saved Plex access**. The check uses the server saved on this TV. Editing the address field alone does not change that connection. You can run this after an update without refreshing or replacing your Home cards.

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.104.0 Plex recent additions widget](releases/v1.104.0.md)
+
 - [Fire TV UI 1.103.0 Separate Plex viewer filters by feed](releases/v1.103.0.md)
 
 - [Fire TV UI 1.102.0 Choose how Plex groups new titles](releases/v1.102.0.md)
