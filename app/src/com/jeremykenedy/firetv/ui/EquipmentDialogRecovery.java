@@ -12,6 +12,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 
 /** Reopens only the exact Equipment Control error after remote recognition returns. */
 final class EquipmentDialogRecovery {
+    static final String ACTION = "com.amazon.tv.oobe.settings.ACTION.DEVICE_CONTROL";
+    private static final String PACKAGE = "com.amazon.tv.devicecontrolsettings";
     private final AccessibilityService service;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private long receiverRetryAt;
@@ -21,6 +23,10 @@ final class EquipmentDialogRecovery {
             recover();
         }
     };
+
+    static Intent settingsIntent() {
+        return new Intent(ACTION, Uri.parse("devicecontrolsettings://")).setPackage(PACKAGE);
+    }
 
     EquipmentDialogRecovery(AccessibilityService service) {
         this.service = service;
@@ -42,7 +48,7 @@ final class EquipmentDialogRecovery {
         }
         try {
             String pkg = String.valueOf(root.getPackageName());
-            if ("com.amazon.tv.devicecontrolsettings".equals(pkg)) {
+            if (PACKAGE.equals(pkg)) {
                 recoverReceiver(root);
             }
         } finally {
@@ -51,7 +57,7 @@ final class EquipmentDialogRecovery {
     }
 
     private void recoverReceiver(AccessibilityNodeInfo root) {
-        String prefix = "com.amazon.tv.devicecontrolsettings:id/";
+        String prefix = PACKAGE + ":id/";
         if (!hasText(root, prefix + "txt_dialog_title", "Equipment Control is not available")
                 || !hasText(root, prefix + "txt_dialog_message",
                         "Your current Fire TV remote does not support Equipment Control.")) {
@@ -69,8 +75,7 @@ final class EquipmentDialogRecovery {
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                Intent intent = new Intent("com.amazon.tv.oobe.settings.ACTION.DEVICE_CONTROL",
-                        Uri.parse("devicecontrolsettings://"));
+                Intent intent = settingsIntent();
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (intent.resolveActivity(service.getPackageManager()) != null) {
                     try {

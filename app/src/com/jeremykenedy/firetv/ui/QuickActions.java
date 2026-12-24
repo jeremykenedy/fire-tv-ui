@@ -31,6 +31,7 @@ final class QuickActions {
         settings.put(Settings.ACTION_DISPLAY_SETTINGS, "Display settings");
         settings.put(Settings.ACTION_ACCESSIBILITY_SETTINGS, "Accessibility settings");
         settings.put(Settings.ACTION_APPLICATION_SETTINGS, "App settings");
+        settings.put(EquipmentDialogRecovery.ACTION, "Equipment Control");
     }
 
     List<String> selected() {
@@ -54,7 +55,9 @@ final class QuickActions {
     }
 
     Intent resolve(String key) {
-        Intent intent = settings.containsKey(key) ? new Intent(key) : RemoteButtons.launchIntent(context, key);
+        Intent intent;
+        if (EquipmentDialogRecovery.ACTION.equals(key)) intent = EquipmentDialogRecovery.settingsIntent();
+        else intent = settings.containsKey(key) ? new Intent(key) : RemoteButtons.launchIntent(context, key);
         if (intent == null) return null;
         ResolveInfo match = context.getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
         ActivityInfo info = match == null ? null : match.activityInfo;
