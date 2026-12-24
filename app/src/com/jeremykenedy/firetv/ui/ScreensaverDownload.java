@@ -126,7 +126,10 @@ final class ScreensaverDownload {
                 }
                 int signatureFlags = Build.VERSION.SDK_INT >= 28
                         ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-                PackageInfo pkg = context.getPackageManager().getPackageArchiveInfo(file.getPath(), signatureFlags);
+                // Fire OS 7 only populates archive SigningInfo when both flags are requested.
+                int archiveFlags = signatureFlags;
+                if (Build.VERSION.SDK_INT == 28) archiveFlags |= PackageManager.GET_SIGNATURES;
+                PackageInfo pkg = context.getPackageManager().getPackageArchiveInfo(file.getPath(), archiveFlags);
                 if (pkg == null || !entry.pkg.equals(pkg.packageName)) {
                     throw new IllegalStateException("The APK contains a different package. It was not installed.");
                 }

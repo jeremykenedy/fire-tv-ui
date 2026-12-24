@@ -6,7 +6,7 @@
 
 The original Home layout above was captured on a physical Fire TV running 1.4.1. Your installed apps, inputs and saved order determine which tiles appear.
 
-[Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Update All on Android TV](updates.md#update-all)
+[Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
 <details>
 <summary>Historical screenshots and test captures</summary>

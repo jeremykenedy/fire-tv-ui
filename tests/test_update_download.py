@@ -40,7 +40,17 @@ public class PackageInfo {
 public class PackageManager {
  public static final int GET_SIGNATURES=64,GET_SIGNING_CERTIFICATES=134217728;
  public static PackageInfo installed,archive;
- public PackageInfo getPackageArchiveInfo(String path,int flags){return archive;}
+ public PackageInfo getPackageArchiveInfo(String path,int flags){
+  if(android.os.Build.VERSION.SDK_INT==28 && archive!=null
+      && (flags & GET_SIGNATURES)==0){
+   PackageInfo unsigned=new PackageInfo();
+   unsigned.packageName=archive.packageName;
+   unsigned.versionCode=archive.versionCode;
+   unsigned.versionName=archive.versionName;
+   return unsigned;
+  }
+  return archive;
+ }
  public PackageInfo getPackageInfo(String name,int flags) throws NameNotFoundException {
   if(installed==null)throw new NameNotFoundException();return installed;
  }

@@ -95,6 +95,16 @@ public final class UpdateDownloadTest {
         PackageManager.archive=pkg(2,(byte)1); PackageManager.archive.signingInfo=null; reject(entry);
         PackageManager.archive=pkg(2,(byte)1); reject(entry("0".repeat(64),3));
         reject(entry(digest.toString(),2)); reject(entry(digest.toString(),4));
+        Build.VERSION.SDK_INT=28;
+        PackageManager.archive=pkg(2,(byte)1);
+        if (ScreensaverDownload.inspectRelease(context,entry).versionCode!=2) throw new AssertionError();
+        accepted=ScreensaverDownload.download(context,entry,percent -> { }); accepted.delete(); checks++;
+        PackageManager.archive=pkg(2,(byte)2);
+        PackageManager.archive.signatures=PackageManager.installed.signatures;
+        rejectInspection(entry);
+        reject(entry);
+        PackageManager.archive=pkg(2,(byte)1); PackageManager.archive.signingInfo=null; reject(entry);
+        PackageManager.archive=pkg(2,(byte)1);
         Build.VERSION.SDK_INT=27;
         accepted=ScreensaverDownload.download(context,entry,percent -> { }); accepted.delete(); checks++;
         PackageManager.archive.signatures=new Signature[0]; reject(entry);

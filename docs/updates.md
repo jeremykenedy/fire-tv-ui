@@ -2,9 +2,23 @@
 
 Open **Settings > Updates** (also available through Advanced), or **Screensavers > Install screensavers > Check for updates to installed apps**. Select **Check for updates** to request stable published releases. The screen includes Fire TV UI and installed catalog screensavers, launchers and IPTV apps. Other discovered DreamServices show an unavailable publisher source rather than an invented update status.
 
+## Checking one app
+
+Select **Check this app** beside the app name. The result appears on the same row. Press **Right** for release details or move up to **Update All** to install the available updates. To install just one update, reopen Updates and check only that app.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-item-code279-api34.png" alt="Check one app"><br>Check one app</td>
+    <td><img src="../art/screenshots/updates-checked-code279-api34.png" alt="See the checked version"><br>See the checked version</td>
+    <td><img src="../art/screenshots/updates-details-code279-api34.png" alt="Move right for release details"><br>Move right for release details</td>
+  </tr>
+</table>
+
+If an older Fire OS 7 installation reports a different signing certificate during a check, follow the [upgrade instructions](installation.md#updating). Keep the installed app and its data if Android rejects the update.
+
 ## Update All
 
-Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. Its count includes every available update from completed checks. Review the list and select **Update All** to begin. To update just one app, reopen Updates and check only that app.
+Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. Its count includes every available update from completed checks. Review the list and select **Update All** to begin.
 
 <table>
   <tr>
