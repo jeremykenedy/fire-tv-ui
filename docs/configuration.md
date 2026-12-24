@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -471,6 +471,22 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 **Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
+## Commute and transit
+
+Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Commute and transit**. Each tile has its own trip. Open the tile, choose one or more **Arrival days** and select **Apply**. Use Left and Right to set the arrival time in 24-hour format, the trip duration in minutes and your travel mode. Include waiting time in the duration. Choose **Save trip**. Back discards edits.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/commute-choose-code242-api34.png" alt="Choose arrival days"><br>Choose arrival days</td>
+    <td><img src="../art/screenshots/commute-plan-code242-api34.png" alt="Review the departure and arrival times"><br>Review the departure and arrival times</td>
+    <td><img src="../art/screenshots/commute-home-code242-api34.png" alt="Departure countdown on Home"><br>Departure countdown on Home</td>
+  </tr>
+</table>
+
+Home counts down to departure in the TV’s time zone. A trip can start the evening before the selected arrival day. This is a personal schedule based on your estimate. It does not check traffic or live departures. **Clear trip** removes the schedule and both stops from this widget.
+
+For optional directions, fill in **From** and **To** below the save button. Choose **Open directions** and confirm to send those stops and the selected mode to [Google Maps](https://developers.google.com/maps/documentation/urls/get-started#directions-action) or a browser. Maps results do not change the countdown. Anyone with the remote can read saved stops in the editor. Home omits both stops. Either restricted [Widget privacy](#widget-privacy) mode covers the countdown.
 
 ## Package tracking
 

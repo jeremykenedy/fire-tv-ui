@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.110.0 Commute and transit](releases/v1.110.0.md)
+
 - [Fire TV UI 1.109.0 Package tracking](releases/v1.109.0.md)
 
 - [Fire TV UI 1.108.0 Nature webcams](releases/v1.108.0.md)

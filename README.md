@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.109.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.109.0) | [Upgrade guide](docs/releases/v1.109.0.md)
+[Download Fire TV UI 1.110.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.110.0) | [Upgrade guide](docs/releases/v1.110.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -105,6 +105,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Calendar Agenda | Show the next event time and open a seven-day agenda for one calendar on your TV. | [Calendar Agenda](docs/configuration.md#calendar-agenda) |
 | Air Quality and UV | See air quality and UV estimates for a city, plus seasonal pollen where available. | [Air Quality and UV](docs/configuration.md#air-quality-and-uv) |
 | Trivia | Play five offline questions with the remote and see an explanation after each answer. | [Trivia](docs/configuration.md#trivia) |
+| Commute and transit | Count down to departure and open optional directions. | [Trip setup](docs/configuration.md#commute-and-transit) |
 | Package tracking | Save deliveries, set expected dates and open carrier tracking. | [Package tracking](docs/configuration.md#package-tracking) |
 | Nature webcams | See recent snapshots from four Glacier National Park cameras. | [Nature webcams](docs/configuration.md#nature-webcams) |
 | Weather Radar | Choose a regional National Weather Service radar map and open it for a larger view. | [Weather Radar](docs/configuration.md#weather-radar) |
