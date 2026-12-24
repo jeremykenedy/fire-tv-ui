@@ -32,6 +32,11 @@ public final class QuickActionsActivity extends CardActivity {
         if (actions != null) render();
     }
 
+    @Override protected void onPause() {
+        AppPin.dismiss(this);
+        super.onPause();
+    }
+
     private void render() {
         body.removeAllViews();
         List<String> selected = actions.selected();
@@ -84,7 +89,7 @@ public final class QuickActionsActivity extends CardActivity {
         try {
             Intent intent = actions.resolve(key);
             if (intent != null) {
-                startActivity(intent);
+                if (!AppPin.prompt(this, intent)) startActivity(intent);
                 return;
             }
         } catch (RuntimeException unavailable) {
