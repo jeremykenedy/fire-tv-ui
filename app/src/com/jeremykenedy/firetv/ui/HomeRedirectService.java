@@ -1,6 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
@@ -86,10 +87,68 @@ public class HomeRedirectService extends AccessibilityService {
         }
     };
 
+    // An APK replacement can reconnect the service after Amazon Home is already visible.
+    private boolean temporaryWindows;
+    private final Runnable recoverHome = new Runnable() {
+        @Override public void run() {
+            try {
+                if (!amazonHomeVisible()) return;
+            } finally {
+                endRecovery();
+            }
+            homePackage = AMAZON_LAUNCHER;
+            openTargetLauncher();
+        }
+    };
+
+    private boolean amazonHomeVisible() {
+        PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
+        if (power == null || !power.isInteractive() || !HomeControl.wanted(this)) return false;
+        AccessibilityNodeInfo root = getRootInActiveWindow();
+        if (root == null) return false;
+        try {
+            return AMAZON_LAUNCHER.equals(String.valueOf(root.getPackageName()))
+                    && visible(root, "fragment_horizontal_nav") && visible(root, "featured_item_rotator");
+        } finally {
+            root.recycle();
+        }
+    }
+
+    private void endRecovery() {
+        handler.removeCallbacks(recoverHome);
+        if (!temporaryWindows) return;
+        temporaryWindows = false;
+        AccessibilityServiceInfo info = getServiceInfo();
+        if (info != null) {
+            info.flags &= ~AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+            setServiceInfo(info);
+        }
+    }
+
+    private static boolean visible(AccessibilityNodeInfo root, String id) {
+        boolean visible = false;
+        for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByViewId(AMAZON_LAUNCHER + ":id/" + id)) {
+            visible |= node.isVisibleToUser();
+            node.recycle();
+        }
+        return visible;
+    }
+
     private EquipmentDialogRecovery equipmentDialogs;
 
     @Override
     protected void onServiceConnected() {
+        if (DeviceSettings.isFireTv(this) && HomeControl.wanted(this)) {
+            // Fire OS 7 otherwise returns no active root until the next window change.
+            AccessibilityServiceInfo info = getServiceInfo();
+            if (info != null && (info.flags & AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS) == 0) {
+                info.flags |= AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+                setServiceInfo(info);
+                temporaryWindows = true;
+            }
+            handler.removeCallbacks(recoverHome);
+            handler.postDelayed(recoverHome, SETTLE_MS);
+        }
         equipmentDialogs = new EquipmentDialogRecovery(this);
         equipmentDialogs.check();
     }
@@ -137,6 +196,7 @@ public class HomeRedirectService extends AccessibilityService {
             settingsMayFollow = canOpenSettings(pkg);
             return;
         }
+        endRecovery();
         if (waiting) {
             return;
         }
@@ -158,6 +218,7 @@ public class HomeRedirectService extends AccessibilityService {
         waiting = false;
         homePackage = null;
         lastLaunchAt = -1;
+        endRecovery();
         handler.removeCallbacks(redirect);
         handler.removeCallbacks(retry);
     }

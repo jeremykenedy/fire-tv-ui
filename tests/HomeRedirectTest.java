@@ -10,7 +10,52 @@ public final class HomeRedirectTest {
     static void home(HomeRedirectService service) {
         event(service,"com.amazon.tv.launcher","com.amazon.tv.launcher.ui.HomeActivity_vNext");
     }
+    private static HomeRedirectService reconnect(String pkg, boolean navigation, boolean featured) {
+        HomeRedirectService service = new HomeRedirectService();
+        service.root = new android.view.accessibility.AccessibilityNodeInfo(pkg);
+        service.root.navigation = navigation;
+        service.root.featured = featured;
+        service.onServiceConnected();
+        return service;
+    }
+
+    private static void reconnectOnAmazonHome() {
+        String amazon = "com.amazon.tv.launcher";
+        HomeRedirectService service = reconnect(amazon, true, true);
+        if (service.info.flags != 80) throw new AssertionError("Existing Fire TV window unavailable");
+        Handler.pending.run();
+        if (service.info.flags != 16) throw new AssertionError("Kept temporary window access");
+        if (service.launches != 1 || !service.root.recycled) throw new AssertionError("Missed existing Home");
+        home(service);
+        if (service.launches != 1) throw new AssertionError("Duplicate Home after reconnect");
+        service.onDestroy();
+
+        for (String screen : new String[]{"app", "settings", "no nav", "sleep", "disabled", "missing"}) {
+            HomeControl.enabled = true;
+            service = reconnect(screen.equals("app") ? "tv.own.owntv" : amazon,
+                    !screen.equals("no nav"), !screen.equals("settings"));
+            service.power.interactive = !screen.equals("sleep");
+            HomeControl.enabled = !screen.equals("disabled");
+            if (screen.equals("missing")) service.root = null;
+            Runnable check = Handler.pending;
+            Handler.pending = null;
+            check.run();
+            if (service.launches != 0 || Handler.pending != null || service.info.flags != 16) throw new AssertionError(screen);
+            service.onDestroy();
+        }
+        HomeControl.enabled = true;
+        service = reconnect(amazon, true, true);
+        event(service, amazon, "com.amazon.tv.launcher.ui.MainSettingsActivity");
+        if (Handler.pending != null || service.info.flags != 16) throw new AssertionError("Interrupted Settings after reconnect");
+        service.onDestroy();
+        DeviceSettings.fire = false;
+        service = reconnect(amazon, true, true);
+        if (Handler.pending != null) throw new AssertionError("Checked Amazon UI on Android TV");
+        service.onDestroy();
+    }
+
     public static void main(String[] args) {
+        reconnectOnAmazonHome();
         HomeRedirectService service=new HomeRedirectService();
         event(service,"com.jeremykenedy.firetv.ui","com.jeremykenedy.firetv.ui.ScreensaverActivity");
         home(service);

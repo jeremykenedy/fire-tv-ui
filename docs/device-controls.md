@@ -52,6 +52,16 @@ Settings > Screensavers is the dedicated area. UI settings > Layout and focus co
 
 ## Startup and protection
 
+If you use Fire TV UI for Home, the Home service checks once when it reconnects after an update on Fire TV. If it recognizes the Amazon Home navigation bar and featured area, it returns to your grid. The check skips sleeping TVs and leaves other apps alone. You may briefly see Amazon Home.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-recovery-homeentry-code280-api34.png" alt="Startup and protection"><br>Startup and protection</td>
+    <td><img src="../art/screenshots/home-recovery-homerouting-code280-api34.png" alt="Home controls on Google TV"><br>Home controls on Google TV</td>
+    <td><img src="../art/screenshots/home-recovery-homestatus-code280-api34.png" alt="Select Check startup status"><br>Select Check startup status</td>
+  </tr>
+</table>
+
 Select **Check startup status** to compare your saved choice with the Home redirect and remote control services enabled on the TV. The report also shows the Home key detection choice, settings protection and permission to write secure settings. Reading the report changes nothing. Choose **Open Accessibility** to review the system settings. Press Back to return.
 
 If an older setup has no combined Home preference, an explicit Off for either startup or Home keeps the combined control off. The original individual settings stay saved. To change both together, use the startup and Home button on this page.
