@@ -451,6 +451,20 @@ Open the widget and select a saved title to launch its provider link. An app can
 
 Choices come from visible Watch Next and shared app channel listings with a link the TV can open. If a title or its link changes, the old selection stays unavailable until the original listing returns. Choose **Refresh titles** to check again or **Remove a favorite** to free its spot. The saved identifiers stay on this TV. The list is independent of Tonight and the launcher’s app favorites.
 
+### Replace a favorite
+
+Open **Favorite titles** and choose **Replace a favorite**. Select a saved position, including an unavailable one, then select its replacement. Press Back at either step to leave the list unchanged. The option needs at least one saved favorite and one available title outside this list. It also works with all 12 positions filled.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/replace-favorite-slots-code275-api34.png" alt="Select a saved position"><br>Select a saved position</td>
+    <td><img src="../art/screenshots/replace-favorite-choices-code275-api34.png" alt="Choose an unused listing"><br>Choose an unused listing</td>
+    <td><img src="../art/screenshots/replace-favorite-replaced-code275-api34.png" alt="New favorite in the first position"><br>New favorite in the first position</td>
+  </tr>
+</table>
+
+The examples use a sample app. The launcher checks the new listing again before saving. If the provider changes it while the picker is open, your original favorite stays in the list. Choose **Refresh titles** to see current options. Home shows the first available title.
+
 ## Tonight watchlist
 
 Select a movie or show in [What to Watch](#what-to-watch), or [browse titles by app](featured-cards.md#browse-titles-by-app) for other shared listings such as clips, events and channels. Choose **Save to Tonight**. Saving requires a link the publishing app can open. Open **Tonight watchlist** from the results or add it to Home with **Add Widget > Tonight watchlist**. Both **Add** and **Add Small** are supported.

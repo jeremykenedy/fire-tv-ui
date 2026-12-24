@@ -39,6 +39,14 @@ final class FavoriteTitles {
         prefs.edit().putString(id, TextUtils.join(",", saved)).apply();
     }
 
+    boolean replace(String old, String next) {
+        int index = saved.indexOf(old);
+        if (index == -1 || saved.contains(next) || !available.containsKey(next)) return false;
+        saved.set(index, next);
+        save();
+        return true;
+    }
+
     String source(WatchNextTitles.Item item) {
         return feed.sources.get(item.service);
     }

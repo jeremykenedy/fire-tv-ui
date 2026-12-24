@@ -36,13 +36,24 @@ public final class FavoriteTitlesActivity extends CardActivity {
         super.onPause();
     }
 
-    private void load(final String open) {
+    private void load(String open) {
+        load(open, null, null);
+    }
+
+    private void load(final String open, final String previous, final String replacement) {
         int current = ++request;
         status.setText("Checking shared titles...");
         body.removeAllViews();
         FavoriteTitles.load(this, id, false, new FavoriteTitles.Listener() {
             @Override public void loaded(FavoriteTitles list) {
                 if (current != request || isFinishing() || isDestroyed()) return;
+                if (previous != null) {
+                    boolean replaced = list.replace(previous, replacement);
+                    selected = replaced ? replacement : previous;
+                    show(list);
+                    if (!replaced) status.setText("The listing changed. Your favorites are unchanged. Try another title.");
+                    return;
+                }
                 show(list);
                 if (open == null) return;
                 WatchNextTitles.Item item = list.available.get(open);
@@ -79,6 +90,11 @@ public final class FavoriteTitlesActivity extends CardActivity {
             }));
         }
         if (!list.saved.isEmpty()) {
+            if (!choices.isEmpty()) {
+                addButton(body, button("Replace a favorite", new View.OnClickListener() {
+                    @Override public void onClick(View v) { replace(list, choices); }
+                }));
+            }
             addButton(body, button("Remove a favorite", new View.OnClickListener() {
                 @Override public void onClick(View v) { choose(list, list.saved, false); }
             }));
@@ -90,11 +106,29 @@ public final class FavoriteTitlesActivity extends CardActivity {
         else focus.requestFocus();
     }
 
-    private void choose(final FavoriteTitles list, final List<String> keys, final boolean add) {
+    private void picker(FavoriteTitles list, List<String> keys, String title, DialogInterface.OnClickListener action) {
         String[] labels = new String[keys.size()];
         for (int i = 0; i < keys.size(); i++) labels[i] = list.label(keys.get(i));
-        new AlertDialog.Builder(this).setTitle(add ? "Add a favorite" : "Remove a favorite")
-                .setItems(labels, new DialogInterface.OnClickListener() {
+        new AlertDialog.Builder(this).setTitle(title).setItems(labels, action)
+                .setNegativeButton("Cancel", null).show();
+    }
+
+    private void replace(final FavoriteTitles list, final List<String> choices) {
+        picker(list, list.saved, "Replace a favorite", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface dialog, int index) {
+                final String old = list.saved.get(index);
+                picker(list, choices, "Replace " + list.label(old) + " with", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface prompt, int which) {
+                        load(null, old, choices.get(which));
+                    }
+                });
+            }
+        });
+    }
+
+    private void choose(final FavoriteTitles list, final List<String> keys, final boolean add) {
+        picker(list, keys, add ? "Add a favorite" : "Remove a favorite",
+                new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int index) {
                         String key = keys.get(index);
                         if (add) list.saved.add(key);
@@ -103,6 +137,6 @@ public final class FavoriteTitlesActivity extends CardActivity {
                         selected = add ? key : null;
                         load(null);
                     }
-                }).setNegativeButton("Cancel", null).show();
+                });
     }
 }
