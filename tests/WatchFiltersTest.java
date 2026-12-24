@@ -25,6 +25,15 @@ public final class WatchFiltersTest {
         filters.search("  ");
         if (filters.searching() || filters.inLibrary(libraries) || !filters.matchesTitle("Other"))
             throw new AssertionError("Clearing search restores the selected library");
+        filters.library = WatchFilters.ALL_LIBRARIES;
+        if (filters.searching() || !filters.inLibrary(libraries) || !filters.inLibrary(java.util.Collections.emptySet()))
+            throw new AssertionError("All shared titles includes Watch Next and app libraries without a query");
+        filters.search("lake");
+        if (filters.matchesTitle("Forest")) throw new AssertionError("Search still narrows all libraries");
+        filters.search("");
+        if (!filters.matchesTitle("Forest") || !filters.inLibrary(libraries)
+                || !filters.inLibrary(java.util.Collections.emptySet()))
+            throw new AssertionError("Clearing the search must keep all libraries selected");
         filters.library = "";
         Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
         if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");

@@ -476,7 +476,21 @@ Use **Sort** to change the order across libraries, searches and genre collection
 
 Ties keep the order supplied by the apps. Choose **Recommended** to use your likes for ranking again.
 
-- Open **Filters > Library** to choose Watch Next or a library feed that an app shares with the TV. Only feeds with visible movies or shows appear. This list covers shared titles, which can be a subset of a service’s catalog.
+### All shared titles
+
+In **What to Watch**, choose **Filters > Library > All shared titles**, then **Show matches**. You can browse across Watch Next and visible app libraries without entering a search. For example, set **Minimum rating (%)** to **70** and choose **Browse genres** to see the genres in those matches.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/all-libraries-picker-code267-api34.png" alt="Choose All shared titles"><br>Choose All shared titles</td>
+    <td><img src="../art/screenshots/all-libraries-filtered-code267-api34.png" alt="Combined results with a 70% minimum rating"><br>Combined results with a 70% minimum rating</td>
+    <td><img src="../art/screenshots/all-libraries-detail-code267-api34.png" alt="Source and rating for a library match"><br>Source and rating for a library match</td>
+  </tr>
+</table>
+
+Each result names its source. The example shows a sample TV app on a Google TV emulator. The TV remembers your choice. After a search, press Back to return to the combined list.
+
+- Open **Filters > Library** to switch to Watch Next or a single library feed that an app shares with the TV. Only feeds with visible movies or shows appear. This list covers shared titles, which can be a subset of a service’s catalog.
 - Combine the library choice with the app and other filters. Select **Show matches** or press Back to return. If you choose an app that does not supply that library, there are no matches.
 - The library choice stays on this TV. If a feed goes away, choose another one or use **Refresh titles** after it returns. **Clear filters** returns to Watch Next.
 - Choose **Browse genres** to see the number of current matches in each genre. Pick a genre to explore it. Press Back or select **All matches** to leave the collection. Browsing leaves your saved choices in place. Changing a filter ends the temporary selection.

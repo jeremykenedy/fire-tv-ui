@@ -35,6 +35,7 @@ final class WatchNextTitles {
     static WatchNextTitles load(Context context, boolean allTypes) {
         WatchNextTitles feed = new WatchNextTitles();
         feed.libraries.put("", "Watch Next");
+        feed.libraries.put(WatchFilters.ALL_LIBRARIES, "All shared titles");
         if (DeviceSettings.prefs(context).getBoolean("hide_watch_next", false)) {
             feed.message = "Featured cards are off. Turn them on in UI settings to browse titles.";
             return feed;

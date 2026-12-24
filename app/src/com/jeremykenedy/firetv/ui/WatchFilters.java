@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 
 final class WatchFilters {
+    static final String ALL_LIBRARIES = "all";
     final Set<String> include = new HashSet<>();
     final Set<String> exclude = new HashSet<>();
     String source = "";
@@ -32,8 +33,12 @@ final class WatchFilters {
         return true;
     }
 
+    boolean acrossLibraries() {
+        return searching() || ALL_LIBRARIES.equals(library);
+    }
+
     boolean inLibrary(Set<String> libraries) {
-        if (searching()) return true;
+        if (acrossLibraries()) return true;
         return library.isEmpty() ? libraries.isEmpty() : libraries.contains(library);
     }
 

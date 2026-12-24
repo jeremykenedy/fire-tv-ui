@@ -239,19 +239,19 @@ public final class WhatToWatchActivity extends CardActivity {
                         : missing + " hidden or unavailable. Refresh to check again."));
             }
             if (feed.message != null) note(feed.message);
-        } else if (filters.searching() && (feed.message != null || feed.libraryError != null)) {
+        } else if (filters.acrossLibraries() && (feed.message != null || feed.libraryError != null)) {
             if (feed.message != null) note(feed.message);
             if (feed.libraryError != null) note(feed.libraryError);
             note(matches.size() + " matches in available titles.");
-        } else if (!filters.searching() && filters.library.isEmpty() && feed.message != null) note(feed.message);
-        else if (!filters.searching() && !filters.library.isEmpty() && feed.libraryError != null) note(feed.libraryError);
-        else if (!filters.searching() && !feed.libraries.containsKey(filters.library)) note("This library is unavailable. Choose another library in Filters.");
+        } else if (!filters.acrossLibraries() && filters.library.isEmpty() && feed.message != null) note(feed.message);
+        else if (!filters.acrossLibraries() && !filters.library.isEmpty() && feed.libraryError != null) note(feed.libraryError);
+        else if (!filters.acrossLibraries() && !feed.libraries.containsKey(filters.library)) note("This library is unavailable. Choose another library in Filters.");
         else if (matches.isEmpty()) note("No matches. Change your filters or refresh the list.");
         else {
             String count = matches.size() == 1 ? "1 match" : matches.size() + " matches";
             if (matches.size() > PAGE) count = (offset + 1) + " to " + Math.min(offset + PAGE, matches.size())
                     + " of " + count;
-            note(count + " from " + (filters.searching() ? "all shared titles" : libraryName()) + ". Your apps decide what is available to play.");
+            note(count + " from " + (filters.acrossLibraries() ? "all shared titles" : libraryName()) + ". Your apps decide what is available to play.");
         }
         TextView filterButton = button("Filters", new View.OnClickListener() {
             @Override public void onClick(View v) { settings(); }
@@ -332,7 +332,7 @@ public final class WhatToWatchActivity extends CardActivity {
     private TextView titleRows(List<WatchNextTitles.Item> matches, TextView focus) {
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
-            String source = byApp || (!savedOnly && filters.searching()) ? origin(item) : feed.sources.get(item.service);
+            String source = byApp || (!savedOnly && filters.acrossLibraries()) ? origin(item) : feed.sources.get(item.service);
             TextView row = button(item.title + "\n" + item.description(source, false) + reason(item),
                     new View.OnClickListener() {
                         @Override public void onClick(View v) { details(item); }
@@ -390,7 +390,7 @@ public final class WhatToWatchActivity extends CardActivity {
     }
 
     private String origin(WatchNextTitles.Item item) {
-        if (!byApp && !filters.searching()) return libraryName();
+        if (!byApp && !filters.acrossLibraries()) return libraryName();
         if (item.libraries.isEmpty()) return feed.sources.get(item.service) + " / Watch Next";
         List<String> names = new ArrayList<>();
         for (String library : item.libraries) names.add(feed.libraries.get(library));
