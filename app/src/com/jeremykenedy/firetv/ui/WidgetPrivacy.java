@@ -53,6 +53,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
             case "CustomFeed":
             case "Commute":
             case "ReleaseDates":
+            case "ServerStatus":
             case "Countdown":
             case "PhotoFrame":
             case "Slideshow":

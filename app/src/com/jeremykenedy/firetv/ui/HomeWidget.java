@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "ServerStatus": screen = ServerStatusActivity.class; break;
             case "ReleaseDates": screen = ReleaseDatesActivity.class; break;
             case "Commute": screen = CommuteActivity.class; break;
             case "Deliveries": screen = DeliveriesActivity.class; break;
@@ -75,6 +76,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
+        if (type.equals("ServerStatus")) return new ServerStatusView(context, id);
         if (type.equals("ReleaseDates")) return new ReleaseDatesView(context, id);
         if (type.equals("Commute")) return new CommuteView(context, id);
         if (type.equals("Deliveries")) return new DeliveriesView(context, false);
