@@ -2,6 +2,8 @@ package com.jeremykenedy.firetv.ui;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.HashMap;
+import java.util.Map;
 
 final class RecommendationRules {
     static final String[] PACKAGES = {
@@ -58,6 +60,37 @@ final class RecommendationRules {
             value = value.substring(0, separator);
         }
         return label(value) == null ? null : value;
+    }
+
+    static final int[] LIMITS = {0, 1, 3, 5, 10};
+
+    static int limit(Map<String, ?> settings, String app) {
+        Object value = settings.get("limit." + app);
+        for (int limit : LIMITS) if (Integer.valueOf(limit).equals(value)) return limit;
+        return 0;
+    }
+
+    static final class CardLimits {
+        private final Map<String, ?> settings;
+        private final Map<String, Integer> counts = new HashMap<>();
+        private final int perSource;
+
+        CardLimits(Map<String, ?> settings, int sources) {
+            this.settings = settings;
+            perSource = perSourceLimit(sources);
+        }
+
+        boolean take(String source, int packageCount) {
+            String app = label(source);
+            if (app == null || packageCount >= perSource) return false;
+            int cap = limit(settings, app);
+            if (cap == 0) return true;
+            // Different packages can publish under one app name, such as Prime Video.
+            int count = counts.getOrDefault(app, 0);
+            if (count >= cap) return false;
+            counts.put(app, count + 1);
+            return true;
+        }
     }
 
     static int perSourceLimit(int sources) {

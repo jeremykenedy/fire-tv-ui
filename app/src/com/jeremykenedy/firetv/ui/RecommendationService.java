@@ -46,14 +46,16 @@ public final class RecommendationService extends NotificationListenerService {
     private volatile boolean collecting;
     private boolean cleanupQueued;
 
+    static android.content.SharedPreferences preferences(Context context) {
+        return context.getSharedPreferences("recommendation-cards", MODE_PRIVATE);
+    }
+
     static boolean enabled(Context context) {
-        return context.getSharedPreferences("recommendation-cards", MODE_PRIVATE)
-                .getBoolean("enabled", false);
+        return preferences(context).getBoolean("enabled", false);
     }
 
     static void setEnabled(Context context, boolean enabled) {
-        if (!context.getSharedPreferences("recommendation-cards", MODE_PRIVATE)
-                .edit().putBoolean("enabled", enabled).commit()) {
+        if (!preferences(context).edit().putBoolean("enabled", enabled).commit()) {
             throw new IllegalStateException("The recommendation setting could not be saved.");
         }
         refresh(context);
@@ -226,7 +228,8 @@ public final class RecommendationService extends NotificationListenerService {
         for (StatusBarNotification posted : notifications) {
             if (eligible(posted)) available.add(posted.getPackageName());
         }
-        int perSource = RecommendationRules.perSourceLimit(available.size());
+        RecommendationRules.CardLimits limits =
+                new RecommendationRules.CardLimits(preferences(this).getAll(), available.size());
         int count = 0;
         for (StatusBarNotification posted : notifications) {
             if (!active || !enabled(this)) break;
@@ -241,8 +244,8 @@ public final class RecommendationService extends NotificationListenerService {
                 if (!RecommendationRules.eligible(source, notification.category,
                         notification.contentIntent.getCreatorPackage(), title)) continue;
                 ArrayList<Card> cards = sources.get(source);
+                if (!limits.take(source, cards == null ? 0 : cards.size())) continue;
                 if (cards == null) { cards = new ArrayList<>(); sources.put(source, cards); }
-                if (cards.size() >= perSource) continue;
                 String id = RecommendationRules.identity(source, posted.getKey(), title);
                 CharSequence summary = notification.extras.getCharSequence(Notification.EXTRA_TEXT);
                 String description = summary == null ? "" : summary.toString();

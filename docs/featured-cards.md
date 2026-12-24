@@ -129,7 +129,23 @@ Other notification categories and actions created by a different package are ign
 
 Each original service has its own visibility choice in Featured card setup. A card's **Hide all cards from [service]** action uses that same choice. Imported recommendations no longer share one Fire TV UI hide switch. Existing individual-title hides keep their identities. If you previously hid the whole Fire TV UI publisher, that saved choice is retained; show that publisher through the existing App manager card setting before selecting individual services.
 
+### Cards per app
+
+Open **Featured card setup > App recommendation cards > Cards per app**. Select an app and choose **Automatic** or up to **1**, **3**, **5** or **10** cards. Back cancels the choice. After saving, the list returns to the same app so you can adjust another one.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/app-card-limits-settings-code263-api34.png" alt="Cards per app in recommendation setup"><br>Cards per app in recommendation setup</td>
+    <td><img src="../art/screenshots/app-card-limits-options-code263-api34.png" alt="Choose a Netflix limit"><br>Choose a Netflix limit</td>
+    <td><img src="../art/screenshots/app-card-limits-both-code263-api34.png" alt="Different limits for Netflix and Prime Video"><br>Different limits for Netflix and Prime Video</td>
+  </tr>
+</table>
+
+The newest eligible recommendations stay on the list. Different versions of an app share a custom limit. Choose **Automatic** to remove it. You can set a limit before allowing notification access. Saving your choice does not grant access or dismiss notifications. When recommendations are on, let the list refresh and choose **Reload home cards**.
+
 The shared notification limit remains 96 cards, with at most 24 from one package. When more apps publish recommendations, the allowance is shared across those active packages so one group cannot fill the entire strip. Artwork failures retain the title and original action.
+
+### Source details
 
 **Source details and refresh** lists each requested service and distinguishes an absent app, an installed app without shared cards, published card counts, and unreadable provider access. These counts include hidden published items. A service listed here is not a guarantee that its Fire TV app exposes content. AirPlay receiver status and music playback controls are not recommendation cards. The OpenPTV request corresponds to the installed OpenIPTV app package.
 

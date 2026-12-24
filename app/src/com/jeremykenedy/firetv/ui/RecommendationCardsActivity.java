@@ -1,11 +1,18 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public final class RecommendationCardsActivity extends CardActivity {
     private TextView report;
@@ -37,6 +44,9 @@ public final class RecommendationCardsActivity extends CardActivity {
             }
         });
         addButton(body, toggle);
+        addButton(body, button("Cards per app", new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseApp(0); }
+        }));
         addButton(body, button("Manage notification access", new View.OnClickListener() {
             @Override public void onClick(View view) {
             try {
@@ -79,6 +89,66 @@ public final class RecommendationCardsActivity extends CardActivity {
 
     @Override
     protected void onResume() { super.onResume(); refresh(); }
+
+    private static String limitLabel(int count) {
+        if (count == 0) return "Automatic";
+        return count == 1 ? "1 card" : count + " cards";
+    }
+
+    private void chooseApp(int position) {
+        List<String> apps = new ArrayList<>();
+        for (String source : RecommendationRules.PACKAGES) {
+            String app = RecommendationRules.label(source);
+            if (!apps.contains(app)) apps.add(app);
+        }
+        Map<String, ?> settings = RecommendationService.preferences(this).getAll();
+        String[] rows = new String[apps.size()];
+        for (int i = 0; i < rows.length; i++) {
+            String app = apps.get(i);
+            rows[i] = app + ": " + limitLabel(RecommendationRules.limit(settings, app));
+        }
+        AlertDialog list = new AlertDialog.Builder(this)
+                .setTitle("Cards per app")
+                .setItems(rows, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        chooseLimit(apps.get(which), which);
+                    }
+                }).show();
+        list.getListView().setSelection(position);
+    }
+
+    private void chooseLimit(String app, int position) {
+        SharedPreferences settings = RecommendationService.preferences(this);
+        int current = RecommendationRules.limit(settings.getAll(), app);
+        int[] limits = RecommendationRules.LIMITS;
+        String[] rows = new String[limits.length];
+        int selected = 0;
+        for (int i = 0; i < limits.length; i++) {
+            rows[i] = limitLabel(limits[i]);
+            if (limits[i] == current) selected = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(app + " recommendations")
+                .setSingleChoiceItems(rows, selected, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        SharedPreferences.Editor edit = settings.edit();
+                        if (limits[which] == 0) edit.remove("limit." + app);
+                        else edit.putInt("limit." + app, limits[which]);
+                        if (!edit.commit()) {
+                            dialog.dismiss();
+                            report.setText("The recommendation limit could not be saved.");
+                            return;
+                        }
+                        dialog.dismiss();
+                        if (RecommendationService.enabled(RecommendationCardsActivity.this))
+                            RecommendationService.refresh(RecommendationCardsActivity.this);
+                        chooseApp(position);
+                    }
+                })
+                .setOnCancelListener(new DialogInterface.OnCancelListener() {
+                    @Override public void onCancel(DialogInterface dialog) { chooseApp(position); }
+                }).show();
+    }
 
     private void refresh() {
         if (report == null) return;
