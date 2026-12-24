@@ -22,6 +22,7 @@ public final class SettingsFocusReturn {
     private static int generation;
     private static boolean pending;
     private static boolean queued;
+    private static boolean submenu;
 
     private SettingsFocusReturn() {}
 
@@ -68,7 +69,16 @@ public final class SettingsFocusReturn {
         return setupOffset;
     }
 
+    public static void submenu(boolean active) {
+        submenu = active;
+    }
+
+    public static boolean inSubmenu() {
+        return submenu;
+    }
+
     public static void opened() {
+        submenu = false;
         setupId = null;
         generation++;
         returning = selected;
@@ -109,6 +119,7 @@ public final class SettingsFocusReturn {
     }
 
     public static void reset() {
+        submenu = false;
         clearPending();
         owner.clear();
         target = null;

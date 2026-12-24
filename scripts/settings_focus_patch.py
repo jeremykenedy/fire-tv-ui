@@ -10,6 +10,12 @@ def replace_once(text, old, new):
 def patch_settings_focus(paths):
     helper = 'Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;'
     bridge = 'Lcom/jeremykenedy/firetv/ui/SettingsFocusTarget;'
+    # The Compose settings panel tracks its own submenu separately from the launcher.
+    path = paths['LQ3/M7;']
+    anchor = '    invoke-static/range {v28 .. v28}, LQ3/M7;->F(LN/Z;)Z\n\n    move-result v2\n\n    if-nez v2, :cond_b9'
+    path.write_text(replace_once(path.read_text(), anchor, anchor.replace(
+        '    if-nez', f'    invoke-static {{v2}}, {helper}->submenu(Z)V\n    if-nez')))
+
     path = paths['LQ3/Z3;']
     text = path.read_text()
     anchor = '    :goto_0\n    iget-object v2, p0, LQ3/Z3;->h:LQ3/T3;'

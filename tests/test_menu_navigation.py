@@ -144,6 +144,18 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertTrue(any(n.get('text') == 'Save' for n in panel.iter('node')))
         return panel
 
+    def back_from_app_manager(self):
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.assertIsNotNone(self.screen().find(".//node[@text='Apps']"))
+        self.adb('shell', 'input', 'keyevent', '4')
+        panel = self.screen()
+        self.assertIsNotNone(panel.find(".//node[@text='Settings']"))
+        focus = panel.find(".//node[@focused='true']")
+        self.assertIsNotNone(focus)
+        self.assertIn('UI settings', [node.get('text') for node in focus.iter('node')])
+        self.adb('shell', 'input', 'keyevent', '4')
+        self.assert_home()
+
     def test_app_manager_large_text(self):
         if self.adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
             self.skipTest('Text size changes are limited to the emulator')
@@ -179,9 +191,7 @@ class MenuNavigationChecks(unittest.TestCase):
             _, tick_top, _, tick_bottom = map(int, re.findall(r'\d+', tick.get('bounds')))
             self.assertGreaterEqual(tick_top, top)
             self.assertLessEqual(tick_bottom, bottom)
-            self.adb('shell', 'input', 'keyevent', '4')
-            self.adb('shell', 'input', 'keyevent', '4')
-            self.assert_home()
+            self.back_from_app_manager()
         finally:
             if scale == 'null':
                 self.adb('shell', 'settings', 'delete', 'system', 'font_scale')
@@ -199,9 +209,7 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertIn('Apps', labels)
         self.adb('shell', 'input', 'keyevent', '23')
         self.assertTrue(any(n.get('text') == 'App Manager' for n in self.screen().iter('node')))
-        self.adb('shell', 'input', 'keyevent', '4')
-        self.adb('shell', 'input', 'keyevent', '4')
-        self.assert_home()
+        self.back_from_app_manager()
 
     def test_back_from_resized_help_keeps_settings(self):
         if self.adb('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
@@ -246,7 +254,15 @@ class MenuNavigationChecks(unittest.TestCase):
             self.adb('shell', 'input', 'keyevent', str(key))
             self.assert_home()
         self.tap('Preferences')
-        self.tap('Theme and wallpaper')
+        for label, title in [('Theme and wallpaper', 'Wallpaper theme'), ('Remote controls', 'Remote & Boot Controls')]:
+            self.tap(label)
+            self.assertIsNotNone(self.screen().find(".//node[@text='%s']" % title))
+            self.adb('shell', 'input', 'keyevent', '4')
+            panel = self.screen()
+            self.assertIsNotNone(panel.find(".//node[@text='Settings']"))
+            focus = panel.find(".//node[@focused='true']")
+            self.assertIsNotNone(focus)
+            self.assertIn(label, [node.get('text') for node in focus.iter('node')])
         self.adb('shell', 'input', 'keyevent', '4')
         self.assert_home()
         self.tap('Preferences')

@@ -2,7 +2,15 @@
 
 ## Remote navigation
 
-Back and Menu dismiss the launcher's Settings panel without moving the app grid behind it. Home routing returns to Fire TV UI with its menus closed. Amazon Settings remains reachable from the gear icon, and Back returns from that screen to Fire TV UI.
+Press **Back** in a submenu to return to the row you opened. From App Manager, press **Back** to return to UI settings, again to return to Settings and once more to go Home. **Menu** closes the entire Settings panel. Home routing returns to Fire TV UI with its menus closed. Amazon Settings remains reachable from the gear icon, and Back returns from that screen to Fire TV UI.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/settings-back-submenu-code278-api34.png" alt="Remote controls submenu"><br>Remote controls submenu</td>
+    <td><img src="../art/screenshots/settings-back-return-code278-api34.png" alt="Back returns to Remote controls"><br>Back returns to Remote controls</td>
+    <td><img src="../art/screenshots/settings-back-themeback-code278-api34.png" alt="Back returns to Theme and wallpaper"><br>Back returns to Theme and wallpaper</td>
+  </tr>
+</table>
 
 ## Remote buttons
 
@@ -18,7 +26,7 @@ Select a saved button to choose another app, **Change button name** or **Restore
 
 The launcher recognizes Android app shortcut keys. On the Google Reference RCU (vendor 0957, product 0031), it also recognizes the YouTube and Netflix buttons when Android delivers them as BUTTON_3 and BUTTON_4. Those button numbers on other controllers remain unchanged.
 
-Tests with a simulated remote on Android TV verified learning, launch from Home, persistence after restart and both reset options. Physical Fire TV button delivery, suppression of the original app and restoration of the factory action remain unverified.
+Tests with a simulated remote on Android TV verified learning, launch from Home, persistence after restart and both reset options. On a Fire OS 8 TV, a simulated Disney+ press opened the Amazon Appstore during both Learn and Test. The launcher never received the press. [Amazon documents this limitation for branded buttons](https://developer.amazon.com/docs/fire-tv/remote-input#buttons). A physical Disney+ to Plex remap remains unverified.
 
 ## Screensavers
 
