@@ -140,6 +140,7 @@ public final class HomeContentOrder {
         if ("NatureCam".equals(type)) return "Nature webcams";
         if ("Deliveries".equals(type)) return "Package tracking";
         if ("Commute".equals(type)) return "Commute and transit";
+        if ("ReleaseDates".equals(type)) return "Movie and game releases";
         if ("Tonight".equals(type)) return "Tonight watchlist";
         if ("Ambient".equals(type)) return "Ambient audio";
         if ("Recipe".equals(type)) return "Recipe of the Day";
