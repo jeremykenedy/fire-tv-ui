@@ -289,6 +289,11 @@ public final class WhatToWatchActivity extends CardActivity {
         addButton(body, button(savedOnly || filters.searching() || !filters.library.isEmpty() ? "Refresh titles" : "Refresh Watch Next", new View.OnClickListener() {
             @Override public void onClick(View v) { load(null); }
         }));
+        if (savedOnly && !availableTonight.isEmpty()) {
+            addButton(body, button("Pick for me", new View.OnClickListener() {
+                @Override public void onClick(View v) { chooseRuntime(); }
+            }));
+        }
         TextView focus = savedOnly ? switchList : filterButton;
         if (collection != null && browse != null) focus = browse;
         if (focusFirst && !savedOnly) focus = sort;
@@ -492,7 +497,35 @@ public final class WhatToWatchActivity extends CardActivity {
                 .show();
     }
 
-    private void details(final WatchNextTitles.Item item) {
+    private void chooseRuntime() {
+        long[] durations = new long[availableTonight.size()];
+        for (int i = 0; i < durations.length; i++) durations[i] = availableTonight.get(i).duration;
+        final List<TonightPicks> options = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        for (int minutes : new int[]{0, 30, 60, 90, 120}) {
+            TonightPicks picks = new TonightPicks(durations, minutes);
+            if (picks.size() == 0) continue;
+            options.add(picks);
+            String label = minutes == 0 ? "Any length" : "Up to " + minutes + " minutes";
+            labels.add(label + " (" + picks.size() + ")");
+        }
+        new AlertDialog.Builder(this).setTitle("Pick from Tonight by runtime")
+                .setItems(labels.toArray(new String[0]), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        showPick(options.get(which));
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void showPick(TonightPicks picks) {
+        details(availableTonight.get(picks.next()), picks);
+    }
+
+    private void details(WatchNextTitles.Item item) {
+        details(item, null);
+    }
+
+    private void details(final WatchNextTitles.Item item, final TonightPicks picks) {
         clear();
         selectedDetails = true;
         returnKey = item.key;
@@ -509,6 +542,13 @@ public final class WhatToWatchActivity extends CardActivity {
             });
             addButton(body, first);
         } else note("This app has no supported title link.");
+        TextView another = null;
+        if (picks != null && picks.size() > 1) {
+            another = button("Pick another", new View.OnClickListener() {
+                @Override public void onClick(View v) { showPick(picks); }
+            });
+            addButton(body, another);
+        }
         if (canOpen || tonight.contains(item)) {
             addButton(body, button(tonight.contains(item) ? "Remove from Tonight" : "Save to Tonight",
                     new View.OnClickListener() {
@@ -558,7 +598,8 @@ public final class WhatToWatchActivity extends CardActivity {
                 } catch (Exception failure) { error(failure); }
             }
         }));
-        (canOpen ? first : back).requestFocus();
+        if (another != null) another.requestFocus();
+        else (canOpen ? first : back).requestFocus();
     }
 
     private void openCurrent(WatchNextTitles.Item item) {

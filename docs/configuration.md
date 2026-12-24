@@ -469,6 +469,20 @@ With at least two available titles, open a saved title and select **Move in Toni
 
 Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next or a shared library. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
 
+### Pick for me
+
+Open **Tonight watchlist** and move up from the first available title to **Pick for me**. Choose **Any length** or a limit of 30, 60, 90 or 120 minutes. Each option shows its match count. Only options with matches appear.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/tonight-pick-before-code271-api34.png" alt="Three saved titles in Tonight"><br>Three saved titles in Tonight</td>
+    <td><img src="../art/screenshots/tonight-pick-choices-code271-api34.png" alt="Time limits and matching title counts"><br>Time limits and matching title counts</td>
+    <td><img src="../art/screenshots/tonight-pick-pick-code271-api34.png" alt="Preview a suggestion or pick another"><br>Preview a suggestion or pick another</td>
+  </tr>
+</table>
+
+The examples use a sample TV app. Limits use the full runtime supplied by the app. Titles without a known runtime can appear under **Any length**. If several fit, **Pick another** cycles through them in random order before repeating. Press Back to return to the highlighted suggestion in your original list. Only **Open in** launches the provider.
+
 ## Shared titles
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Shared titles** on Home. Select **Add** or **Add Small** where offered. To replace a widget, hold Select on its tile and choose **Shared titles**. Open the widget to [browse titles by app](featured-cards.md#browse-titles-by-app). Select an app to see its listings.

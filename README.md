@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.138.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.138.0) | [Upgrade guide](docs/releases/v1.138.0.md)
+[Download Fire TV UI 1.139.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.139.0) | [Upgrade guide](docs/releases/v1.139.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -119,7 +119,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Live TV favorites | Check current and upcoming programs on your favorite channels. | [Live TV guide](docs/configuration.md#live-tv-favorites) |
 | Plex recent additions | Browse the latest movies and episodes from your server in a Home widget. | [Plex widget](docs/featured-cards.md#plex-recent-additions-widget) |
 | Favorite titles | Launch a movie or show from a widget with its own saved list. | [Favorite titles](docs/configuration.md#favorite-titles) |
-| Tonight watchlist | Save titles, arrange them in viewing order and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
+| Tonight watchlist | Arrange saved titles or [pick one that fits your time](docs/configuration.md#pick-for-me). | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | Shared titles | Check visible title and app counts on Home. Select the widget to browse by app. | [Shared titles](docs/configuration.md#shared-titles) |
 | What to Watch | Browse [all shared titles](docs/configuration.md#all-shared-titles) together. Filter by genre, rating or votes and see why a pick appeared. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |

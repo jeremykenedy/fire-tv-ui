@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.139.0 Pick a saved title by runtime](releases/v1.139.0.md)
+
 - [Fire TV UI 1.138.0 Daily comic with an enlarged panel view](releases/v1.138.0.md)
 
 - [Fire TV UI 1.137.0 Visualize local music on the TV](releases/v1.137.0.md)
