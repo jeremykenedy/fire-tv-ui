@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.124.0 Launcher shortcuts in Quick Actions](releases/v1.124.0.md)
+
 - [Fire TV UI 1.123.0 Apply appearance only](releases/v1.123.0.md)
 
 - [Fire TV UI 1.122.0 Full screen background previews](releases/v1.122.0.md)

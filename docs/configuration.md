@@ -207,7 +207,17 @@ Select a running timer to pause or reset it. Resume continues from the remaining
 
 ## Quick Actions
 
-Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app** or **Add TV setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.
+Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app**, **Add TV setting** or **Add launcher setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.
+
+Choose **Add launcher setting** for Updates, Saved setups, Backgrounds and overlays, Layout and focus, Featured cards, Remote buttons, Network and IP or Help. Each page appears once per widget. Press Left or Right to page through long lists.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/launcher-shortcuts-empty-code256-api34.png" alt="Add a launcher setting"><br>Add a launcher setting</td>
+    <td><img src="../art/screenshots/launcher-shortcuts-list-code256-api34.png" alt="Choose a launcher page"><br>Choose a launcher page</td>
+    <td><img src="../art/screenshots/launcher-shortcuts-saved-code256-api34.png" alt="Select Updates to open it"><br>Select Updates to open it</td>
+  </tr>
+</table>
 
 Select the saved app or setting in the shortcut list to open it. The choices depend on the TV and installed apps. **Remove shortcut** removes one entry, including an unavailable target. It leaves the app installed. Hold Select on Home to replace or remove the widget.
 

@@ -40,7 +40,7 @@ public final class QuickActionsActivity extends CardActivity {
     private void render() {
         body.removeAllViews();
         List<String> selected = actions.selected();
-        message.setText(selected.isEmpty() ? "Add an app or TV setting. Adding a shortcut does not open it."
+        message.setText(selected.isEmpty() ? "Add an app, TV setting or launcher page. Adding a shortcut does not open it."
                 : "Select a shortcut to open it. Manage shortcuts below.");
         TextView focus = null;
         for (final String key : selected) {
@@ -57,6 +57,9 @@ public final class QuickActionsActivity extends CardActivity {
         addButton(body, button("Add TV setting", new View.OnClickListener() {
             @Override public void onClick(View view) { choose("Add TV setting", actions.choices(false), false); }
         }));
+        addButton(body, button("Add launcher setting", new View.OnClickListener() {
+            @Override public void onClick(View view) { choose("Add launcher setting", actions.launcherPages(), false); }
+        }));
         if (!selected.isEmpty()) addButton(body, button("Remove shortcut", new View.OnClickListener() {
             @Override public void onClick(View view) { choose("Remove shortcut", actions.selected(), true); }
         }));
@@ -70,7 +73,7 @@ public final class QuickActionsActivity extends CardActivity {
         }
         String[] labels = new String[options.size()];
         for (int i = 0; i < labels.length; i++) labels[i] = actions.label(options.get(i));
-        new AlertDialog.Builder(this).setTitle(title).setItems(labels, new DialogInterface.OnClickListener() {
+        AlertDialog picker = new AlertDialog.Builder(this).setTitle(title).setItems(labels, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 String key = options.get(which);
                 List<String> selected = actions.selected();
@@ -82,6 +85,7 @@ public final class QuickActionsActivity extends CardActivity {
                 message.setText((remove ? "Removed " : "Added ") + actions.label(key));
             }
         }).show();
+        RemotePaging.enable(picker);
     }
 
     private void open(String key) {
