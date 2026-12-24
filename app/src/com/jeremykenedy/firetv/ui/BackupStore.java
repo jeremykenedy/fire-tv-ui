@@ -91,6 +91,32 @@ public final class BackupStore {
         }
     }
 
+    static Set<String> layoutApps(boolean incoming) throws IOException, JSONException {
+        requireAccess();
+        JSONObject data;
+        try (FileInputStream stream = new AtomicFile(file(incoming)).openRead()) {
+            data = new JSONObject(read(stream));
+        }
+        Set<String> apps = new java.util.TreeSet<>();
+        String order = data.optString("display_order", "");
+        if (order.isEmpty()) order = data.optString("app_order", "");
+        for (String id : order.split(",")) addApp(apps, id);
+        if (data.has("folders") && !data.getString("folders").isEmpty()) {
+            JSONObject folders = new JSONObject(data.getString("folders"));
+            Iterator<String> keys = folders.keys();
+            while (keys.hasNext()) {
+                JSONArray members = folders.getJSONObject(keys.next()).getJSONArray("apps");
+                for (int i = 0; i < members.length(); i++) addApp(apps, members.getString(i));
+            }
+        }
+        return apps;
+    }
+
+    private static void addApp(Set<String> apps, String id) throws JSONException {
+        if (id.length() <= 255 && id.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")) apps.add(id);
+        if (apps.size() > 4096) throw new JSONException("Too many app entries.");
+    }
+
     public static void restore(Context context, boolean incoming) throws IOException, JSONException {
         restore(context, incoming, false);
     }

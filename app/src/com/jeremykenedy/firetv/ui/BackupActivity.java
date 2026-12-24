@@ -4,6 +4,8 @@ import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.DialogInterface;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
@@ -19,7 +21,10 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.DateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
+import java.util.Set;
 
 public final class BackupActivity extends CardActivity {
     private TextView status;
@@ -48,6 +53,7 @@ public final class BackupActivity extends CardActivity {
         root.addView(button("Allow TV backup access", 3));
         root.addView(button("Save settings with pictures", 4));
         root.addView(button("Restore settings with pictures", 5));
+        root.addView(button("Check apps in backup", 6));
         TextView hint = text("The Fire TV CLI can retrieve this backup or send one to the TV. Press Back to return.",
                 14, Color.rgb(151, 164, 183));
         hint.setPadding(0, dp(20), 0, 0);
@@ -92,6 +98,8 @@ public final class BackupActivity extends CardActivity {
             public void onClick(View view) {
                 if (copying.get()) {
                     message("Backup in progress", "Wait for the pictures to finish copying.");
+                } else if (action == 6) {
+                    chooseAppCheck();
                 } else if (action >= 4) {
                     confirmPictures(action == 5);
                 } else if (action == 0) {
@@ -107,6 +115,68 @@ public final class BackupActivity extends CardActivity {
         params.bottomMargin = dp(6);
         button.setLayoutParams(params);
         return button;
+    }
+
+    private void chooseAppCheck() {
+        if (!BackupStore.hasAccess() || (Build.VERSION.SDK_INT < 30
+                && checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)) {
+            message("Backup access needed", "Choose Allow TV backup access, then try again.");
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle("Compare apps without restoring")
+                .setItems(new String[]{"Saved TV backup", "Backup sent from computer"},
+                        new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) { checkApps(which == 1); }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
+    private void checkApps(final boolean incoming) {
+        final AlertDialog progress = new AlertDialog.Builder(this).setMessage("Checking apps on this TV...")
+                .setCancelable(false).show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    Set<String> apps = BackupStore.layoutApps(incoming);
+                    PackageManager manager = getPackageManager();
+                    List<String> issues = new ArrayList<>();
+                    for (String name : apps) {
+                        try {
+                            ApplicationInfo info = manager.getApplicationInfo(name, 0);
+                            if (!info.enabled) issues.add("Disabled: " + name);
+                        } catch (PackageManager.NameNotFoundException missing) {
+                            issues.add("Not found: " + name);
+                        }
+                    }
+                    finishCheck(apps.size(), issues, null);
+                } catch (Exception error) {
+                    finishCheck(0, null, error);
+                }
+            }
+
+            private void finishCheck(int count, List<String> issues, Exception error) {
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        progress.dismiss();
+                        if (error != null) {
+                            restoreFailure(incoming, error);
+                            return;
+                        }
+                        String title = incoming ? "Backup sent from computer" : "Saved TV backup";
+                        if (count == 0) {
+                            message(title, "No app package names found in the saved order or folders.");
+                        } else if (issues.isEmpty()) {
+                            message(title, "All " + count + " saved app packages are installed and enabled. No settings changed.");
+                        } else {
+                            new AlertDialog.Builder(BackupActivity.this)
+                                    .setTitle(title + ": " + (count - issues.size()) + " of " + count + " enabled")
+                                    .setItems(issues.toArray(new String[0]), null)
+                                    .setPositiveButton("Done", null).show();
+                        }
+                    }
+                });
+            }
+        }, "check-backup-apps").start();
     }
 
     private void confirmPictures(boolean restore) {

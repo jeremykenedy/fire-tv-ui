@@ -23,6 +23,15 @@ public final class BackupMigrationTest {
         context.prefs.values.put("theme", "old");
         try { BackupStore.checkRestoreFile(false); throw new AssertionError("Missing backup accepted"); }
         catch (java.io.FileNotFoundException expected) { check(!BackupStore.file(false).exists()); }
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject()
+                .put("display_order", "folder://1,tvinput_name:HDMI 1,tv.player,tv.player")
+                .put("app_order", "tv.old")
+                .put("folders", new JSONObject().put("1", new JSONObject()
+                        .put("apps", new org.json.JSONArray().put("tv.player").put("tv.movies"))).toString()).toString());
+        check(BackupStore.layoutApps(true).equals(java.util.Set.of("tv.player", "tv.movies")));
+        Files.writeString(BackupStore.file(true).toPath(), new JSONObject().put("app_order", "tv.old").toString());
+        check(BackupStore.layoutApps(true).equals(java.util.Set.of("tv.old")));
+        check(context.broadcasts.isEmpty() && context.prefs.values.get("theme").equals("old"));
         Files.writeString(BackupStore.file(true).toPath(), "");
         try { BackupStore.checkRestoreFile(true); throw new AssertionError("Empty import accepted"); }
         catch (java.io.IOException expected) { check(expected.getMessage().contains("empty")); }
