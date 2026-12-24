@@ -1626,6 +1626,7 @@ def patch(decoded):
                   'contrast-panel-ui1290-code109', 'activate-ui1261-code98', 'learn-shortcut-ui1284-code106',
                   'updates-normal-ui1291-code110', 'backup-ui1255-code95'):
         shutil.copy(ROOT / 'art/screenshots' / (image + '-api34.png'), help_dir / (image.split('-ui')[0] + '.png'))
+    shutil.copy(ROOT / 'vendor/qrcodegen-LICENSE.txt', decoded / 'assets/qrcodegen-LICENSE.txt')
     shutil.copy(ROOT / 'docs/recipes.md', decoded / 'assets/recipes.md')
     shutil.copytree(ROOT / 'app/recipe-codes', decoded / 'assets/recipe-codes', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'app/daily-art', decoded / 'assets/daily-art', dirs_exist_ok=True)

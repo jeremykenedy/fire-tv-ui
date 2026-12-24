@@ -1,11 +1,14 @@
 from pathlib import Path
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from java_runtime import json_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build import qr_library
 
 
 class UpdateCheckStateChecks(unittest.TestCase):
@@ -21,7 +24,8 @@ class UpdateCheckStateChecks(unittest.TestCase):
             classes = folder / 'classes'
             classes.mkdir()
             subprocess.run(['javac', '-source', '8', '-target', '8', '-Xlint:-options',
-                            '-bootclasspath', str(android), '-d', str(classes),
+                            '-bootclasspath', str(android), '-classpath', str(qr_library()),
+                            '-d', str(classes),
                             *map(str, sorted((ROOT / 'app/src').rglob('*.java')))], check=True)
             color = folder / 'android/graphics/Color.java'
             color.parent.mkdir(parents=True)

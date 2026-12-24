@@ -28,6 +28,20 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def qr_library():
+    cache = ROOT / '.cache'
+    cache.mkdir(exist_ok=True)
+    version = CONFIG['qrcodegen_version']
+    qr = cache / f'qrcodegen-{version}.jar'
+    if not qr.is_file() or digest(qr) != CONFIG['qrcodegen_sha256']:
+        url = f'https://repo.maven.apache.org/maven2/io/nayuki/qrcodegen/{version}/{qr.name}'
+        with urllib.request.urlopen(url, timeout=30) as response:
+            qr.write_bytes(response.read())
+    if digest(qr) != CONFIG['qrcodegen_sha256']:
+        raise ValueError('QR Code generator checksum verification failed.')
+    return qr
+
+
 def build(unsigned=False):
     base = ROOT / 'vendor/launcher-base.apk'
     if digest(base) != CONFIG['base_sha256']:
@@ -50,6 +64,8 @@ def build(unsigned=False):
     if digest(jar) != CONFIG['apktool_sha256']:
         raise ValueError('Apktool checksum verification failed.')
 
+    qr = qr_library()
+
     work = ROOT / '.build'
     if work.exists():
         shutil.rmtree(work)
@@ -64,13 +80,13 @@ def build(unsigned=False):
     classes.mkdir()
     sources = sorted((ROOT / 'app/src').rglob('*.java'))
     run('javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8',
-        '-Xlint:-options', '-bootclasspath', android_jar, '-d', classes, *sources)
+        '-Xlint:-options', '-bootclasspath', android_jar, '-classpath', qr, '-d', classes, *sources)
     dex = work / 'dex'
     dex.mkdir()
     class_list = work / 'classes.txt'
     class_list.write_text('\n'.join(str(path) for path in sorted(classes.rglob('*.class'))) + '\n')
     run(tools / 'd8', '--release', '--lib', android_jar, '--min-api', '27',
-        '--output', dex, '@' + str(class_list))
+        '--output', dex, qr, '@' + str(class_list))
     with ZipFile(work / 'launcher.apk') as source, ZipFile(work / 'combined.apk', 'w') as archive:
         for entry in source.infolist():
             archive.writestr(entry, source.read(entry))

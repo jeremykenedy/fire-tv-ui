@@ -750,6 +750,19 @@ Select a saved package to set an expected date within 30 days or change its stat
 
 To see live updates, choose the carrier tracking action and confirm **Open**. This sends the full number to a compatible browser or app and the carrier. The number may remain in browser history. Anyone with the remote can do this. The widget does not check carriers automatically. Dates and statuses on Home reflect your own entries.
 
+### Track on phone
+
+Select a saved delivery and choose **Track on phone**. The prompt shows only the carrier and the last four characters, with **Cancel** selected. Choose **Show code** when you are ready. Anyone who scans the code can read the complete tracking link.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/phone-tracking-actions-code272-api34.png" alt="Choose Track on phone for a saved package"><br>Choose Track on phone for a saved package</td>
+    <td><img src="../art/screenshots/phone-tracking-confirm-code272-api34.png" alt="Confirm before showing the full tracking link"><br>Confirm before showing the full tracking link</td>
+  </tr>
+</table>
+
+Scan with your phone camera, then open the link to check the shipment. The TV creates the code locally. Opening the link on your phone shares the tracking number with the carrier and may save it in your browser history. The code closes after one minute, when you leave the app or when you press **Back** or **Close**. Closing the code does not invalidate a link someone already scanned.
+
 The encrypted list stays on this TV outside portable backups. Tracking numbers stay off Home. Use [Widget privacy](#widget-privacy) to show just the pending count or hide the preview.
 
 ## Nature webcams

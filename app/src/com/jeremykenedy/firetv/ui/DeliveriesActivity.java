@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -24,6 +25,7 @@ public final class DeliveriesActivity extends CardActivity implements Deliveries
     private LinearLayout body;
     private int selected;
     private boolean saving;
+    private AlertDialog trackingCode;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -116,7 +118,7 @@ public final class DeliveriesActivity extends CardActivity implements Deliveries
     private void actions(final int index) {
         final Delivery item = items.get(index);
         String[] choices = {"Open " + item.carrier.label + " tracking", "Set expected date",
-                "Change status", "Remove package"};
+                "Change status", "Remove package", "Track on phone"};
         new AlertDialog.Builder(this).setTitle(item.label()).setItems(choices,
                 new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
@@ -125,9 +127,45 @@ public final class DeliveriesActivity extends CardActivity implements Deliveries
                             case 1: date(index, item); break;
                             case 2: status(index, item); break;
                             case 3: remove(index, item); break;
+                            case 4: confirmPhone(item); break;
                         }
                     }
                 }).show();
+    }
+
+    private void confirmPhone(final Delivery item) {
+        AlertDialog prompt = new AlertDialog.Builder(this).setTitle("Show tracking code?")
+                .setMessage(item.label() + ". Anyone who scans this code gets the full tracking link. "
+                        + "The code closes after one minute.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Show code", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) { showCode(item); }
+                }).show();
+        prompt.getButton(DialogInterface.BUTTON_NEGATIVE).requestFocus();
+    }
+
+    private void showCode(Delivery item) {
+        final TrackingCode code = new TrackingCode(this, item);
+        final AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Scan with your phone")
+                .setView(code).setPositiveButton("Close", null).create();
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        final Runnable hide = new Runnable() {
+            @Override public void run() { dialog.dismiss(); }
+        };
+        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override public void onDismiss(DialogInterface dismissed) {
+                card.removeCallbacks(hide);
+                if (trackingCode == dialog) trackingCode = null;
+            }
+        });
+        trackingCode = dialog;
+        dialog.show();
+        card.postDelayed(hide, 60000);
+    }
+
+    @Override protected void onPause() {
+        if (trackingCode != null) trackingCode.dismiss();
+        super.onPause();
     }
 
     private void open(final Delivery item) {
