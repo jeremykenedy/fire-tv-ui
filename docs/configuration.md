@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -471,6 +471,24 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 **Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
+## Package tracking
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Package tracking** and either size. All package widgets on this TV share a list of up to 20 deliveries. Select **Add package** and choose USPS, UPS or FedEx. Enter 8 to 34 letters or digits. Spaces and hyphens are optional.
+
+Select a saved package to set an expected date within 30 days or change its status. Home shows the earliest dated pending delivery first. Marking it delivered removes it from the pending count. You can edit the status later or choose **Remove package**. The examples use a fictional number.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/package-tracking-carriers-code241-api34.png" alt="Choose a carrier"><br>Choose a carrier</td>
+    <td><img src="../art/screenshots/package-tracking-actions-code241-api34.png" alt="Manage a sample package"><br>Manage a sample package</td>
+    <td><img src="../art/screenshots/package-tracking-due-code241-api34.png" alt="Expected delivery and saved status"><br>Expected delivery and saved status</td>
+  </tr>
+</table>
+
+To see live updates, choose the carrier tracking action and confirm **Open**. This sends the full number to a compatible browser or app and the carrier. The number may remain in browser history. Anyone with the remote can do this. The widget does not check carriers automatically. Dates and statuses on Home reflect your own entries.
+
+The encrypted list stays on this TV outside portable backups. Tracking numbers stay off Home. Use [Widget privacy](#widget-privacy) to show just the pending count or hide the preview.
 
 ## Nature webcams
 
