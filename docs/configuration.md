@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -348,6 +348,22 @@ Select a favorite in the guide to put it first and show it on Home. The preview 
 This widget uses unlocked channels from the Android TV guide. Some Fire TVs and streaming apps keep listings private. If no channels appear, check TV listings access and your TV app, then select **Retry**. A channel can be available without program data. Open your usual TV app to watch.
 
 Favorites stay on this TV. If a station disappears, Home uses the first available favorite. Leave the unavailable entry checked to keep its position if the station returns with the same identity. You can uncheck it in **Choose channels** or use **Clear favorites** to remove the entire list.
+
+## Favorite titles
+
+Enable **Preferences > UI settings > Widgets**. On Home choose **Add Widget > Favorite titles**, then **Add** or **Add Small**. Open the tile and choose **Add a favorite**. Each widget holds up to 12 selections. Add a second widget for a different list. The examples use a sample TV app.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/favorite-titles-picker-code245-api34.png" alt="Choose a title shared by a sample app"><br>Choose a title shared by a sample app</td>
+    <td><img src="../art/screenshots/favorite-titles-list-code245-api34.png" alt="Launch a saved favorite"><br>Launch a saved favorite</td>
+    <td><img src="../art/screenshots/favorite-titles-changed-code245-api34.png" alt="A changed link is unavailable"><br>A changed link is unavailable</td>
+  </tr>
+</table>
+
+Open the widget and select a saved title to launch its provider link. An app can open a details page or require a subscription. Home shows the first available selection. Use [Widget privacy](#widget-privacy) to limit the preview.
+
+Choices come from visible Watch Next and shared app channel listings with a link the TV can open. If a title or its link changes, the old selection stays unavailable until the original listing returns. Choose **Refresh titles** to check again or **Remove a favorite** to free its spot. The saved identifiers stay on this TV. The list is independent of Tonight and the launcher’s app favorites.
 
 ## Tonight watchlist
 

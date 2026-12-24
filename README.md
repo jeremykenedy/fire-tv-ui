@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.112.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.112.0) | [Upgrade guide](docs/releases/v1.112.0.md)
+[Download Fire TV UI 1.113.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.113.0) | [Upgrade guide](docs/releases/v1.113.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -116,6 +116,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | On This Day | Browse historical events for today and yesterday with the remote. | [On This Day](docs/configuration.md#on-this-day) |
 | Live TV favorites | Check current and upcoming programs on your favorite channels. | [Live TV guide](docs/configuration.md#live-tv-favorites) |
 | Plex recent additions | Browse the latest movies and episodes from your server in a Home widget. | [Plex widget](docs/featured-cards.md#plex-recent-additions-widget) |
+| Favorite titles | Launch a movie or show from a widget with its own saved list. | [Favorite titles](docs/configuration.md#favorite-titles) |
 | Tonight watchlist | Save titles, arrange them in viewing order and reopen available links on this TV. | [Tonight watchlist](docs/configuration.md#tonight-watchlist) |
 | What to Watch | Browse a shared library or Watch Next. Filter by app, genre, runtime, score and votes, and see why a pick appeared. | [What to Watch](docs/configuration.md#what-to-watch) |
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |

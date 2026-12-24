@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.113.0 Favorite titles launcher](releases/v1.113.0.md)
+
 - [Fire TV UI 1.112.0 Home server status](releases/v1.112.0.md)
 
 - [Fire TV UI 1.111.0 Movie and game release dates](releases/v1.111.0.md)
