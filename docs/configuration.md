@@ -472,6 +472,22 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
 
+## Nature webcams
+
+Enable **Preferences > UI settings > Widgets**, then choose **Add Widget > Nature webcams** and either size. Open the widget and select **Choose a camera**. Each tile can show a different view from the [National Park Service at Glacier National Park](https://www.nps.gov/glac/learn/photosmultimedia/webcams.htm). The TV contacts nps.gov after you choose a camera.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/nature-webcams-empty-code240-api34.png" alt="Set up a nature webcam"><br>Set up a nature webcam</td>
+    <td><img src="../art/screenshots/nature-webcams-chooser-code240-api34.png" alt="Four views of Glacier National Park"><br>Four views of Glacier National Park</td>
+    <td><img src="../art/screenshots/nature-webcams-mary-code240-api34.png" alt="St. Mary at night from the National Park Service"><br>St. Mary at night from the National Park Service</td>
+  </tr>
+</table>
+
+Open the tile for a larger snapshot. **Change camera** switches views. The time beside the photo is the source update time in your TV’s time zone. The timestamp printed inside a photo can use park time. Cameras can go dark at night or stop updating in bad weather.
+
+The widget checks for a new photo about every five minutes while visible. Use **Refresh** to check sooner. A photo expires 30 minutes after the source update. Use **Retry** or try another camera if a photo is unavailable. **Turn off camera** clears that tile’s selection and stops its checks.
+
 ## Weather Radar
 
 Enable **Settings > UI settings > Widgets**, then choose **Add Widget > Weather Radar**. Select either size. Open the tile, select **Choose a region** and pick a map. Use **Change region** to switch. Each tile keeps its selection on the TV.

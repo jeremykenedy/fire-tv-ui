@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.108.0 Nature webcams](releases/v1.108.0.md)
+
 - [Fire TV UI 1.107.0 News headline controls](releases/v1.107.0.md)
 
 - [Fire TV UI 1.106.0 Live TV favorites](releases/v1.106.0.md)
