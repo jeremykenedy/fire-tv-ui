@@ -21,6 +21,10 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 public final class WhatToWatchActivity extends CardActivity {
+    static final String BY_APP = "browse_by_app";
+    private boolean byApp;
+    private String selectedApp, lastApp;
+
     private static final String[] TYPES = {"Movies and shows", "Movies", "Shows"};
     private static final int PAGE = 12;
     private final WatchFilters filters = new WatchFilters();
@@ -41,8 +45,15 @@ public final class WhatToWatchActivity extends CardActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        savedOnly = getIntent().getBooleanExtra("tonight", false);
+        byApp = getIntent().getBooleanExtra(BY_APP, false);
+        savedOnly = !byApp && getIntent().getBooleanExtra("tonight", false);
+        if (byApp && state != null) {
+            selectedApp = state.getString("selected_app");
+            lastApp = state.getString("last_app");
+            offset = state.getInt("offset");
+        }
         heading = text(savedOnly ? "Tonight watchlist" : "What to Watch", 28, focusColor());
+        if (byApp) heading.setText("Browse titles by app");
         heading.setMaxLines(2);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
         heading.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -68,6 +79,15 @@ public final class WhatToWatchActivity extends CardActivity {
         filters.exclude.addAll(prefs.getStringSet("exclude", Collections.<String>emptySet()));
     }
 
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        if (byApp) {
+            state.putString("selected_app", selectedApp);
+            state.putString("last_app", lastApp);
+            state.putInt("offset", offset);
+        }
+    }
+
     @Override protected void onResume() {
         super.onResume();
         tonight = new Tonight(this);
@@ -81,11 +101,12 @@ public final class WhatToWatchActivity extends CardActivity {
 
     private void load(final WatchNextTitles.Item open) {
         final int request = ++generation;
+        final boolean allTypes = byApp || savedOnly;
         clear();
         note("Reading titles...");
         new Thread(new Runnable() {
             @Override public void run() {
-                final WatchNextTitles latest = WatchNextTitles.load(getApplicationContext());
+                final WatchNextTitles latest = WatchNextTitles.load(getApplicationContext(), allTypes);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (request != generation || isFinishing()) return;
@@ -110,8 +131,61 @@ public final class WhatToWatchActivity extends CardActivity {
         body.addView(line);
     }
 
+    private void appTitles() {
+        if (feed.message != null) note(feed.message);
+        if (feed.libraryError != null) note(feed.libraryError);
+        TextView refresh = button("Refresh titles", new View.OnClickListener() {
+            @Override public void onClick(View view) { load(null); }
+        });
+        if (selectedApp == null) {
+            heading.setText("Browse titles by app");
+            Map<String, Integer> counts = new TreeMap<>();
+            for (WatchNextTitles.Item item : feed.items)
+                counts.put(item.service, counts.getOrDefault(item.service, 0) + 1);
+            if (counts.isEmpty() && feed.message == null && feed.libraryError == null)
+                note("No visible titles yet. Open a supported app, then refresh its shared cards.");
+            TextView focus = null;
+            List<String> apps = new ArrayList<>(counts.keySet());
+            Collections.sort(apps, new Comparator<String>() {
+                @Override public int compare(String a, String b) {
+                    return feed.sources.get(a).compareToIgnoreCase(feed.sources.get(b));
+                }
+            });
+            for (String app : apps) {
+                int count = counts.get(app);
+                String name = feed.sources.get(app);
+                if (Collections.frequency(feed.sources.values(), name) > 1) name += " (" + app + ")";
+                TextView row = button(name + " (" + count + ")", new View.OnClickListener() {
+                    @Override public void onClick(View view) {
+                        lastApp = selectedApp = app;
+                        offset = 0;
+                        results();
+                    }
+                });
+                addButton(body, row);
+                if (focus == null || app.equals(lastApp)) focus = row;
+            }
+            addButton(body, refresh);
+            (focus == null ? refresh : focus).requestFocus();
+            return;
+        }
+        List<WatchNextTitles.Item> matches = new ArrayList<>();
+        for (WatchNextTitles.Item item : feed.items)
+            if (selectedApp.equals(item.service)) matches.add(item);
+        heading.setText(matches.isEmpty() ? "No visible titles" : feed.sources.get(selectedApp));
+        if (matches.isEmpty()) note("This app has no visible titles. Press Back to choose another app.");
+        if (offset >= matches.size()) offset = 0;
+        addButton(body, refresh);
+        focusFirst = true;
+        titleRows(matches, refresh).requestFocus();
+    }
+
     private void results() {
         clear();
+        if (byApp) {
+            appTitles();
+            return;
+        }
         heading.setText(savedOnly ? "Tonight watchlist" : "What to Watch");
         List<WatchNextTitles.Item> matches = new ArrayList<>();
         final Map<String, Integer> counts = new TreeMap<>();
@@ -210,7 +284,7 @@ public final class WhatToWatchActivity extends CardActivity {
                     @Override public void onClick(View v) {
                         savedOnly = !savedOnly;
                         offset = 0;
-                        results();
+                        load(null);
                     }
                 });
         addButton(body, switchList);
@@ -220,20 +294,7 @@ public final class WhatToWatchActivity extends CardActivity {
         TextView focus = savedOnly ? switchList : filterButton;
         if (collection != null && browse != null) focus = browse;
         if (focusFirst && !savedOnly) focus = sort;
-        for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
-            final WatchNextTitles.Item item = matches.get(i);
-            String source = !savedOnly && filters.searching() ? origin(item) : feed.sources.get(item.service);
-            TextView row = button(item.title + "\n" + item.description(source, false) + reason(item),
-                    new View.OnClickListener() {
-                        @Override public void onClick(View v) { details(item); }
-                    });
-            addButton(body, row);
-            if (item.key.equals(returnKey) || ((savedOnly || focusFirst) && returnKey == null && i == offset)) focus = row;
-        }
-        returnKey = null;
-        focusFirst = false;
-        if (offset + PAGE < matches.size()) page("Next page", PAGE);
-        if (offset > 0) page("Previous page", -PAGE);
+        focus = titleRows(matches, focus);
         if (savedOnly && tonight.arranged()) {
             addButton(body, button("Restore app order", new View.OnClickListener() {
                 @Override public void onClick(View view) {
@@ -268,6 +329,24 @@ public final class WhatToWatchActivity extends CardActivity {
             }));
         }
         focus.requestFocus();
+    }
+
+    private TextView titleRows(List<WatchNextTitles.Item> matches, TextView focus) {
+        for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
+            final WatchNextTitles.Item item = matches.get(i);
+            String source = byApp || (!savedOnly && filters.searching()) ? origin(item) : feed.sources.get(item.service);
+            TextView row = button(item.title + "\n" + item.description(source, false) + reason(item),
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) { details(item); }
+                    });
+            addButton(body, row);
+            if (item.key.equals(returnKey) || ((savedOnly || focusFirst) && returnKey == null && i == offset)) focus = row;
+        }
+        returnKey = null;
+        focusFirst = false;
+        if (offset + PAGE < matches.size()) page("Next page", PAGE);
+        if (offset > 0) page("Previous page", -PAGE);
+        return focus;
     }
 
     private void chooseOrder() {
@@ -313,7 +392,7 @@ public final class WhatToWatchActivity extends CardActivity {
     }
 
     private String origin(WatchNextTitles.Item item) {
-        if (!filters.searching()) return libraryName();
+        if (!byApp && !filters.searching()) return libraryName();
         if (item.libraries.isEmpty()) return feed.sources.get(item.service) + " / Watch Next";
         List<String> names = new ArrayList<>();
         for (String library : item.libraries) names.add(feed.libraries.get(library));
@@ -343,7 +422,7 @@ public final class WhatToWatchActivity extends CardActivity {
     }
 
     private String reason(WatchNextTitles.Item item) {
-        if (savedOnly || liked.isEmpty()) return "";
+        if (byApp || savedOnly || liked.isEmpty()) return "";
         if (liked.contains(item.identity)) return "\nLiked on this TV";
         if (order != Order.PICKS) return "";
         Set<String> shared = likes.shared(item.genres);
@@ -451,7 +530,7 @@ public final class WhatToWatchActivity extends CardActivity {
                 @Override public void onClick(View view) { moveTitle(item); }
             }));
         }
-        if (!savedOnly && (!item.genres.isEmpty() || liked.contains(item.identity))) {
+        if (!byApp && !savedOnly && (!item.genres.isEmpty() || liked.contains(item.identity))) {
             addButton(body, button(liked.contains(item.identity) ? "Remove like" : "Like for similar picks",
                     new View.OnClickListener() {
                         @Override public void onClick(View v) {
@@ -463,12 +542,12 @@ public final class WhatToWatchActivity extends CardActivity {
                         }
                     }));
         }
-        if (!savedOnly) {
+        if (!byApp && !savedOnly) {
             addButton(body, button("Why this pick?", new View.OnClickListener() {
                 @Override public void onClick(View v) { explain(item, app); }
             }));
         }
-        TextView back = button(savedOnly ? "Back to Tonight" : "Back to matches", new View.OnClickListener() {
+        TextView back = button(byApp ? "Back to titles" : savedOnly ? "Back to Tonight" : "Back to matches", new View.OnClickListener() {
             @Override public void onClick(View v) { results(); }
         });
         addButton(body, back);
@@ -665,7 +744,11 @@ public final class WhatToWatchActivity extends CardActivity {
 
     @Override public void onBackPressed() {
         if (editing || selectedDetails) results();
-        else if (!savedOnly && collection != null) {
+        else if (byApp && selectedApp != null) {
+            selectedApp = null;
+            offset = 0;
+            results();
+        } else if (!savedOnly && collection != null) {
             collection = null;
             offset = 0;
             results();

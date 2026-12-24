@@ -29,6 +29,10 @@ final class WatchNextTitles {
     String libraryError;
 
     static WatchNextTitles load(Context context) {
+        return load(context, false);
+    }
+
+    static WatchNextTitles load(Context context, boolean allTypes) {
         WatchNextTitles feed = new WatchNextTitles();
         feed.libraries.put("", "Watch Next");
         if (DeviceSettings.prefs(context).getBoolean("hide_watch_next", false)) {
@@ -36,12 +40,12 @@ final class WatchNextTitles {
             return feed;
         }
         try {
-            feed.read(context, null);
+            feed.read(context, null, allTypes);
         } catch (Exception unavailable) {
             feed.message = "Watch Next is unavailable on this TV.";
         }
         try {
-            feed.read(context, channels(context));
+            feed.read(context, channels(context), allTypes);
         } catch (Exception unavailable) {
             feed.libraryError = "Shared libraries are unavailable on this TV.";
         }
@@ -79,8 +83,9 @@ final class WatchNextTitles {
         return result;
     }
 
-    private void read(Context context, Map<Long, Channel> channels) throws Exception {
+    private void read(Context context, Map<Long, Channel> channels, boolean allTypes) throws Exception {
         boolean watch = channels == null;
+        int lastType = allTypes ? TvContract.PreviewPrograms.TYPE_STATION : TvContract.PreviewPrograms.TYPE_TV_EPISODE;
         if (!watch && channels.isEmpty()) return;
         String[] columns = watch ? COLUMNS : Arrays.copyOf(COLUMNS, COLUMNS.length + 2);
         if (!watch) {
@@ -93,7 +98,7 @@ final class WatchNextTitles {
         try (Cursor rows = context.getContentResolver().query(uri, columns, null, null, null)) {
             if (rows == null) throw new IllegalStateException();
             while (rows.getPosition() < 4095 && rows.moveToNext()) {
-                if (rows.isNull(6) || rows.getInt(6) < 0 || rows.getInt(6) > 3 || rows.getInt(11) == 0) continue;
+                if (rows.isNull(6) || rows.getInt(6) < 0 || rows.getInt(6) > lastType || rows.getInt(11) == 0) continue;
                 String source = rows.getString(1);
                 if (TextUtils.isEmpty(source) || TextUtils.isEmpty(rows.getString(2))) continue;
                 Channel channel = watch ? null : channels.get(rows.getLong(12));
@@ -134,6 +139,7 @@ final class WatchNextTitles {
         final String service;
         final boolean local;
         final boolean movie;
+        final String kind;
         final long duration;
         final Set<String> genres = new TreeSet<>();
         final WatchFilters.Score score;
@@ -147,7 +153,8 @@ final class WatchNextTitles {
             route = row.getString(5);
             // Keep titles and potentially temporary provider URLs out of saved preferences.
             identity = FeaturedCardRules.key(key, true, title.length() + ":" + title + route, "");
-            movie = row.getInt(6) == 0;
+            movie = row.getInt(6) == TvContract.PreviewPrograms.TYPE_MOVIE;
+            kind = kind(row.getInt(6));
             for (String genre : TvContract.Programs.Genres.decode(row.getString(7))) {
                 if (TvContract.Programs.Genres.isCanonical(genre)) {
                     genres.add(genre.charAt(0) + genre.substring(1).replace('_', ' ').toLowerCase(Locale.US));
@@ -157,8 +164,23 @@ final class WatchNextTitles {
             score = row.isNull(9) ? null : WatchFilters.Score.parse(row.getInt(9), row.getString(10));
         }
 
+        private static String kind(int type) {
+            switch (type) {
+                case TvContract.PreviewPrograms.TYPE_MOVIE: return "Movie";
+                case TvContract.PreviewPrograms.TYPE_CLIP: return "Clip";
+                case TvContract.PreviewPrograms.TYPE_EVENT: return "Event";
+                case TvContract.PreviewPrograms.TYPE_CHANNEL: return "Channel";
+                case TvContract.PreviewPrograms.TYPE_TRACK: return "Track";
+                case TvContract.PreviewPrograms.TYPE_ALBUM: return "Album";
+                case TvContract.PreviewPrograms.TYPE_ARTIST: return "Artist";
+                case TvContract.PreviewPrograms.TYPE_PLAYLIST: return "Playlist";
+                case TvContract.PreviewPrograms.TYPE_STATION: return "Station";
+                default: return "Show";
+            }
+        }
+
         String description(String app, boolean details) {
-            String result = app + (movie ? "  /  Movie" : "  /  Show");
+            String result = app + "  /  " + kind;
             if (duration > 0) result += "  /  " + (1 + (duration - 1) / 60000) + " min";
             if (!genres.isEmpty()) result += "  /  " + TextUtils.join(", ", genres);
             if (score == null) return result + "  /  Rating unavailable";

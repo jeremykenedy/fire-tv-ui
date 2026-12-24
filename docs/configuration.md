@@ -410,9 +410,9 @@ Choices come from visible Watch Next and shared app channel listings with a link
 
 ## Tonight watchlist
 
-Select a movie or show in [What to Watch](#what-to-watch) and choose **Save to Tonight**. Saving requires a link the publishing app can open. Open **Tonight watchlist** from the results or add it to Home with **Add Widget > Tonight watchlist**. Both **Add** and **Add Small** are supported.
+Select a movie or show in [What to Watch](#what-to-watch), or [browse titles by app](featured-cards.md#browse-titles-by-app) for other shared listings such as clips, events and channels. Choose **Save to Tonight**. Saving requires a link the publishing app can open. Open **Tonight watchlist** from the results or add it to Home with **Add Widget > Tonight watchlist**. Both **Add** and **Add Small** are supported.
 
-The tile shows how many selections you saved. The list checks Watch Next again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh titles** to check again. A link can open an app that still requires a subscription.
+The tile shows how many selections you saved. The list checks Watch Next and shared app channels again when you open it. Filters used to find titles do not hide saved picks. Hidden titles, missing apps and changed links count as unavailable. Use **Refresh titles** to check again. A link can open an app that still requires a subscription.
 
 With at least two available titles, open a saved title and select **Move in Tonight**. Choose its new position with Up or Down and press Select. The other visible titles shift and the moved title keeps focus. Back cancels the move. Unavailable titles keep their saved positions while you rearrange the rest. Choose **Restore app order** below the list to clear custom positions while keeping your selections.
 

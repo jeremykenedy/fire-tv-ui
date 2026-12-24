@@ -129,6 +129,22 @@ Other notification categories and actions created by a different package are ign
 
 Each original service has its own visibility choice in Featured card setup. A card's **Hide all cards from [service]** action uses that same choice. Imported recommendations no longer share one Fire TV UI hide switch. Existing individual-title hides keep their identities. If you previously hid the whole Fire TV UI publisher, that saved choice is retained; show that publisher through the existing App manager card setting before selecting individual services.
 
+### Browse titles by app
+
+Open **Featured card setup > App recommendation cards > Browse titles by app**. The number beside each app counts visible listings across Watch Next, recommendations and shared channels. An app needs to publish a visible card to appear. The examples use sample publishers.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/browse-app-titles-apps-code264-api34.png" alt="Choose an app with visible titles"><br>Choose an app with visible titles</td>
+    <td><img src="../art/screenshots/browse-app-titles-movies-code264-api34.png" alt="Browse a sample channel"><br>Browse a sample channel</td>
+    <td><img src="../art/screenshots/browse-app-titles-details-code264-api34.png" alt="Open a title or save it to Tonight"><br>Open a title or save it to Tonight</td>
+  </tr>
+</table>
+
+Pick an app, then choose a title. Use **Open in** to follow the publisher’s link or **Save to Tonight** to keep it on your [Tonight watchlist](configuration.md#tonight-watchlist). Opening a link can take you to the publisher’s details or profile screen. Some cards have no supported link.
+
+Press Back to return to the selected title and again to return to the app list. **Refresh titles** checks the latest listings. Hiding a card here also hides it on Home. This browser leaves the regular What to Watch filters alone.
+
 ### Cards per app
 
 Open **Featured card setup > App recommendation cards > Cards per app**. Select an app and choose **Automatic** or up to **1**, **3**, **5** or **10** cards. Back cancels the choice. After saving, the list returns to the same app so you can adjust another one.

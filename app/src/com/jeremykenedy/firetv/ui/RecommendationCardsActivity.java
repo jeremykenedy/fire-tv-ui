@@ -47,6 +47,12 @@ public final class RecommendationCardsActivity extends CardActivity {
         addButton(body, button("Cards per app", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseApp(0); }
         }));
+        addButton(body, button("Browse titles by app", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(RecommendationCardsActivity.this, WhatToWatchActivity.class)
+                        .putExtra(WhatToWatchActivity.BY_APP, true));
+            }
+        }));
         addButton(body, button("Manage notification access", new View.OnClickListener() {
             @Override public void onClick(View view) {
             try {
