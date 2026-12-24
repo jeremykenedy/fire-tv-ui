@@ -132,6 +132,10 @@ public final class HomeContentOrder {
     }
 
     static String widgetName(String type) {
+        if ("Agenda".equals(type)) return "Calendar Agenda";
+        if ("Network".equals(type)) return "Network Status";
+        if ("Notes".equals(type)) return "Notes and Lists";
+        if ("CustomFeed".equals(type)) return "Custom feed";
         if ("ClockWeather".equals(type)) return "Clock and Weather";
         if ("DailyWord".equals(type)) return "Word of the Day";
         if ("WhatToWatch".equals(type)) return "What to Watch";
