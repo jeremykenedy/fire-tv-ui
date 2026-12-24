@@ -58,8 +58,10 @@ final class PlexFeedData {
             String path;
             String type = null;
             int page = limit;
-            if ("continue".equals(key)) path = "/hubs/continueWatching?count=" + limit;
-            else if ("recent".equals(key)) path = "/library/recentlyAdded";
+            if ("continue".equals(key)) {
+                if (options.progress != PlexFeedSettings.Progress.SERVER) page = 12;
+                path = "/hubs/continueWatching?count=" + page;
+            } else if ("recent".equals(key)) path = "/library/recentlyAdded";
             else if ("movies".equals(key)) {
                 path = "/library/all?type=1&sort=addedAt:desc";
                 type = "movie";
@@ -76,9 +78,33 @@ final class PlexFeedData {
             JSONObject response = reader.read(path, page);
             if ("playing".equals(key) || "history".equals(key))
                 response = activity(response, options, "history".equals(key));
-            feeds.add(new Feed(key, PlexLibrary.items(response, type, limit)));
+            List<PlexLibrary.Item> items = "continue".equals(key)
+                    ? watching(PlexLibrary.items(response, null, page), options.progress, limit)
+                    : PlexLibrary.items(response, type, limit);
+            feeds.add(new Feed(key, items));
         }
         return feeds;
+    }
+
+    private static List<PlexLibrary.Item> watching(
+            List<PlexLibrary.Item> items, PlexFeedSettings.Progress progress, int limit) {
+        if (progress == PlexFeedSettings.Progress.SERVER) return items;
+        List<PlexLibrary.Item> result = new ArrayList<>();
+        for (PlexLibrary.Item item : items) {
+            if (inProgress(item)) result.add(item);
+            if (result.size() == limit) return result;
+        }
+        if (progress == PlexFeedSettings.Progress.FIRST) {
+            for (PlexLibrary.Item item : items) {
+                if (!inProgress(item)) result.add(item);
+                if (result.size() == limit) break;
+            }
+        }
+        return result;
+    }
+
+    private static boolean inProgress(PlexLibrary.Item item) {
+        return item.position > 0 && (item.duration == 0 || item.position < item.duration);
     }
 
     static JSONObject activity(JSONObject response, PlexFeedSettings options, boolean history) throws Exception {

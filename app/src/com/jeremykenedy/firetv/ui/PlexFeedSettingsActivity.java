@@ -17,6 +17,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
     private LinearLayout body;
     private TextView status;
     private TextView additions;
+    private TextView progress;
     private final List<TextView> feeds = new ArrayList<>();
     private PlexConnection connection;
     private PlexFeedSettings settings;
@@ -59,6 +60,10 @@ public final class PlexFeedSettingsActivity extends CardActivity {
             @Override public void onClick(android.view.View view) { chooseAdditions(); }
         });
         addButton(body, additions);
+        progress = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseProgress(); }
+        });
+        addButton(body, progress);
         feeds.clear();
         for (int i = 0; i < PlexFeedSettings.KEYS.length; i++) {
             final String key = PlexFeedSettings.KEYS[i];
@@ -135,12 +140,28 @@ public final class PlexFeedSettingsActivity extends CardActivity {
     }
 
     private void updateFeedLabels() {
+        progress.setText("My Continue Watching: " + settings.progress.label);
         PlexFeedSettings.Additions current = settings.additions();
         additions.setText("New titles: " + (current == null ? "Custom" : current.label));
         for (int i = 0; i < feeds.size(); i++) {
             boolean enabled = settings.enabled.contains(PlexFeedSettings.KEYS[i]);
             feeds.get(i).setText(PlexFeedSettings.LABELS[i] + (enabled ? ": On" : ": Off"));
         }
+    }
+
+    private void chooseProgress() {
+        PlexFeedSettings.Progress[] choices = PlexFeedSettings.Progress.values();
+        String[] labels = new String[choices.length];
+        for (int i = 0; i < choices.length; i++) labels[i] = choices[i].label;
+        new AlertDialog.Builder(this)
+                .setTitle("My Continue Watching")
+                .setSingleChoiceItems(labels, settings.progress.ordinal(),
+                        new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                                if (save(settings.withProgress(choices[which]))) dialog.dismiss();
+                            }
+                        })
+                .show();
     }
 
     private void chooseAdditions() {

@@ -90,6 +90,33 @@ public final class PlexFeedDataTest {
                         && combined.get(0).items.get(0).type.equals("episode")
                         && combined.get(0).items.get(1).type.equals("movie"),
                 "Recently Added should retain the original channel and mixed server order.");
+        PlexFeedSettings watching = recent.withFeeds(Collections.singleton("continue"), 4);
+        JSONObject hub = new JSONObject("{\"MediaContainer\":{\"Hub\":[{\"Metadata\":["
+                + "{\"ratingKey\":1,\"type\":\"movie\",\"title\":\"New\"},"
+                + "{\"ratingKey\":2,\"type\":\"movie\",\"title\":\"Done\",\"viewOffset\":80,\"duration\":80},"
+                + "{\"ratingKey\":3,\"type\":\"episode\",\"title\":\"Pilot\",\"viewOffset\":25,\"duration\":80},"
+                + "{\"ratingKey\":4,\"type\":\"episode\",\"title\":\"Next\",\"viewOffset\":0},"
+                + "{\"ratingKey\":5,\"type\":\"movie\",\"title\":\"Later\",\"viewOffset\":10}]}]}}");
+        PlexFeedData.Reader sample = (path, count) -> {
+            check(count == 12 && path.equals("/hubs/continueWatching?count=12"),
+                    "Read beyond the card limit before choosing unfinished titles.");
+            return hub;
+        };
+        PlexFeedSettings first = watching.withProgress(PlexFeedSettings.Progress.FIRST)
+                .withUsers(PlexFeedSettings.Audience.HISTORY, Collections.singleton("5"))
+                .withAdditions(PlexFeedSettings.Additions.OFF);
+        List<PlexLibrary.Item> sorted = PlexFeedData.read(sample, PlexFeedSettings.parse(first.json())).get(0).items;
+        check(sorted.size() == 4 && sorted.get(0).id.equals("3") && sorted.get(1).id.equals("5")
+                        && sorted.get(2).id.equals("1") && sorted.get(3).id.equals("2"),
+                "Keep Plex order in each group and cap the result after prioritizing progress.");
+        List<PlexLibrary.Item> unfinished = PlexFeedData.read(sample,
+                first.withProgress(PlexFeedSettings.Progress.ONLY)).get(0).items;
+        check(unfinished.size() == 2 && unfinished.get(0).position == 25 && unfinished.get(1).id.equals("5"),
+                "Only unfinished titles with an offset survive, even without a known duration.");
+        List<PlexLibrary.Item> original = PlexFeedData.read((path, count) -> hub,
+                PlexFeedSettings.parse(watching.json())).get(0).items;
+        check(original.size() == 4 && original.get(0).id.equals("1") && original.get(3).id.equals("4"),
+                "Existing settings keep the original Plex order.");
         JSONObject sameName = new JSONObject("{\"MediaContainer\":{\"Metadata\":["
                 + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"User\":{\"id\":3,\"title\":\"Sam\"}},"
                 + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"User\":{\"id\":4,\"title\":\"Sam\"}},"

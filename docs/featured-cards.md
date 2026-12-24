@@ -150,6 +150,26 @@ Individual switches remain available. If you turn on Recently Added alongside ei
 
 If Plex sends an incomplete library response, the refresh stops before replacing the cards. Check the server and select **Refresh my library cards** again. A successful empty response clears the old titles for that feed.
 
+### My Continue Watching
+
+Turn on **Continue Watching** and open **My Continue Watching** in **Library feeds and activity users**. This choice applies to the connected account. Other Plex Home profiles keep their own order.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-progress-choice-code260-api34.png" alt="Choose how to show Continue Watching"><br>Choose how to show Continue Watching</td>
+    <td><img src="../art/screenshots/plex-progress-first-code260-api34.png" alt="Show unfinished titles first"><br>Show unfinished titles first</td>
+    <td><img src="../art/screenshots/plex-progress-only-code260-api34.png" alt="Show only unfinished titles"><br>Show only unfinished titles</td>
+  </tr>
+</table>
+
+- **Plex order** keeps the server’s original list.
+- **In progress first** puts unfinished titles before the rest and keeps the server’s order within each group.
+- **In progress only** leaves out titles without a saved position and titles at or past the end. The row can be empty.
+
+Both progress options check up to 12 titles before applying the card limit. A saved position counts even if Plex has no duration. Press Back to cancel, or select an option, return to **Refresh my library cards** and reload Home. The choice only changes which cards appear and in what order.
+
+### Activity viewers
+
 Currently playing and Recently watched are optional. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. When an activity record has no user ID, the viewer list and both activity feeds use its Plex account number. A supplied user ID takes priority. If names match, **Activity users** shows a number beside each name. Open **Activity users**, then choose **Currently playing**, **Recently watched** or **Both feeds**. Select up to 32 viewers and choose **Save selection**. **All available** removes the filter for the chosen feed or feeds. Refresh library cards and reload Home to apply the changes.
 
 An existing viewer selection applies to both feeds until you change one. When the filters differ, **Both feeds** opens with no boxes checked. Save a new selection to replace both filters, or press Back to keep them. A selected viewer who drops out of a server response stays listed by account number. When selected viewers share the same name and title, their numbers appear on the activity card.
