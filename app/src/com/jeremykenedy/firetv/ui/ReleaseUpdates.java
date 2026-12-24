@@ -222,6 +222,12 @@ final class ReleaseUpdates {
                 .put("preview", preview).put("tag", release.getString("tag_name"))
                 .put("url", apk.getString("browser_download_url"))
                 .put("bytes", bytes).put("sha256", hash);
+        Object body = release.opt("body");
+        if (body instanceof String) {
+            String notes = ((String) body).trim();
+            if (notes.length() > 16384) notes = notes.substring(0, 16384) + "\n\nNotes shortened for TV.";
+            value.put("notes", notes);
+        }
         return new ScreensaverCatalog.Entry(value);
     }
 

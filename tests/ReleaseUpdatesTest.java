@@ -89,6 +89,12 @@ public final class ReleaseUpdatesTest {
             }
         });
         ScreensaverCatalog.Entry valid = check(release());
+        ScreensaverCatalog.Entry annotated = check(release().put("body", "  First\nSecond  "));
+        if (!new ScreensaverCatalog.Entry(annotated.json()).notes.equals("First\nSecond")
+                || !valid.notes.isEmpty() || !check(release().put("body", JSONObject.NULL)).notes.isEmpty())
+            throw new AssertionError("Only the checked release's notes should survive caching");
+        if (!check(release().put("body", "A".repeat(17000))).notes.endsWith("Notes shortened for TV."))
+            throw new AssertionError("Bound long notes on TV");
         ScreensaverCatalog.Entry described = new ScreensaverCatalog.Entry(
                 valid.json().put("description", "Real filmed flight with an optional clock."));
         if (!described.description.equals(described.json().getString("description")))

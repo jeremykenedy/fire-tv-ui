@@ -355,13 +355,22 @@ public final class UpdatesActivity extends CardActivity {
         line.addView(app.action, new LinearLayout.LayoutParams(0, -2, 3));
         app.verification = button("Release details", new View.OnClickListener() {
             @Override public void onClick(View view) {
-                if (app.published == null) return;
-                new AlertDialog.Builder(UpdatesActivity.this)
+                final ScreensaverCatalog.Entry release = app.published;
+                if (release == null) return;
+                AlertDialog.Builder details = new AlertDialog.Builder(UpdatesActivity.this)
                         .setTitle(app.name + " release details")
                         .setMessage(app.message + "\n\nSource: " + app.sourceRepo
-                                + "\n\nSHA-256: " + app.published.sha256
+                                + "\n\nSHA-256: " + release.sha256
                                 + "\n\nPackage, checksum, signing certificate and version are verified before installation.")
-                        .setPositiveButton("Close", null).show();
+                        .setPositiveButton("Close", null);
+                if (!app.staged && !release.notes.isEmpty()) {
+                    details.setNegativeButton("Release notes", new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface dialog, int which) {
+                            showNotes(release);
+                        }
+                    });
+                }
+                details.show();
             }
         });
         app.verification.setContentDescription(app.name + " release details");
@@ -369,6 +378,16 @@ public final class UpdatesActivity extends CardActivity {
         details.leftMargin = dp(8);
         line.addView(app.verification, details);
         addNavigation(app.action, app.verification);
+    }
+
+    private void showNotes(ScreensaverCatalog.Entry release) {
+        String notes = release.notes.replace("\r\n", "\n")
+                .replaceAll("(?m)^#{1,6} +", "")
+                .replaceAll("(?m)^```[^\\n]*$", "")
+                .replace("**", "").replace("`", "")
+                .replaceAll("\\[([^\\]\\n]+)\\]\\(https?://[^)\\n]+\\)", "$1");
+        new AlertDialog.Builder(this).setTitle(release.name + " " + release.tag + " release notes")
+                .setMessage(notes).setPositiveButton("Close", null).show();
     }
 
     private void explainBlock(final Row app) {
@@ -728,9 +747,7 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private void saveCached(ScreensaverCatalog.Entry release, long checkedAt) throws Exception {
-        JSONObject value = new JSONObject().put("name", release.name).put("package", release.pkg)
-                .put("repo", release.repo).put("dream", release.dream).put("preview", release.preview)
-                .put("url", release.url).put("sha256", release.sha256).put("bytes", release.bytes).put("tag", release.tag);
+        JSONObject value = release.json();
         JSONObject record = new JSONObject().put("checked_at", checkedAt).put("release", value);
         getSharedPreferences("release_update_cache", MODE_PRIVATE).edit()
                 .putString(release.pkg, record.toString()).apply();
