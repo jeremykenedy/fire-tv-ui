@@ -144,9 +144,25 @@ class MenuNavigationChecks(unittest.TestCase):
         self.assertTrue(any(n.get('text') == 'Save' for n in panel.iter('node')))
         return panel
 
+    def test_back_from_layout_returns_to_ui_settings_and_parent(self):
+        self.adb('shell', 'am', 'force-stop', 'com.jeremykenedy.firetv.ui')
+        self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
+        self.tap('Preferences')
+        self.tap('UI settings')
+        self.adb('shell', 'input', 'keyevent', *(['20'] * 6), '23')
+        self.assertTrue(any(node.get('text', '').startswith('Apps per row') for node in self.screen().iter('node')))
+        self.adb('shell', 'input', 'keyevent', '4')
+        focus = self.screen().find(".//node[@focused='true']")
+        self.assertIsNotNone(focus)
+        self.assertEqual([node.get('text') for node in focus.iter('node') if node.get('text')], ['Layout and focus'])
+        self.back_to_settings()
+
     def back_from_app_manager(self):
         self.adb('shell', 'input', 'keyevent', '4')
         self.assertIsNotNone(self.screen().find(".//node[@text='Apps']"))
+        self.back_to_settings()
+
+    def back_to_settings(self):
         self.adb('shell', 'input', 'keyevent', '4')
         panel = self.screen()
         self.assertIsNotNone(panel.find(".//node[@text='Settings']"))

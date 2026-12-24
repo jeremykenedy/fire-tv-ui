@@ -12,6 +12,16 @@ Press **Back** in a submenu to return to the row you opened. From App Manager, p
   </tr>
 </table>
 
+From **Layout and focus**, press **Back** to highlight the same row in UI settings. Press it again to return to Settings with **UI settings** highlighted. One more press closes the panel.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/layout-back-layoutopen-code284-api34.png" alt="Layout and focus"><br>Layout and focus</td>
+    <td><img src="../art/screenshots/layout-back-layoutui-code284-api34.png" alt="Back highlights Layout and focus"><br>Back highlights Layout and focus</td>
+    <td><img src="../art/screenshots/layout-back-layoutback-code284-api34.png" alt="Back again highlights UI settings"><br>Back again highlights UI settings</td>
+  </tr>
+</table>
+
 ## Remote buttons
 
 Open **Settings > Remote controls > Remote buttons** to choose an app for a supported physical app shortcut. Mappings apply while Fire TV UI Home has focus and its menus are closed. They do not remap buttons inside other apps or provide system-wide interception. Some TVs handle branded buttons before the launcher can receive them.

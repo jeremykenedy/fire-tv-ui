@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.145.6](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.145.6) | [Upgrade guide](docs/releases/v1.145.6.md)
+[Download Fire TV UI 1.145.7](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.145.7) | [Upgrade guide](docs/releases/v1.145.7.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -55,7 +55,7 @@ TV listings are optional. You can decline access and still use Home.
 
 Open **Fire TV UI**, choose **Yes** or **No** on the welcome screen, and use the preferences icon in the top bar to open Settings.
 
-Press **Back** to return one level in [Settings](docs/device-controls.md#remote-navigation) or **Menu** to close the panel. **Home** returns to the launcher with the panel closed when Home routing is enabled.
+Press **Back** to return one level in [Settings](docs/device-controls.md#remote-navigation) or **Menu** to close the panel. Leaving Layout and focus keeps the row you opened highlighted. **Home** returns to the launcher with the panel closed when Home routing is enabled.
 
 Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Timers, the installation catalog and memory usage remain available.
 

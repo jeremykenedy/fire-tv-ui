@@ -1354,8 +1354,8 @@ def patch(decoded):
         '    move/from16 v1, p15\n\n'
         '    invoke-static/range {v0 .. v12}, LA3/a;->A(Ljava/lang/String;ZZZLe0/p;Ln4/a;Ln4/a;Ln4/a;Ln4/a;Ln4/c;LN/p;II)V',
         '    move/from16 v1, p15\n\n'
-        '    move-object/from16 v0, p1\n'
-        '    invoke-static {v13, v10, v0}, Lcom/jeremykenedy/firetv/ui/UiSettingsRow;->draw(Ljava/util/Map;LN/p;Ln4/a;)V')
+        # Keep the original row's Back action so the parent Settings menu regains focus.
+        '    invoke-static {v13, v10, v6}, Lcom/jeremykenedy/firetv/ui/UiSettingsRow;->draw(Ljava/util/Map;LN/p;Ln4/a;)V')
 
     text = replace_once(text,
         '    const-string v0, "Cards_PosterMode"\n\n    move-object/from16 v13, p29',
