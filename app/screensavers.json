@@ -51,10 +51,10 @@
     "package": "com.jeremykenedy.firetv.aquarium",
     "dream": "com.jeremykenedy.firetv.aquarium/.AquariumDreamService",
     "repo": "jeremykenedy/fire-tv-aquarium",
-    "tag": "v1.3.6",
-    "url": "https://github.com/jeremykenedy/fire-tv-aquarium/releases/download/v1.3.6/aquarium-4k.apk",
-    "bytes": 104036933,
-    "sha256": "5c515e907e5747420da97ba598cdb6a770280d6101a345eab114a2e9032b4628"
+    "tag": "v1.4.0",
+    "url": "https://github.com/jeremykenedy/fire-tv-aquarium/releases/download/v1.4.0/aquarium-4k.apk",
+    "bytes": 112035340,
+    "sha256": "e47f8fb4d5922cfa4d44bfd412a106e523cdb8bb4324bbf4d4e534057cd64674"
   },
   {
     "id": "jellyfish-drift",

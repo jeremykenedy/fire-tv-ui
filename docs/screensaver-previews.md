@@ -29,7 +29,9 @@ Direct app previews and preview controls do not change the system's selected scr
 
 ## Image sources
 
-Amazon screensaver, AndroSaver, Aquarium 4K and Colors were captured from the connected Fire TV on October 8, 2026. AndroSaver's [full screenshot](../art/screenshots/androsaver-tv-1920.png) shows a colorful visualizer after cycling through its animation modes with the remote. They remain the property of their respective app and content owners.
+The Aquarium 4K sample comes from a [physical Fire OS 8 preview](../art/screenshots/aquarium-4k-reef-code11-fire-tv-1920.png) of version 1.4.0.
+
+Amazon screensaver, AndroSaver and Colors were captured from the connected Fire TV on October 8, 2026. AndroSaver's [full screenshot](../art/screenshots/androsaver-tv-1920.png) shows a colorful visualizer after cycling through its animation modes with the remote. They remain the property of their respective app and content owners.
 
 Aerial Views and Snoozy use clear screenshots maintained in the Fire TV CLI project's `docs/screenshots/screensaver-*.jpg` collection. New captures were also checked after 45 seconds. Aerial Views' hardware video remained absent from ADB screenshots. The existing screenshots show recognizable rendered scenes. All app and video content remains the property of its respective owners.
 

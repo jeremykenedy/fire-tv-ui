@@ -97,6 +97,14 @@
     "source_project": "jeremykenedy/firefly-grove",
     "source_sha256": "24c93d929c73aa1b9a7f629d8cfa825ec4ec77471180ee687bff61eba4654a34"
   },
+  "com.jeremykenedy.firetv.aquarium/com.jeremykenedy.firetv.aquarium.AquariumDreamService": {
+    "capture_note": "Realistic appearance in Aquarium 4K 1.4.0 on a physical Fire OS 8 TV.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "b94f7b6dc2fc48e2d81efcbd82557a629be6f42a7a3d3b30588872b4bfc03d3b",
+    "source_file": "art/screenshots/aquarium-4k-reef-code11-fire-tv-1920.png",
+    "source_project": "Fire TV UI device verification",
+    "source_sha256": "4223b18414ee6cfa8058a9eac4de97bd99a45019230cc8445a973fb5fc17f1bb"
+  },
   "com.jeremykenedy.hearthpresence/com.jeremykenedy.hearthpresence.HearthDreamService": {
     "apk_sha256": "9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781",
     "attribution": "Wood footage by free video library (2018), CC BY 3.0; adapted height clip. Native screenshot resized. See bundled hearth-presence-NOTICE.txt and complete CC BY 3.0 text.",
