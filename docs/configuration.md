@@ -312,6 +312,28 @@ Choose **Hide headline** to remove that story from the list and Home. The next v
 
 Use **Next titles** to move through three at a time. **First titles** returns to the start. Home checks for updates about every 15 minutes while visible. Choose **Refresh** to check now. If the request fails, the widget labels saved titles and offers **Retry**. Changing the address or selecting **Forget feed and saved titles** clears the previous list and hidden choices. The address, titles, links and hidden choices stay out of portable backups.
 
+## Music visualizer
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Music visualizer**. Open the tile and select **Choose audio file**. Pick your own unprotected audio, then press **Play**. The widget only visualizes files played here. It cannot listen to the microphone or another app.
+
+On a TV without a file picker, choose **Browse app music folder**. The empty folder shows its location. Copy a file there, then browse again. If you use ADB, substitute your TV address and the name of your file.
+
+```sh
+adb -s YOUR_TV_IP:5555 push "My track.mp3" /sdcard/Android/data/com.jeremykenedy.firetv.ui/files/Music/
+```
+
+The folder lists WAV, MP3, FLAC, M4A, AAC, OGG and Opus files. Playback requires a TV decoder that provides 16-bit mono or stereo samples. Keep a separate copy of your files. Uninstalling the launcher deletes its app folder.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/local-music-open-code269-api34.png" alt="Select a file or use the app folder"><br>Select a file or use the app folder</td>
+    <td><img src="../art/screenshots/local-music-chosen-code269-api34.png" alt="Ready to play a selected test file"><br>Ready to play a selected test file</td>
+    <td><img src="../art/screenshots/local-music-playing-code269-api34.png" alt="Silent playback with reduced motion"><br>Silent playback with reduced motion</td>
+  </tr>
+</table>
+
+The example uses a silent test file on Google TV. During playback, the most recent peaks appear on the right. The upper half shows the left channel and the lower half shows the right. Mono mirrors the same peaks on both sides. [Reduce motion](backgrounds-and-overlays.md#reduce-motion) or disabled Android animations keep the display still. Select **Stop** to end playback. Leaving the player or losing audio focus also stops it.
+
 ## Ambient audio
 
 Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Ambient audio** and select either size. Open the tile and press **Play** to start. The TV generates the sounds locally. No recordings, accounts or network access are needed.

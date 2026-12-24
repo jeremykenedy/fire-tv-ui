@@ -148,6 +148,7 @@ public final class HomeContentOrder {
         if ("ServerStatus".equals(type)) return "Home server";
         if ("FavoriteTitles".equals(type)) return "Favorite titles";
         if ("LocalEvents".equals(type)) return "Local events";
+        if ("MusicVisualizer".equals(type)) return "Music visualizer";
         if ("SmartLights".equals(type)) return "Smart-home favorites";
         if ("SharedTitles".equals(type)) return "Shared titles";
         if ("Tonight".equals(type)) return "Tonight watchlist";

@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.137.0 Visualize local music on the TV](releases/v1.137.0.md)
+
 - [Fire TV UI 1.136.0 Home Assistant light favorites](releases/v1.136.0.md)
 
 - [Fire TV UI 1.135.0 Browse every shared library together](releases/v1.135.0.md)

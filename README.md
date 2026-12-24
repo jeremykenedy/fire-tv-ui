@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.136.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.136.0) | [Upgrade guide](docs/releases/v1.136.0.md)
+[Download Fire TV UI 1.137.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.137.0) | [Upgrade guide](docs/releases/v1.137.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -125,6 +125,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Word of the Day | Read an English definition and example sentence offline, or revisit yesterday’s word. | [Word of the Day](docs/configuration.md#word-of-the-day) |
 | Widget privacy | Show counts or hide Home previews for all personal widgets or just the types you choose. | [Widget privacy](docs/configuration.md#widget-privacy) |
 | Custom feed | Open or hide individual stories from a public RSS, Atom or JSON feed. | [Custom feed](docs/configuration.md#custom-feed) |
+| Music visualizer | Play a local file and see left and right channel peaks. | [Music visualizer](docs/configuration.md#music-visualizer) |
 | Ambient audio | Play three offline sounds with an independent volume control and stop timer. | [Ambient audio](docs/configuration.md#ambient-audio) |
 | Breathing break | Start a silent one-minute timer with text cues and an optional moving circle. | [Breathing break](docs/configuration.md#breathing-break) |
 | Daily puzzle | Match the target with one number per row and column. Resume your picks on this TV. | [Daily puzzle](docs/configuration.md#daily-puzzle) |

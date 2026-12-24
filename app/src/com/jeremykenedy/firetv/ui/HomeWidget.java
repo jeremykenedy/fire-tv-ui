@@ -52,6 +52,7 @@ abstract class HomeWidget extends LinearLayout {
             case "Astronomy": screen = AstronomyActivity.class; break;
             case "History": screen = HistoryActivity.class; break;
             case "DailyWord": screen = DailyWordActivity.class; break;
+            case "MusicVisualizer": screen = MusicVisualizerActivity.class; break;
             case "SmartLights": screen = SmartLightsActivity.class; break;
             case "SharedTitles":
             case "Tonight":
@@ -137,6 +138,13 @@ abstract class HomeWidget extends LinearLayout {
             return picks;
         }
         if (type.equals("DailyArt")) return new DailyArtView(context);
+        if (type.equals("MusicVisualizer")) {
+            HomeWidget music = new HomeWidget(context) {};
+            music.status.setText("Local music");
+            music.title.setText("Visualizer");
+            music.detail.setText("Choose a file");
+            return music;
+        }
         if (type.equals("SmartLights")) {
             HomeWidget lights = new HomeWidget(context) {};
             lights.status.setText("Smart home");
