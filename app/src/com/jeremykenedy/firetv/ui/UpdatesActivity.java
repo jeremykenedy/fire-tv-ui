@@ -38,7 +38,9 @@ public final class UpdatesActivity extends CardActivity {
     private LinearLayout rows;
     private TextView status;
     private String summaryPackage;
-    private TextView check, retryFailed;
+    private TextView check, updateAll, retryFailed;
+    private final List<Row> remaining = new ArrayList<>();
+    private int updateCount;
     private ProgressBar progress;
     private final List<View> primaryActions = new ArrayList<>();
     private Future<?> scan;
@@ -125,6 +127,11 @@ public final class UpdatesActivity extends CardActivity {
                 revealFocusedRow();
             }
         });
+        updateAll = button("Update All", new View.OnClickListener() {
+            @Override public void onClick(View view) { confirmUpdates(); }
+        });
+        addButton(rows, updateAll);
+        addNavigation(updateAll, null);
         retryFailed = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 if (busy) return;
@@ -216,6 +223,7 @@ public final class UpdatesActivity extends CardActivity {
         if (state != null) {
             if (state.getBoolean("retryFailed") && retryFailed.getVisibility() == View.VISIBLE)
                 target = retryFailed;
+            if (state.getBoolean("updateAll") && updateAll.getVisibility() == View.VISIBLE) target = updateAll;
             if (state.getBoolean("icons")) target = iconAction;
             for (Row app : apps) {
                 if (app.pkg.equals(state.getString("package"))) {
@@ -231,6 +239,7 @@ public final class UpdatesActivity extends CardActivity {
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putString("summaryPackage", summaryPackage);
         state.putBoolean("updatesOnly", updatesOnly);
+        state.putBoolean("updateAll", updateAll.hasFocus());
         state.putBoolean("icons", iconAction.hasFocus());
         state.putBoolean("retryFailed", retryFailed.hasFocus());
         for (Row app : apps) {
@@ -311,7 +320,7 @@ public final class UpdatesActivity extends CardActivity {
     private void addNavigation(final View primary, final View details) {
         final int index = primaryActions.size();
         primaryActions.add(primary);
-        // Android's geometric focus search can skip the install button when rows wrap.
+        // Android's geometric focus search can skip the primary action when rows wrap.
         View.OnKeyListener navigation = new View.OnKeyListener() {
             @Override public boolean onKey(View view, int code, KeyEvent event) {
                 if (code == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
@@ -369,8 +378,7 @@ public final class UpdatesActivity extends CardActivity {
                     return;
                 }
                 if (scan != null) stopScan();
-                if (app.canInstall) install(app);
-                else checkUpdates(app);
+                checkUpdates(app);
             }
         });
         line.addView(app.action, new LinearLayout.LayoutParams(0, -2, 3));
@@ -425,11 +433,10 @@ public final class UpdatesActivity extends CardActivity {
                 }).show();
     }
 
-    private static String actionLabel(boolean checked, boolean checking, String version, Integer order) {
+    private static String actionLabel(boolean checked, boolean checking, String version) {
         if (checking) return "Checking...";
         if (version == null) return checked ? "Retry check" : "Check this app";
-        if (order == null) return "Verify and install " + version;
-        return order > 0 ? "Install update " + version : "Check again";
+        return "Check again";
     }
 
     private static List<Row> failedChecks(List<Row> apps) {
@@ -454,7 +461,7 @@ public final class UpdatesActivity extends CardActivity {
                                 app.publishedCode, versionCode(installed));
                 app.canInstall = version != null && (order == null || order > 0);
                 String info = "Installed " + installed.versionName;
-                String label = actionLabel(app.checked, app.checking, version, order);
+                String label = actionLabel(app.checked, app.checking, version);
                 if (app.sourceRepo == null) {
                     info += "   No publisher source";
                     label = "How to update";
@@ -463,7 +470,7 @@ public final class UpdatesActivity extends CardActivity {
                     info += "\nRelease blocked after a Play Protect warning.";
                     label = "Why blocked?";
                 } else if (app.published != null) {
-                    if (app.canInstall) info += "   " + PackageStorage.size(app.published.bytes);
+                    if (app.canInstall) info += "\nUpdate " + version + "   " + PackageStorage.size(app.published.bytes);
                     else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
                     if (app.cachedAt != null) info += " (cached " + app.cachedAt + ")";
                     if (app.staged) info += " (sent by computer)";
@@ -486,6 +493,8 @@ public final class UpdatesActivity extends CardActivity {
         int count = 0;
         for (Row app : apps) if (app.installable()) count++;
         if (count == 0) updatesOnly = false;
+        updateAll.setVisibility(count > 0 && !busy ? View.VISIBLE : View.GONE);
+        updateAll.setText("Update All (" + count + ")");
         int failures = busy || updatesOnly ? 0 : failedChecks(apps).size();
         retryFailed.setVisibility(failures == 0 ? View.GONE : View.VISIBLE);
         if (failures > 0) retryFailed.setText("Retry failed checks (" + failures + ")");
@@ -500,9 +509,14 @@ public final class UpdatesActivity extends CardActivity {
         check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : label);
     }
 
-    private void restoreFocus() {
-        if (pending != null && !pending.action.requestFocus()) check.requestFocus();
+    private void finishUpdates(String message) {
+        remaining.clear();
         pending = null;
+        busy = false;
+        progress.setVisibility(View.INVISIBLE);
+        status.setText(message);
+        render();
+        if (!updateAll.requestFocus()) check.requestFocus();
     }
 
     private void showSummary(Row retry) {
@@ -790,28 +804,66 @@ public final class UpdatesActivity extends CardActivity {
                 .putString(release.pkg, record.toString()).apply();
     }
 
-    private void install(final Row app) {
-        if (busy || app.published == null) {
+    private static List<Row> installationOrder(List<Row> apps, String launcher) {
+        // Replacing the launcher ends this process, so it must go last.
+        List<Row> queue = new ArrayList<>();
+        Row self = null;
+        for (Row app : apps) {
+            if (!app.installable() || !app.checked || app.published == null || app.sourceRepo == null) continue;
+            if (app.pkg.equals(launcher)) self = app;
+            else queue.add(app);
+        }
+        if (self != null) queue.add(self);
+        return queue;
+    }
+
+    private void confirmUpdates() {
+        if (busy) return;
+        final List<Row> queue = installationOrder(apps, getPackageName());
+        if (queue.isEmpty()) return;
+        StringBuilder message = new StringBuilder("Confirm each installation on your TV. Cancelling stops the remaining updates.");
+        for (Row app : queue) message.append("\n\n").append(app.name).append("   ").append(app.published.tag);
+        new AlertDialog.Builder(this).setTitle("Update All (" + queue.size() + ")")
+                .setMessage(message).setNegativeButton("Cancel", null)
+                .setPositiveButton("Update All", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (busy) return;
+                        check.requestFocus();
+                        remaining.addAll(queue);
+                        updateCount = queue.size();
+                        installNext();
+                    }
+                }).show();
+    }
+
+    private void installNext() {
+        if (remaining.isEmpty()) {
+            finishUpdates(updateCount == 1 ? "1 update installed and verified."
+                    : updateCount + " updates installed and verified.");
             return;
         }
-        pending = app;
+        busy = true;
+        pending = remaining.remove(0);
+        render();
         if (!getPackageManager().canRequestPackageInstalls()) {
             try {
                 startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + getPackageName())), 30);
             } catch (RuntimeException unsupported) {
-                restoreFocus();
-                error(new IllegalStateException("Allow app installation for Fire TV UI in the TV's settings first."));
+                finishUpdates("Allow app installation for Fire TV UI in the TV's settings first.");
             }
             return;
         }
-        busy = true;
-        status.setText("Downloading and verifying " + app.name + "...");
+        download(pending);
+    }
+
+    private void download(final Row app) {
+        final String position = (updateCount - remaining.size()) + " of " + updateCount + "   ";
+        status.setText(position + "Downloading and verifying " + app.name + "...");
         progress.setIndeterminate(false);
         progress.setMax(100);
         progress.setProgress(0);
         progress.setVisibility(View.VISIBLE);
-        render();
         worker.submit(new Runnable() {
             @Override
             public void run() {
@@ -824,7 +876,7 @@ public final class UpdatesActivity extends CardActivity {
                                         public void run() {
                                             if (isFinishing() || isDestroyed()) return;
                                             UpdatesActivity.this.progress.setProgress(percent);
-                                            status.setText("Downloading " + app.name + ": " + percent + "%");
+                                            status.setText(position + "Downloading " + app.name + ": " + percent + "%");
                                         }
                                     });
                                 }
@@ -852,11 +904,7 @@ public final class UpdatesActivity extends CardActivity {
                             } catch (Exception failed) {
                                 apk.delete();
                                 installing = null;
-                                busy = false;
-                                UpdatesActivity.this.progress.setVisibility(View.INVISIBLE);
-                                status.setText("Installer could not open. Select the app to retry.");
-                                render();
-                                restoreFocus();
+                                finishUpdates("Installer could not open for " + app.name + ". Select Update All to retry.");
                                 error(failed);
                             }
                         }
@@ -866,11 +914,7 @@ public final class UpdatesActivity extends CardActivity {
                         @Override
                         public void run() {
                             if (!isFinishing() && !isDestroyed()) {
-                                busy = false;
-                                UpdatesActivity.this.progress.setVisibility(View.INVISIBLE);
-                                status.setText("Update not installed. Select " + app.name + " to retry. Your existing app was preserved.");
-                                render();
-                                restoreFocus();
+                                finishUpdates(app.name + " was not updated. Select Update All to retry.");
                                 error(failed);
                             }
                         }
@@ -884,26 +928,22 @@ public final class UpdatesActivity extends CardActivity {
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == 30 && pending != null && getPackageManager().canRequestPackageInstalls()) {
-            install(pending);
-        } else if (request == 30) {
-            status.setText("Installation permission was not granted. Select the app to try again.");
-            restoreFocus();
-        } else if (request == 31) {
-            busy = false;
+            download(pending);
+        } else if (request == 30 && pending != null) {
+            finishUpdates("Installation permission was not granted. Select Update All to retry.");
+        } else if (request == 31 && pending != null) {
             boolean updated = false;
             try {
-                updated = pending != null && versionCode(getPackageManager().getPackageInfo(pending.pkg, 0)) > previousCode;
+                updated = versionCode(getPackageManager().getPackageInfo(pending.pkg, 0)) > previousCode;
             } catch (PackageManager.NameNotFoundException absent) {
                 // Keep the result truthful if another process removed the app.
             }
-            status.setText(updated ? pending.name + " updated. Installed version verified."
-                    : "No update was installed. Select the app to retry.");
             if (installing != null) {
                 installing.delete();
                 installing = null;
             }
-            render();
-            restoreFocus();
+            if (updated) installNext();
+            else finishUpdates(pending.name + " was not updated. Remaining updates stopped.");
         }
     }
 

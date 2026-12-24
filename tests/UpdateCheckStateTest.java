@@ -47,6 +47,20 @@ public final class UpdateCheckStateTest {
         check(next.invoke(null, rows, -1) == rows.get(0), "Start at the first update");
         check(next.invoke(null, rows, 0) == rows.get(1), "Move to the next update");
         check(next.invoke(null, rows, 1) == rows.get(0), "Skip blocked releases and wrap");
+        Method queue = UpdatesActivity.class.getDeclaredMethod("installationOrder", List.class, String.class);
+        queue.setAccessible(true);
+        Object launcher = constructor.newInstance("Fire TV UI", "ui.app", null);
+        set(launcher, "checked", true); set(launcher, "canInstall", true);
+        set(launcher, "published", release); set(launcher, "sourceRepo", "jeremykenedy/fire-tv-ui");
+        set(rows.get(2), "published", release);
+        List<Object> batch = Arrays.asList(launcher, rows.get(1), rows.get(2), rows.get(0));
+        check(queue.invoke(null, batch, "ui.app").equals(Arrays.asList(rows.get(1), rows.get(0), launcher)),
+                "Blocked release included or launcher did not go last");
+        set(rows.get(1), "checking", true); set(rows.get(0), "canInstall", false);
+        check(queue.invoke(null, batch, "ui.app").equals(Collections.singletonList(launcher)),
+                "Current or in-progress rows were queued");
+        set(rows.get(1), "checking", false); set(rows.get(0), "canInstall", true);
+        set(rows.get(2), "published", null);
         Method failed = UpdatesActivity.class.getDeclaredMethod("failedChecks", List.class);
         failed.setAccessible(true);
         Object offline = constructor.newInstance("Offline", "example.offline", null);
