@@ -31,6 +31,7 @@ public final class WhatToWatchActivity extends CardActivity {
     private int offset, generation;
     private String returnKey, collection;
     private Tonight tonight;
+    private final List<WatchNextTitles.Item> availableTonight = new ArrayList<>();
     private boolean savedOnly;
     private TextView heading;
 
@@ -118,6 +119,14 @@ public final class WhatToWatchActivity extends CardActivity {
                 if (collection == null || item.genres.contains(collection)) matches.add(item);
             }
         }
+        availableTonight.clear();
+        if (savedOnly) {
+            Map<String, WatchNextTitles.Item> items = new java.util.LinkedHashMap<>();
+            for (WatchNextTitles.Item item : matches) items.put(item.identity, item);
+            for (String id : tonight.ordered(new ArrayList<>(items.keySet())))
+                availableTonight.add(items.get(id));
+            matches = availableTonight;
+        }
         if (!savedOnly && !liked.isEmpty()) {
             likes = new WatchFilters.Likes();
             for (WatchNextTitles.Item item : feed.items) {
@@ -128,10 +137,10 @@ public final class WhatToWatchActivity extends CardActivity {
                     return Integer.compare(rank(b), rank(a));
                 }
             });
-            if (returnKey != null) {
-                for (int i = 0; i < matches.size(); i++) {
-                    if (matches.get(i).key.equals(returnKey)) offset = i / PAGE * PAGE;
-                }
+        }
+        if (returnKey != null) {
+            for (int i = 0; i < matches.size(); i++) {
+                if (matches.get(i).key.equals(returnKey)) offset = i / PAGE * PAGE;
             }
         }
         if (offset >= matches.size()) offset = 0;
@@ -190,6 +199,15 @@ public final class WhatToWatchActivity extends CardActivity {
         returnKey = null;
         if (offset + PAGE < matches.size()) page("Next page", PAGE);
         if (offset > 0) page("Previous page", -PAGE);
+        if (savedOnly && tonight.arranged()) {
+            addButton(body, button("Restore app order", new View.OnClickListener() {
+                @Override public void onClick(View view) {
+                    tonight.resetOrder();
+                    offset = 0;
+                    results();
+                }
+            }));
+        }
         if (savedOnly && tonight.size() > 0) {
             addButton(body, button("Clear Tonight watchlist", new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -287,6 +305,28 @@ public final class WhatToWatchActivity extends CardActivity {
         return link != null && link.resolveActivity(getPackageManager()) != null;
     }
 
+    private void moveTitle(final WatchNextTitles.Item item) {
+        final List<String> ids = new ArrayList<>();
+        String[] positions = new String[availableTonight.size()];
+        for (int i = 0; i < positions.length; i++) {
+            WatchNextTitles.Item current = availableTonight.get(i);
+            ids.add(current.identity);
+            positions[i] = (i + 1) + ". " + current.title;
+        }
+        final int from = ids.indexOf(item.identity);
+        new AlertDialog.Builder(this).setTitle("Move " + item.title + " to position")
+                .setSingleChoiceItems(positions, from, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        if (which != from) tonight.move(ids, item.identity, which);
+                        returnKey = item.key;
+                        results();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     private void details(final WatchNextTitles.Item item) {
         clear();
         selectedDetails = true;
@@ -317,6 +357,11 @@ public final class WhatToWatchActivity extends CardActivity {
                             }
                         }
                     }));
+        }
+        if (savedOnly && availableTonight.size() > 1) {
+            addButton(body, button("Move in Tonight", new View.OnClickListener() {
+                @Override public void onClick(View view) { moveTitle(item); }
+            }));
         }
         if (!savedOnly && (!item.genres.isEmpty() || liked.contains(item.identity))) {
             addButton(body, button(liked.contains(item.identity) ? "Remove like" : "Like for similar picks",
