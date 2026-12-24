@@ -137,6 +137,7 @@ public final class HomeContentOrder {
         if ("WhatToWatch".equals(type)) return "What to Watch";
         if ("PlexRecent".equals(type)) return "Plex recent additions";
         if ("LiveFavorites".equals(type)) return "Live TV favorites";
+        if ("NatureCam".equals(type)) return "Nature webcams";
         if ("Tonight".equals(type)) return "Tonight watchlist";
         if ("Ambient".equals(type)) return "Ambient audio";
         if ("Recipe".equals(type)) return "Recipe of the Day";

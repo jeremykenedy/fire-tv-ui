@@ -43,7 +43,9 @@ javac -encoding UTF-8 -d .build/tests \
   tests/AgendaEntryTest.java \
   app/src/com/jeremykenedy/firetv/ui/Trivia.java \
   tests/TriviaTest.java \
+  app/src/com/jeremykenedy/firetv/ui/ParkCamera.java \
   app/src/com/jeremykenedy/firetv/ui/RadarRegion.java \
+  tests/ParkCameraTest.java \
   tests/RadarRegionTest.java \
   app/src/com/jeremykenedy/firetv/ui/Orbit.java \
   tests/OrbitTest.java \
@@ -87,6 +89,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.WatchFiltersTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.LiveScheduleTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TonightOrderTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.OrbitTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.ParkCameraTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RadarRegionTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TriviaTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.AgendaEntryTest
