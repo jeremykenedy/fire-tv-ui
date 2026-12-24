@@ -316,6 +316,9 @@ public class SavedSetupsTest {
                 Arrays.asList(HomeContentOrderRules.column(0), HomeContentOrderRules.column(1)),
                 HomeContentOrderRules.column(1), -1);
         c.prefs.values.put(HomeContentOrderRules.SETTING, sharedOrder);
+        c.prefs.values.put("menu_animation", "moonlit_lake");
+        c.prefs.values.put("menu_overlay", "particles");
+        c.prefs.values.put("icon_focus_border_width", 5);
         String id = store.save("Video wallpaper", null);
         JSONObject values = store.list().get(0).getJSONObject("settings").getJSONObject("values");
         check(values.getString("custom_video_uri").equals(uri), "video source saved without replacement");
@@ -337,6 +340,17 @@ public class SavedSetupsTest {
         rejects(() -> store.apply(id, true), "missing video rejects apply");
         check(c.prefs.values.equals(before) && Arrays.equals(Files.readAllBytes(blur.toPath()), new byte[]{4, 5, 6}),
                 "missing video preserves all current preferences and image cache");
+        c.prefs.values.put("icon_pack_package", "local.icons");
+        c.prefs.values.put("widgets_config", "local widgets");
+        c.prefs.values.put("app_order", "local apps");
+        Map<String, Object> expected = new LinkedHashMap<>(c.prefs.values);
+        c.prefs.values.put("menu_animation", "off");
+        c.prefs.values.remove("menu_overlay");
+        c.prefs.values.put("icon_focus_border_width", 1);
+        c.prefs.values.put(AppearancePresets.PANEL_FOCUS, AppearancePresets.HIGH_CONTRAST);
+        store.applyAppearance(id);
+        check(c.prefs.values.equals(expected) && blur.exists(),
+                "appearance restores layers, focus and default panel colors without importing layout or missing media");
         String still = store.save("Still with inactive video reference", null);
         c.prefs.values.put("apps_per_row", 9);
         store.apply(still, true);

@@ -128,11 +128,19 @@ public final class SavedSetupsActivity extends CardActivity {
         rememberFocus();
         final String id = item.optString("id");
         new AlertDialog.Builder(this).setTitle(item.optString("name"))
-                .setItems(new String[]{"Apply setup", "Rename", "Update with current setup", "Delete"}, new DialogInterface.OnClickListener() {
+                .setItems(new String[]{"Apply setup", "Apply appearance only", "Rename", "Update with current setup", "Delete"}, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int selected) {
                         if (selected == 0) applyDialog(item);
-                        else if (selected == 1) nameDialog(item, true);
-                        else if (selected == 2) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", "Updating saved setup...", new Job() {
+                        else if (selected == 1) confirm("Apply appearance from " + item.optString("name") + "?",
+                                "Use the saved background, overlay, settings colors and app focus. Keep your wallpaper, layout, widgets and icons.",
+                                "Apply", "Applying appearance...", new Job() {
+                                    public Runnable run() throws Exception {
+                                        store.applyAppearance(id);
+                                        return returnHome(id);
+                                    }
+                                });
+                        else if (selected == 2) nameDialog(item, true);
+                        else if (selected == 3) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", "Updating saved setup...", new Job() {
                             public Runnable run() throws Exception {
                                 store.save(item.getString("name"), id);
                                 return new Runnable() { public void run() { load(id); } };
@@ -183,16 +191,20 @@ public final class SavedSetupsActivity extends CardActivity {
                     final boolean includeIcons = icons.isChecked();
                     execute("Applying saved setup...", new Job() { public Runnable run() throws Exception {
                         store.apply(item.getString("id"), includeIcons);
-                        return new Runnable() { public void run() {
-                            Intent home = getPackageManager().getLaunchIntentForPackage(getPackageName());
-                            if (home != null) {
-                                home.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                startActivity(home);
-                                finish();
-                            } else { refreshMenuBackground(); load(item.optString("id")); }
-                        } };
+                        return returnHome(item.optString("id"));
                     } });
                 } }).show();
+    }
+
+    private Runnable returnHome(final String id) {
+        return new Runnable() { public void run() {
+            Intent home = getPackageManager().getLaunchIntentForPackage(getPackageName());
+            if (home != null) {
+                home.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(home);
+                finish();
+            } else { refreshMenuBackground(); load(id); }
+        } };
     }
 
     private void confirm(String heading, String message, String action, final String progress, final Job job) {

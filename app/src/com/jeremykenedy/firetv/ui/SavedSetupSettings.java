@@ -168,6 +168,20 @@ final class SavedSetupSettings {
         return value;
     }
 
+    static Map<String, Object> appearance(JSONObject snapshot) throws JSONException {
+        Map<String, Object> result = validate(snapshot);
+        result.keySet().retainAll(Arrays.asList(
+                "menu_animation", "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
+                "menu_animation_frozen", "menu_background_palette", "menu_overlay", "menu_overlay_speed",
+                "menu_overlay_intensity", "menu_overlay_opacity", "menu_overlay_frozen", "menu_overlay_palette",
+                "icon_focus_style", "icon_focus_background", "icon_focus_border", "icon_focus_border_width",
+                "icon_focus_border_opacity", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms",
+                "white_border", AppearancePresets.PANEL_FOCUS));
+        // Unlike other setup keys, the default panel color is omitted entirely when saving.
+        if (!result.containsKey(AppearancePresets.PANEL_FOCUS)) result.put(AppearancePresets.PANEL_FOCUS, null);
+        return result;
+    }
+
     static Map<String, Object> toApply(JSONObject snapshot, Map<String, ?> current, boolean icons) throws JSONException {
         Map<String, Object> result = validate(snapshot);
         for (String key : current.keySet()) if (isColor(key) && !result.containsKey(key)) result.put(key, null);

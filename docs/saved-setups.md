@@ -8,6 +8,22 @@ Press Back to return to Theme and wallpaper. If you reopen Saved setups before l
 
 The selected setup stays in view after renaming or a screen reload. Deleting it moves focus to the next setup, or the previous setup at the end of the list. If the list cannot load, choose **Retry loading saved setups**. An empty list keeps **Save current setup** selected.
 
+## Apply appearance only
+
+Select a setup, choose **Apply appearance only**, then **Apply**. For example, you can reuse the look you saved with four columns and keep the six columns you use now. Press Back at the confirmation to leave everything as it was.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/saved-appearance-save-code255-api34.png" alt="Select a saved setup"><br>Select a saved setup</td>
+    <td><img src="../art/screenshots/saved-appearance-actions-code255-api34.png" alt="Choose Apply appearance only"><br>Choose Apply appearance only</td>
+    <td><img src="../art/screenshots/saved-appearance-question-code255-api34.png" alt="Confirm which settings will change"><br>Confirm which settings will change</td>
+  </tr>
+</table>
+
+This restores the background and overlay, their colors and animation controls, Settings colors and app focus styling. Your wallpaper stays selected underneath the background. Choose **Background > Off** to see it again.
+
+App order, folders, icons, widgets, cards, clock, text size and Reduce motion keep their current settings. This option works even when a saved video is unavailable. To change the wallpaper and layout too, use **Apply setup**.
+
 ## What is saved
 
 | Area | Included settings |

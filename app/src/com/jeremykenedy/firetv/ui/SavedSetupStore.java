@@ -92,13 +92,22 @@ final class SavedSetupStore {
         }
     }
 
+    private JSONObject settings(String id) throws Exception {
+        JSONArray items = read().getJSONArray("setups");
+        int index = index(items, id);
+        if (index < 0) throw new IOException("This setup no longer exists.");
+        return items.getJSONObject(index).getJSONObject("settings");
+    }
+
+    void applyAppearance(String id) throws Exception {
+        synchronized (LOCK) {
+            SavedSetupSettings.apply(DeviceSettings.prefs(context), SavedSetupSettings.appearance(settings(id)));
+        }
+    }
+
     void apply(String id, boolean icons) throws Exception {
         synchronized (LOCK) {
-            JSONObject data = read();
-            JSONArray items = data.getJSONArray("setups");
-            int index = index(items, id);
-            if (index < 0) throw new IOException("This setup no longer exists.");
-            Map<String, Object> values = SavedSetupSettings.toApply(items.getJSONObject(index).getJSONObject("settings"),
+            Map<String, Object> values = SavedSetupSettings.toApply(settings(id),
                     DeviceSettings.prefs(context).getAll(), icons);
             Map<String, Object> restoredImages = new LinkedHashMap<>(values);
             if (!icons) restoredImages.remove("app_visibility");
