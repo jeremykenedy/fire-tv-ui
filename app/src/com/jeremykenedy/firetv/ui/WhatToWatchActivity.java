@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.jeremykenedy.firetv.ui.WatchFilters.Order;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -34,6 +35,8 @@ public final class WhatToWatchActivity extends CardActivity {
     private Tonight tonight;
     private final List<WatchNextTitles.Item> availableTonight = new ArrayList<>();
     private boolean savedOnly;
+    private Order order;
+    private boolean focusFirst;
     private TextView heading;
 
     @Override protected void onCreate(Bundle state) {
@@ -48,6 +51,11 @@ public final class WhatToWatchActivity extends CardActivity {
         body = scrollBody();
         prefs = getSharedPreferences("what_to_watch", MODE_PRIVATE);
         liked.addAll(prefs.getStringSet("liked", Collections.<String>emptySet()));
+        try {
+            order = Order.valueOf(prefs.getString("order", Order.PICKS.name()));
+        } catch (IllegalArgumentException invalid) {
+            order = Order.PICKS;
+        }
         filters.type = prefs.getInt("type", 0);
         filters.minutes = prefs.getInt("minutes", 0);
         filters.allGenres = prefs.getBoolean("all_genres", false);
@@ -128,7 +136,13 @@ public final class WhatToWatchActivity extends CardActivity {
                 availableTonight.add(items.get(id));
             matches = availableTonight;
         }
-        if (!savedOnly && !liked.isEmpty()) {
+        if (!savedOnly && order != Order.PICKS) {
+            Collections.sort(matches, new Comparator<WatchNextTitles.Item>() {
+                @Override public int compare(WatchNextTitles.Item a, WatchNextTitles.Item b) {
+                    return order.compare(a.score, b.score);
+                }
+            });
+        } else if (!savedOnly && !liked.isEmpty()) {
             likes = new WatchFilters.Likes();
             for (WatchNextTitles.Item item : feed.items) {
                 if (filters.inLibrary(item.libraries) && liked.contains(item.identity)) likes.add(item.genres);
@@ -180,6 +194,10 @@ public final class WhatToWatchActivity extends CardActivity {
                 @Override public void onClick(View v) { searchFor(""); }
             }));
         }
+        TextView sort = button("Sort: " + order.label, new View.OnClickListener() {
+            @Override public void onClick(View v) { chooseOrder(); }
+        });
+        if (!savedOnly) addButton(body, sort);
         TextView browse = null;
         if (!savedOnly && (!counts.isEmpty() || collection != null)) {
             browse = button(collection == null ? "Browse genres" : "Genre: " + collection, new View.OnClickListener() {
@@ -201,6 +219,7 @@ public final class WhatToWatchActivity extends CardActivity {
         }));
         TextView focus = savedOnly ? switchList : filterButton;
         if (collection != null && browse != null) focus = browse;
+        if (focusFirst && !savedOnly) focus = sort;
         for (int i = offset; i < Math.min(offset + PAGE, matches.size()); i++) {
             final WatchNextTitles.Item item = matches.get(i);
             String source = !savedOnly && filters.searching() ? origin(item) : feed.sources.get(item.service);
@@ -209,9 +228,10 @@ public final class WhatToWatchActivity extends CardActivity {
                         @Override public void onClick(View v) { details(item); }
                     });
             addButton(body, row);
-            if (item.key.equals(returnKey) || (savedOnly && returnKey == null && i == offset)) focus = row;
+            if (item.key.equals(returnKey) || ((savedOnly || focusFirst) && returnKey == null && i == offset)) focus = row;
         }
         returnKey = null;
+        focusFirst = false;
         if (offset + PAGE < matches.size()) page("Next page", PAGE);
         if (offset > 0) page("Previous page", -PAGE);
         if (savedOnly && tonight.arranged()) {
@@ -248,6 +268,23 @@ public final class WhatToWatchActivity extends CardActivity {
             }));
         }
         focus.requestFocus();
+    }
+
+    private void chooseOrder() {
+        final Order[] orders = Order.values();
+        String[] choices = new String[orders.length];
+        for (int i = 0; i < choices.length; i++) choices[i] = orders[i].label;
+        new AlertDialog.Builder(this).setTitle("Sort matches")
+                .setSingleChoiceItems(choices, order.ordinal(), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                        order = orders[which];
+                        prefs.edit().putString("order", order.name()).apply();
+                        offset = 0;
+                        focusFirst = true;
+                        results();
+                    }
+                }).show();
     }
 
     private void search() {
@@ -308,6 +345,7 @@ public final class WhatToWatchActivity extends CardActivity {
     private String reason(WatchNextTitles.Item item) {
         if (savedOnly || liked.isEmpty()) return "";
         if (liked.contains(item.identity)) return "\nLiked on this TV";
+        if (order != Order.PICKS) return "";
         Set<String> shared = likes.shared(item.genres);
         return shared.isEmpty() ? "" : "\nGenres you liked: " + android.text.TextUtils.join(", ", shared);
     }
@@ -315,7 +353,9 @@ public final class WhatToWatchActivity extends CardActivity {
     private void explain(WatchNextTitles.Item item, String app) {
         StringBuilder why = new StringBuilder(item.libraries.isEmpty()
                 ? app + " shared this title with Watch Next." : "From " + origin(item) + ".").append("\n\n");
-        if (liked.contains(item.identity)) {
+        if (order != Order.PICKS) {
+            why.append(order.explanation(item.score)).append("\nLikes do not change this order.\n\n");
+        } else if (liked.contains(item.identity)) {
             why.append("You liked this title on this TV. It helps rank other picks.\n\n");
         } else if (!liked.isEmpty() && rank(item) > 0) {
             why.append("Your likes helped this title rank higher.\n");

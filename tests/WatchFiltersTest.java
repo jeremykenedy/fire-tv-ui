@@ -3,6 +3,7 @@ package com.jeremykenedy.firetv.ui;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import com.jeremykenedy.firetv.ui.WatchFilters.Order;
 import com.jeremykenedy.firetv.ui.WatchFilters.Score;
 
 public final class WatchFiltersTest {
@@ -88,6 +89,14 @@ public final class WatchFiltersTest {
                 || Score.parse(1, "0,0") != null || Score.parse(1, "99999999999999,1") != null
                 || Score.parse(2, "101") != null || Score.parse(-1, "99") != null)
             throw new AssertionError("Bad source rating");
+        Score zero = Score.parse(2, "0");
+        Score popular = Score.parse(1, "70,130");
+        if (Order.RATING.compare(star, vote) != 0 || Order.RATING.compare(star, popular) >= 0
+                || Order.RATING.compare(zero, null) >= 0 || Order.RATING.compare(null, null) != 0)
+            throw new AssertionError("Compare equivalent scales and place zero before missing ratings");
+        if (Order.VOTES.compare(popular, vote) >= 0 || Order.VOTES.compare(vote, star) >= 0
+                || Order.VOTES.compare(null, star) != 0)
+            throw new AssertionError("Vote totals are separate from scores and absent counts tie");
         WatchFilters.Likes likes = new WatchFilters.Likes();
         genres.add("Drama");
         likes.add(genres);

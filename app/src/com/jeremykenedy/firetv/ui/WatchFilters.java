@@ -96,6 +96,30 @@ final class WatchFilters {
         }
     }
 
+    enum Order {
+        PICKS("Recommended"), RATING("Highest rated"), VOTES("Most votes");
+
+        final String label;
+
+        Order(String label) { this.label = label; }
+
+        int compare(Score a, Score b) {
+            if (this == VOTES) return Long.compare(b == null ? 0 : b.votes, a == null ? 0 : a.votes);
+            if (this == PICKS || a == b) return 0;
+            if (a == null) return 1;
+            if (b == null) return -1;
+            return b.percent.compareTo(a.percent);
+        }
+
+        String explanation(Score score) {
+            if (this == VOTES) return score == null || score.votes == 0
+                    ? "Vote count unavailable. Titles with vote counts appear first."
+                    : "Sorted by " + score.votes + (score.votes == 1 ? " vote." : " votes.");
+            return score == null ? "Rating unavailable. Rated titles appear first."
+                    : "Sorted by rating: " + score.percent.toPlainString() + "%.";
+        }
+    }
+
     static final class Score {
         final BigDecimal percent;
         final long votes;
