@@ -38,6 +38,7 @@ Android asks for confirmation for each installation. Fire TV UI checks the insta
 | Menu | Jump to the next app with an available update. From the last one, return to the first. |
 | Right | From **Check for updates**, jump to the first available update. On an app, move to **Release details** when a checked release is available. |
 | Left | On Check for updates, switch views when an update is available. On an app, return to its main action. |
+| Back | Leave Updates only and keep the selected button. From the full list, return to Settings. |
 | Play/Pause | Switch between available updates and the full list after checking. |
 | Select | Run the focused action. Android asks for confirmation before installing. |
 
@@ -55,7 +56,15 @@ During a full check, the heading shows the current app and its position. **Stop 
 
 After a check finds an update, focus **Check for updates** and press **Left**. The number tells you how many apps are ready. You can also press **Play/Pause** from any row while the list is idle.
 
-The first update receives focus. Use **Right** for release details. To return to all apps and shared icons, press **Up** twice from the first update, then **Left** on **Check for updates**. You can still review earlier results and retry failures. Switching views does not contact a publisher or install anything.
+The first update receives focus. Use **Right** for release details. Press **Back** to restore all apps and shared icons with the same button selected. Press **Back** again to return to Settings. You can still review earlier results and retry failures. Switching views does not contact a publisher or install anything.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/updates-back-filtered-code281-api34.png" alt="Updates only with Release details selected"><br>Updates only with Release details selected</td>
+    <td><img src="../art/screenshots/updates-back-unfiltered-code281-api34.png" alt="Back restores all apps and keeps focus"><br>Back restores all apps and keeps focus</td>
+    <td><img src="../art/screenshots/updates-back-leftscreen-code281-api34.png" alt="Back again returns to Settings"><br>Back again returns to Settings</td>
+  </tr>
+</table>
 
 Starting a new check or leaving Updates restores the full list. The filter is unavailable while checking or installing and when there are no installable updates.
 

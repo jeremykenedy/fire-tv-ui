@@ -67,6 +67,13 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.assertNotIn('Fire TV UI', labels)
         self.keys(22)
         self.focused('Aerial Views release details')
+        self.keys(4)
+        restored = self.focused('Aerial Views release details')
+        labels = [n.get('text', '') for n in restored.iter('node')]
+        self.assertIn('Shared icons', labels)
+        self.assertIn('Update All (1)', labels)
+        self.keys(85)
+        self.focused('Aerial Views: Check again')
         self.keys(19, 19, 21)
         self.focused('Check for updates')
         self.keys(20)

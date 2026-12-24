@@ -317,6 +317,15 @@ public final class UpdatesActivity extends CardActivity {
         revealFocusedRow();
     }
 
+    @Override public void onBackPressed() {
+        if (updatesOnly) {
+            updatesOnly = false;
+            filterRows();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     private void addNavigation(final View primary, final View details) {
         final int index = primaryActions.size();
         primaryActions.add(primary);
@@ -504,7 +513,7 @@ public final class UpdatesActivity extends CardActivity {
             row.setVisibility(updatesOnly && !app.installable() ? View.GONE : View.VISIBLE);
         }
         String label = "Check for updates";
-        if (updatesOnly) label += "   |   Updates only (" + count + ")   |   Left for all";
+        if (updatesOnly) label += "   |   Updates only (" + count + ")   |   Back for all";
         else if (count > 0) label += "   |   Left for updates only (" + count + ")";
         check.setText(scan != null ? "Stop checking" : busy ? "Installing..." : label);
     }
