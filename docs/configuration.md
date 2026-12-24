@@ -59,7 +59,7 @@ To lock an app tile, hold Select on it and scroll past **Use theme icon** to **A
 
 The PIN follows the package into a folder. To lock the folder too, hold Select on the folder and choose **Lock Folder**. The folder PIN opens the folder and each protected app still asks for its own PIN. Keep backups private. The older folder PIN is part of the settings backup. App PINs stay on this device, survive a settings restore and are lost if you clear launcher data.
 
-This control covers app tiles that open an explicit app in Fire TV UI. It does not restrict other launchers, Android settings, physical app buttons, voice commands or links from other apps. It does not replace parental controls.
+This control covers app tiles and Quick Actions shortcuts that open an explicit app in Fire TV UI. It does not restrict other launchers, Android settings, physical app buttons, voice commands or links from other apps. It does not replace parental controls.
 
 Open a folder and hold Select on an app. **Move App** changes its position in the folder. **Remove from Folder** puts it on Home beside the folder. Removing the last member replaces the folder with that app.
 
@@ -210,6 +210,15 @@ Select a running timer to pause or reset it. Resume continues from the remaining
 Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app** or **Add TV setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.
 
 Select the saved app or setting in the shortcut list to open it. The choices depend on the TV and installed apps. **Remove shortcut** removes one entry, including an unavailable target. It leaves the app installed. Hold Select on Home to replace or remove the widget.
+
+If you set an [App PIN](#layout-and-focus) on a Home tile, Quick Actions asks for it each time you use a shortcut to that app. Press Back to cancel. Change or remove the PIN from the app tile menu. A folder PIN alone protects the folder.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/shortcut-pin-saved-code252-api34.png" alt="Saved shortcut to a sample app"><br>Saved shortcut to a sample app</td>
+    <td><img src="../art/screenshots/shortcut-pin-prompt-code252-api34.png" alt="App PIN required in Quick Actions"><br>App PIN required in Quick Actions</td>
+  </tr>
+</table>
 
 On a supported Fire TV, choose **Add TV setting > Equipment Control**. Select the saved shortcut to open the native settings for your equipment. Fire OS determines which controls your paired remote supports. Saving the shortcut leaves your power, audio and input choices unchanged.
 
