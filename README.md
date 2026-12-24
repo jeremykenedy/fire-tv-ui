@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.113.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.113.0) | [Upgrade guide](docs/releases/v1.113.0.md)
+[Download Fire TV UI 1.114.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.114.0) | [Upgrade guide](docs/releases/v1.114.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -105,6 +105,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Calendar Agenda | Show the next event time and open a seven-day agenda for one calendar on your TV. | [Calendar Agenda](docs/configuration.md#calendar-agenda) |
 | Air Quality and UV | See air quality and UV estimates for a city, plus seasonal pollen where available. | [Air Quality and UV](docs/configuration.md#air-quality-and-uv) |
 | Trivia | Play five offline questions with the remote and see an explanation after each answer. | [Trivia](docs/configuration.md#trivia) |
+| Local events | Browse the next 30 days from a public community or venue calendar. | [Local events](docs/configuration.md#local-events) |
 | Home server | Check the response code and time for a web service you manage. | [Server setup](docs/configuration.md#home-server) |
 | Movie and game releases | Browse Apple US chart titles by release date and pin one to Home. | [Release dates](docs/configuration.md#movie-and-game-releases) |
 | Commute and transit | Count down to departure and open optional directions. | [Trip setup](docs/configuration.md#commute-and-transit) |

@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
+| Counts only | Show calendar and local event, reminder, note, watchlist, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -487,6 +487,22 @@ Enable **Settings > UI settings > Widgets** and select **Add Widget > Trivia**. 
 **Play another round** starts a different set with a fresh score. Six rounds cover all 30 questions before repeating. The starting round advances each day according to the TV’s local date. Press Back to leave at any time. Reopening the tile starts the day’s first round again. Scores stay in the current session.
 
 The questions and explanations are original and stored in the app. They require no account or network access. Space and element answers were checked against [NASA’s planet guide](https://science.nasa.gov/solar-system/planets/) and [NIST’s element table](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html).
+
+## Local events
+
+Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Local events**. Open the tile and select **Add calendar**. Use a direct public HTTPS iCalendar link from a venue, school or community organization. Each tile has its own calendar. Anyone with the remote can read the address and events. Leave private links, passwords and tokens out.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/local-events-empty-code246-api34.png" alt="Add a public calendar"><br>Add a public calendar</td>
+    <td><img src="../art/screenshots/local-events-events-code246-api34.png" alt="Upcoming events in the TV time zone"><br>Upcoming events in the TV time zone</td>
+    <td><img src="../art/screenshots/local-events-detail-code246-api34.png" alt="Open an event to see its details"><br>Open an event to see its details</td>
+  </tr>
+</table>
+
+Home shows the first event. Select the widget to browse up to 20 events over the next 30 days. Times use the TV time zone. Select a title for venue details and an optional link to the event. [Widget privacy](#widget-privacy) can limit the preview to the number of listed events or hide it.
+
+Use **Refresh events** for a fresh list. Home checks about every 15 minutes while active. **Remove calendar** stops checks for that tile. Use a direct UTF-8 feed up to 4 MiB without redirects. The widget skips entries marked private or canceled and does not expand recurrence rules. Choose a feed that lists each occurrence separately.
 
 ## Home server
 
