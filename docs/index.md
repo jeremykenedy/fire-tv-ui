@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.121.0 Read release notes in Updates](releases/v1.121.0.md)
+
 - [Fire TV UI 1.120.0 App PINs in Quick Actions](releases/v1.120.0.md)
 
 - [Fire TV UI 1.119.0 Equipment Control shortcut](releases/v1.119.0.md)

@@ -22,6 +22,20 @@ Choose **Check this app** to check one app without waiting for the rest of the l
 
 During a full check, the heading shows the current app and its position. **Stop checking** keeps completed results. Selecting an install or starting another check on a ready row stops the remaining checks. Canceling the Android installer returns focus to the same app.
 
+## Release notes
+
+Press Right on a checked app, select **Release details**, then choose **Release notes**. The heading identifies the app and release tag. Scroll with Up and Down. Back returns to the app row without starting an installation.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/update-notes-details-code253-api34.png" alt="Release details for the checked version"><br>Release details for the checked version</td>
+    <td><img src="../art/screenshots/update-notes-notes-code253-api34.png" alt="Read release notes on the TV"><br>Read release notes on the TV</td>
+    <td><img src="../art/screenshots/update-notes-end-code253-api34.png" alt="Scroll to later sections"><br>Scroll to later sections</td>
+  </tr>
+</table>
+
+The launcher shows plain text from the publisher. It keeps notes with the checked version and shortens entries longer than 16,384 characters. The reader is available when GitHub supplies notes with the release. Checks that return only download information, older cached entries and files sent by computer may have no notes button.
+
 ## Shared icon access
 
 **Allow icon file access** opens Android settings. On TVs that show a list, select **Fire TV UI**. Android calls this permission **Allow access to manage all files**. It gives broad file access and is optional. You can skip it and use the [icon ZIP](icons.md) instead. This permission is separate from approval to install app updates.
