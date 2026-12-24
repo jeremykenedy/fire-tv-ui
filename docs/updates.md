@@ -18,13 +18,21 @@ If an older Fire OS 7 installation reports a different signing certificate durin
 
 ## Update All
 
-Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. Its count includes every available update from completed checks. Review the list and select **Update All** to begin.
+Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. The button stays above the list as you scroll. Its count includes every available update from completed checks. Review the list and select **Update All** to begin.
 
 <table>
   <tr>
     <td><img src="../art/screenshots/updates-batch-code277-api34.png" alt="Two updates ready"><br>Two updates ready</td>
     <td><img src="../art/screenshots/updates-review-code277-api34.png" alt="Review apps and versions"><br>Review apps and versions</td>
     <td><img src="../art/screenshots/updates-complete-code277-api34.png" alt="Both installations verified"><br>Both installations verified</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/update-all-visible-available-code283-api34.png" alt="An update is ready"><br>An update is ready</td>
+    <td><img src="../art/screenshots/update-all-visible-largedetails-code283-api34.png" alt="Release details at 200% text size"><br>Release details at 200% text size</td>
+    <td><img src="../art/screenshots/update-all-visible-largeall-code283-api34.png" alt="Update All at 200% text size"><br>Update All at 200% text size</td>
   </tr>
 </table>
 

@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.145.5](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.145.5) | [Upgrade guide](docs/releases/v1.145.5.md)
+[Download Fire TV UI 1.145.6](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.145.6) | [Upgrade guide](docs/releases/v1.145.6.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -141,7 +141,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
-| App updates | [Check one app](docs/updates.md#checking-one-app) or all apps, review release notes and install available updates with [Update All](docs/updates.md#update-all). Press Back in [Updates only](docs/updates.md#updates-only) to restore all results. The launcher [removes old installers](docs/updates.md#installer-storage) after an upgrade. See the [Fire OS 7 upgrade instructions](docs/installation.md#updating) if a check reports a certificate mismatch. | [Updates](docs/updates.md) |
+| App updates | [Check one app](docs/updates.md#checking-one-app) or all apps, review release notes and install available updates with [Update All](docs/updates.md#update-all). Update All stays visible as you scroll. Press Back in [Updates only](docs/updates.md#updates-only) to restore all results. The launcher [removes old installers](docs/updates.md#installer-storage) after an upgrade. See the [Fire OS 7 upgrade instructions](docs/installation.md#updating) if a check reports a certificate mismatch. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |

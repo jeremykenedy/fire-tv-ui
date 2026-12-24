@@ -106,6 +106,26 @@ class UpdatesRemoteChecks(unittest.TestCase):
             else:
                 self.shell('settings', 'put', 'system', 'font_scale', scale)
 
+    def test_update_all_stays_visible_at_double_text_size(self):
+        scale = self.shell('settings', 'get', 'system', 'font_scale')
+        try:
+            self.shell('settings', 'put', 'system', 'font_scale', '2.0')
+            self.open_updates()
+            self.keys(20, 20, 20, 23)
+            self.focused('Aerial Views: Check again')
+            self.keys(22)
+            details = self.focused('Aerial Views release details')
+            self.assertIsNotNone(details.find('.//node[@text="Update All (1)"]'))
+            self.keys(19, 19, 19)
+            self.focused('Update All (1)')
+            self.keys(20)
+            self.focused('Add missing icon files')
+        finally:
+            if scale == 'null':
+                self.shell('settings', 'delete', 'system', 'font_scale')
+            else:
+                self.shell('settings', 'put', 'system', 'font_scale', scale)
+
     def test_icon_retry_and_aerial_install_focus(self):
         self.open_updates()
         self.assertTrue(self.shell('pm', 'path', 'com.neilturner.aerialviews'))

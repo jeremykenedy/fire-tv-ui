@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.145.6 Keep Update All visible while scrolling](releases/v1.145.6.md)
+
 - [Fire TV UI 1.145.5 Reclaim space after a launcher update](releases/v1.145.5.md)
 
 - [Fire TV UI 1.145.4 Back restores the full update list](releases/v1.145.4.md)

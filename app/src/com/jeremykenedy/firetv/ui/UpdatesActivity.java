@@ -119,6 +119,11 @@ public final class UpdatesActivity extends CardActivity {
         });
         addButton(card, check);
         addNavigation(check, null);
+        updateAll = button("Update All", new View.OnClickListener() {
+            @Override public void onClick(View view) { confirmUpdates(); }
+        });
+        addButton(card, updateAll);
+        addNavigation(updateAll, null);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setVisibility(View.INVISIBLE);
         card.addView(progress, new LinearLayout.LayoutParams(-1, dp(8)));
@@ -128,11 +133,6 @@ public final class UpdatesActivity extends CardActivity {
                 revealFocusedRow();
             }
         });
-        updateAll = button("Update All", new View.OnClickListener() {
-            @Override public void onClick(View view) { confirmUpdates(); }
-        });
-        addButton(rows, updateAll);
-        addNavigation(updateAll, null);
         retryFailed = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
                 if (busy) return;
