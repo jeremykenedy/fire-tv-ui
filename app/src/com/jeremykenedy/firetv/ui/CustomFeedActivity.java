@@ -2,6 +2,8 @@ package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -9,12 +11,16 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.json.JSONArray;
+import android.widget.Toast;
+import com.jeremykenedy.firetv.ui.FeedHeadlines.Story;
+import java.util.List;
 
 public final class CustomFeedActivity extends CardActivity {
     private static final String RELEASES = "https://github.com/jeremykenedy/fire-tv-ui/releases.atom";
     private CustomFeed feed;
-    private TextView status, entries, more, refresh, forget;
+    private TextView status, more, refresh, forget, restore;
+    private final TextView[] entries = new TextView[3];
+    private AlertDialog actions;
     private int offset, request;
     private boolean loading;
 
@@ -26,18 +32,30 @@ public final class CustomFeedActivity extends CardActivity {
         title("Custom feed");
         LinearLayout body = scrollBody();
         status = text("", 17, MUTED);
-        entries = text("", 18, INK);
-        entries.setPadding(0, dp(8), 0, dp(12));
         body.addView(status);
-        body.addView(entries);
+        for (int i = 0; i < entries.length; i++) {
+            entries[i] = button("", new View.OnClickListener() {
+                @Override public void onClick(View view) { story((Story) view.getTag()); }
+            });
+            addButton(body, entries[i]);
+        }
         more = button("", new View.OnClickListener() {
-            @Override public void onClick(View v) { offset += 3; show(); }
+            @Override public void onClick(View v) { offset += entries.length; show(); entries[0].requestFocus(); }
         });
         addButton(body, more);
         refresh = button("Refresh", new View.OnClickListener() {
             @Override public void onClick(View v) { load(); }
         });
         addButton(body, refresh);
+        restore = button("Restore hidden headlines", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                feed.restore();
+                offset = 0;
+                show();
+                focusTitle(0);
+            }
+        });
+        addButton(body, restore);
         TextView choose = button("Enter feed address", new View.OnClickListener() {
             @Override public void onClick(View v) { address(); }
         });
@@ -57,7 +75,42 @@ public final class CustomFeedActivity extends CardActivity {
         addButton(body, forget);
         show();
         if (feed.due()) load();
-        (more.getVisibility() == View.VISIBLE ? more : feed.address().isEmpty() ? choose : refresh).requestFocus();
+        if (feed.address().isEmpty()) choose.requestFocus();
+        else focusTitle(0);
+    }
+
+    private void focusTitle(int index) {
+        while (index >= 0 && entries[index].getVisibility() != View.VISIBLE) index--;
+        if (index >= 0) entries[index].requestFocus();
+        else (feed.hasHidden() ? restore : refresh).requestFocus();
+    }
+
+    private void story(final Story story) {
+        if (story == null || actions != null && actions.isShowing()) return;
+        String host = FeedHeadlines.host(story.url);
+        String[] options = host == null ? new String[]{"Hide headline"}
+                : new String[]{"Open in " + host, "Hide headline"};
+        actions = new AlertDialog.Builder(this).setTitle(story.title)
+                .setItems(options, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0 && !story.url.isEmpty()) {
+                            try {
+                                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(story.url))
+                                        .addCategory(Intent.CATEGORY_BROWSABLE));
+                            } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                                Toast.makeText(CustomFeedActivity.this, "No app can open this link",
+                                        Toast.LENGTH_LONG).show();
+                            }
+                            return;
+                        }
+                        int index = 0;
+                        for (int i = 0; i < entries.length; i++)
+                            if (entries[i].getTag() == story) index = i;
+                        feed.hide(story);
+                        show();
+                        focusTitle(index);
+                    }
+                }).setNegativeButton("Cancel", null).show();
     }
 
     private void address() {
@@ -92,6 +145,7 @@ public final class CustomFeedActivity extends CardActivity {
         feed.choose(url);
         loading = false;
         load();
+        refresh.requestFocus();
     }
 
     private void load() {
@@ -108,7 +162,9 @@ public final class CustomFeedActivity extends CardActivity {
                     @Override public void run() {
                         if (current != request || isFinishing() || isDestroyed()) return;
                         loading = false;
+                        boolean focusResults = refresh.hasFocus();
                         show();
+                        if (focusResults) focusTitle(0);
                     }
                 });
             }
@@ -117,21 +173,24 @@ public final class CustomFeedActivity extends CardActivity {
 
     private void show() {
         String host = FeedHeadlines.host(feed.address());
-        JSONArray items = feed.items();
+        List<Story> items = feed.items();
         boolean failed = !feed.error().isEmpty();
-        String state = loading ? "Checking..." : failed ? feed.error() : items.length() + " titles";
-        if (failed && !loading && items.length() > 0) state += " Showing saved titles.";
+        String state = loading ? "Checking..." : failed ? feed.error() : items.size() + (items.size() == 1 ? " title" : " titles");
+        if (failed && !loading && items.size() > 0) state += " Showing saved titles.";
         status.setText(host == null ? "Add a public RSS, Atom or JSON feed. Anyone using this TV can read its titles."
                 : host + "    " + state);
-        if (offset >= items.length()) offset = 0;
-        StringBuilder page = new StringBuilder();
-        for (int i = offset; i < Math.min(offset + 3, items.length()); i++) {
-            if (page.length() > 0) page.append('\n');
-            page.append(i + 1).append(". ").append(items.optString(i));
+        if (offset >= items.size()) offset = 0;
+        if (feed.hasHidden()) status.append("    Some headlines hidden");
+        for (int i = 0; i < entries.length; i++) {
+            int position = offset + i;
+            Story item = position < items.size() ? items.get(position) : null;
+            entries[i].setTag(item);
+            entries[i].setText(item == null ? "" : (position + 1) + ". " + item.title);
+            entries[i].setVisibility(item == null ? View.GONE : View.VISIBLE);
         }
-        entries.setText(page);
-        more.setText(offset + 3 >= items.length() ? "First titles" : "Next titles");
-        more.setVisibility(items.length() > 3 ? View.VISIBLE : View.GONE);
+        more.setText(offset + entries.length >= items.size() ? "First titles" : "Next titles");
+        more.setVisibility(items.size() > entries.length ? View.VISIBLE : View.GONE);
+        restore.setVisibility(feed.hasHidden() ? View.VISIBLE : View.GONE);
         refresh.setText(loading ? "Checking..." : failed ? "Retry" : "Refresh");
         refresh.setVisibility(host != null ? View.VISIBLE : View.GONE);
         forget.setVisibility(refresh.getVisibility());

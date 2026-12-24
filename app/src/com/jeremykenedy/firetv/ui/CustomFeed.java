@@ -2,10 +2,15 @@ package com.jeremykenedy.firetv.ui;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import com.jeremykenedy.firetv.ui.FeedHeadlines.Story;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 final class CustomFeed {
     static final ExecutorService WORKER = Executors.newFixedThreadPool(2);
@@ -25,9 +30,41 @@ final class CustomFeed {
 
     void clear() { synchronized (prefs) { prefs.edit().clear().apply(); } }
 
-    JSONArray items() {
-        try { return new JSONArray(prefs.getString("titles", "[]")); }
-        catch (Exception invalid) { return new JSONArray(); }
+    private List<String> hidden() {
+        String saved = prefs.getString("hidden", "");
+        List<String> keys = new ArrayList<>();
+        if (!saved.isEmpty()) keys.addAll(Arrays.asList(saved.split(",")));
+        return keys;
+    }
+
+    boolean hasHidden() { return prefs.contains("hidden"); }
+
+    void restore() { prefs.edit().remove("hidden").apply(); }
+
+    void hide(Story story) {
+        List<String> keys = hidden();
+        if (keys.contains(story.key)) return;
+        if (keys.size() >= 200) keys.remove(0);
+        keys.add(story.key);
+        prefs.edit().putString("hidden", TextUtils.join(",", keys)).apply();
+    }
+
+    List<Story> items() {
+        List<Story> visible = new ArrayList<>();
+        List<String> hidden = hidden();
+        try {
+            JSONArray entries = new JSONArray(prefs.getString("titles", "[]"));
+            for (int i = 0; i < entries.length(); i++) {
+                JSONObject entry = entries.optJSONObject(i);
+                // Earlier versions saved an array of plain titles.
+                Story story = entry == null ? new Story(entries.getString(i), "")
+                        : new Story(entry.getString("title"), entry.optString("url", ""));
+                if (!hidden.contains(story.key)) visible.add(story);
+            }
+        } catch (Exception invalid) {
+            visible.clear();
+        }
+        return visible;
     }
 
     String error() { return prefs.getString("error", ""); }
@@ -43,8 +80,10 @@ final class CustomFeed {
         JSONArray titles = null;
         try {
             data = WidgetData.get(url, FeedHeadlines.LIMIT, 20000);
-            List<String> parsed = FeedHeadlines.parse(data);
-            titles = new JSONArray(parsed);
+            JSONArray entries = new JSONArray();
+            for (Story story : FeedHeadlines.parse(data))
+                entries.put(new JSONObject().put("title", story.title).put("url", story.url));
+            titles = entries;
         } catch (Exception unavailable) {
             // Keep the last good headlines for this address.
         }

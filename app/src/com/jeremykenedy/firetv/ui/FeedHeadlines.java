@@ -2,6 +2,8 @@ package com.jeremykenedy.firetv.ui;
 
 import java.io.StringReader;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
 import javax.xml.parsers.SAXParserFactory;
@@ -29,10 +31,21 @@ final class FeedHeadlines {
         return null;
     }
 
-    static List<String> parse(String source) throws Exception {
+    static final class Story {
+        final String title, url, key;
+
+        Story(String title, String link) {
+            this.title = title;
+            url = link != null && host(link.trim()) != null ? link.trim() : "";
+            String identity = url.isEmpty() ? "title:" + title : "link:" + url;
+            key = UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString();
+        }
+    }
+
+    static List<Story> parse(String source) throws Exception {
         if (source.length() > LIMIT) throw new IllegalArgumentException();
         String data = source.replaceFirst("^\ufeff", "").trim();
-        final List<String> titles = new ArrayList<>();
+        final List<Story> titles = new ArrayList<>();
         if (data.startsWith("{")) {
             checkDepth(data);
             JSONTokener reader = new JSONTokener(data);
@@ -41,7 +54,8 @@ final class FeedHeadlines {
             JSONArray entries = feed.getJSONArray("items");
             for (int i = 0; i < entries.length() && titles.size() < COUNT; i++) {
                 JSONObject entry = entries.optJSONObject(i);
-                if (entry != null && entry.opt("title") instanceof String) add(titles, entry.getString("title"));
+                if (entry != null && entry.opt("title") instanceof String)
+                    add(titles, entry.getString("title"), entry.optString("url", ""));
             }
         } else {
             if (!data.startsWith("<") || data.contains("<!DOCTYPE") || data.contains("<!ENTITY"))
@@ -54,11 +68,11 @@ final class FeedHeadlines {
         return titles;
     }
 
-    private static void add(List<String> titles, String value) {
+    private static void add(List<Story> titles, String value, String link) {
         String title = value.replaceAll("[\\p{Cc}\\p{Cf}\\s]+", " ").trim();
         int length = title.codePointCount(0, title.length());
         if (length > 160) title = title.substring(0, title.offsetByCodePoints(0, 157)) + "...";
-        if (!title.isEmpty() && titles.size() < COUNT) titles.add(title);
+        if (!title.isEmpty() && titles.size() < COUNT) titles.add(new Story(title, link));
     }
 
     // Android's JSON reader also accepts comments and single quotes. Reject those
@@ -80,12 +94,13 @@ final class FeedHeadlines {
     }
 
     private static final class XmlTitles extends DefaultHandler {
-        private final List<String> titles;
+        private final List<Story> titles;
         private int depth, entry;
         private boolean atom, channel;
-        private StringBuilder title;
+        private StringBuilder text;
+        private String title, link;
 
-        XmlTitles(List<String> titles) { this.titles = titles; }
+        XmlTitles(List<Story> titles) { this.titles = titles; }
 
         @Override public InputSource resolveEntity(String publicId, String systemId) throws SAXException {
             throw new SAXException("External references are not supported");
@@ -100,20 +115,32 @@ final class FeedHeadlines {
             if (depth == 2 && !atom) channel = "channel".equals(local);
             if ((atom && depth == 2 && "entry".equals(local)) || (channel && depth == 3 && "item".equals(local)))
                 entry = depth;
-            if (entry != 0 && depth == entry + 1 && "title".equals(local) && titles.size() < COUNT)
-                title = new StringBuilder();
+            if (entry == 0 || depth != entry + 1 || titles.size() >= COUNT) return;
+            if ("title".equals(local)) text = new StringBuilder();
+            if ("link".equals(local)) {
+                if (!atom && uri.isEmpty()) text = new StringBuilder();
+                if (atom && link == null) {
+                    String rel = attrs.getValue("rel");
+                    if (rel == null || "alternate".equals(rel)) link = attrs.getValue("href");
+                }
+            }
         }
 
         @Override public void characters(char[] chars, int start, int length) {
-            if (title != null) title.append(chars, start, length);
+            if (text != null) text.append(chars, start, length);
         }
 
         @Override public void endElement(String uri, String local, String name) {
-            if (title != null && depth == entry + 1) {
-                add(titles, title.toString());
-                title = null;
+            if (text != null && depth == entry + 1) {
+                if ("title".equals(local)) title = text.toString();
+                else link = text.toString();
+                text = null;
             }
-            if (depth == entry) entry = 0;
+            if (depth == entry) {
+                if (title != null) add(titles, title, link);
+                title = link = null;
+                entry = 0;
+            }
             if (depth == 2) channel = false;
             depth--;
         }
