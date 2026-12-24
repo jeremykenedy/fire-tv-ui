@@ -234,7 +234,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show event, reminder, note, watchlist and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
+| Counts only | Show event, reminder, note, watchlist, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
@@ -318,6 +318,24 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Notes and 
 3. Select a list item to **Mark done** or **Mark unfinished**. Both notes and items support **Edit** and **Delete**. Deletion requires confirmation.
 
 The list holds up to 100 entries. Anyone using the TV can read and edit them. Keep sensitive information off the list. The launcher stores entries locally, outside Android backup and portable settings exports. Removing the tile keeps them available when you add it again. Uninstalling the app or clearing its data erases them.
+
+## Live TV favorites
+
+Enable **Preferences > UI settings > Widgets**. On Home choose **Add Widget > Live TV favorites**, then **Add** or **Add Small**. Open **Choose channels** and press Select to check or uncheck each station. Save up to 12 favorites. Back cancels your changes.
+
+Select a favorite in the guide to put it first and show it on Home. The preview checks once a minute while Home is active. Use **Refresh guide** for a fresh schedule. The next program includes its local start time if the guide lists one within the next 24 hours. Use [Widget privacy](#widget-privacy) to limit the preview. The pictures show sample channels.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/live-favorites-choose-code238-api34.png" alt="Choose channels with the remote"><br>Choose channels with the remote</td>
+    <td><img src="../art/screenshots/live-favorites-guide-code238-api34.png" alt="Current and next programs for saved channels"><br>Current and next programs for saved channels</td>
+    <td><img src="../art/screenshots/live-favorites-home-code238-api34.png" alt="The selected channel in both widget sizes"><br>The selected channel in both widget sizes</td>
+  </tr>
+</table>
+
+This widget uses unlocked channels from the Android TV guide. Some Fire TVs and streaming apps keep listings private. If no channels appear, check TV listings access and your TV app, then select **Retry**. A channel can be available without program data. Open your usual TV app to watch.
+
+Favorites stay on this TV. If a station disappears, Home uses the first available favorite. Leave the unavailable entry checked to keep its position if the station returns with the same identity. You can uncheck it in **Choose channels** or use **Clear favorites** to remove the entire list.
 
 ## Tonight watchlist
 

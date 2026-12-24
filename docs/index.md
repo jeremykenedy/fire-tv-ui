@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.106.0 Live TV favorites](releases/v1.106.0.md)
+
 - [Fire TV UI 1.105.0 Arrange your Tonight watchlist](releases/v1.105.0.md)
 
 - [Fire TV UI 1.104.0 Plex recent additions widget](releases/v1.104.0.md)
