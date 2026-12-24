@@ -52,6 +52,7 @@ abstract class HomeWidget extends LinearLayout {
             case "Astronomy": screen = AstronomyActivity.class; break;
             case "History": screen = HistoryActivity.class; break;
             case "DailyWord": screen = DailyWordActivity.class; break;
+            case "SmartLights": screen = SmartLightsActivity.class; break;
             case "SharedTitles":
             case "Tonight":
             case "WhatToWatch": screen = WhatToWatchActivity.class; break;
@@ -136,6 +137,13 @@ abstract class HomeWidget extends LinearLayout {
             return picks;
         }
         if (type.equals("DailyArt")) return new DailyArtView(context);
+        if (type.equals("SmartLights")) {
+            HomeWidget lights = new HomeWidget(context) {};
+            lights.status.setText("Smart home");
+            lights.title.setText("Lights");
+            lights.detail.setText("Home Assistant");
+            return lights;
+        }
         if (type.equals("SharedTitles")) return new SharedTitlesView(context);
         if (type.equals("Tonight")) return new TonightView(context);
         if (type.equals("Slideshow")) return new SlideshowView(context, id);

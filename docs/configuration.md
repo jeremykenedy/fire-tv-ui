@@ -607,6 +607,26 @@ Home shows the first event. Select the widget to browse up to 20 events over the
 
 Use **Refresh events** for a fresh list. Home checks about every 15 minutes while active. **Remove calendar** stops checks for that tile. Use a direct UTF-8 feed up to 4 MiB without redirects. The widget skips entries marked private or canceled and does not expand recurrence rules. Choose a feed that lists each occurrence separately.
 
+## Smart-home favorites
+
+Open **Preferences > UI settings > Widgets** and enable widgets. Choose **Add Widget > Smart-home favorites** on Home. Both sizes open the same list of up to eight lights on this TV. Home displays a shortcut without device names or states.
+
+1. Use a Home Assistant server you manage with an HTTPS certificate trusted by the TV. Use a dedicated non-admin account. Anyone with this remote can add and control lights available to that account. A light ID can represent a group.
+2. Create a [long-lived access token](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token) under **Security** in the account profile. Keep the token private.
+3. Open **Connect Home Assistant**. Enter the server address including any port, for example `https://home.example:8123`. Leave out the path, credentials and query. Enter a light ID such as `light.den` and the token. Press Back to close the TV keyboard before moving Down.
+4. Select **Check and save**. Verify the server address and light ID, then choose **Connect**. The TV checks the [reported light state](https://developers.home-assistant.io/docs/api/rest/) before saving the connection. Redirects and unavailable states stop setup.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/light-favorites-launcher-code268-api34.png" alt="Connect Home Assistant from the widget"><br>Connect Home Assistant from the widget</td>
+    <td><img src="../art/screenshots/light-favorites-nosend-code268-api34.png" alt="Check the server before connecting"><br>Check the server before connecting</td>
+  </tr>
+</table>
+
+These setup screens use an emulator test address. Use your own server. Select a saved light to read its state, then choose **Turn on**, **Turn off** or **Cancel** as offered. After a change the TV reads the state again. If the result is unconfirmed, check the light before trying again.
+
+**Remove a favorite** removes one ID. **Disconnect Home Assistant** forgets the account and all light IDs on this TV. Revoke the token in Home Assistant separately. Removing the widget keeps the encrypted connection available on this TV. Portable backups omit it.
+
 ## Home server
 
 Enable **Preferences > UI settings > Widgets**, then **Add Widget > Home server**. Choose either size and open **Add server**. Enter the address of a web service you manage and choose **Save and check**. Each widget has its own address. The examples show a test service on an emulator.
