@@ -52,6 +52,12 @@ final class WatchNextTitles {
         return feed;
     }
 
+    Map<String, Integer> countsByApp() {
+        Map<String, Integer> counts = new TreeMap<>();
+        for (Item item : items) counts.put(item.service, counts.getOrDefault(item.service, 0) + 1);
+        return counts;
+    }
+
     private static final class Channel {
         final String owner, key, name;
 

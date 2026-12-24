@@ -139,9 +139,7 @@ public final class WhatToWatchActivity extends CardActivity {
         });
         if (selectedApp == null) {
             heading.setText("Browse titles by app");
-            Map<String, Integer> counts = new TreeMap<>();
-            for (WatchNextTitles.Item item : feed.items)
-                counts.put(item.service, counts.getOrDefault(item.service, 0) + 1);
+            Map<String, Integer> counts = feed.countsByApp();
             if (counts.isEmpty() && feed.message == null && feed.libraryError == null)
                 note("No visible titles yet. Open a supported app, then refresh its shared cards.");
             TextView focus = null;

@@ -17,7 +17,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
     private static final List<String> TYPES = Arrays.asList(
             "Agenda", "Commute", "Countdown", "CustomFeed", "FavoriteTitles", "ServerStatus",
             "Reminders", "Slideshow", "LiveFavorites", "LocalEvents", "ReleaseDates", "Network",
-            "Notes", "NowPlaying", "Deliveries", "PhotoFrame", "PlexRecent", "Tonight");
+            "Notes", "NowPlaying", "Deliveries", "PhotoFrame", "PlexRecent", "Tonight", "SharedTitles");
     private final String type, id;
     private final SharedPreferences prefs;
     private int displayed = -1;
@@ -152,6 +152,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
                 case "Deliveries": return new DeliveriesView(context, true);
                 case "FavoriteTitles": return new FavoriteTitlesView(context, id, true);
                 case "LocalEvents": return new LocalEventsView(context, id, true);
+                case "SharedTitles": return new SharedTitlesView(context);
                 case "Tonight": return new TonightView(context);
                 case "CustomFeed": return new CustomFeedView(context, id, true);
             }

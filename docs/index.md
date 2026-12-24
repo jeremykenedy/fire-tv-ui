@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.134.0 Browse shared titles from Home](releases/v1.134.0.md)
+
 - [Fire TV UI 1.133.0 Choose the default Home app on Android TV](releases/v1.133.0.md)
 
 - [Fire TV UI 1.132.0 Browse shared titles by app](releases/v1.132.0.md)

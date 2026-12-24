@@ -463,7 +463,8 @@ def patch_home_widgets(paths):
                ('ReleaseDates', 'Movie and game releases'),
                ('ServerStatus', 'Home server'),
                ('FavoriteTitles', 'Favorite titles'),
-               ('LocalEvents', 'Local events')]
+               ('LocalEvents', 'Local events'),
+               ('SharedTitles', 'Shared titles')]
     types = paths['LQ3/b9;']
     last = 21 + len(widgets)
     text = replace_once(types.read_text(), '    .locals 23', f'    .locals {last + 3}')

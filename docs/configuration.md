@@ -265,7 +265,7 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Mode | Home preview |
 | --- | --- |
 | Standard | Keep the usual widget display. |
-| Counts only | Show calendar and local event, reminder, note, watchlist, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
+| Counts only | Show calendar and local event, reminder, note, watchlist, shared title, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
 To limit one widget type, move down past **Hide details** to **Individual widgets**. Choose a type and select **Counts only** or **Hide details**. Widgets without a count offer **Hide details**. Set **Use global** to clear that choice.
@@ -425,6 +425,22 @@ With at least two available titles, open a saved title and select **Move in Toni
 </table>
 
 Choices stay on this TV until removed. Tonight stores a fingerprint of the selection and reads the title and link from Watch Next or a shared library. Select **Remove from Tonight** for an individual title or **Clear Tonight watchlist** for all selections, including unavailable ones. Confirming Clear leaves your apps and watch history unchanged.
+
+## Shared titles
+
+Enable **Preferences > UI settings > Widgets**. Choose **Add Widget > Shared titles** on Home. Select **Add** or **Add Small** where offered. To replace a widget, hold Select on its tile and choose **Shared titles**. Open the widget to [browse titles by app](featured-cards.md#browse-titles-by-app). Select an app to see its listings.
+
+The widget counts visible Watch Next and shared channel listings. A movie shared by two apps can appear twice. These counts reflect what apps share on this TV. They do not indicate subscription access. The examples use a sample app on a Google TV emulator.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/shared-widget-filled-code266-api34.png" alt="Shared titles in both widget sizes"><br>Shared titles in both widget sizes</td>
+    <td><img src="../art/screenshots/shared-widget-apps-code266-api34.png" alt="Browse the sample app’s 14 visible titles"><br>Browse the sample app’s 14 visible titles</td>
+    <td><img src="../art/screenshots/shared-widget-hidden-code266-api34.png" alt="Hide details on Home"><br>Hide details on Home</td>
+  </tr>
+</table>
+
+Home checks again when you return and every minute while active. **No titles yet** means no visible listings were found. For unavailable or partial results, open the widget to check the source messages. In [Widget privacy](#widget-privacy), **Counts only** keeps both numbers visible and **Hide details** covers them.
 
 ## What to Watch
 

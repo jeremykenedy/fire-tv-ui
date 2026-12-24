@@ -52,6 +52,7 @@ abstract class HomeWidget extends LinearLayout {
             case "Astronomy": screen = AstronomyActivity.class; break;
             case "History": screen = HistoryActivity.class; break;
             case "DailyWord": screen = DailyWordActivity.class; break;
+            case "SharedTitles":
             case "Tonight":
             case "WhatToWatch": screen = WhatToWatchActivity.class; break;
             case "DailyArt": screen = DailyArtActivity.class; break;
@@ -59,6 +60,7 @@ abstract class HomeWidget extends LinearLayout {
         }
         android.content.Intent intent = new android.content.Intent(context, screen).putExtra("widget", id);
         if (type.equals("AirQuality")) intent.putExtra("airQuality", true);
+        if (type.equals("SharedTitles")) intent.putExtra(WhatToWatchActivity.BY_APP, true);
         if (type.equals("Tonight")) intent.putExtra("tonight", true);
         if (type.equals("Slideshow")) intent.putExtra("slideshow", true);
         context.startActivity(intent);
@@ -134,6 +136,7 @@ abstract class HomeWidget extends LinearLayout {
             return picks;
         }
         if (type.equals("DailyArt")) return new DailyArtView(context);
+        if (type.equals("SharedTitles")) return new SharedTitlesView(context);
         if (type.equals("Tonight")) return new TonightView(context);
         if (type.equals("Slideshow")) return new SlideshowView(context, id);
         return new NowPlayingView(context);
