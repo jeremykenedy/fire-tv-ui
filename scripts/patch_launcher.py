@@ -1610,7 +1610,8 @@ def patch(decoded):
     for path in (decoded / 'res').glob('drawable-*/full.png'):
         shutil.copy(ROOT / 'art/tv-banner.png', path)
     shutil.copy(ROOT / 'art/icon.png', decoded / 'res/drawable/play.png')
-    for resource in ('values/panels.xml', 'drawable/lagoon_dialog.xml', 'drawable/contrast_dialog.xml'):
+    for resource in ('values/panels.xml', 'drawable/lagoon_dialog.xml', 'drawable/contrast_dialog.xml',
+                     'drawable/dusk_dialog.xml', 'drawable/ember_dialog.xml'):
         shutil.copy(ROOT / 'app/res' / resource, decoded / 'res' / resource)
     # Compiled profiles refer to the original dex layout.
     shutil.rmtree(decoded / 'assets/dexopt', ignore_errors=True)

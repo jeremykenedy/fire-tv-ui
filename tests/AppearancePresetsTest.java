@@ -60,6 +60,14 @@ public class AppearancePresetsTest {
             check(owner.get("icon_focus_border_opacity").equals(choice == 5 ? 100 : 90), "Preset focus must be visible");
             check(store.list().size() == 1 && store.list().get(0).getString("id").equals(saved), "Preset overwrote a named setup");
         }
+        check(owner.get("menu_animation").equals("embers") && owner.get("icon_focus_border").equals(0xffffbc88)
+                && owner.get("color_settings_focus_argb").equals(0xffffbc88), "Ember lost its matching highlights");
+        PresetUndo.apply(context.prefs, 6);
+        check(owner.get("menu_animation").equals("moonlit_lake") && owner.get("icon_focus_border").equals(0xffd7c2ff)
+                && owner.get("color_settings_focus_argb").equals(0xffd7c2ff), "Dusk did not pair the lake with lavender focus");
+        PresetUndo.restore(context.prefs);
+        check(owner.get("menu_animation").equals("embers"), "Undo did not restore Ember");
+        SavedSetupSettings.apply(context.prefs, AppearancePresets.values(5));
         check(owner.get("icon_focus_border").equals(0xffffe45c) && owner.get("color_settings_focus_argb").equals(0xffffe45c),
                 "High contrast should mark Home and panel focus together");
         String contrast = store.save("High contrast", null);

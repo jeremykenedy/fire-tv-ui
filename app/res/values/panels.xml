@@ -19,4 +19,20 @@
         <item name="android:textColorSecondary">#FFFFFF</item>
         <item name="android:colorControlHighlight">#B39E33</item>
     </style>
+    <style name="DuskPanels">
+        <item name="android:colorAccent">#D7C2FF</item>
+        <item name="android:alertDialogTheme">@style/DuskDialog</item>
+    </style>
+    <style name="DuskDialog" parent="LagoonDialog">
+        <item name="android:colorAccent">#D7C2FF</item>
+        <item name="android:windowBackground">@drawable/dusk_dialog</item>
+    </style>
+    <style name="EmberPanels">
+        <item name="android:colorAccent">#FFBC88</item>
+        <item name="android:alertDialogTheme">@style/EmberDialog</item>
+    </style>
+    <style name="EmberDialog" parent="LagoonDialog">
+        <item name="android:colorAccent">#FFBC88</item>
+        <item name="android:windowBackground">@drawable/ember_dialog</item>
+    </style>
 </resources>

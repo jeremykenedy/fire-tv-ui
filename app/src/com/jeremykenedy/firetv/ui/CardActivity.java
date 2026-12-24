@@ -43,6 +43,8 @@ public abstract class CardActivity extends Activity {
         panelFocus = selectedPanelFocus();
         if (panelFocus != Color.WHITE) {
             String name = panelFocus == AppearancePresets.HIGH_CONTRAST ? "ContrastPanels" : "LagoonPanels";
+            if (panelFocus == AppearancePresets.DUSK) name = "DuskPanels";
+            if (panelFocus == AppearancePresets.EMBER) name = "EmberPanels";
             int theme = getResources().getIdentifier(name, "style", getPackageName());
             if (theme != 0) getTheme().applyStyle(theme, true);
         }
@@ -100,9 +102,12 @@ public abstract class CardActivity extends Activity {
             GradientDrawable panel = background(Color.BLACK, 16);
             panel.setStroke(dp(2), Color.WHITE);
             card.setBackground(panel);
-        } else if (panelFocus == AppearancePresets.LAGOON) {
-            GradientDrawable panel = background(0xf30b1c29, 16);
-            panel.setStroke(dp(1), 0xff2a4855);
+        } else if (panelFocus != Color.WHITE) {
+            int tint = AppearancePresets.panelBackground(panelFocus);
+            GradientDrawable panel = background((tint & 0x00ffffff) | 0xf3000000, 16);
+            int stroke = panelFocus == AppearancePresets.DUSK ? 0xff574675
+                    : panelFocus == AppearancePresets.EMBER ? 0xff774632 : 0xff2a4855;
+            panel.setStroke(dp(1), stroke);
             card.setBackground(panel);
         } else {
             card.setBackground(background(MenuBackgroundView.enabled(this)

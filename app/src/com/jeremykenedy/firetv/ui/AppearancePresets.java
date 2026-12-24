@@ -7,22 +7,33 @@ final class AppearancePresets {
     static final String PANEL_FOCUS = "color_settings_focus_argb";
     static final int LAGOON = 0xff81edda;
     static final int HIGH_CONTRAST = 0xffffe45c;
-    private static final String[] BACKGROUNDS = {null, "still_graphite", "still_midnight", "silk", "still_forest", "still_graphite"};
-    private static final Integer[] BORDERS = {null, 0xffffffff, 0xffffe4c2, 0xffc3e5ff, LAGOON, HIGH_CONTRAST};
-    static final String[] NAMES = {"Default", "Restrained dark", "Cinematic", "Soft ambient", "Lagoon", "High contrast"};
+    static final int DUSK = 0xffd7c2ff;
+    static final int EMBER = 0xffffbc88;
+    private static final String[] BACKGROUNDS = {null, "still_graphite", "still_midnight", "silk", "still_forest", "still_graphite", "moonlit_lake", "embers"};
+    private static final Integer[] BORDERS = {null, 0xffffffff, 0xffffe4c2, 0xffc3e5ff, LAGOON, HIGH_CONTRAST, DUSK, EMBER};
+    static final String[] NAMES = {"Default", "Restrained dark", "Cinematic", "Soft ambient", "Lagoon", "High contrast", "Dusk", "Ember"};
     static final String[] DETAILS = {
         "Reset background and app focus style to defaults: show your wallpaper, no overlay and original app focus. This does not restore a previous custom appearance.",
         "Still warm graphite background and a white app focus border. No overlay. Soft background light and 90% border opacity.",
         "Still midnight blue background and a warm white app focus border. No overlay. Soft background light and 90% border opacity.",
         "Flowing silk background and a pale blue app focus border. Slow, sparse motion with soft light, no overlay and 90% border opacity. Your Animated or Still choice is kept.",
         "Still forest dusk with a seafoam app border, deep blue settings panels and matching focus and dialog colors. No overlay.",
-        "Still graphite background, solid yellow app focus border and black settings panels with white text and yellow highlights. No overlay."
+        "Still graphite background, solid yellow app focus border and black settings panels with white text and yellow highlights. No overlay.",
+        "Moonlit Lake with a lavender app border, violet settings panels and matching highlights. No overlay.",
+        "Warm embers with a peach app border, dark copper settings panels and matching highlights. No overlay."
     };
 
     private AppearancePresets() {}
 
     static int panelColor(int color) {
-        return color == LAGOON || color == HIGH_CONTRAST ? color : 0xffffffff;
+        return color == LAGOON || color == HIGH_CONTRAST || color == DUSK || color == EMBER ? color : 0xffffffff;
+    }
+
+    static int panelBackground(int color) {
+        if (color == DUSK) return 0xff211934;
+        if (color == EMBER) return 0xff301d19;
+        if (color == LAGOON) return 0xff0b1c29;
+        return color == HIGH_CONTRAST ? 0xff000000 : 0xff3b3b3b;
     }
 
     static Map<String, Object> values(int choice) {

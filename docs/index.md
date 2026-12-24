@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.125.0 Dusk and Ember themes](releases/v1.125.0.md)
+
 - [Fire TV UI 1.124.0 Launcher shortcuts in Quick Actions](releases/v1.124.0.md)
 
 - [Fire TV UI 1.123.0 Apply appearance only](releases/v1.123.0.md)

@@ -111,9 +111,7 @@ public final class LauncherLayout {
     }
 
     public static long settingsBackground() {
-        int color = settingsFocus();
-        if (color == AppearancePresets.LAGOON) return 0xff0b1c29L;
-        return color == AppearancePresets.HIGH_CONTRAST ? 0xff000000L : 0xff3b3b3bL;
+        return AppearancePresets.panelBackground(settingsFocus()) & 0xffffffffL;
     }
 
     public static int settingsFocus() {

@@ -16,8 +16,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public final class MenuBackgroundActivity extends CardActivity {
-    private static final String[] PANEL_NAMES = {"Default", "Lagoon", "High contrast"};
-    private static final Integer[] PANEL_COLORS = {null, AppearancePresets.LAGOON, AppearancePresets.HIGH_CONTRAST};
+    private static final String[] PANEL_NAMES = {"Default", "Lagoon", "High contrast", "Dusk", "Ember"};
+    private static final Integer[] PANEL_COLORS = {null, AppearancePresets.LAGOON,
+            AppearancePresets.HIGH_CONTRAST, AppearancePresets.DUSK, AppearancePresets.EMBER};
     private TextView undoPreset, reduceMotion, style, motion, speed, intensity, brightness, palette;
     private TextView overlay, overlayMotion, overlaySpeed, overlayIntensity, overlayOpacity, overlayPalette;
     private MenuBackgroundView preview, overlayPreview;

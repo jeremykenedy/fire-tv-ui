@@ -60,7 +60,7 @@ This setting does not pause video wallpapers, featured content, Android system d
 
 ## Settings colors
 
-In **Theme and wallpaper > Backgrounds and overlays**, choose **Settings colors**. Default gives you a gray menu with a white selection. Lagoon pairs deep blue with seafoam. High contrast pairs black with yellow. The same choice applies to the Settings side menu, submenus and supported settings panels. Android prompts and other apps keep their own colors.
+In **Theme and wallpaper > Backgrounds and overlays**, choose **Settings colors**. Default gives you a gray menu with a white selection. Lagoon pairs deep blue with seafoam. Dusk pairs violet with lavender. Ember pairs dark copper with peach. High contrast pairs black with yellow. The same choice applies to the Settings side menu, submenus and supported settings panels. Android prompts and other apps keep their own colors.
 
 Changing this one setting keeps the Home background, app border and layout intact. A full appearance preset sets the panel colors too. Changing those colors afterward counts as customizing the preset, so use **Undo last preset** first if you want to restore the previous look.
 
@@ -78,8 +78,18 @@ Only the most recent change is available to undo. The previous appearance stays 
 | Cinematic | Still midnight blue with a warm white border |
 | Soft ambient | Slow, sparse flowing silk with a pale blue border |
 | Lagoon | Still forest dusk with a seafoam border and matching settings highlights |
+| Dusk | Moonlit Lake with a lavender border and violet settings panels |
+| Ember | Warm embers with a peach border and dark copper settings panels |
 | High contrast | Still graphite with a solid yellow border and black settings panels |
 | Default | Your wallpaper, no overlay and the original app focus style |
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/theme-duskpanel-code257-api34.png" alt="Dusk settings with lavender focus"><br>Dusk settings with lavender focus</td>
+    <td><img src="../art/screenshots/theme-emberpanel-code257-api34.png" alt="Ember settings with peach focus"><br>Ember settings with peach focus</td>
+    <td><img src="../art/screenshots/theme-colors-code257-api34.png" alt="Choose menu colors independently"><br>Choose menu colors independently</td>
+  </tr>
+</table>
 
 **Lagoon** pairs the Home focus border with seafoam headings and selected buttons in native settings panels. Its dark blue panels and dialogs use rounded corners and a thin outline.
 
@@ -87,7 +97,7 @@ Only the most recent change is available to undo. The previous appearance stays 
 
 Choose **Settings colors > Default** to restore the standard panel colors without changing the Home border or background.
 
-Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. Still backgrounds never animate. Restrained dark, Cinematic, Soft ambient and Lagoon use 90% border opacity.
+Presets leave your wallpaper selection, icons, layout, widgets, focus growth and shadow saved. They retain each layer's Animated or Still choice. Still backgrounds never animate. All presets except Default and High contrast use 90% border opacity.
 
 **Default** resets only the background and focus fields managed by presets. It does not recover a previous custom appearance. Use **Save current setup first** to create a named setup through the existing [Saved setups](saved-setups.md) screen, then apply that setup when you want to return to it. Applying a preset does not overwrite saved setups.
 

@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.124.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.124.0) | [Upgrade guide](docs/releases/v1.124.0.md)
+[Download Fire TV UI 1.125.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.125.0) | [Upgrade guide](docs/releases/v1.125.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -83,7 +83,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Backgrounds and overlays | Preview backgrounds and overlays together across the whole TV before applying either one. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Text size | Follow the TV or select 100%, 115%, 130%, 150% or 200% for Fire TV UI. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Reduce motion | Keep Settings rows still as focus moves. Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
-| Appearance presets | Choose Settings colors independently or apply a coordinated background and focus border. Undo the last preset even after restarting the launcher. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
+| Appearance presets | Match Home and Settings with Dusk or Ember, or use their menu colors alone. Undo a preset even after restarting. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
 | Saved setups | Save named layouts or reuse just the background, overlay, Settings colors and app focus without moving your apps. | [Saved setups](docs/saved-setups.md) |
 | Now Playing | See the current track and use the playback controls the player supports. | [Now Playing](docs/configuration.md#now-playing) |
 | Countdown | Count down to a named event in the time zone where you set it up. | [Countdown](docs/configuration.md#countdown) |
