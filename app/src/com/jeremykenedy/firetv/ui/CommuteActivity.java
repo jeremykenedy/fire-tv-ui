@@ -19,6 +19,7 @@ import java.util.Locale;
 
 public final class CommuteActivity extends CardActivity {
     private static final String[] DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+    private TransitBoard board;
     private SharedPreferences prefs;
     private TextView preview, weekdays, origin, destination, directions;
     private final TextView[] fields = new TextView[4];
@@ -93,12 +94,21 @@ public final class CommuteActivity extends CardActivity {
                         }).show();
             }
         }));
+        board = new TransitBoard(this);
+        addButton(body, button("Find transit departures", new View.OnClickListener() {
+            @Override public void onClick(View v) { board.search(); }
+        }));
         weekdays.requestFocus();
     }
 
     @Override protected void onResume() {
         super.onResume();
         if (prefs != null) render();
+    }
+
+    @Override protected void onPause() {
+        if (board != null) board.close();
+        super.onPause();
     }
 
     private void adjust(int field, int delta) {

@@ -730,9 +730,25 @@ Enable **Preferences > UI settings > Widgets** and choose **Add Widget > Commute
   </tr>
 </table>
 
-Home counts down to departure in the TV’s time zone. A trip can start the evening before the selected arrival day. This is a personal schedule based on your estimate. It does not check traffic or live departures. **Clear trip** removes the schedule and both stops from this widget.
+Home counts down to departure in the TV’s time zone. A trip can start the evening before the selected arrival day. This is a personal schedule based on your estimate. The countdown does not adjust for traffic or live departures. **Clear trip** removes the schedule and both stops from this widget.
 
 For optional directions, fill in **From** and **To** below the save button. Choose **Open directions** and confirm to send those stops and the selected mode to [Google Maps](https://developers.google.com/maps/documentation/urls/get-started#directions-action) or a browser. Maps results do not change the countdown. Anyone with the remote can read saved stops in the editor. Home omits both stops. Either restricted [Widget privacy](#widget-privacy) mode covers the countdown.
+
+### Station departures
+
+Open the **Commute and transit** widget and move down to **Find transit departures**. You can do this without saving a trip. Enter a station and city, select **Search** and choose a station. Press Down to scroll. **Refresh** requests a new board. Back closes the board.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/station-times-consent-code273-api34.png" alt="Search by station and city"><br>Search by station and city</td>
+    <td><img src="../art/screenshots/station-times-stations-code273-api34.png" alt="Choose a station"><br>Choose a station</td>
+    <td><img src="../art/screenshots/station-times-board-code273-api34.png" alt="Check departures and refresh"><br>Check departures and refresh</td>
+  </tr>
+</table>
+
+Read the time zone on each row. **Live** uses a real-time update, **Scheduled** uses the timetable and **Cancelled** means the provider reported a cancellation. **Checked** shows the last lookup in the TV’s time zone. The board shows up to eight departures and only updates on request.
+
+**Search** sends the text you enter to [Transitous](https://transitous.org/api/). Choosing a station or refreshing sends its stop ID. The launcher does not save searches or send your saved trip. Check **Sources** in the search dialog for [data providers](https://transitous.org/sources/) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Coverage and live updates vary by operator.
 
 ## Package tracking
 

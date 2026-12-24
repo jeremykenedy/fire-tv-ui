@@ -17,13 +17,17 @@ final class WidgetData {
     }
 
     static String get(String url, int maxBytes, int maxMillis) throws Exception {
+        return get(url, maxBytes, maxMillis, "Fire-TV-UI (github.com/jeremykenedy/fire-tv-ui)");
+    }
+
+    static String get(String url, int maxBytes, int maxMillis, String userAgent) throws Exception {
         long start = System.nanoTime();
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(7000);
         connection.setReadTimeout(10000);
         connection.setInstanceFollowRedirects(false);
         connection.setUseCaches(false);
-        connection.setRequestProperty("User-Agent", "Fire-TV-UI (github.com/jeremykenedy/fire-tv-ui)");
+        connection.setRequestProperty("User-Agent", userAgent);
         try {
             if (connection.getResponseCode() != 200) throw new IOException("Data service unavailable");
             try (InputStream input = connection.getInputStream()) {

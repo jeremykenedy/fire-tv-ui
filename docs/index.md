@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.141.0 Transit station departures](releases/v1.141.0.md)
+
 - [Fire TV UI 1.140.0 Track packages on your phone](releases/v1.140.0.md)
 
 - [Fire TV UI 1.139.0 Pick a saved title by runtime](releases/v1.139.0.md)
