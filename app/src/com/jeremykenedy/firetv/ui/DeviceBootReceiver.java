@@ -27,6 +27,7 @@ public final class DeviceBootReceiver extends BroadcastReceiver {
             }
         }
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+            PackageFileProvider.afterUpdate(context);
             BundledIcons.afterUpdate(this, context);
         }
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())

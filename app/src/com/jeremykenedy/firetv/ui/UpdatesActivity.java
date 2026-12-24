@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.PackageInstaller;
 import android.content.pm.ResolveInfo;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -933,6 +934,14 @@ public final class UpdatesActivity extends CardActivity {
         });
     }
 
+    static String installFailure(String name, int status, int legacy) {
+        // Fire OS 7 returns the legacy PackageManager result for ACTION_INSTALL_PACKAGE.
+        if (status == PackageInstaller.STATUS_FAILURE_STORAGE || legacy == -4) {
+            return name + " needs more space. Free up storage on the TV, then select Update All.";
+        }
+        return name + " was not updated. Remaining updates stopped.";
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
@@ -952,7 +961,9 @@ public final class UpdatesActivity extends CardActivity {
                 installing = null;
             }
             if (updated) installNext();
-            else finishUpdates(pending.name + " was not updated. Remaining updates stopped.");
+            else finishUpdates(installFailure(pending.name,
+                    data == null ? 0 : data.getIntExtra(PackageInstaller.EXTRA_STATUS, 0),
+                    data == null ? 0 : data.getIntExtra("android.intent.extra.INSTALL_RESULT", 0)));
         }
     }
 

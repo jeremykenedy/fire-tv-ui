@@ -1,5 +1,7 @@
 package com.jeremykenedy.firetv.ui;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.lang.reflect.*;
 import java.util.*;
 import org.json.JSONObject;
@@ -24,6 +26,25 @@ public final class UpdateCheckStateTest {
         check(get(target, "sourceRepo").equals("jeremykenedy/example"), "Source changed");
     }
     public static void main(String[] args) throws Exception {
+        File cache = new File(args[0], "test-cache");
+        check(cache.mkdir(), "Missing test cache");
+        File old = new File(cache, "screensaver-123.apk");
+        Files.write(old.toPath(), new byte[]{1, 2, 3});
+        long installed = old.lastModified();
+        check(old.setLastModified(installed - 60000), "Could not date previous installer");
+        File current = new File(cache, "screensaver-456.apk");
+        File other = new File(cache, "other.apk");
+        File folder = new File(cache, "screensaver-folder.apk");
+        check(current.createNewFile() && other.createNewFile() && folder.mkdir(), "Missing cache fixtures");
+        check(other.setLastModified(installed - 60000) && folder.setLastModified(installed - 60000), "Fixture dates");
+        check(PackageFileProvider.removeOldInstallers(cache, installed) == 3 && !old.exists(), "Old APK retained");
+        check(current.exists() && other.exists() && folder.exists(), "Unrelated or active download removed");
+        check(PackageFileProvider.removeOldInstallers(cache, installed) == 0, "Counted old APK twice");
+        for (String failure : new String[]{UpdatesActivity.installFailure("Example", 6, 0),
+                UpdatesActivity.installFailure("Example", 0, -4)}) {
+            check(failure.contains("Example") && failure.contains("storage") && failure.contains("Update All"), failure);
+        }
+        check(!UpdatesActivity.installFailure("Example", 0, 0).contains("storage"), "Cancellation claimed low space");
         row = Class.forName("com.jeremykenedy.firetv.ui.UpdatesActivity$Row");
         Constructor<?> constructor = row.getDeclaredConstructor(String.class, String.class, ScreensaverCatalog.Entry.class);
         constructor.setAccessible(true);

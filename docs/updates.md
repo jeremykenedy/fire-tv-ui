@@ -30,6 +30,20 @@ Choose **Check for updates**, wait for the check to finish, then press **Down** 
 
 Android asks for confirmation for each installation. Fire TV UI checks the installed version after each update and updates itself last. If you cancel or a check fails during installation, the remaining installs stop. Completed updates stay installed. Select **Update All** again to retry the remaining apps.
 
+## Installer storage
+
+After a successful launcher upgrade, Fire TV UI removes old temporary installers from its private cache. It keeps new downloads, icons, saved settings and files in the TV’s Downloads folder.
+
+If Android reports insufficient space during installation, free space on the TV and select **Update All** again. The TV needs enough room to stage the update before cleanup can run. Keep your app data and backups. If needed, [install the signed APK from a computer](installation.md#updating).
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/installer-space-installed-code282-api34.png" alt="Check the installed version"><br>Check the installed version</td>
+    <td><img src="../art/screenshots/installer-space-ready-code282-api34.png" alt="Select Update All"><br>Select Update All</td>
+    <td><img src="../art/screenshots/installer-space-review-code282-api34.png" alt="Review the app before confirming"><br>Review the app before confirming</td>
+  </tr>
+</table>
+
 ## Using the remote
 
 | Button | Action |

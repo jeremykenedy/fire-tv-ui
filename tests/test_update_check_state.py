@@ -34,4 +34,4 @@ class UpdateCheckStateChecks(unittest.TestCase):
                             '-d', str(folder), str(color),
                             str(ROOT / 'tests/UpdateCheckStateTest.java')], check=True)
             subprocess.run(['java', '-cp', os.pathsep.join(map(str, (folder, classes, jar, android))),
-                            'com.jeremykenedy.firetv.ui.UpdateCheckStateTest'], check=True)
+                            'com.jeremykenedy.firetv.ui.UpdateCheckStateTest', str(folder)], check=True)
