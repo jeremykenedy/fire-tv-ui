@@ -16,6 +16,14 @@ public final class WatchFiltersTest {
             throw new AssertionError("Library selection includes titles shared by multiple feeds");
         filters.library = "missing";
         if (filters.inLibrary(libraries)) throw new AssertionError("Missing library must not widen results");
+        filters.search("  LaKe   north ");
+        if (!filters.inLibrary(libraries) || !filters.inLibrary(java.util.Collections.emptySet())
+                || !filters.matchesTitle("North of the Lake") || filters.matchesTitle("South Lake")
+                || filters.matchesTitle("North Fork"))
+            throw new AssertionError("Search all visible feeds for every word, in any order");
+        filters.search("  ");
+        if (filters.searching() || filters.inLibrary(libraries) || !filters.matchesTitle("Other"))
+            throw new AssertionError("Clearing search restores the selected library");
         filters.library = "";
         Set<String> genres = new HashSet<>(Arrays.asList("Drama", "Comedy"));
         if (!filters.matches("tv", false, 0, genres, null)) throw new AssertionError("Unrated");

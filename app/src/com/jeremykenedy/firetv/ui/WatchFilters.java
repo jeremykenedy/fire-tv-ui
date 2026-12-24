@@ -13,8 +13,27 @@ final class WatchFilters {
     final Set<String> exclude = new HashSet<>();
     String source = "";
     String library = "";
+    private String query = "";
+    private String[] words = new String[0];
+
+    void search(String text) {
+        query = text.trim();
+        words = query.isEmpty() ? new String[0] : query.toLowerCase(java.util.Locale.ROOT).split("\\s+");
+    }
+
+    String query() { return query; }
+
+    boolean searching() { return !query.isEmpty(); }
+
+    boolean matchesTitle(String title) {
+        if (!searching()) return true;
+        String lower = title.toLowerCase(java.util.Locale.ROOT);
+        for (String word : words) if (!lower.contains(word)) return false;
+        return true;
+    }
 
     boolean inLibrary(Set<String> libraries) {
+        if (searching()) return true;
         return library.isEmpty() ? libraries.isEmpty() : libraries.contains(library);
     }
 
@@ -35,6 +54,7 @@ final class WatchFilters {
 
     String matchedFilters(String app, Set<String> genres, String collection) {
         java.util.List<String> rules = new java.util.ArrayList<>();
+        if (searching()) rules.add("Title contains: " + query);
         if (!source.isEmpty()) rules.add(app);
         if (type != 0) rules.add(type == 1 ? "Movies" : "Shows");
         if (minutes > 0) rules.add("Up to " + minutes + " min");
