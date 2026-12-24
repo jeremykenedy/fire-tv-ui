@@ -48,6 +48,20 @@ Select **Check startup status** to compare your saved choice with the Home redir
 
 If an older setup has no combined Home preference, an explicit Off for either startup or Home keeps the combined control off. The original individual settings stay saved. To change both together, use the startup and Home button on this page.
 
+### Repair Home
+
+If Home stops returning to the launcher, select **Check startup status**. When your Home choice is On and secure settings permission is granted, choose **Repair Home** and then **Reconnect**. Press Back or select **Cancel** to leave the services alone.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/home-repair-repair-code262-api34.png" alt="Repair Home in Startup status"><br>Repair Home in Startup status</td>
+    <td><img src="../art/screenshots/home-repair-confirm-code262-api34.png" alt="Confirm the reconnection"><br>Confirm the reconnection</td>
+    <td><img src="../art/screenshots/home-repair-result-code262-api34.png" alt="Check Home with your remote"><br>Check Home with your remote</td>
+  </tr>
+</table>
+
+This reconnects the Home redirect and remote control services without changing your saved startup choices. After the TV reports both services enabled, press Home to check the result. If secure settings permission is missing, use **Open Accessibility** to review both services. If you turned Home off, the repair button stays hidden.
+
 On Google TV and other Android TV devices, this page shows the shared Home and settings protection choices. Amazon update controls, their VPN status and the Fire OS debugging instructions appear only on devices that report Fire TV hardware. A saved Amazon update preference remains inactive on other devices. Fire TV UI updates are separate.
 
 Startup and Home routing defaults to On in the app code. Its saved choice is authoritative, included in backups, and reapplied independently of general settings protection. Enabling adds two accessibility services while preserving unrelated services. Disable saves Off, removes them, and disables startup. Fire OS retains its protected Amazon launcher; Home routing opens Fire TV UI when Amazon Home appears and leaves Amazon Settings reachable. Android TV launcher activities are also supported.

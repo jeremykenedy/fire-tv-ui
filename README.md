@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.129.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.129.0) | [Upgrade guide](docs/releases/v1.129.0.md)
+[Download Fire TV UI 1.130.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.130.0) | [Upgrade guide](docs/releases/v1.130.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -59,7 +59,7 @@ Press **Back** or **Menu** to dismiss the Settings panel. **Home** returns to th
 
 Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Timers, the installation catalog and memory usage remain available.
 
-In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. Use **Check startup status** to compare your choice with the TV’s accessibility settings. Pressing Home retries a missing startup target. Repeated presses while closing an app menu share one reset. You can also protect selected settings. Amazon update controls appear only on Fire TV hardware. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
+In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. Use **Check startup status** to review accessibility services. If Home stops responding, choose **Repair Home** to reconnect both services when secure settings permission is available. Pressing Home retries a missing startup target. Repeated presses while closing an app menu share one reset. You can also protect selected settings. Amazon update controls appear only on Fire TV hardware. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
 
 ## Features
 

@@ -99,7 +99,7 @@ public final class SystemControlsActivity extends CardActivity {
     }
 
     private void showStartupStatus() {
-        new AlertDialog.Builder(this).setTitle("Startup status")
+        AlertDialog.Builder report = new AlertDialog.Builder(this).setTitle("Startup status")
                 .setMessage(HomeControl.startupStatus(this))
                 .setNegativeButton("Back", null)
                 .setPositiveButton("Open Accessibility", new DialogInterface.OnClickListener() {
@@ -110,7 +110,45 @@ public final class SystemControlsActivity extends CardActivity {
                             error(new IllegalStateException("Open Accessibility in the TV settings."));
                         }
                     }
+                });
+        if (HomeControl.canRepair(this)) {
+            report.setNeutralButton("Repair Home", new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface dialog, int which) {
+                    confirmHomeRepair();
+                }
+            });
+        }
+        report.show();
+    }
+
+    private void confirmHomeRepair() {
+        new AlertDialog.Builder(this)
+                .setTitle("Repair Home?")
+                .setMessage("Reconnect the Fire TV UI Home and remote services. Your saved Home choices stay the same.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Reconnect", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        repairHome();
+                    }
                 }).show();
+    }
+
+    private void repairHome() {
+        try {
+            if (!HomeControl.canRepair(this)) {
+                showStartupStatus();
+                return;
+            }
+            HomeControl.rebind(this);
+            refresh();
+            new AlertDialog.Builder(this)
+                    .setTitle("Home services enabled")
+                    .setMessage("Press Home to check that Fire TV UI opens.")
+                    .setPositiveButton("Done", null)
+                    .show();
+        } catch (RuntimeException failed) {
+            error(new IllegalStateException("Could not reconnect Home. Check both Fire TV UI services in Accessibility."));
+        }
     }
 
     private void addAmazonControls(LinearLayout body) {

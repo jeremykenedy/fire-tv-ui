@@ -112,6 +112,11 @@ public final class BootReceiverTest {
        throw new AssertionError("Wrong migrated status");
   }
   settings(OTHER);Context partial=new Context();DeviceSettings.writable=false;
+  if(HomeControl.canRepair(partial))throw new AssertionError("Offered Home repair without permission");
+  DeviceSettings.writable=true;
+  if(!HomeControl.canRepair(partial)||HomeControl.canRepair(mixed(false)))
+      throw new AssertionError("Home repair must respect the saved startup choice");
+  DeviceSettings.writable=false;
   String report=HomeControl.startupStatus(partial);
   if(!report.contains("Secure settings permission: Missing")||!report.contains("Check the two")
       ||Settings.Secure.writes!=0||partial.prefs.commits!=0)throw new AssertionError("Status read changed settings");

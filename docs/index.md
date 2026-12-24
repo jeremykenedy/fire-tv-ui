@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.130.0 Reconnect Home services from Startup status](releases/v1.130.0.md)
+
 - [Fire TV UI 1.129.0 Choose a Plex watch history range](releases/v1.129.0.md)
 
 - [Fire TV UI 1.128.0 Prioritize unfinished Plex titles](releases/v1.128.0.md)

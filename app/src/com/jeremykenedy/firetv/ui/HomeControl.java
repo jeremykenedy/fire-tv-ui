@@ -120,6 +120,10 @@ public final class HomeControl {
         setEnabled(context, enabled, rebind, true);
     }
 
+    static boolean canRepair(Context context) {
+        return wanted(context) && DeviceSettings.canWrite(context);
+    }
+
     public static void rebind(Context context) {
         if (wanted(context)) {
             setEnabled(context, true, true, false);
