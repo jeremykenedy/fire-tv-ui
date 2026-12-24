@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.119.0 Equipment Control shortcut](releases/v1.119.0.md)
+
 - [Fire TV UI 1.118.0 Compare apps before restoring a backup](releases/v1.118.0.md)
 
 - [Fire TV UI 1.117.0 Sort movies and shows by rating or vote count](releases/v1.117.0.md)

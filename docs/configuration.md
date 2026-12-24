@@ -211,6 +211,18 @@ Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Acti
 
 Select the saved app or setting in the shortcut list to open it. The choices depend on the TV and installed apps. **Remove shortcut** removes one entry, including an unavailable target. It leaves the app installed. Hold Select on Home to replace or remove the widget.
 
+On a supported Fire TV, choose **Add TV setting > Equipment Control**. Select the saved shortcut to open the native settings for your equipment. Fire OS determines which controls your paired remote supports. Saving the shortcut leaves your power, audio and input choices unchanged.
+
+The pictures show the launcher with a test activity on Google TV. Equipment Control only appears in the picker when the TV provides a compatible settings screen.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/equipment-shortcut-supported-code251-api34.png" alt="Choose Equipment Control"><br>Choose Equipment Control</td>
+    <td><img src="../art/screenshots/equipment-shortcut-added-code251-api34.png" alt="Select the saved shortcut"><br>Select the saved shortcut</td>
+    <td><img src="../art/screenshots/equipment-shortcut-unavailable-code251-api34.png" alt="Unavailable shortcut after removing the test activity"><br>Unavailable shortcut after removing the test activity</td>
+  </tr>
+</table>
+
 Each tile has a separate list stored on this TV. Portable backups exclude these choices. Quick Actions leaves physical remote buttons and the Home button unchanged.
 
 ## Sun and Moon

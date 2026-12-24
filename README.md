@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.118.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.118.0) | [Upgrade guide](docs/releases/v1.118.0.md)
+[Download Fire TV UI 1.119.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.119.0) | [Upgrade guide](docs/releases/v1.119.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -93,7 +93,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | TV and Audio | See display resolution, refresh rate and Android media volume without changing any settings. | [TV and Audio](docs/configuration.md#tv-and-audio) |
 | Network Status | Show Wi-Fi or Ethernet and the local IP address on Home. | [Network Status](docs/configuration.md#network-status) |
 | Timer | Pause, resume or reset a local timer and choose Silent or Chime. | [Timer](docs/configuration.md#timer) |
-| Quick Actions | Group apps and TV settings in a shortcut menu on Home. | [Quick Actions](docs/configuration.md#quick-actions) |
+| Quick Actions | Group apps and TV settings on Home, including Equipment Control on supported Fire TVs. | [Quick Actions](docs/configuration.md#quick-actions) |
 | Sun and Moon | See estimated sunrise, sunset and moon phase for a city you choose. | [Sun and Moon](docs/configuration.md#sun-and-moon) |
 | Daily Horoscope | Choose a sign for an offline daily reading, just for entertainment. | [Daily Horoscope](docs/configuration.md#daily-horoscope) |
 | Household reminders | Schedule recurring chores, see what is due and mark tasks done. | [Household reminders](docs/configuration.md#household-reminders) |
