@@ -86,6 +86,18 @@ Each installation remembers whether it has shown the welcome notice. Starting wi
 
 Open Settings > Backup/Restore > Manage TV backups. Save writes `/sdcard/Download/fire-tv-ui-backup.txt` atomically. Restore validates every value before replacing preferences. This Downloads file survives uninstall/reinstall. This text file only stores references to external images and videos. To include pictures, use the ZIP option below.
 
+Before restoring a text backup, select **Check apps in backup**. Choose **Saved TV backup** for the local copy or **Backup sent from computer** for a transferred file. The check reads the app order and folders, counts each package once and shows which apps are disabled or could not be found. It leaves both the file and your settings unchanged.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/backup-apps-menu-code250-api34.png" alt="Check apps in backup"><br>Check apps in backup</td>
+    <td><img src="../art/screenshots/backup-apps-source-code250-api34.png" alt="Choose a saved or transferred backup"><br>Choose a saved or transferred backup</td>
+    <td><img src="../art/screenshots/backup-apps-issues-code250-api34.png" alt="Missing and disabled packages on a sample TV"><br>Missing and disabled packages on a sample TV</td>
+  </tr>
+</table>
+
+The report covers package names saved in that layout. It skips input tiles and does not check picture ZIPs, account access or playback. If an app is missing, install it separately and run the check again. Some TVs limit which packages the launcher can see.
+
 Choose **Restore saved TV backup** for `fire-tv-ui-backup.txt` or **Restore backup sent from computer** for `fire-tv-ui-import.txt`. The confirmation shows the filename. If the file is missing, save a TV copy or send the original from your computer. If the app reports an access problem, choose **Allow TV backup access**. Empty files and files larger than 8 MB need a replacement before you can continue.
 
 If saving the imported settings fails, Fire TV UI tries to put the previous values back. A warning tells you if the TV cannot confirm that recovery was saved. Keep your original backup file, check free space on the TV and retry. Avoid saving a new backup over your original until you have checked the layout.
