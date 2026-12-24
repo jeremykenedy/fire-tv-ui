@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.115.0 Individual widget privacy](releases/v1.115.0.md)
+
 - [Fire TV UI 1.114.0 Local events](releases/v1.114.0.md)
 
 - [Fire TV UI 1.113.0 Favorite titles launcher](releases/v1.113.0.md)

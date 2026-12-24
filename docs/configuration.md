@@ -237,6 +237,18 @@ Open **Preferences > UI settings > Layout and focus > Widget privacy**. The choi
 | Counts only | Show calendar and local event, reminder, note, watchlist, favorite title, pending package, live channel, Plex and custom feed counts. Hide dates, task names, feed hosts and headlines. Cover Photo Frame, Household slideshow, Countdown, Commute and transit, Movie and game releases, Home server, Network Status and Now Playing. |
 | Hide details | Cover the same widgets, including their counts. The tile still identifies the widget. |
 
+To limit one widget type, move down past **Hide details** to **Individual widgets**. Choose a type and select **Counts only** or **Hide details**. Widgets without a count offer **Hide details**. Set **Use global** to clear that choice.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/widget-privacy-global-code247-api34.png" alt="Open Individual widgets"><br>Open Individual widgets</td>
+    <td><img src="../art/screenshots/widget-privacy-choices-code247-api34.png" alt="Choose a Custom feed preview"><br>Choose a Custom feed preview</td>
+    <td><img src="../art/screenshots/widget-privacy-saved-code247-api34.png" alt="Review saved choices"><br>Review saved choices</td>
+  </tr>
+</table>
+
+The stricter setting applies. With **Standard** selected, you can keep Countdown visible and show only a count for Custom feed. Switch to **Hide details** to cover both previews. Returning to **Standard** restores the feed count. Each choice applies to every instance of that widget type.
+
 The widget picker uses generic labels for these widgets. Changing the mode leaves your saved data and calendar or photo permissions in place. Portable backups and saved setups can carry widget placement. They do not carry the privacy choice. Check the mode on each TV after setup.
 
 **Anyone using the remote can open the widget and read its contents.** This setting only changes the Home preview. App tiles, channel cards, other widgets and the screens inside each widget keep their normal behavior.
