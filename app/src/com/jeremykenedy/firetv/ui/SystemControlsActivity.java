@@ -1,9 +1,14 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
+import android.app.role.RoleManager;
+import android.content.ActivityNotFoundException;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.VpnService;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -14,6 +19,8 @@ import android.widget.TextView;
 public final class SystemControlsActivity extends CardActivity {
     private static final int VPN = 10;
     private TextView home;
+    private TextView defaultHome;
+    private TextView homeWarning;
     private TextView updates;
     private TextView appstore;
     private TextView protection;
@@ -92,10 +99,59 @@ public final class SystemControlsActivity extends CardActivity {
                 showStartupStatus();
             }
         }));
+        if (!fireTv) {
+            addHomeChooser(body);
+            if (defaultHome != null) {
+                help += " The default Home app is a separate Android setting. Changing it leaves the startup and remote services alone.";
+            }
+        }
         TextView hint = text(help, 16, MUTED);
         hint.setPadding(0, dp(12), 0, dp(12));
         body.addView(hint);
         home.requestFocus();
+    }
+
+    private void addHomeChooser(LinearLayout body) {
+        Intent settings = new Intent(Settings.ACTION_HOME_SETTINGS);
+        ResolveInfo handler = getPackageManager().resolveActivity(settings,
+                PackageManager.MATCH_SYSTEM_ONLY | PackageManager.MATCH_DEFAULT_ONLY);
+        if (handler == null || handler.activityInfo == null || !handler.activityInfo.exported) return;
+        settings.setPackage(handler.activityInfo.packageName);
+        defaultHome = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                try {
+                    startActivity(settings);
+                } catch (ActivityNotFoundException | SecurityException unavailable) {
+                    error(new IllegalStateException("This TV could not open its default Home app settings."));
+                }
+            }
+        });
+        addButton(body, defaultHome);
+        homeWarning = text("", 16, MUTED);
+        body.addView(homeWarning);
+    }
+
+    private void refreshDefaultHome() {
+        PackageManager manager = getPackageManager();
+        Intent homeIntent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+        ResolveInfo current = manager.resolveActivity(homeIntent, PackageManager.MATCH_DEFAULT_ONLY);
+        boolean known = current != null && current.activityInfo != null
+                && !"android".equals(current.activityInfo.packageName);
+        homeWarning.setVisibility(View.GONE);
+        if (Build.VERSION.SDK_INT >= 29) {
+            RoleManager roles = getSystemService(RoleManager.class);
+            if (roles != null && roles.isRoleHeld(RoleManager.ROLE_HOME)) {
+                defaultHome.setText("Default Home app: Fire TV UI");
+                if (known && !getPackageName().equals(current.activityInfo.packageName)) {
+                    homeWarning.setText("Android still routes Home to "
+                            + current.activityInfo.applicationInfo.loadLabel(manager) + ". Check startup status for help.");
+                    homeWarning.setVisibility(View.VISIBLE);
+                }
+                return;
+            }
+        }
+        defaultHome.setText(known ? "Default Home app: " + current.activityInfo.applicationInfo.loadLabel(manager)
+                : "Choose default Home app");
     }
 
     private void showStartupStatus() {
@@ -106,7 +162,7 @@ public final class SystemControlsActivity extends CardActivity {
                     @Override public void onClick(DialogInterface dialog, int which) {
                         try {
                             startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-                        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                        } catch (ActivityNotFoundException | SecurityException unavailable) {
                             error(new IllegalStateException("Open Accessibility in the TV settings."));
                         }
                     }
@@ -195,6 +251,7 @@ public final class SystemControlsActivity extends CardActivity {
     }
 
     private void refresh() {
+        if (defaultHome != null) refreshDefaultHome();
         home.setText(HomeControl.wanted(this) ? "Disable Fire TV UI as startup and Home app"
                 : "Enable Fire TV UI as startup and Home app");
         protection.setText("Protect screensaver and other settings: "

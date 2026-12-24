@@ -59,7 +59,16 @@ class MenuNavigationChecks(unittest.TestCase):
         fire_tv = 'feature:amazon.hardware.fire_tv' in self.adb('shell', 'pm', 'list', 'features')
         for label in ('Amazon system auto-updates', 'Amazon Appstore', 'Keep ADB debugging enabled'):
             self.assertEqual(label in labels, fire_tv, label)
-        if not fire_tv:
+        home_chooser = any(node.get('text', '').lower().startswith(('default home app:', 'choose default home app'))
+                           for node in screen.iter('node'))
+        if fire_tv:
+            self.assertFalse(home_chooser)
+        else:
+            # Match Android's system-only default handler for the Home picker.
+            chooser = self.adb('shell', 'cmd', 'package', 'resolve-activity', '--brief',
+                               '--query-flags', '1114112', '-a', 'android.settings.HOME_SETTINGS')
+            if '/' in chooser:
+                self.assertTrue(home_chooser)
             self.assertNotIn('Amazon update', labels)
             self.assertNotIn('Fire OS', labels)
         self.adb('shell', 'input', 'keyevent', '4')
