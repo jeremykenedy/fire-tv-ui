@@ -55,6 +55,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
             case "ReleaseDates":
             case "ServerStatus":
             case "FavoriteTitles":
+            case "LocalEvents":
             case "Countdown":
             case "PhotoFrame":
             case "Slideshow":
@@ -109,6 +110,7 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
                 case "LiveFavorites": return new LiveFavoritesView(context, true);
                 case "Deliveries": return new DeliveriesView(context, true);
                 case "FavoriteTitles": return new FavoriteTitlesView(context, id, true);
+                case "LocalEvents": return new LocalEventsView(context, id, true);
                 case "Tonight": return new TonightView(context);
                 case "CustomFeed": return new CustomFeedView(context, id, true);
             }

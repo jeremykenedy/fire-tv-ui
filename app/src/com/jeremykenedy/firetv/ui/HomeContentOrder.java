@@ -143,6 +143,7 @@ public final class HomeContentOrder {
         if ("ReleaseDates".equals(type)) return "Movie and game releases";
         if ("ServerStatus".equals(type)) return "Home server";
         if ("FavoriteTitles".equals(type)) return "Favorite titles";
+        if ("LocalEvents".equals(type)) return "Local events";
         if ("Tonight".equals(type)) return "Tonight watchlist";
         if ("Ambient".equals(type)) return "Ambient audio";
         if ("Recipe".equals(type)) return "Recipe of the Day";

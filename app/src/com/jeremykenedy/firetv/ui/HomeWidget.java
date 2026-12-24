@@ -16,6 +16,7 @@ abstract class HomeWidget extends LinearLayout {
     static void open(Context context, String type, String id) {
         Class<?> screen;
         switch (type) {
+            case "LocalEvents": screen = LocalEventsActivity.class; break;
             case "FavoriteTitles": screen = FavoriteTitlesActivity.class; break;
             case "ServerStatus": screen = ServerStatusActivity.class; break;
             case "ReleaseDates": screen = ReleaseDatesActivity.class; break;
@@ -77,6 +78,7 @@ abstract class HomeWidget extends LinearLayout {
             prompt.detail.setText("Select to set up");
             return prompt;
         }
+        if (type.equals("LocalEvents")) return new LocalEventsView(context, id, false);
         if (type.equals("FavoriteTitles")) return new FavoriteTitlesView(context, id, false);
         if (type.equals("ServerStatus")) return new ServerStatusView(context, id);
         if (type.equals("ReleaseDates")) return new ReleaseDatesView(context, id);

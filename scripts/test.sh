@@ -46,11 +46,13 @@ javac -encoding UTF-8 -d .build/tests \
   app/src/com/jeremykenedy/firetv/ui/Delivery.java \
   app/src/com/jeremykenedy/firetv/ui/Commute.java \
   app/src/com/jeremykenedy/firetv/ui/ServerCheck.java \
+  app/src/com/jeremykenedy/firetv/ui/PublicEvents.java \
   app/src/com/jeremykenedy/firetv/ui/ParkCamera.java \
   app/src/com/jeremykenedy/firetv/ui/RadarRegion.java \
   tests/DeliveryTest.java \
   tests/CommuteTest.java \
   tests/ServerCheckTest.java \
+  tests/PublicEventsTest.java \
   tests/ParkCameraTest.java \
   tests/RadarRegionTest.java \
   app/src/com/jeremykenedy/firetv/ui/Orbit.java \
@@ -98,6 +100,7 @@ java -cp .build/tests com.jeremykenedy.firetv.ui.OrbitTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.DeliveryTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.CommuteTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.ServerCheckTest
+java -cp .build/tests com.jeremykenedy.firetv.ui.PublicEventsTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.ParkCameraTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.RadarRegionTest
 java -cp .build/tests com.jeremykenedy.firetv.ui.TriviaTest
