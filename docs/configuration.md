@@ -253,9 +253,21 @@ Supported UTF-8 feeds include RSS channel items, Atom entries and a JSON object 
 {"items":[{"title":"Friday film night"},{"title":"Saturday matinee"}]}
 ~~~
 
-The widget reads up to 128 KiB and rejects nesting deeper than 16 levels. It displays the first 20 nonempty titles, limited to 160 characters apiece, as plain text. It does not run scripts, open links or load remote images.
+The widget reads up to 128 KiB and rejects nesting deeper than 16 levels. It displays the first 20 nonempty titles, limited to 160 characters apiece, as plain text. The preview displays text only.
 
-Use **Next titles** to move through three at a time. **First titles** returns to the start. Home checks for updates about every 15 minutes while visible. Choose **Refresh** to check now. If the request fails, the widget labels saved titles and offers **Retry**. Changing the address or selecting **Forget feed and saved titles** clears the previous list. The address and titles stay out of portable backups.
+Select a headline to see the destination website before opening a story in a compatible app. The widget accepts absolute HTTPS links without credentials or fragments from an RSS item link, an Atom alternate link or a JSON **url**. If a story has no supported link, you can still hide it. Refresh older feeds to get links.
+
+Choose **Hide headline** to remove that story from the list and Home. The next visible story takes its place. Each widget remembers the last 200 hidden stories by link, or by title if there is no link. Choose **Restore hidden headlines** to reset this filter. Only entries still in the feed can reappear.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/news-headlines-stories-code239-api34.png" alt="Select a headline in Custom feed"><br>Select a headline in Custom feed</td>
+    <td><img src="../art/screenshots/news-headlines-options-code239-api34.png" alt="Open the source or hide the headline"><br>Open the source or hide the headline</td>
+    <td><img src="../art/screenshots/news-headlines-hidden-code239-api34.png" alt="The next visible headline moves up"><br>The next visible headline moves up</td>
+  </tr>
+</table>
+
+Use **Next titles** to move through three at a time. **First titles** returns to the start. Home checks for updates about every 15 minutes while visible. Choose **Refresh** to check now. If the request fails, the widget labels saved titles and offers **Retry**. Changing the address or selecting **Forget feed and saved titles** clears the previous list and hidden choices. The address, titles, links and hidden choices stay out of portable backups.
 
 ## Ambient audio
 
