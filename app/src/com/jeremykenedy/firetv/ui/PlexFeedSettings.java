@@ -48,6 +48,23 @@ final class PlexFeedSettings {
     final Set<String> historyUsers;
     final int cards;
     final Progress progress;
+    final HistoryRange historyRange;
+
+    enum HistoryRange {
+        ALL("Any time", 0), DAY("Last 24 hours", 1), WEEK("Last 7 days", 7), MONTH("Last 30 days", 30);
+
+        final String label;
+        private final long seconds;
+
+        HistoryRange(String label, int days) {
+            this.label = label;
+            seconds = days * 86400L;
+        }
+
+        boolean includes(long viewedAt, long now) {
+            return this == ALL || (viewedAt > 0 && viewedAt >= now - seconds && viewedAt <= now);
+        }
+    }
 
     enum Progress {
         SERVER("Plex order"), FIRST("In progress first"), ONLY("In progress only");
@@ -57,11 +74,11 @@ final class PlexFeedSettings {
     }
 
     PlexFeedSettings(Set<String> enabled, Set<String> users, int cards) {
-        this(enabled, users, users, cards, Progress.SERVER);
+        this(enabled, users, users, cards, Progress.SERVER, HistoryRange.ALL);
     }
 
     private PlexFeedSettings(Set<String> enabled, Set<String> users, Set<String> historyUsers,
-            int cards, Progress progress) {
+            int cards, Progress progress, HistoryRange historyRange) {
         if (!(cards == 4 || cards == 6 || cards == 8 || cards == 12))
             throw new IllegalArgumentException("Choose 4, 6, 8, or 12 cards per feed.");
         for (String key : enabled)
@@ -72,6 +89,7 @@ final class PlexFeedSettings {
         this.historyUsers = validatedUsers(historyUsers);
         this.cards = cards;
         this.progress = progress;
+        this.historyRange = historyRange;
     }
 
     private static Set<String> validatedUsers(Set<String> users) {
@@ -107,16 +125,20 @@ final class PlexFeedSettings {
     }
 
     PlexFeedSettings withFeeds(Set<String> next, int limit) {
-        return new PlexFeedSettings(next, users, historyUsers, limit, progress);
+        return new PlexFeedSettings(next, users, historyUsers, limit, progress, historyRange);
     }
 
     PlexFeedSettings withProgress(Progress next) {
-        return new PlexFeedSettings(enabled, users, historyUsers, cards, next);
+        return new PlexFeedSettings(enabled, users, historyUsers, cards, next, historyRange);
+    }
+
+    PlexFeedSettings withHistoryRange(HistoryRange next) {
+        return new PlexFeedSettings(enabled, users, historyUsers, cards, progress, next);
     }
 
     PlexFeedSettings withUsers(Audience audience, Set<String> next) {
         return new PlexFeedSettings(enabled, audience == Audience.HISTORY ? users : next,
-                audience == Audience.PLAYING ? historyUsers : next, cards, progress);
+                audience == Audience.PLAYING ? historyUsers : next, cards, progress, historyRange);
     }
 
     Set<String> viewers(Audience audience) {
@@ -141,6 +163,7 @@ final class PlexFeedSettings {
                 .put("users", new JSONArray(users))
                 .put("cards", cards);
         if (!users.equals(historyUsers)) result.put("historyUsers", new JSONArray(historyUsers));
+        if (historyRange != HistoryRange.ALL) result.put("historyRange", historyRange.name());
         if (progress != Progress.SERVER) result.put("progress", progress.name());
         return result;
     }
@@ -151,7 +174,8 @@ final class PlexFeedSettings {
         return new PlexFeedSettings(
                 strings(value.getJSONArray("enabled")), users,
                 value.has("historyUsers") ? strings(value.getJSONArray("historyUsers")) : users,
-                value.getInt("cards"), Progress.valueOf(value.optString("progress", "SERVER")));
+                value.getInt("cards"), Progress.valueOf(value.optString("progress", "SERVER")),
+                HistoryRange.valueOf(value.optString("historyRange", "ALL")));
     }
 
     private static Set<String> strings(JSONArray values) throws Exception {

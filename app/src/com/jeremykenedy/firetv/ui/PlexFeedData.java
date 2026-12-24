@@ -108,6 +108,11 @@ final class PlexFeedData {
     }
 
     static JSONObject activity(JSONObject response, PlexFeedSettings options, boolean history) throws Exception {
+        return activity(response, options, history, System.currentTimeMillis() / 1000);
+    }
+
+    static JSONObject activity(JSONObject response, PlexFeedSettings options, boolean history, long now)
+            throws Exception {
         JSONObject container = response.optJSONObject("MediaContainer");
         JSONArray input = container == null ? null : container.optJSONArray("Metadata");
         Map<String, JSONObject> selected = new LinkedHashMap<>();
@@ -116,6 +121,7 @@ final class PlexFeedData {
             for (int i = 0; i < input.length(); i++) {
                 JSONObject item = input.optJSONObject(i);
                 if (item == null) continue;
+                if (history && !options.historyRange.includes(item.optLong("viewedAt", 0), now)) continue;
                 JSONObject user = item.optJSONObject("User");
                 String id = viewerId(item, user);
                 String media = item.optString("ratingKey", "");

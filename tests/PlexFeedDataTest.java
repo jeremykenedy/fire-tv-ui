@@ -49,6 +49,31 @@ public final class PlexFeedDataTest {
         check(!separate.withUsers(PlexFeedSettings.Audience.BOTH, single.users).json().has("historyUsers"),
                 "A shared choice should replace both filters.");
 
+        long now = 1800000000L;
+        PlexFeedSettings day = cleared.withHistoryRange(PlexFeedSettings.HistoryRange.DAY)
+                .withProgress(PlexFeedSettings.Progress.ONLY).withFeeds(single.enabled, 4);
+        day = PlexFeedSettings.parse(day.json());
+        JSONObject watched = new JSONObject("{\"MediaContainer\":{\"Metadata\":["
+                + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"accountID\":5,\"viewedAt\":1799913599},"
+                + "{\"ratingKey\":7,\"type\":\"movie\",\"title\":\"Valley\",\"accountID\":8,\"viewedAt\":1799913600},"
+                + "{\"ratingKey\":8,\"type\":\"movie\",\"title\":\"River\",\"accountID\":5,\"viewedAt\":1800000000},"
+                + "{\"ratingKey\":9,\"type\":\"episode\",\"title\":\"Lake\",\"accountID\":5},"
+                + "{\"ratingKey\":10,\"type\":\"movie\",\"title\":\"Plain\",\"accountID\":5,\"viewedAt\":1800000001}]}}");
+        List<PlexLibrary.Item> today = PlexLibrary.items(PlexFeedData.activity(watched, day, true, now));
+        check(today.size() == 2 && today.get(0).title.equals("User 8 - Valley") && today.get(1).id.equals("8"),
+                "Filter before merging viewers, include both boundaries and skip missing or future dates.");
+        PlexFeedSettings selectedDay = day.withUsers(PlexFeedSettings.Audience.HISTORY, Collections.singleton("5"));
+        check(PlexLibrary.items(PlexFeedData.activity(watched, selectedDay, true, now)).size() == 1,
+                "The date range and selected viewer must both match.");
+        check(PlexLibrary.items(PlexFeedData.activity(watched, selectedDay, false, now)).size() == 4,
+                "Currently playing should ignore history dates.");
+        check(PlexLibrary.items(PlexFeedData.activity(watched, legacy, true, now)).size() == 4,
+                "Old settings must keep the full history.");
+        check(!PlexFeedSettings.HistoryRange.WEEK.includes(now - 8 * 86400, now)
+                        && PlexFeedSettings.HistoryRange.MONTH.includes(now - 8 * 86400, now)
+                        && !PlexFeedSettings.HistoryRange.MONTH.includes(now - 31 * 86400, now),
+                "Longer ranges use rolling days.");
+
         List<String> requests = new ArrayList<>();
         List<PlexFeedData.Feed> defaults =
                 PlexFeedData.read(

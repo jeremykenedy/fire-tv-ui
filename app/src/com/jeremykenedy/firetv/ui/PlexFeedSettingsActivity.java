@@ -18,6 +18,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
     private TextView status;
     private TextView additions;
     private TextView progress;
+    private TextView historyRange;
     private final List<TextView> feeds = new ArrayList<>();
     private PlexConnection connection;
     private PlexFeedSettings settings;
@@ -77,6 +78,10 @@ public final class PlexFeedSettingsActivity extends CardActivity {
             feeds.add(feed);
             addButton(body, feed);
         }
+        historyRange = button("", new android.view.View.OnClickListener() {
+            @Override public void onClick(android.view.View view) { chooseHistoryRange(); }
+        });
+        addButton(body, historyRange);
         updateFeedLabels();
         body.addView(
                 text(
@@ -140,6 +145,7 @@ public final class PlexFeedSettingsActivity extends CardActivity {
     }
 
     private void updateFeedLabels() {
+        historyRange.setText("Watch history: " + settings.historyRange.label);
         progress.setText("My Continue Watching: " + settings.progress.label);
         PlexFeedSettings.Additions current = settings.additions();
         additions.setText("New titles: " + (current == null ? "Custom" : current.label));
@@ -147,6 +153,21 @@ public final class PlexFeedSettingsActivity extends CardActivity {
             boolean enabled = settings.enabled.contains(PlexFeedSettings.KEYS[i]);
             feeds.get(i).setText(PlexFeedSettings.LABELS[i] + (enabled ? ": On" : ": Off"));
         }
+    }
+
+    private void chooseHistoryRange() {
+        PlexFeedSettings.HistoryRange[] choices = PlexFeedSettings.HistoryRange.values();
+        String[] labels = new String[choices.length];
+        for (int i = 0; i < choices.length; i++) labels[i] = choices[i].label;
+        new AlertDialog.Builder(this)
+                .setTitle("Recently watched")
+                .setSingleChoiceItems(labels, settings.historyRange.ordinal(),
+                        new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface dialog, int which) {
+                                if (save(settings.withHistoryRange(choices[which]))) dialog.dismiss();
+                            }
+                        })
+                .show();
     }
 
     private void chooseProgress() {

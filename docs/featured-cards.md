@@ -168,6 +168,22 @@ Turn on **Continue Watching** and open **My Continue Watching** in **Library fee
 
 Both progress options check up to 12 titles before applying the card limit. A saved position counts even if Plex has no duration. Press Back to cancel, or select an option, return to **Refresh my library cards** and reload Home. The choice only changes which cards appear and in what order.
 
+### Watch history
+
+Turn on **Recently watched**, then choose **Watch history**. Press Back to cancel or choose a range. Return to **Refresh my library cards** and reload Home.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/plex-history-choice-code261-api34.png" alt="Pick a time range"><br>Pick a time range</td>
+    <td><img src="../art/screenshots/plex-history-day-code261-api34.png" alt="Show the last 24 hours"><br>Show the last 24 hours</td>
+    <td><img src="../art/screenshots/plex-history-restart-code261-api34.png" alt="A saved week after restart"><br>A saved week after restart</td>
+  </tr>
+</table>
+
+**Any time** keeps the existing list. **Last 24 hours**, **Last 7 days** and **Last 30 days** count back from the TV clock when you refresh. Each refresh checks up to 100 of the latest history entries available to your account. Older records beyond that page may be missing even if they fall inside your range.
+
+A range skips missing and future watch dates. If two selected viewers watched the same title, only viewers who watched it within the range appear on the card. Currently playing and Continue Watching ignore the time range. Changing the range leaves the history on your Plex server intact.
+
 ### Activity viewers
 
 Currently playing and Recently watched are optional. Continue Watching belongs to the authorized account. Activity feeds can filter one or more users actually visible to that account. When an activity record has no user ID, the viewer list and both activity feeds use its Plex account number. A supplied user ID takes priority. If names match, **Activity users** shows a number beside each name. Open **Activity users**, then choose **Currently playing**, **Recently watched** or **Both feeds**. Select up to 32 viewers and choose **Save selection**. **All available** removes the filter for the chosen feed or feeds. Refresh library cards and reload Home to apply the changes.
