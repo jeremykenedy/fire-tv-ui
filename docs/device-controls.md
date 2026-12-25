@@ -160,6 +160,12 @@ Open **Install screensavers** to add [Cobalt Dust](screensaver-previews.md#cobal
   <tr><td><img src="../art/screenshots/cobalt-dust-firetv-code1-api30.png" alt="Cobalt Dust on Fire TV"><br>Cobalt Dust</td></tr>
 </table>
 
+Open **Install screensavers** to add [Glass Cadence](screensaver-previews.md#glass-cadence). In **Configure**, adjust columns, palette, motion, lighting, reflections and rhythm.
+
+<table>
+  <tr><td><img src="../art/screenshots/glass-cadence-firetv-code1-api30.png" alt="Glass Cadence on Fire TV"><br>Glass Cadence</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

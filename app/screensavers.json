@@ -729,5 +729,18 @@
     "bytes": 70565,
     "preview": "com.jeremykenedy.cobaltdust/.PreviewActivity",
     "description": "Follow drifting flares through layers of soft light."
+  },
+  {
+    "id": "glass-cadence",
+    "name": "Glass Cadence",
+    "package": "com.jeremykenedy.glasscadence",
+    "dream": "com.jeremykenedy.glasscadence/.CadenceDreamService",
+    "repo": "jeremykenedy/glass-cadence",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/glass-cadence/releases/download/v1.0.0/glass-cadence.apk",
+    "sha256": "06d8e28226052def844103ae71564d126bc6c29925d3c0436283502b2ac032a0",
+    "bytes": 74661,
+    "preview": "com.jeremykenedy.glasscadence/.PreviewActivity",
+    "description": "Watch waves roll across a skyline of luminous glass."
   }
 ]

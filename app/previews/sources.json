@@ -177,6 +177,15 @@
     "source_sha256": "6e552a2d236ed2312928a6331c173c3b238d38955414476aa1c889e0f61377e7",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/fireworks-bay/v1.0.0/art/screenshots/preview-firetv.png"
   },
+  "com.jeremykenedy.glasscadence/com.jeremykenedy.glasscadence.CadenceDreamService": {
+    "capture_note": "Glass Cadence 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 using the default settings. The render surface is limited to 1600 pixels on the long edge.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "e2da9644bbbbe981637c0eacf1ec2f75bf165e5cf27b6fa589d933e55eb97a80",
+    "source_file": "art/screenshots/glass-cadence-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/glass-cadence",
+    "source_sha256": "3d92642a73f0ac22d0559602717b31258fad0fa64ba5bc0e0723f212c28c704b",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/glass-cadence/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.grandhearth/com.jeremykenedy.grandhearth.GrandDreamService": {
     "capture_note": "Grand Hearth 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the Gothic mantel.",
     "captured_on": "2026-12-25",
