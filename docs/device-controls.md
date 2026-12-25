@@ -124,6 +124,12 @@ Open **Install screensavers** to add [Pipe Foundry](screensaver-previews.md#pipe
   <tr><td><img src="../art/screenshots/pipe-foundry-firetv-code1-api30.png" alt="Pipe Foundry on Fire TV"><br>Pipe Foundry</td></tr>
 </table>
 
+Open **Install screensavers** to add [Grand Hearth](screensaver-previews.md#grand-hearth). In **Configure**, choose the scene, mantel thickness, flame size and optional crackle.
+
+<table>
+  <tr><td><img src="../art/screenshots/grand-hearth-firetv-code1-api30.png" alt="Grand Hearth on Fire TV"><br>Grand Hearth</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

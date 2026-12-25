@@ -215,7 +215,7 @@ class BuildChecks(unittest.TestCase):
     def test_idle_uses_selected_saver_and_reviewed_preview_mappings(self):
         entries = json.loads((ROOT / 'app/screensavers.json').read_text())
         mapped = {item['id']: item for item in entries if 'preview' in item}
-        self.assertEqual(len(mapped), 47)
+        self.assertEqual(len(mapped), 48)
         self.assertEqual(mapped['alloy-tide']['preview'],
                          'com.jeremykenedy.alloytide/.PreviewActivity')
         self.assertEqual(mapped['alloy-tide']['dream'],
@@ -431,7 +431,7 @@ class BuildChecks(unittest.TestCase):
 
     def test_rainforest_update_preserves_identity_and_physical_preview(self):
         entries = json.loads((ROOT / 'app/screensavers.json').read_text())
-        self.assertEqual(len(entries), 53)
+        self.assertEqual(len(entries), 54)
         entry = next(item for item in entries if item['id'] == 'rainforest-cascade')
         self.assertEqual(entry['package'], 'com.jeremykenedy.rainforestcascade')
         self.assertEqual(entry['dream'], 'com.jeremykenedy.rainforestcascade/.WaterfallDreamService')

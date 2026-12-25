@@ -20,6 +20,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.156.0 Grand Hearth](releases/v1.156.0.md)
+
 - [Fire TV UI 1.155.0 Pipe Foundry](releases/v1.155.0.md)
 
 - [Fire TV UI 1.154.0 Heart Voyage](releases/v1.154.0.md)

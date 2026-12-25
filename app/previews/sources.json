@@ -150,6 +150,15 @@
     "source_project": "Fire TV UI device verification",
     "source_sha256": "4223b18414ee6cfa8058a9eac4de97bd99a45019230cc8445a973fb5fc17f1bb"
   },
+  "com.jeremykenedy.grandhearth/com.jeremykenedy.grandhearth.GrandDreamService": {
+    "capture_note": "Grand Hearth 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the Gothic mantel.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "a32aa084c742a9fa2155c2f3e2372fe1a41525ad1ab6deb83e44f0f7f4f023d9",
+    "source_file": "art/screenshots/grand-hearth-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/grand-hearth",
+    "source_sha256": "fc48e7197c0b89779f3d1ef65d0d2e31e293611b8c9a46648d625b75cd963586",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/grand-hearth/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.harborlights/com.jeremykenedy.harborlights.HarborDreamService": {
     "capture_note": "Harbor Lights 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
     "captured_on": "2026-12-24",

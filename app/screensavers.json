@@ -651,5 +651,18 @@
     "bytes": 58277,
     "preview": "com.jeremykenedy.pipefoundry/.PreviewActivity",
     "description": "Watch polished pipes wind through a three-dimensional lattice."
+  },
+  {
+    "id": "grand-hearth",
+    "name": "Grand Hearth",
+    "package": "com.jeremykenedy.grandhearth",
+    "dream": "com.jeremykenedy.grandhearth/.GrandDreamService",
+    "repo": "jeremykenedy/grand-hearth",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/grand-hearth/releases/download/v1.0.0/grand-hearth.apk",
+    "sha256": "9a9f48b032dee08ee23ad61cb23eab307b3c4a6eb26ba5c8bac921c4324b1823",
+    "bytes": 45442403,
+    "preview": "com.jeremykenedy.grandhearth/.PreviewActivity",
+    "description": "Set the fire in a carved hearth, a modern room or beside a mountain lake."
   }
 ]
