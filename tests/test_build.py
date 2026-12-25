@@ -452,9 +452,9 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual(entry['package'], 'com.jeremykenedy.reelatrium')
         self.assertEqual(entry['dream'], 'com.jeremykenedy.reelatrium/.ReelAtriumDreamService')
         self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/slot-vision/releases/'
-                         'download/v1.0.0/slot-vision.apk')
+                         'download/v1.1.0/slot-vision.apk')
         self.assertEqual(entry['sha256'],
-                         '0ee21b586f3b306e6da57cacc149bebece35a01e6ef2c7af1512c0ddc51354e4')
+                         '5da97bfa2cf928eb287975f88b4fe46ad39628acd78695e086b20f764b3c7b62')
         self.assertEqual(entry['bytes'], 62076478)
         source = json.loads((ROOT / 'app/previews/sources.json').read_text())[
             full_component(entry['dream'])]

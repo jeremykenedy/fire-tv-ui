@@ -289,12 +289,13 @@
     "source_sha256": "cf0a12ba0f0ecf3843d90c0d2945ebcd16b2c30aef517e4563e706f0ca19088a"
   },
   "com.jeremykenedy.reelatrium/com.jeremykenedy.reelatrium.ReelAtriumDreamService": {
-    "capture_note": "Unretouched current Slot Vision native classic casino capture from Google TV API 34 emulator-5580, host GPU, 1920x1080 display capture composed from the bounded 1280x720 rendering surface. Source scene includes actual 3D cabinet, reels and simulated flying coins. Release v1.0.0 APK independently downloaded and verified; Android package and signer retained from Reel Atrium for compatible updates.",
-    "captured_on": "2026-10-16",
-    "preview_sha256": "a29fc14205c0208ff889ed5dda51ac971327cd944e08852db32134f49083feb9",
-    "source_file": "art/screenshots/slot-vision-casino-native-1920.png",
+    "capture_note": "Slot Vision 1.1.0 classic cabinet in the casino. Google TV API 34 display capture at 1920x1080 with a 1280x720 Filament surface.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "9585b027be3ab572c1ff9e6da12ca6e77b53cdcc07b598d6d7e8e6fb5cf7e5ab",
+    "source_file": "art/screenshots/slot-vision-casino-code2-api34.png",
     "source_project": "jeremykenedy/slot-vision",
-    "source_sha256": "7ed36dfe88e85d04e809505a62b2008cb3ae2f7a1325b614652a54550126c95d"
+    "source_sha256": "d364a3914b6a474cc7941d1a65b6fdd4b9af9d22e125eb22dba4738e62531823",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/slot-vision/v1.1.0/art/screenshots/casino-classic-androidtv.png"
   },
   "com.jeremykenedy.retroflight/com.jeremykenedy.retroflight.RetroFlightDreamService": {
     "capture_note": "Running Retro Flight screensaver on Android TV emulator 5586.",

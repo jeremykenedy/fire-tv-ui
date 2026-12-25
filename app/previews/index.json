@@ -16,6 +16,7 @@
   "com.jeremykenedy.helioslightfield/com.jeremykenedy.helioslightfield.HeliosLightfieldDreamService": "6c7a7226321c43a1e5ac644df52e7fcf80308473e26b8965d30f388dfe83a2df.jpg",
   "com.jeremykenedy.jellyfishdrift/com.jeremykenedy.jellyfishdrift.JellyfishDreamService": "98214b0f36788e459f1ceed6f0f81324ad4daabc1eac31763214ac63b4842740.jpg",
   "com.jeremykenedy.jellyfishdriftv2/com.jeremykenedy.jellyfishdriftv2.JellyfishDreamService": "69388a91ee1363f3c18178d9aec0f5024045f788b2fbf62e454aa2ead8075f70.jpg",
+  "com.jeremykenedy.lumenbreaker/com.jeremykenedy.lumenbreaker.LumenDreamService": "fe2256b24768911facf7ee85305dcdf2a22c58eb537d7837f804aa2b2c317e94.jpg",
   "com.jeremykenedy.nebuladrift/com.jeremykenedy.nebuladrift.NebulaDreamService": "9c90443439b9e837c6f7401cff50cdbf02488c4bdc0423f714366da5ebfd0352.jpg",
   "com.jeremykenedy.neoncorridor/com.jeremykenedy.neoncorridor.NeonDreamService": "7ca899e521c49be3767d82e7b8607dfbac61f5165ca7a05efe118c300557601d.jpg",
   "com.jeremykenedy.nibbleshd/com.jeremykenedy.nibbleshd.NibblesDreamService": "bccc3c2b7973ff4509da4740d71c91d5670ca7db3093fa7a016078e626fd097f.jpg",
@@ -25,6 +26,7 @@
   "com.jeremykenedy.pulsecircuit/com.jeremykenedy.pulsecircuit.PulseDreamService": "d752d5739810907e8d0434f3941070bf2d83adbc902011f827187fe4afd909b6.jpg",
   "com.jeremykenedy.rainforestcascade/com.jeremykenedy.rainforestcascade.WaterfallDreamService": "a8e2d0a13f12066103740fa8213f82c2734a2b7f73806ca5f60494d993069cfc.jpg",
   "com.jeremykenedy.rainonglass/com.jeremykenedy.rainonglass.RainDreamService": "bd5ccb65cc099d4fa15add3d00c6984b482fb669302dcd61ad43a2fa7a80dc17.jpg",
+  "com.jeremykenedy.reelatrium/com.jeremykenedy.reelatrium.ReelAtriumDreamService": "d4c99da3be34c14e061e1968439f9e7c2b1bd6ffa1e00578a29ec423a37a1bab.jpg",
   "com.jeremykenedy.retroflight/com.jeremykenedy.retroflight.RetroFlightDreamService": "0f1cc38b01d9c89fafb42e09548388c84cf7201d6a327db8c1a284a425ce05a6.jpg",
   "com.jeremykenedy.signalrain/com.jeremykenedy.signalrain.SignalRainDreamService": "ed7b95dbdc1c0c3a4523551b4d6cddce37e924b9a84d0e0a895211447746b7f6.jpg",
   "com.jeremykenedy.skyburstnocturne/com.jeremykenedy.skyburstnocturne.FireworksDreamService": "64fdc74c5e5d23a9397cc81faaa331404405ccde7e8f01264ee04e91c38daa80.jpg",
@@ -34,6 +36,5 @@
   "com.jeremykenedy.twilighthearth/com.jeremykenedy.twilighthearth.HearthDreamService": "04a47365101c10630b5dca5723dc54ed4ec957a1f5d07be1ab37dbbafaf394f4.jpg",
   "com.jeremykenedy.vortexspiral/com.jeremykenedy.vortexspiral.VortexDreamService": "b5f3f097e1450796f0f893d56fc17b4f7bb2046d17125d6f661ac3eb160b66fd.jpg",
   "com.neilturner.aerialviews/com.neilturner.aerialviews.ui.screensaver.DreamActivity": "802b00ee6ab8652b906930d018b1c4d0266ecd5677f65b2e436b1d89f7604be5.jpg",
-  "com.overdevs.snoozy/com.overdevs.snoozy.SnoozyDreamService": "012f69b91edf10288491b59ad20df162cb8483a69558c1268c4affec6bc8975f.jpg",
-  "com.jeremykenedy.lumenbreaker/com.jeremykenedy.lumenbreaker.LumenDreamService": "fe2256b24768911facf7ee85305dcdf2a22c58eb537d7837f804aa2b2c317e94.jpg"
+  "com.overdevs.snoozy/com.overdevs.snoozy.SnoozyDreamService": "012f69b91edf10288491b59ad20df162cb8483a69558c1268c4affec6bc8975f.jpg"
 }
