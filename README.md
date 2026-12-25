@@ -7,7 +7,12 @@
 
 <p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#guided-setup-and-updates">Setup assistant</a>.</p>
 
-<p align="center"><strong><a href="docs/screensaver-gallery.md">Screensaver gallery</a></strong> with screenshots and repository links</p>
+<p align="center">
+  <a href="docs/screenshots.md#home-and-settings"><strong>Screenshot tour</strong></a> |
+  <a href="#customize-the-four-app-buttons"><strong>Remote shortcuts</strong></a> |
+  <a href="docs/navigation.md"><strong>Navigation tree</strong></a> |
+  <a href="docs/screensaver-gallery.md"><strong>Screensaver gallery</strong></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/fire-tv-ui/total" alt="Total downloads"></a>
@@ -28,8 +33,16 @@
 
 *Original Home layout on a physical Fire TV, captured in 1.4.1.*
 
+<table>
+  <tr>
+    <td width="50%"><a href="art/tour/settings-code297.png"><img src="art/tour/settings-code297.png" alt="Settings alongside the app grid"></a><br>Settings alongside the app grid</td>
+    <td width="50%"><a href="art/tour/library-code297.png"><img src="art/tour/library-code297.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
+  </tr>
+</table>
+
 ## Table of Contents
 
+- [Customize the four app buttons](#customize-the-four-app-buttons)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
@@ -43,6 +56,20 @@
 - [Screensaver Skill](#screensaver-skill)
 - [Screenshots](#screenshots)
 - [License](#license)
+
+## Customize the four app buttons
+
+Make **Disney+ open Plex** or choose another installed app for each branded shortcut on a supported remote. Home has its [own settings](docs/home-routing.md).
+
+[![Four branded app buttons below the playback controls on an example Fire TV remote](art/tour/remote-shortcuts.svg)](docs/device-controls.md#remote-buttons)
+
+Amazon remotes need [one-time setup with ADB](docs/device-controls.md#one-time-setup-for-amazon-remotes). Then open **Settings > Remote controls > Remote buttons**.
+
+1. Select **Learn a button** and press the printed shortcut.
+2. Name the button and choose the app to open.
+3. Select **Test a button** and press it again to see the assignment.
+
+[See the Disney+ to Plex example](docs/device-controls.md#remote-buttons) | [Find the menu in the navigation tree](docs/navigation.md)
 
 ## Requirements
 
@@ -331,7 +358,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[View the original Fire TV app grid](docs/screenshots.md#current-stable-interface). The apps, inputs and order depend on your setup.
+[See the launcher on a Fire TV](docs/screenshots.md#home-and-settings) or [browse the navigation tree](docs/navigation.md).
 
 ## License
 

@@ -1,5 +1,8 @@
 # Documentation
 
+- [Navigation tree](navigation.md)
+- [Screenshot tour](screenshots.md#home-and-settings)
+- [Screensaver gallery](screensaver-gallery.md)
 - [Configuration](configuration.md)
 - [Featured cards and personal Plex](featured-cards.md)
 - [Menu backgrounds](animated-backgrounds.md)

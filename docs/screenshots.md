@@ -8,6 +8,49 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Home and settings
+
+These 1920 × 1080 screenshots show Fire TV UI 1.154.0 on a physical Fire TV. Select an image to open it at full size. [Follow the navigation tree](navigation.md) to find each screen.
+
+<table>
+  <tr>
+    <td width="50%"><a href="../art/tour/home-code297.png"><img src="../art/tour/home-code297.png" alt="Favorites, apps and HDMI inputs on Home"></a><br>Favorites, apps and HDMI inputs on Home</td>
+    <td width="50%"><a href="../art/tour/settings-code297.png"><img src="../art/tour/settings-code297.png" alt="Settings alongside the app grid"></a><br>Settings alongside the app grid</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="../art/tour/ui-code297.png"><img src="../art/tour/ui-code297.png" alt="UI settings for apps, widgets, cards and layout"></a><br>UI settings for apps, widgets, cards and layout</td>
+    <td width="50%"><a href="../art/tour/updates-code297.png"><img src="../art/tour/updates-code297.png" alt="More Settings rows below Startup and protection"></a><br>More Settings rows below Startup and protection</td>
+  </tr>
+</table>
+
+## Customize Home
+
+Open **Theme and wallpaper** for the background and icon pack. Open **UI settings** to adjust individual icons, highlight colors and featured cards.
+
+<table>
+  <tr>
+    <td width="50%"><a href="../art/tour/theme-code297.png"><img src="../art/tour/theme-code297.png" alt="Theme, wallpaper and icon pack choices"></a><br>Theme, wallpaper and icon pack choices</td>
+    <td width="50%"><a href="../art/tour/icons-code297.png"><img src="../art/tour/icons-code297.png" alt="Icon shape, focus border and highlight color"></a><br>Icon shape, focus border and highlight color</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="../art/tour/cards-code297.png"><img src="../art/tour/cards-code297.png" alt="Featured cards and channel controls"></a><br>Featured cards and channel controls</td>
+    <td width="50%"><a href="../art/tour/library-code297.png"><img src="../art/tour/library-code297.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
+  </tr>
+</table>
+
+[Explore featured cards](featured-cards.md) | [Browse the screensaver gallery](screensaver-gallery.md)
+
+## Remote shortcuts
+
+<table>
+  <tr>
+    <td width="50%"><a href="../art/tour/chosen-code297.png"><img src="../art/tour/chosen-code297.png" alt="Remote buttons under Remote controls"></a><br>Remote buttons under Remote controls</td>
+    <td width="50%"><a href="../art/tour/buttons-code297.png"><img src="../art/tour/buttons-code297.png" alt="One-time setup prompt on an Amazon remote"></a><br>One-time setup prompt on an Amazon remote</td>
+  </tr>
+</table>
+
+The setup prompt appears before the shortcut layout is enabled. [See how to assign Disney+ to Plex](device-controls.md#remote-buttons), including the app picker and test result.
+
 <details>
 <summary>Historical screenshots and test captures</summary>
 

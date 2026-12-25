@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-labelledby="title desc">
+  <title id="title">The four app shortcut keys on a Fire TV remote</title>
+  <desc id="desc">The four printed buttons below the playback and volume controls are highlighted. In this example the Disney+ button opens Plex. The Home button is separate. Labels and positions vary by remote.</desc>
+  <defs>
+    <radialGradient id="bg" cx=".28" cy=".45" r=".8">
+      <stop stop-color="#193d55"/><stop offset="1" stop-color="#071220"/>
+    </radialGradient>
+    <linearGradient id="shell">
+      <stop stop-color="#0a0e12"/><stop offset=".04" stop-color="#555d61"/><stop offset=".09" stop-color="#33393f"/><stop offset=".86" stop-color="#23282d"/><stop offset=".97" stop-color="#15181b"/><stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".84" stop-color="#eceff3"/><stop offset="1" stop-color="#a6b0ba"/>
+    </linearGradient>
+    <linearGradient id="ring" x2=".9" y2="1">
+      <stop stop-color="#53575e"/><stop offset="1" stop-color="#15181a"/>
+    </linearGradient>
+    <g id="buttons">
+      <g fill="url(#key)" stroke="#04090e" stroke-width="3">
+        <rect width="247" height="82" rx="34"/>
+        <rect x="266" width="247" height="82" rx="34"/>
+        <rect y="99" width="247" height="82" rx="34"/>
+        <rect x="266" y="99" width="247" height="82" rx="34"/>
+      </g>
+      <g font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle">
+        <text x="123" y="51" fill="#154870">Prime Video</text>
+        <text x="390" y="51" fill="#ba1524">Netflix</text>
+        <text x="123" y="150" fill="#18336a">Disney+</text>
+        <text x="390" y="150" fill="#126047">Hulu</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="1080" height="460" rx="24" fill="url(#bg)"/>
+  <g transform="translate(100 14)">
+    <rect x="6" y="6" width="136" height="432" rx="48" fill="#000" opacity=".4"/>
+    <rect width="136" height="430" rx="48" fill="url(#shell)" stroke="#687480"/>
+    <circle cx="35" cy="31" r="12" fill="#15181d"/>
+    <circle cx="35" cy="31" r="6" fill="none" stroke="#d8dde3" stroke-width="1.7"/>
+    <path d="M35 23v7" stroke="#eee" stroke-width="2"/>
+    <rect x="49" y="42" width="38" height="24" rx="12" fill="#1993e9"/>
+    <circle cx="68" cy="54" r="7" fill="none" stroke="#fff" stroke-width="2"/>
+    <circle cx="68" cy="126" r="52" fill="url(#ring)" stroke="#080a0f" stroke-width="2"/>
+    <circle cx="68" cy="126" r="32" fill="url(#shell)" stroke="#090b10" stroke-width="2"/>
+    <g fill="#181b1e" stroke="#444b54">
+      <circle cx="30" cy="202" r="16"/><circle cx="68" cy="202" r="16"/><circle cx="106" cy="202" r="16"/>
+      <circle cx="30" cy="242" r="16"/><circle cx="68" cy="242" r="16"/><circle cx="106" cy="242" r="16"/>
+      <rect x="17" y="268" width="26" height="60" rx="13"/>
+      <circle cx="68" cy="286" r="14"/><circle cx="106" cy="286" r="14"/>
+    </g>
+    <g fill="none" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 196l-4 4 4 4m-4-4h10q9 0 5 8M60 202l8-7 8 7m-14-1v8h12v-8M100 198h12m-12 4h12m-12 4h12"/>
+      <path d="M24 282h12m-6-6v12M25 315h10M101 282h10v8h-10zM70 280l-6 5h-2v3h2l6 4zm4 3 4 5m0-5-4 5"/>
+    </g>
+    <path fill="#eee" d="M31 237v10l-8-5zm7 0v10l-8-5zm23 0v10l7-5zm9 0h2v10h-2zm4 0h2v10h-2zm24 0v10l8-5zm8 0v10l8-5z"/>
+    <rect x="6" y="337" width="124" height="58" rx="14" fill="#26e4c9" fill-opacity=".16" stroke="#56f6da" stroke-width="3"/>
+    <use href="#buttons" transform="translate(14 347) scale(.21)"/>
+  </g>
+  <path d="M231 352L378 150M231 408L378 350" stroke="#55efd6" stroke-width="2.5" fill="none"/>
+  <g font-family="Arial, sans-serif">
+    <text x="376" y="71" fill="#f5fbff" font-size="45" font-weight="bold">Four app shortcuts</text>
+    <text x="378" y="112" fill="#bbcfdf" font-size="25">Look below the playback controls.</text>
+    <rect x="378" y="146" width="545" height="213" rx="40" stroke="#55efd6" stroke-width="4" fill="#101d2d"/>
+    <use href="#buttons" x="394" y="162"/>
+    <text x="378" y="412" fill="#bbcfdf" font-size="24">Button labels and positions vary by remote.</text>
+  </g>
+</svg>
