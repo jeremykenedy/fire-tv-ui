@@ -62,6 +62,15 @@
     "source_project": "jeremykenedy/canopy-drift",
     "source_sha256": "2712ae377eab5d496683276e4ca10ed539c1a31acb91c6417026b0f2f4e768ca"
   },
+  "com.jeremykenedy.chromaticplumes/com.jeremykenedy.chromaticplumes.PlumeDreamService": {
+    "capture_note": "Chromatic Plumes 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "4b431a5d9cd77dbe3bf4f465ab9972a37326f6cddb9c42b54ec124fdf30e2b61",
+    "source_file": "art/screenshots/chromatic-plumes-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/chromatic-plumes",
+    "source_sha256": "29b26240d3aaccc4270e18b3ec6f5bc6237c827f98edecca91415f7deb045c5e",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/chromatic-plumes/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.clouddriftclock/com.jeremykenedy.clouddriftclock.CloudDreamService": {
     "attribution": "Sunset cloud flight by anotherview, CC BY3.0. Native capture of the silent edited flight loop; thumbnail resized without other changes.",
     "capture_note": "Actual final code5 Fire TV AFTALMO/API28 Preview,1920x1080,clockOff. Published Cloud Drift Clock2.0.0/code5, actual filmed sunset flight, clock OFF. Resized only.",
@@ -189,6 +198,15 @@
     "source_sha256": "970ffa170c0b34f9cd6345f2bf24c2884e05406a9e6a1f602615104c7ccf5200",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/lumen-breaker/v1.0.0/art/screenshots/lumen-preview-code3-api34.png",
     "target_sdk": 36
+  },
+  "com.jeremykenedy.moltenmarble/com.jeremykenedy.moltenmarble.MarbleDreamService": {
+    "capture_note": "Molten Marble 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "13a3f78e5ea6a4a69a9857ec2489647a1c930a65cd8fe73ad4280b94e690c23f",
+    "source_file": "art/screenshots/molten-marble-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/molten-marble",
+    "source_sha256": "7607689f954fa084bfd98b6ffd359a3670ee4053df7cf86e90928ded719758ae",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/molten-marble/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.nebuladrift/com.jeremykenedy.nebuladrift.NebulaDreamService": {
     "capture_note": "Running Nebula Drift screensaver on Android TV emulator emulator-5584.",
@@ -352,6 +370,15 @@
     "source_sha256": "8ba5c5e474792be5716b56b0e73b6fbc5580008e9dcf2f461ac1866649b81469",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/skycast-weather/v1.0.0/art/screenshots/weather-clouds-only-physical-api28.png"
   },
+  "com.jeremykenedy.spectralsilk/com.jeremykenedy.spectralsilk.SilkDreamService": {
+    "capture_note": "Spectral Silk 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1600x900 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "72cf7d48f86278e0cf94a671864b14ab2ba1bc52515b3ffd843cd2372b473239",
+    "source_file": "art/screenshots/spectral-silk-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/spectral-silk",
+    "source_sha256": "825bc51fad445bc00b51352e9f88662f0336f54c1883c41fcdfacac6c1628849",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/spectral-silk/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.splitflapdrift/com.jeremykenedy.splitflapdrift.SplitFlapDreamService": {
     "capture_note": "Split-Flap Drift animation captured on Android TV emulator API 31 after the scene settled.",
     "captured_on": "2026-10-09",
@@ -367,6 +394,15 @@
     "source_file": "docs/screenshots/starfield-preview.png",
     "source_project": "jeremykenedy/starfield-drift",
     "source_sha256": "c015cbb62ecb515efd2fbc4c507a8d6a19488ddc13a4a060a735146b22172c7b"
+  },
+  "com.jeremykenedy.thinfilmdrift/com.jeremykenedy.thinfilmdrift.FilmDreamService": {
+    "capture_note": "Thin Film 1.0.0 on a physical Fire TV AFTALMO API 28. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "d731903cd622f8b62ec63a80f11afaf8172d907616ba027dfaf728972d46132e",
+    "source_file": "art/screenshots/thin-film-drift-firetv-code1-api28.png",
+    "source_project": "jeremykenedy/thin-film-drift",
+    "source_sha256": "7ca748bf70f85d64d96a4107fb40f68aa51b582e740ff07f23a188f11ebeff17",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/thin-film-drift/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.twilighthearth/com.jeremykenedy.twilighthearth.HearthDreamService": {
     "capture_note": "Unretouched physical Fire TV capture of Twilight Hearth v1.1.0; source release physically verified on API 30.",

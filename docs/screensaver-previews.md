@@ -2,7 +2,7 @@
 
 Each screensaver row shows a small sample beside its name. Screenshots captured for the device take priority, followed by bundled samples and the installed app's `android:previewImage` resource. An installed app without any image remains selectable and shows **Preview unavailable**.
 
-The bundled samples cover Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
+The bundled samples cover Molten Marble, Thin Film, Spectral Silk, Chromatic Plumes, Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
 
 ## Running a preview
 
@@ -42,6 +42,19 @@ Jellyfish Drift uses the published project's bundled preview, captured from its 
 Pipeworks Dream uses an October 22, 2026 capture of its final signed 1.1.0 OpenGL ES renderer running on physical Fire TV AFTDEC012E, Android 11/API 30 at 1920x1080. The independently downloaded release APK is 62,276 bytes with SHA-256 a9642a20efe37fd3b39974d04f59b17eb4940935dbaca60c4b6cbf655eef03d0. The source is [the full television capture](../art/screenshots/pipeworks-fire-tv-preview.png).
 
 Hearth Presence uses the [unretouched Large-wood capture](../art/screenshots/hearth-presence-wood-large-fire-tv-api30.png) from the exact published 1.1.0/code 7 APK on physical Fire TV AFTDEC012E/API 30 at 1920x1080. The catalog pins SHA-256 9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781, 121,223,466 bytes. Eleven provider keys are unchanged; wood now honors the existing flame_size preference while keeping the logs fixed. The preview derives from free video library's licensed wood recording, CC BY 3.0, with height adaptation and resize. The tagged NOTICE and complete CC BY 3.0 license are bundled in offline Preview media credits. Modern linear remains the prior composite, not newly filmed gas. Audible crackle quality and thermal durability remain open.
+
+## Four new scenes
+
+Each thumbnail uses the full frame from the signed 1.0.0 app. Select a name for the original Fire TV capture.
+
+| Screensaver | Motion | Preview device |
+| --- | --- | --- |
+| [Molten Marble](../art/screenshots/molten-marble-firetv-code1-api30.png) | Moving pigment carries gold veins through the stone. | AFTDEC012E API 30 |
+| [Thin Film](../art/screenshots/thin-film-drift-firetv-code1-api28.png) | Light breaks into moving bands on floating soap films. | AFTALMO API 28 |
+| [Spectral Silk](../art/screenshots/spectral-silk-firetv-code1-api30.png) | Bands of light flow along a twisting weave. | AFTDEC012E API 30 |
+| [Chromatic Plumes](../art/screenshots/chromatic-plumes-firetv-code1-api30.png) | Two streams of dye curl into one another. | AFTDEC012E API 30 |
+
+## Alloy Tide
 
 The Alloy Tide thumbnail comes from a [Fire TV capture of Metal mode](../art/screenshots/alloy-tide-metal-code1-api30.png). The TV displayed the 1600x900 render at 1920x1080. The thumbnail keeps the full frame at 384x216.
 

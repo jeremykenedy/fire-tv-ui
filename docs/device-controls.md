@@ -92,6 +92,13 @@ Select **Contour Flow > Preview** to open the moving terrain. Press Back to retu
   </tr>
 </table>
 
+Open **Install screensavers** to add [Molten Marble, Thin Film, Spectral Silk or Chromatic Plumes](screensaver-previews.md#four-new-scenes). Choose **Configure** to adjust color, motion, lighting and scene detail. Preview leaves your existing selection in place. Use **Set active** to change what plays when the TV is idle.
+
+<table>
+  <tr><td><img src="../art/screenshots/molten-marble-firetv-code1-api30.png" alt="Molten Marble on Fire TV"><br>Molten Marble</td><td><img src="../art/screenshots/thin-film-drift-firetv-code1-api28.png" alt="Thin Film on Fire TV"><br>Thin Film</td></tr>
+  <tr><td><img src="../art/screenshots/spectral-silk-firetv-code1-api30.png" alt="Spectral Silk on Fire TV"><br>Spectral Silk</td><td><img src="../art/screenshots/chromatic-plumes-firetv-code1-api30.png" alt="Chromatic Plumes on Fire TV"><br>Chromatic Plumes</td></tr>
+</table>
+
 Choose **Install screensavers > Alloy Tide** to add the moving tile wall. Open **Alloy Tide > Configure** and choose **Scene > Metal** for reflective tiles or **Scene > Neon** for illuminated edges. To try it without changing the active screensaver, choose **Preview** and press Back to return. Choose **Set active** to use it at idle.
 
 <table>

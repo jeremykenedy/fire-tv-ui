@@ -443,5 +443,57 @@
     "sha256": "fc0513f85fc8563cd8463546108bbf5ea9c459ab72465c669b126fcc6c14269c",
     "bytes": 74551,
     "description": "Autonomous brick breaking with varied stages, up to three balls and restrained matte materials."
+  },
+  {
+    "id": "molten-marble",
+    "name": "Molten Marble",
+    "package": "com.jeremykenedy.moltenmarble",
+    "dream": "com.jeremykenedy.moltenmarble/.MarbleDreamService",
+    "repo": "jeremykenedy/molten-marble",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/molten-marble/releases/download/v1.0.0/molten-marble.apk",
+    "sha256": "d2179122e5830901d3cb7abc1d81df52fc8ecd7940771b5d342234db858fc83f",
+    "bytes": 119717,
+    "preview": "com.jeremykenedy.moltenmarble/.PreviewActivity",
+    "description": "Moving pigment carries gold veins through the stone."
+  },
+  {
+    "id": "thin-film-drift",
+    "name": "Thin Film",
+    "package": "com.jeremykenedy.thinfilmdrift",
+    "dream": "com.jeremykenedy.thinfilmdrift/.FilmDreamService",
+    "repo": "jeremykenedy/thin-film-drift",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/thin-film-drift/releases/download/v1.0.0/thin-film-drift.apk",
+    "sha256": "88e01dede32f6963f6528121d8f042b71b8881cc96aa2ec2de0fd142d2769bd5",
+    "bytes": 54181,
+    "preview": "com.jeremykenedy.thinfilmdrift/.PreviewActivity",
+    "description": "Light breaks into moving bands on floating soap films."
+  },
+  {
+    "id": "spectral-silk",
+    "name": "Spectral Silk",
+    "package": "com.jeremykenedy.spectralsilk",
+    "dream": "com.jeremykenedy.spectralsilk/.SilkDreamService",
+    "repo": "jeremykenedy/spectral-silk",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/spectral-silk/releases/download/v1.0.0/spectral-silk.apk",
+    "sha256": "f00392b035583efd799e31e712dda1f32dc6b01e885e19e5750b36bbac34007c",
+    "bytes": 50085,
+    "preview": "com.jeremykenedy.spectralsilk/.PreviewActivity",
+    "description": "Bands of light flow along a twisting weave."
+  },
+  {
+    "id": "chromatic-plumes",
+    "name": "Chromatic Plumes",
+    "package": "com.jeremykenedy.chromaticplumes",
+    "dream": "com.jeremykenedy.chromaticplumes/.PlumeDreamService",
+    "repo": "jeremykenedy/chromatic-plumes",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/chromatic-plumes/releases/download/v1.0.0/chromatic-plumes.apk",
+    "sha256": "3874d96cbba9058002ee31fea7c0003c3cf8aa93aa89a29f9493d2b3d68cb09c",
+    "bytes": 58406,
+    "preview": "com.jeremykenedy.chromaticplumes/.PreviewActivity",
+    "description": "Two streams of dye curl into one another."
   }
 ]
