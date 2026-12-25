@@ -160,3 +160,7 @@ The catalog pins the anonymously downloaded signed APK at 41,727 bytes, SHA-256 
 ## Lumen Breaker
 
 The public 1.0.0/code 3 APK is pinned at 74,551 bytes and SHA-256 `fc0513f85fc8563cd8463546108bbf5ea9c459ab72465c669b126fcc6c14269c`. The bundled image is a plain resize of its actual code 3 API 34 native capture. Its nine settings stay app-owned; eight choices support Random, while randomize_all is a strict boolean defaulting false. The complete Apache 2.0 license and original-work notice are bundled in the offline media reader. Runtime-equivalent code 2 has physical API 30 Preview and normal five-minute Dream evidence; the image does not establish physical API 28, 4K or universal performance.
+
+## Updating the README grid
+
+After changing the catalog or screenshots, run `python3 scripts/screensaver_grid.py` from the repository root and commit the updated README.
