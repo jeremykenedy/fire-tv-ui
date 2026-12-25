@@ -154,6 +154,12 @@ Open **Install screensavers** to add [Enamel Bloom](screensaver-previews.md#enam
   <tr><td><img src="../art/screenshots/enamel-bloom-firetv-code1-api30.png" alt="Enamel Bloom on Fire TV"><br>Enamel Bloom</td></tr>
 </table>
 
+Open **Install screensavers** to add [Cobalt Dust](screensaver-previews.md#cobalt-dust). In **Configure**, adjust particles, palette, motion, lighting, lens flares and focus.
+
+<table>
+  <tr><td><img src="../art/screenshots/cobalt-dust-firetv-code1-api30.png" alt="Cobalt Dust on Fire TV"><br>Cobalt Dust</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

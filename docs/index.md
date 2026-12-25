@@ -20,6 +20,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.161.0 Cobalt Dust](releases/v1.161.0.md)
+
 - [Fire TV UI 1.160.0 Enamel Bloom](releases/v1.160.0.md)
 
 - [Fire TV UI 1.159.0 Fireworks Bay](releases/v1.159.0.md)

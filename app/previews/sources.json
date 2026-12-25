@@ -99,6 +99,15 @@
     "source_sha256": "2b2e8ae1e0b42912a90e0cf87dc496b9a2ed14364758eb2a9998119e8c8a1ccb",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/cloud-passage/v1.0.0/art/screenshots/preview-firetv.png"
   },
+  "com.jeremykenedy.cobaltdust/com.jeremykenedy.cobaltdust.CobaltDreamService": {
+    "capture_note": "Cobalt Dust 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 using the default settings. The render surface is limited to 1600 pixels on the long edge.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "76b382e68467837193ff6fdf2f9f75eb250fb9d5c8130b7fb1200d1291e9bedc",
+    "source_file": "art/screenshots/cobalt-dust-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/cobalt-dust",
+    "source_sha256": "e9f383601744fead5a4a5ca2e808a2cd691ab148fd46bf687a2971f8a4db7f05",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/cobalt-dust/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.contourflow/com.jeremykenedy.contourflow.ContourFlowDreamService": {
     "capture_note": "Contour Flow 1.2.0 native 1920x1080 Preview on an API 28 Fire TV with randomized settings.",
     "captured_on": "2026-12-24",

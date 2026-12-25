@@ -716,5 +716,18 @@
     "bytes": 95141,
     "preview": "com.jeremykenedy.enamelbloom/.PreviewActivity",
     "description": "Watch layers of lacquer curl around fine seams of gold."
+  },
+  {
+    "id": "cobalt-dust",
+    "name": "Cobalt Dust",
+    "package": "com.jeremykenedy.cobaltdust",
+    "dream": "com.jeremykenedy.cobaltdust/.CobaltDreamService",
+    "repo": "jeremykenedy/cobalt-dust",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/cobalt-dust/releases/download/v1.0.0/cobalt-dust.apk",
+    "sha256": "eec32755d4b312d2f70327890237a816bc8c84faa34db288aa2571d9883fe64d",
+    "bytes": 70565,
+    "preview": "com.jeremykenedy.cobaltdust/.PreviewActivity",
+    "description": "Follow drifting flares through layers of soft light."
   }
 ]

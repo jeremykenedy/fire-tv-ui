@@ -2,7 +2,7 @@
 
 Each screensaver row shows a small sample beside its name. Screenshots captured for the device take priority, followed by bundled samples and the installed app's `android:previewImage` resource. An installed app without any image remains selectable and shows **Preview unavailable**.
 
-The bundled samples cover Enamel Bloom, Fireworks Bay, Jellyfish Tides, Shark Passage, Grand Hearth, Pipe Foundry, Heart Voyage, Crown Orbit, Prism Dial, Solar Atlas, Cloud Passage, Orbital Console, Night Gallery, Lagoon Glass, Ion Vault, Harbor Lights, Ember Bed, Molten Marble, Thin Film, Spectral Silk, Chromatic Plumes, Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
+The bundled samples cover Cobalt Dust, Enamel Bloom, Fireworks Bay, Jellyfish Tides, Shark Passage, Grand Hearth, Pipe Foundry, Heart Voyage, Crown Orbit, Prism Dial, Solar Atlas, Cloud Passage, Orbital Console, Night Gallery, Lagoon Glass, Ion Vault, Harbor Lights, Ember Bed, Molten Marble, Thin Film, Spectral Silk, Chromatic Plumes, Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
 
 ## Running a preview
 
@@ -46,6 +46,12 @@ Hearth Presence uses the [unretouched Large-wood capture](../art/screenshots/hea
 ## Rain on Glass
 
 The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.png) shows version 1.1.0 running on Fire TV. Open **Install screensavers** to download the same version.
+
+## Cobalt Dust
+
+| Screensaver | Motion | Preview device |
+| --- | --- | --- |
+| [Cobalt Dust](../art/screenshots/cobalt-dust-firetv-code1-api30.png) | Follow drifting flares through layers of soft light. | AFTDEC012E API 30 |
 
 ## Enamel Bloom
 
