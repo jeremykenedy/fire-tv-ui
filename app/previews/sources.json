@@ -342,6 +342,15 @@
     "source_project": "jeremykenedy/perseid-passage",
     "source_sha256": "27e42cad32086e45305ea9650570c349e8f5e761dc8106a2a6401848fd5b7137"
   },
+  "com.jeremykenedy.pipefoundry/com.jeremykenedy.pipefoundry.FoundryDreamService": {
+    "capture_note": "Pipe Foundry 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with four pipes.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "364e45ec907aa44c82cf54ba37fff4d0ce71786a89cd3e0c8b83e7365252e863",
+    "source_file": "art/screenshots/pipe-foundry-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/pipe-foundry",
+    "source_sha256": "70080ddc6011d43c528272848e2ecfd10ae07f52f5feb07abf36f1496c8458f1",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/pipe-foundry/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.pipeworksdream/com.jeremykenedy.pipeworksdream.PipeworksDreamService": {
     "capture_note": "Exact published1.1.1/code3 native Preview on Google TV API34. Developed pipes after empty startup, resized only; not a prepopulated network or physical idle claim.",
     "captured_on": "2026-10-29",

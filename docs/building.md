@@ -1,6 +1,6 @@
 # Build and source layout
 
-Fire TV UI 1.154.0 (code 297) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
+Fire TV UI 1.155.0 (code 298) uses the launcher in `vendor/launcher-base.apk`, the changes in `scripts/patch_launcher.py` and the Java code and resources in `app/`. The version, package and checksums are in `build.json`.
 
 ## Build requirements
 
@@ -14,7 +14,7 @@ bash scripts/test.sh
 
 The build downloads [QR Code generator 1.8.0](https://central.sonatype.com/artifact/io.nayuki/qrcodegen/1.8.0) from Maven Central into `.cache/` and verifies its SHA-256 against `build.json`. The APK includes the [MIT license](../vendor/qrcodegen-LICENSE.txt).
 
-The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.154.0) for installation.
+The build checks the base APK and Apktool hashes, applies the launcher changes and compiles the Java sources. It writes an unsigned APK, an icon ZIP and their checksums to `dist/`. Use the [signed release](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.155.0) for installation.
 
 ## Signing
 
@@ -22,7 +22,7 @@ Running `python3 scripts/build.py` without `--unsigned` signs the APK. Set `FIRE
 
 ## Reproduce a published build
 
-For 1.154.0, use the [tagged source](https://github.com/jeremykenedy/fire-tv-ui/tree/v1.154.0) and the build commands above. The historical maintenance recipes cover versions through 1.25.2.
+For 1.155.0, use the [tagged source](https://github.com/jeremykenedy/fire-tv-ui/tree/v1.155.0) and the build commands above. The historical maintenance recipes cover versions through 1.25.2.
 
 ### Historical maintenance builds
 

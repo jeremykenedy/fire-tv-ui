@@ -118,6 +118,12 @@ Open **Install screensavers** to add [Heart Voyage](screensaver-previews.md#hear
   <tr><td><img src="../art/screenshots/heart-voyage-firetv-code1-api30.png" alt="Heart Voyage on Fire TV"><br>Heart Voyage</td></tr>
 </table>
 
+Open **Install screensavers** to add [Pipe Foundry](screensaver-previews.md#pipe-foundry). In **Configure**, choose one to twelve pipes, adjust thickness and switch between metallic and enamel finishes.
+
+<table>
+  <tr><td><img src="../art/screenshots/pipe-foundry-firetv-code1-api30.png" alt="Pipe Foundry on Fire TV"><br>Pipe Foundry</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>
