@@ -690,5 +690,18 @@
     "bytes": 31712290,
     "preview": "com.jeremykenedy.jellyfishtides/.PreviewActivity",
     "description": "Watch jellyfish drift in midnight, lagoon or daylight water."
+  },
+  {
+    "id": "fireworks-bay",
+    "name": "Fireworks Bay",
+    "package": "com.jeremykenedy.fireworksbay",
+    "dream": "com.jeremykenedy.fireworksbay/.BayDreamService",
+    "repo": "jeremykenedy/fireworks-bay",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/fireworks-bay/releases/download/v1.0.0/fireworks-bay.apk",
+    "sha256": "3a17f8c9be83d0e26c32ca15809ac9b79f9d5877ea945d17cdc45a9ea4b6ec58",
+    "bytes": 29082662,
+    "preview": "com.jeremykenedy.fireworksbay/.PreviewActivity",
+    "description": "Watch fireworks above a dark bay with moving reflections."
   }
 ]

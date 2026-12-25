@@ -142,6 +142,12 @@ Open **Install screensavers** to add [Jellyfish Tides](screensaver-previews.md#j
   <tr><td><img src="../art/screenshots/jellyfish-tides-firetv-code1-api30.png" alt="Jellyfish Tides on Fire TV"><br>Jellyfish Tides</td></tr>
 </table>
 
+Open **Install screensavers** to add [Fireworks Bay](screensaver-previews.md#fireworks-bay). In **Configure**, select a scene, framing, speed, colors and reflections.
+
+<table>
+  <tr><td><img src="../art/screenshots/fireworks-bay-firetv-code1-api30.png" alt="Fireworks Bay on Fire TV"><br>Fireworks Bay</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>
@@ -346,3 +352,5 @@ adb -s TV_IP:5555 shell dumpsys activity service com.jeremykenedy.firetv.ui/.Pro
 The service contributes only the protection flag, preview-pending flag, previous/desired/current Dream components and the last local settings-repair result. A successful repair clears a prior failure. Permission failures and other repair failures use fixed descriptions; exception messages and full preferences are never included. VPN update-blocker status is separate. This read-only framework dump does not start a stopped guard, repair settings or grant permissions. Android may add its own service/process metadata around the app's report.
 
 Jellyfish Tides previews use [footage by FASTILY](https://github.com/jeremykenedy/jellyfish-tides/blob/v1.0.0/NOTICE), adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Fireworks Bay previews adapt [film by yamayamaworld](https://github.com/jeremykenedy/fireworks-bay/blob/v1.0.0/NOTICE) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

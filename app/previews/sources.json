@@ -150,6 +150,15 @@
     "source_project": "Fire TV UI device verification",
     "source_sha256": "4223b18414ee6cfa8058a9eac4de97bd99a45019230cc8445a973fb5fc17f1bb"
   },
+  "com.jeremykenedy.fireworksbay/com.jeremykenedy.fireworksbay.BayDreamService": {
+    "capture_note": "Fireworks Bay 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the Harbor festival scene. Footage adapted from yamayamaworld, CC BY 3.0. https://github.com/jeremykenedy/fireworks-bay/blob/v1.0.0/NOTICE",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "c2de1798fba6692730607eed446b823b24fc10fe697113ef7bd2e1e798e4b460",
+    "source_file": "art/screenshots/fireworks-bay-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/fireworks-bay",
+    "source_sha256": "6e552a2d236ed2312928a6331c173c3b238d38955414476aa1c889e0f61377e7",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/fireworks-bay/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.grandhearth/com.jeremykenedy.grandhearth.GrandDreamService": {
     "capture_note": "Grand Hearth 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the Gothic mantel.",
     "captured_on": "2026-12-25",
