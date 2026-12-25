@@ -82,6 +82,16 @@ For [Aquarium 4K 1.4.0](https://github.com/jeremykenedy/fire-tv-aquarium/release
   </tr>
 </table>
 
+Select **Contour Flow > Preview** to open the moving terrain. Press Back to return to the same button. The active saver stays in place until you choose **Set active**. These captures show Fire TV UI 1.146.3 and Contour Flow 1.2.0 on Google TV API 34.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/contour-picker-code288-api34.png" alt="Preview selected with Colors active"><br>Preview selected with Colors active</td>
+    <td><img src="../art/screenshots/contour-scene-code288-api34.png" alt="Contour Flow running in full screen"><br>Contour Flow running in full screen</td>
+    <td><img src="../art/screenshots/contour-back-code288-api34.png" alt="Back returns to Preview with Colors still active"><br>Back returns to Preview with Colors still active</td>
+  </tr>
+</table>
+
 Configure opens the installed dream's `settingsActivity` declared in its dream metadata, falling back to its launcher activity when no dedicated settings screen is declared. Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Cloud Drift Clock, and Earthbound Orbit each open their own settings screen from this control. The app controls which options and permissions it offers. On Fire TV, System timers lets you set or cancel the TV's one-time Sleep Timer directly from the page, alongside the screensaver delay, Deep Sleep toggle, and Deep Sleep timer. The one-time timer uses Fire TV's own sleep timer service and supports its built-in durations from 5 minutes to 4 hours. The Deep Sleep toggle controls Fire TV's Alexa auto-wake behavior (`secure str.auto_wake_up_enabled`), which determines whether Alexa can wake the TV after it enters deep sleep. The Deep Sleep timer controls the idle countdown before Fire TV enters deep sleep (`secure sleep_timeout`); choose Never to disable that automatic timer. Screensaver delay uses `system screen_off_timeout`.
 
 Deep sleep defaults to Off in the app code. This toggle allows Alexa auto-wake; it does not cancel the separately saved Deep Sleep timer. Set that timer to Never to disable automatic idle sleep. Fire TV UI stores the deep sleep toggle and idle timer separately in persistent preferences and includes both in the TV backup. It reapplies the toggle and timer independently at startup and when Fire OS changes them, even if general settings protection is Off. Enabling general protection on the TV first captures the current selected screensaver, enabled state and idle delay. Both CLI backup receiver operations `protection-on` and `protection-off` also capture these values. Saved sleep and deep-sleep choices remain separate. Updates and restored backups retain the saved app choice.

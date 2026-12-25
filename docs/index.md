@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.146.3 Open Contour Flow directly from Screensavers](releases/v1.146.3.md)
+
 - [Fire TV UI 1.146.2 Update Aquarium 4K in the screensaver catalog](releases/v1.146.2.md)
 
 - [Fire TV UI 1.146.1 Open the Aquarium Live preview directly](releases/v1.146.1.md)

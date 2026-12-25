@@ -215,10 +215,12 @@ class BuildChecks(unittest.TestCase):
     def test_idle_uses_selected_saver_and_reviewed_preview_mappings(self):
         entries = json.loads((ROOT / 'app/screensavers.json').read_text())
         mapped = {item['id']: item for item in entries if 'preview' in item}
-        self.assertEqual(len(mapped), 29)
+        self.assertEqual(len(mapped), 30)
         self.assertEqual(mapped['aquarium-live']['preview'],
                          'com.jeremykenedy.aquariumlive/.PreviewActivity')
-        private_or_missing = {'androsaver', 'aquarium-4k', 'contour-flow',
+        self.assertEqual(mapped['contour-flow']['preview'],
+                         'com.jeremykenedy.contourflow/.PreviewActivity')
+        private_or_missing = {'androsaver', 'aquarium-4k',
                               'nebula-drift', 'skyburst-nocturne', 'snoozy', 'split-flap-drift'}
         self.assertFalse(private_or_missing.intersection(mapped))
         controls = {item['id']: item['previewControls'] for item in entries if 'previewControls' in item}
@@ -520,7 +522,7 @@ class BuildChecks(unittest.TestCase):
                 'Contour Flow', 'com.jeremykenedy.contourflow',
                 'com.jeremykenedy.contourflow/.ContourFlowDreamService',
                 'jeremykenedy/contour-flow',
-                '6b4302ee3220c25df5b40c3e7ff6d72d6c859b4403203f0577a01a9b7cc2ebf6', 66572),
+                '43a5e71469ae26a89ac6a62c3d75edd6b7ca552b7eb3ff7c68f16d78dc05ba0a', 87052),
             'skyburst-nocturne': (
                 'Skyburst Nocturne', 'com.jeremykenedy.skyburstnocturne',
                 'com.jeremykenedy.skyburstnocturne/.FireworksDreamService',
@@ -541,7 +543,7 @@ class BuildChecks(unittest.TestCase):
             self.assertEqual(entry['package'], package)
             self.assertEqual(entry['dream'], dream)
             self.assertEqual(entry['repo'], repo)
-            release_tag = 'v1.1.1' if identifier == 'pipeworks-dream' else 'v1.1.0' if identifier == 'contour-flow' else 'v2.0.0' if identifier == 'cloud-drift-clock' else 'v1.0.1' if identifier == 'blue-meridian' else {name: 'v1.1.0' for name in ('cloud-drift-clock', 'pipeworks-dream', 'nebula-drift', 'aqua-surface', 'split-flap-drift', 'canopy-drift')}.get(identifier, 'v1.0.0')
+            release_tag = 'v1.1.1' if identifier == 'pipeworks-dream' else 'v1.2.0' if identifier == 'contour-flow' else 'v2.0.0' if identifier == 'cloud-drift-clock' else 'v1.0.1' if identifier == 'blue-meridian' else {name: 'v1.1.0' for name in ('cloud-drift-clock', 'pipeworks-dream', 'nebula-drift', 'aqua-surface', 'split-flap-drift', 'canopy-drift')}.get(identifier, 'v1.0.0')
             self.assertEqual(entry['tag'], release_tag)
             asset = 'aqua-surface-drift.apk' if identifier == 'aqua-surface' else f'{identifier}.apk'
             self.assertEqual(entry['url'],

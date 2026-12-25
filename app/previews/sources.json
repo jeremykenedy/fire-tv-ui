@@ -73,13 +73,13 @@
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/cloud-drift-clock/v2.0.0/art/screenshots/cloud-flight-preview-final-fire-tv-api28.png"
   },
   "com.jeremykenedy.contourflow/com.jeremykenedy.contourflow.ContourFlowDreamService": {
-    "capture_note": "Exact code6 actual normal-idle Dream on Google TV API34; unmodified1920x1080 native capture; no physical code6 claim.",
-    "captured_on": "2026-10-27",
-    "preview_sha256": "c485b1eebdbb634bc9dfdcdbbcb4fa504a0aa64f13d0243df17aa909841f6097",
-    "source_file": "art/screenshots/contour-flow-dream-code6-api34.png",
+    "capture_note": "Contour Flow 1.2.0 native 1920x1080 Preview on an API 28 Fire TV with randomized settings.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "d4111d3601a3c6ed8c51842df7a5989540a32799edba7384d0da63b1ba774f7a",
+    "source_file": "art/screenshots/contour-preview-code7-fire-tv-1920.png",
     "source_project": "jeremykenedy/contour-flow",
-    "source_sha256": "fd47d4456b022697c8739d23d703a6397f83169883296e6fc2909e3b44a7fb11",
-    "source_url": "https://raw.githubusercontent.com/jeremykenedy/contour-flow/v1.1.0/art/screenshots/contour-dream-code6-api34.png"
+    "source_sha256": "28004b89ce1c47ebe67659e975530e241b9300413f99021038f0a3d5bf5840d6",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/contour-flow/v1.2.0/art/screenshots/contour-preview-code7-fire-tv-1920.png"
   },
   "com.jeremykenedy.earthboundorbit/com.jeremykenedy.earthboundorbit.EarthboundOrbitDreamService": {
     "capture_note": "Android TV emulator capture of the running Earthbound Orbit release preview.",

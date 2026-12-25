@@ -267,10 +267,11 @@
     "package": "com.jeremykenedy.contourflow",
     "dream": "com.jeremykenedy.contourflow/.ContourFlowDreamService",
     "repo": "jeremykenedy/contour-flow",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/contour-flow/releases/download/v1.1.0/contour-flow.apk",
-    "bytes": 66572,
-    "sha256": "6b4302ee3220c25df5b40c3e7ff6d72d6c859b4403203f0577a01a9b7cc2ebf6",
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/contour-flow/releases/download/v1.2.0/contour-flow.apk",
+    "bytes": 87052,
+    "sha256": "43a5e71469ae26a89ac6a62c3d75edd6b7ca552b7eb3ff7c68f16d78dc05ba0a",
+    "preview": "com.jeremykenedy.contourflow/.PreviewActivity",
     "previewControls": "com.jeremykenedy.contourflow/.ContourFlowActivity"
   },
   {
