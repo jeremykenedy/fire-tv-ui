@@ -26,7 +26,8 @@ def screensaver_grid(prefix=''):
                     f'<img src="{prefix}{image}" alt="{name} preview"><br>{name}</a></td>')
         if i % 3 == 2 or i == len(catalog) - 1:
             rows.append('  </tr>')
-    return '\n'.join([*rows, '</table>'])
+    return '\n'.join([*rows, '</table>', '',
+            'Jellyfish Tides previews use [footage by FASTILY](https://github.com/jeremykenedy/jellyfish-tides/blob/v1.0.0/NOTICE), adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).'])
 
 
 def gallery_page():

@@ -233,6 +233,15 @@
     "source_sha256": "15a646bf7cc72d861c77ae38d5c4d58eb8f6dffbd6ceb88a794cb2bcce3e1d2e",
     "source_url": "https://commons.wikimedia.org/wiki/File:Aurelia_labiata_swimming.webm"
   },
+  "com.jeremykenedy.jellyfishtides/com.jeremykenedy.jellyfishtides.TidesDreamService": {
+    "capture_note": "Jellyfish Tides 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the Scarlet and pearl scene. Footage adapted from FASTILY, CC BY-SA 4.0. https://github.com/jeremykenedy/jellyfish-tides/blob/v1.0.0/NOTICE",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "5c9a8af6a14e1dc6e4c7365b4017e6811fb39477bb840dd17749ec02d8e84526",
+    "source_file": "art/screenshots/jellyfish-tides-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/jellyfish-tides",
+    "source_sha256": "c5d03659c63a1926b481b202e3f91cb2c87f1c4a06be57dc528825145b90c963",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/jellyfish-tides/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.lagoonglass/com.jeremykenedy.lagoonglass.LagoonDreamService": {
     "capture_note": "Lagoon Glass 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
     "captured_on": "2026-12-24",

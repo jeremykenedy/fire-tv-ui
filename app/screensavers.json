@@ -677,5 +677,18 @@
     "bytes": 42132519,
     "preview": "com.jeremykenedy.sharkpassage/.PreviewActivity",
     "description": "Watch a whale shark glide past a ray, follow a hammerhead or visit a Bahamian reef."
+  },
+  {
+    "id": "jellyfish-tides",
+    "name": "Jellyfish Tides",
+    "package": "com.jeremykenedy.jellyfishtides",
+    "dream": "com.jeremykenedy.jellyfishtides/.TidesDreamService",
+    "repo": "jeremykenedy/jellyfish-tides",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/jellyfish-tides/releases/download/v1.0.0/jellyfish-tides.apk",
+    "sha256": "26f5b7539da83266e75eb0374fd0fab9b725aad1ccf5227f3423dc905b6822d6",
+    "bytes": 31712290,
+    "preview": "com.jeremykenedy.jellyfishtides/.PreviewActivity",
+    "description": "Watch jellyfish drift in midnight, lagoon or daylight water."
   }
 ]

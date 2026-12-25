@@ -2,7 +2,7 @@
 
 Each screensaver row shows a small sample beside its name. Screenshots captured for the device take priority, followed by bundled samples and the installed app's `android:previewImage` resource. An installed app without any image remains selectable and shows **Preview unavailable**.
 
-The bundled samples cover Shark Passage, Grand Hearth, Pipe Foundry, Heart Voyage, Crown Orbit, Prism Dial, Solar Atlas, Cloud Passage, Orbital Console, Night Gallery, Lagoon Glass, Ion Vault, Harbor Lights, Ember Bed, Molten Marble, Thin Film, Spectral Silk, Chromatic Plumes, Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
+The bundled samples cover Jellyfish Tides, Shark Passage, Grand Hearth, Pipe Foundry, Heart Voyage, Crown Orbit, Prism Dial, Solar Atlas, Cloud Passage, Orbital Console, Night Gallery, Lagoon Glass, Ion Vault, Harbor Lights, Ember Bed, Molten Marble, Thin Film, Spectral Silk, Chromatic Plumes, Alloy Tide, Amazon screensaver, Aerial Views, AndroSaver, Aquarium 4K, Aquarium Live, Cloud Drift Clock, Colors, Earthbound Orbit, Firefly Grove, Jellyfish Drift, Neon Corridor, Snoozy, Starfield Drift, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Pipeworks Dream, Aqua Surface Drift, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, Pulse Circuit, Rain on Glass, Rainforest Cascade, Blue Meridian, Helios Lightfield, Slot Vision, Hearth Presence, and Skycast Weather. These are examples of the apps' output; the scene or animation can change with the app's configuration.
 
 ## Running a preview
 
@@ -46,6 +46,12 @@ Hearth Presence uses the [unretouched Large-wood capture](../art/screenshots/hea
 ## Rain on Glass
 
 The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.png) shows version 1.1.0 running on Fire TV. Open **Install screensavers** to download the same version.
+
+## Jellyfish Tides
+
+| Screensaver | Motion | Preview device |
+| --- | --- | --- |
+| [Jellyfish Tides](../art/screenshots/jellyfish-tides-firetv-code1-api30.png) | Watch jellyfish drift in midnight, lagoon or daylight water. | AFTDEC012E API 30 |
 
 ## Shark Passage
 
@@ -182,3 +188,5 @@ The public 1.0.0/code 3 APK is pinned at 74,551 bytes and SHA-256 `fc0513f85fc85
 ## Updating the README grid
 
 After changing the catalog or screenshots, run `python3 scripts/screensaver_grid.py` from the repository root and commit the updated README and gallery.
+
+Jellyfish Tides previews use [footage by FASTILY](https://github.com/jeremykenedy/jellyfish-tides/blob/v1.0.0/NOTICE), adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
