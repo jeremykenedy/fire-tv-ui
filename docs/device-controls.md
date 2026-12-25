@@ -92,6 +92,16 @@ Select **Contour Flow > Preview** to open the moving terrain. Press Back to retu
   </tr>
 </table>
 
+Choose **Install screensavers > Alloy Tide** to add the moving tile wall. Open **Alloy Tide > Configure** and choose **Scene > Metal** for reflective tiles or **Scene > Neon** for illuminated edges. To try it without changing the active screensaver, choose **Preview** and press Back to return. Choose **Set active** to use it at idle.
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/alloy-tide-picker-code290-api34.png" alt="Alloy Tide with Preview focused"><br>Preview Alloy Tide</td>
+    <td><img src="../art/screenshots/alloy-tide-scene-code290-api34.png" alt="A wave crosses the reflective tiles"><br>Metal mode</td>
+    <td><img src="../art/screenshots/alloy-tide-back-code290-api34.png" alt="Preview has focus and Colors remains active"><br>Back keeps Colors active</td>
+  </tr>
+</table>
+
 In **Slot Vision > Configure**, choose **View mode > Slot machine** to see the lever pull before each spin. **Fullscreen reels** hides the cabinet and starts the reels directly. These Google TV captures show the picker and Classic preview with Slot Vision 1.1.0.
 
 <table>

@@ -7,6 +7,15 @@
     "source_project": "Fire TV UI device verification",
     "source_sha256": "f7a3d77082ed6ba950623dfef09eed4091bf028aad6ded0e1a5a94c0e7fb6410"
   },
+  "com.jeremykenedy.alloytide/com.jeremykenedy.alloytide.AlloyDreamService": {
+    "capture_note": "Alloy Tide 1.0.0 in Metal mode on a physical Fire TV AFTDEC012E. The TV scales the 1600x900 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "e38b669c70af7094264f8ffba0de09653d198a1e53f503f224bf9644f729d2d3",
+    "source_file": "art/screenshots/alloy-tide-metal-code1-api30.png",
+    "source_project": "jeremykenedy/alloy-tide",
+    "source_sha256": "e86ecd06dccec2331244b60aebaaac899c58482badcbda272efb2ec9a5e19e6c",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/alloy-tide/v1.0.0/art/screenshots/metal-firetv.png"
+  },
   "com.jeremykenedy.aquariumlive/com.jeremykenedy.aquariumlive.AquariumDream": {
     "capture_note": "Clownfish frame at 2.1 seconds from the filmed reef by Horcrux92, resized to 384x216 under CC BY-SA 4.0. See licenses/aquarium-live-NOTICE.txt.",
     "captured_on": "2026-12-24",
