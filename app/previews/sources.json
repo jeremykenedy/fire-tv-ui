@@ -289,6 +289,24 @@
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/nibbles-hd/v1.0.0/art/screenshots/default-physical-1080p.png",
     "target_sdk": 36
   },
+  "com.jeremykenedy.nightgallery/com.jeremykenedy.nightgallery.GalleryDreamService": {
+    "capture_note": "Night Gallery 1.0.0 on a physical Fire TV AFTALMO API 28. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "f550cfa842f310a5b873af45534cf301bb2c6f9df71a7621fced26bea6a96f65",
+    "source_file": "art/screenshots/night-gallery-firetv-code1-api28.png",
+    "source_project": "jeremykenedy/night-gallery",
+    "source_sha256": "73880dc177a01057879851f1a649853049355844d974908cc9cec3eddd694ef5",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/night-gallery/v1.0.0/art/screenshots/preview-firetv.png"
+  },
+  "com.jeremykenedy.orbitalconsole/com.jeremykenedy.orbitalconsole.ConsoleDreamService": {
+    "capture_note": "Orbital Console 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "7e28675e484e2608609eab8a6c82a91542791acea5ff2751eedea27974c219d2",
+    "source_file": "art/screenshots/orbital-console-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/orbital-console",
+    "source_sha256": "43925d5b5c1b8d2b40fdb7bf4a53a137b7e62586c5c6c39fd7db595b2ce037ff",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/orbital-console/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.perseidpassage/com.jeremykenedy.perseidpassage.MeteorDreamService": {
     "capture_note": "Actual Perseid Passage animation on Android TV emulator API 31.",
     "captured_on": "2026-10-09",

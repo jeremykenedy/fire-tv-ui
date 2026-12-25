@@ -94,6 +94,12 @@ Select **Contour Flow > Preview** to open the moving terrain. Press Back to retu
   </tr>
 </table>
 
+Open **Install screensavers** to add [Orbital Console or Night Gallery](screensaver-previews.md#orbital-console-and-night-gallery). In **Configure**, adjust cockpit lighting or pick an individual night scene and an optional clock.
+
+<table>
+  <tr><td><img src="../art/screenshots/orbital-console-firetv-code1-api30.png" alt="Orbital Console on Fire TV"><br>Orbital Console</td><td><img src="../art/screenshots/night-gallery-firetv-code1-api28.png" alt="Night Gallery on Fire TV"><br>Night Gallery</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

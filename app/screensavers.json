@@ -547,5 +547,31 @@
     "bytes": 82916,
     "preview": "com.jeremykenedy.emberbed/.PreviewActivity",
     "description": "Hot embers glow under dancing flames and drifting sparks."
+  },
+  {
+    "id": "orbital-console",
+    "name": "Orbital Console",
+    "package": "com.jeremykenedy.orbitalconsole",
+    "dream": "com.jeremykenedy.orbitalconsole/.ConsoleDreamService",
+    "repo": "jeremykenedy/orbital-console",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/orbital-console/releases/download/v1.0.0/orbital-console.apk",
+    "sha256": "bd0681ab876096e62b39657e233ea56f629465e605e137523dc88a813793b0ac",
+    "bytes": 1147880,
+    "preview": "com.jeremykenedy.orbitalconsole/.PreviewActivity",
+    "description": "Watch the stars through a spacecraft cockpit with working instruments."
+  },
+  {
+    "id": "night-gallery",
+    "name": "Night Gallery",
+    "package": "com.jeremykenedy.nightgallery",
+    "dream": "com.jeremykenedy.nightgallery/.GalleryDreamService",
+    "repo": "jeremykenedy/night-gallery",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/night-gallery/releases/download/v1.0.0/night-gallery.apk",
+    "sha256": "d8776ccf92f394cea95bad32a58a387f794137effc3a1c2941b6021bf63a2b3d",
+    "bytes": 1127527,
+    "preview": "com.jeremykenedy.nightgallery/.PreviewActivity",
+    "description": "Travel through a rotating collection of animated night scenes."
   }
 ]

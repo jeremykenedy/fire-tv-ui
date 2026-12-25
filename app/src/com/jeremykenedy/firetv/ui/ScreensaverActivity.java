@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -105,6 +106,7 @@ public final class ScreensaverActivity extends CardActivity {
         heading.setPadding(0, dp(8), 0, dp(8));
         card.addView(heading);
         rows = scrollBody();
+        ((ScrollView) rows.getParent()).setSmoothScrollingEnabled(false);
         TextView hint = text("Configure or preview any saver without changing the active selection. Only Set active changes it. Back returns to this list.", 14, MUTED);
         hint.setPadding(0, dp(8), 0, 0);
         card.addView(hint);
@@ -259,7 +261,16 @@ public final class ScreensaverActivity extends CardActivity {
     }
 
     private void row(final Screensavers.Choice choice, final boolean checked) {
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = new LinearLayout(this) {
+            @Override public void requestChildFocus(View child, View focused) {
+                super.requestChildFocus(child, focused);
+                // Keep the name and thumbnail with the action when moving up the list.
+                View viewport = (View) rows.getParent();
+                if (getHeight() > 0 && getHeight() <= viewport.getHeight()) {
+                    requestRectangleOnScreen(new Rect(0, 0, getWidth(), getHeight()), true);
+                }
+            }
+        };
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(dp(12), dp(10), dp(12), dp(10));
         row.setBackground(background(Color.argb(24, 255, 255, 255), 8));
