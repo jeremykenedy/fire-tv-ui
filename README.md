@@ -5,6 +5,8 @@
 
 <p align="center">A customizable Fire TV home screen with app shortcuts, channel cards, widgets and screensavers.</p>
 
+<p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#guided-setup-and-updates">Setup assistant</a>.</p>
+
 <p align="center">
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/fire-tv-ui/total" alt="Total downloads"></a>
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases/latest"><img src="https://img.shields.io/github/v/release/jeremykenedy/fire-tv-ui" alt="Latest stable version"></a>
@@ -150,7 +152,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 
 ## Screensavers
 
-Open a screenshot or name to visit the screensaver’s repository. **Install all** adds missing screensavers and keeps your active choice.
+Open a screenshot or name to visit the screensaver’s repository. **Install all** adds eligible missing screensavers and keeps your active choice.
 
 <!-- screensavers:start -->
 <table>
