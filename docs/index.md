@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.149.0 Pool, tunnel, harbor and fire screensavers](releases/v1.149.0.md)
+
 - [Fire TV UI 1.148.0 Four new screensavers](releases/v1.148.0.md)
 
 - [Fire TV UI 1.147.0 Add Alloy Tide to the screensaver catalog](releases/v1.147.0.md)

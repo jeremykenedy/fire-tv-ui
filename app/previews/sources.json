@@ -107,6 +107,15 @@
     "source_project": "jeremykenedy/earthbound-orbit",
     "source_sha256": "0540119ce868f92af07485be7ba2ccbf74f194dbfdb4abeae929d26a035ebf8f"
   },
+  "com.jeremykenedy.emberbed/com.jeremykenedy.emberbed.EmberDreamService": {
+    "capture_note": "Ember Bed 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "697f95f6a4201ee98727f4a93873141f5c78be1d3d56c764f0c25873500ed4a4",
+    "source_file": "art/screenshots/ember-bed-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/ember-bed",
+    "source_sha256": "e5e0313fba97aa136d96b50337299ff2bfbc335675537844a00aef2f29dfb502",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/ember-bed/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.fireflygrove/com.jeremykenedy.fireflygrove.FireflyDreamService": {
     "capture_note": "Running Firefly Grove on Android TV, reused from the published screensaver project.",
     "captured_on": "2026-10-08",
@@ -122,6 +131,15 @@
     "source_file": "art/screenshots/aquarium-4k-reef-code11-fire-tv-1920.png",
     "source_project": "Fire TV UI device verification",
     "source_sha256": "4223b18414ee6cfa8058a9eac4de97bd99a45019230cc8445a973fb5fc17f1bb"
+  },
+  "com.jeremykenedy.harborlights/com.jeremykenedy.harborlights.HarborDreamService": {
+    "capture_note": "Harbor Lights 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "50d10712fd94b13b90f27eb12cdf246101a7989fcbf5a1089f7d9c34024b9625",
+    "source_file": "art/screenshots/harbor-lights-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/harbor-lights",
+    "source_sha256": "5744693e4facd624b13554389471eb059870b9992e5c191a1c95daaa159fe9fe",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/harbor-lights/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.hearthpresence/com.jeremykenedy.hearthpresence.HearthDreamService": {
     "apk_sha256": "9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781",
@@ -146,6 +164,15 @@
     "source_project": "jeremykenedy/helios-lightfield",
     "source_sha256": "fa1387f06a7ec1ac4e5d03657094218b311cdea01d5ff8f704e23788d8a91f2a"
   },
+  "com.jeremykenedy.ionvault/com.jeremykenedy.ionvault.VaultDreamService": {
+    "capture_note": "Ion Vault 1.0.0 on a physical Fire TV AFTALMO API 28. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "4bd688a1e1f928e32d5ff52667a5ee439a83e4ea55148d9e683026c9966742eb",
+    "source_file": "art/screenshots/ion-vault-firetv-code1-api28.png",
+    "source_project": "jeremykenedy/ion-vault",
+    "source_sha256": "2cec313dd6873110285fd3382138d31e1cc3d7983b7263980a125709b3686089",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/ion-vault/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.jellyfishdrift/com.jeremykenedy.jellyfishdrift.JellyfishDreamService": {
     "apk_sha256": "2e3a8e5ad912b40bb614568e83c0f752b26e5be3bf9e8f06bb02e917063e3cb2",
     "capture_note": "Actual physical Fire TV API30 non-test Dream, published v3.0.0 Android code7, clock OFF; original classic artwork",
@@ -169,6 +196,15 @@
     "source_project": "jeremykenedy/jellyfish-drift-v2",
     "source_sha256": "15a646bf7cc72d861c77ae38d5c4d58eb8f6dffbd6ceb88a794cb2bcce3e1d2e",
     "source_url": "https://commons.wikimedia.org/wiki/File:Aurelia_labiata_swimming.webm"
+  },
+  "com.jeremykenedy.lagoonglass/com.jeremykenedy.lagoonglass.LagoonDreamService": {
+    "capture_note": "Lagoon Glass 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "c755d7b71724156c49063e0d1383347c8d706963eb4c3ca5e7b8f9e243ff9439",
+    "source_file": "art/screenshots/lagoon-glass-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/lagoon-glass",
+    "source_sha256": "6049f6db3b04f88946d107855f1c41f6a0a28fdf99b5fc8d074dbea644d982ec",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/lagoon-glass/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.lumenbreaker/com.jeremykenedy.lumenbreaker.LumenDreamService": {
     "boolean_default_false": "randomize_all",

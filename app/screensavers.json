@@ -495,5 +495,57 @@
     "bytes": 58406,
     "preview": "com.jeremykenedy.chromaticplumes/.PreviewActivity",
     "description": "Two streams of dye curl into one another."
+  },
+  {
+    "id": "lagoon-glass",
+    "name": "Lagoon Glass",
+    "package": "com.jeremykenedy.lagoonglass",
+    "dream": "com.jeremykenedy.lagoonglass/.LagoonDreamService",
+    "repo": "jeremykenedy/lagoon-glass",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/lagoon-glass/releases/download/v1.0.0/lagoon-glass.apk",
+    "sha256": "2a96e31c179fe1d363c975af2864c731bf6653a73dcec8327875a6f84b118c4e",
+    "bytes": 78757,
+    "preview": "com.jeremykenedy.lagoonglass/.PreviewActivity",
+    "description": "Sunlight dances across blue mosaic tiles beneath moving water."
+  },
+  {
+    "id": "ion-vault",
+    "name": "Ion Vault",
+    "package": "com.jeremykenedy.ionvault",
+    "dream": "com.jeremykenedy.ionvault/.VaultDreamService",
+    "repo": "jeremykenedy/ion-vault",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/ion-vault/releases/download/v1.0.0/ion-vault.apk",
+    "sha256": "b8a9b092b1958438a5ae7aa59d175155aac6eaf3fa98ccc8e92c46fc948e0e8e",
+    "bytes": 91108,
+    "preview": "com.jeremykenedy.ionvault/.PreviewActivity",
+    "description": "Light travels along a machined tunnel of polished metal."
+  },
+  {
+    "id": "harbor-lights",
+    "name": "Harbor Lights",
+    "package": "com.jeremykenedy.harborlights",
+    "dream": "com.jeremykenedy.harborlights/.HarborDreamService",
+    "repo": "jeremykenedy/harbor-lights",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/harbor-lights/releases/download/v1.0.0/harbor-lights.apk",
+    "sha256": "525f8f7b3f7523493ba7dff4f705ba8d941dba81f7f7dd0562443e36d621804d",
+    "bytes": 66532,
+    "preview": "com.jeremykenedy.harborlights/.PreviewActivity",
+    "description": "Out-of-focus city lights shimmer across the water."
+  },
+  {
+    "id": "ember-bed",
+    "name": "Ember Bed",
+    "package": "com.jeremykenedy.emberbed",
+    "dream": "com.jeremykenedy.emberbed/.EmberDreamService",
+    "repo": "jeremykenedy/ember-bed",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/ember-bed/releases/download/v1.0.0/ember-bed.apk",
+    "sha256": "a05c33fd1d54d0c0f49a928a00624660178254fdd8f7e8aa3e119acb07d92da5",
+    "bytes": 82916,
+    "preview": "com.jeremykenedy.emberbed/.PreviewActivity",
+    "description": "Hot embers glow under dancing flames and drifting sparks."
   }
 ]

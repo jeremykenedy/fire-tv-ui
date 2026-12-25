@@ -92,6 +92,13 @@ Select **Contour Flow > Preview** to open the moving terrain. Press Back to retu
   </tr>
 </table>
 
+Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
+
+<table>
+  <tr><td><img src="../art/screenshots/lagoon-glass-firetv-code1-api30.png" alt="Lagoon Glass on Fire TV"><br>Lagoon Glass</td><td><img src="../art/screenshots/ion-vault-firetv-code1-api28.png" alt="Ion Vault on Fire TV"><br>Ion Vault</td></tr>
+  <tr><td><img src="../art/screenshots/harbor-lights-firetv-code1-api30.png" alt="Harbor Lights on Fire TV"><br>Harbor Lights</td><td><img src="../art/screenshots/ember-bed-firetv-code1-api30.png" alt="Ember Bed on Fire TV"><br>Ember Bed</td></tr>
+</table>
+
 Open **Install screensavers** to add [Molten Marble, Thin Film, Spectral Silk or Chromatic Plumes](screensaver-previews.md#four-new-scenes). Choose **Configure** to adjust color, motion, lighting and scene detail. Preview leaves your existing selection in place. Use **Set active** to change what plays when the TV is idle.
 
 <table>
