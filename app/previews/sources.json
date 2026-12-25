@@ -90,6 +90,15 @@
     "source_sha256": "8169a2175b2b4b9552e24691bbb404b2405ee7dd78dce51f2dd3a9fc08227993",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/cloud-drift-clock/v2.0.0/art/screenshots/cloud-flight-preview-final-fire-tv-api28.png"
   },
+  "com.jeremykenedy.cloudpassage/com.jeremykenedy.cloudpassage.PassageDreamService": {
+    "capture_note": "Cloud Passage 1.0.0 on a physical Fire TV AFTALMO API 28. 736x414 volume resolved to 1280x720 on a 1920x1080 display.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "43036591ab8e20e211c15013b10f1be87477ccd237287220029d34f734655987",
+    "source_file": "art/screenshots/cloud-passage-firetv-code1-api28.png",
+    "source_project": "jeremykenedy/cloud-passage",
+    "source_sha256": "2b2e8ae1e0b42912a90e0cf87dc496b9a2ed14364758eb2a9998119e8c8a1ccb",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/cloud-passage/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.contourflow/com.jeremykenedy.contourflow.ContourFlowDreamService": {
     "capture_note": "Contour Flow 1.2.0 native 1920x1080 Preview on an API 28 Fire TV with randomized settings.",
     "captured_on": "2026-12-24",
@@ -423,6 +432,15 @@
     "source_project": "jeremykenedy/skycast-weather",
     "source_sha256": "8ba5c5e474792be5716b56b0e73b6fbc5580008e9dcf2f461ac1866649b81469",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/skycast-weather/v1.0.0/art/screenshots/weather-clouds-only-physical-api28.png"
+  },
+  "com.jeremykenedy.solaratlas/com.jeremykenedy.solaratlas.SolarDreamService": {
+    "capture_note": "Solar Atlas 1.0.0 on a physical Fire TV AFTDEC012E API 30. 1920x1080 map.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "4d16c2e0d88592b58acd136fe49559b04aa1a335d9393247dd0864fa6a913433",
+    "source_file": "art/screenshots/solar-atlas-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/solar-atlas",
+    "source_sha256": "c35cb63b57a3bb4e2d154b8978ace05a1885ee8c08624fef6b82f72208c76e22",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/solar-atlas/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.spectralsilk/com.jeremykenedy.spectralsilk.SilkDreamService": {
     "capture_note": "Spectral Silk 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1600x900 render to 1920x1080.",

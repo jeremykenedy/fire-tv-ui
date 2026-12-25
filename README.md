@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.151.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.151.0) | [Upgrade guide](docs/releases/v1.151.0.md)
+[Download Fire TV UI 1.152.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.152.0) | [Upgrade guide](docs/releases/v1.152.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -137,7 +137,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Choose which app each branded button opens on supported remotes. Amazon remotes need one-time setup. Home stays separate. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
-| Screensavers | Preview Orbital Console or Night Gallery and use Back to return to the same row. | [Screensavers](docs/device-controls.md#screensavers) |
+| Screensavers | Preview Solar Atlas or Cloud Passage and use Back to return to the same row. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |

@@ -573,5 +573,31 @@
     "bytes": 1127527,
     "preview": "com.jeremykenedy.nightgallery/.PreviewActivity",
     "description": "Travel through a rotating collection of animated night scenes."
+  },
+  {
+    "id": "solar-atlas",
+    "name": "Solar Atlas",
+    "package": "com.jeremykenedy.solaratlas",
+    "dream": "com.jeremykenedy.solaratlas/.SolarDreamService",
+    "repo": "jeremykenedy/solar-atlas",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/solar-atlas/releases/download/v1.0.0/solar-atlas.apk",
+    "sha256": "976a6c147cfb5bb1cd007c96f43973f3ee0ca9c2dfd2c1dab0b394c1f7f6b78e",
+    "bytes": 2102370,
+    "preview": "com.jeremykenedy.solaratlas/.PreviewActivity",
+    "description": "Follow sunlight and city lights across a world map with drifting clouds."
+  },
+  {
+    "id": "cloud-passage",
+    "name": "Cloud Passage",
+    "package": "com.jeremykenedy.cloudpassage",
+    "dream": "com.jeremykenedy.cloudpassage/.PassageDreamService",
+    "repo": "jeremykenedy/cloud-passage",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/cloud-passage/releases/download/v1.0.0/cloud-passage.apk",
+    "sha256": "b6e2f42b45a99dd4c2d7561b8c8a9b2816669d98d1de0f78c050a21c3a6c7fb4",
+    "bytes": 3949672,
+    "preview": "com.jeremykenedy.cloudpassage/.PreviewActivity",
+    "description": "Fly through sunlit clouds with moving shadows and passing mist."
   }
 ]

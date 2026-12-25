@@ -100,6 +100,12 @@ Open **Install screensavers** to add [Orbital Console or Night Gallery](screensa
   <tr><td><img src="../art/screenshots/orbital-console-firetv-code1-api30.png" alt="Orbital Console on Fire TV"><br>Orbital Console</td><td><img src="../art/screenshots/night-gallery-firetv-code1-api28.png" alt="Night Gallery on Fire TV"><br>Night Gallery</td></tr>
 </table>
 
+Open **Install screensavers** to add [Solar Atlas or Cloud Passage](screensaver-previews.md#solar-atlas-and-cloud-passage). In **Configure**, change the day length in Solar Atlas or choose the cloud cover in Cloud Passage.
+
+<table>
+  <tr><td><img src="../art/screenshots/solar-atlas-firetv-code1-api30.png" alt="Solar Atlas on Fire TV"><br>Solar Atlas</td><td><img src="../art/screenshots/cloud-passage-firetv-code1-api28.png" alt="Cloud Passage on Fire TV"><br>Cloud Passage</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

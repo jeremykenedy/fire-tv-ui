@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.152.0 Solar Atlas and Cloud Passage](releases/v1.152.0.md)
+
 - [Fire TV UI 1.151.0 Orbital Console and Night Gallery](releases/v1.151.0.md)
 
 - [Fire TV UI 1.150.0 Install all and Rain on Glass preview](releases/v1.150.0.md)
