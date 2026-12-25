@@ -112,6 +112,12 @@ Open **Install screensavers** to add [Crown Orbit or Prism Dial](screensaver-pre
   <tr><td><img src="../art/screenshots/crown-orbit-firetv-code1-api30.png" alt="Crown Orbit on Fire TV"><br>Crown Orbit</td><td><img src="../art/screenshots/prism-dial-firetv-code1-api28.png" alt="Prism Dial on Fire TV"><br>Prism Dial</td></tr>
 </table>
 
+Open **Install screensavers** to add [Heart Voyage](screensaver-previews.md#heart-voyage). In **Configure**, adjust spacing, change the palette or switch off particles.
+
+<table>
+  <tr><td><img src="../art/screenshots/heart-voyage-firetv-code1-api30.png" alt="Heart Voyage on Fire TV"><br>Heart Voyage</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

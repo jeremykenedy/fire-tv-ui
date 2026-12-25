@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.154.0 Heart Voyage](releases/v1.154.0.md)
+
 - [Fire TV UI 1.153.0 Crown Orbit and Prism Dial](releases/v1.153.0.md)
 
 - [Fire TV UI 1.152.0 Solar Atlas and Cloud Passage](releases/v1.152.0.md)

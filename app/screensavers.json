@@ -625,5 +625,18 @@
     "bytes": 62373,
     "preview": "com.jeremykenedy.prismdial/.PreviewActivity",
     "description": "A curved digital watch with live time and a moving seconds light."
+  },
+  {
+    "id": "heart-voyage",
+    "name": "Heart Voyage",
+    "package": "com.jeremykenedy.heartvoyage",
+    "dream": "com.jeremykenedy.heartvoyage/.VoyageDreamService",
+    "repo": "jeremykenedy/heart-voyage",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/heart-voyage/releases/download/v1.0.0/heart-voyage.apk",
+    "sha256": "27e2c8c3913102833d49c2feb18ceb966133266182b213972884c76cc941d569",
+    "bytes": 95141,
+    "preview": "com.jeremykenedy.heartvoyage/.PreviewActivity",
+    "description": "Fly through illuminated glass hearts and streams of drifting sparks."
   }
 ]
