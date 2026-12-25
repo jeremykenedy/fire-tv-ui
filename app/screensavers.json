@@ -599,5 +599,31 @@
     "bytes": 3949672,
     "preview": "com.jeremykenedy.cloudpassage/.PreviewActivity",
     "description": "Fly through sunlit clouds with moving shadows and passing mist."
+  },
+  {
+    "id": "crown-orbit",
+    "name": "Crown Orbit",
+    "package": "com.jeremykenedy.crownorbit",
+    "dream": "com.jeremykenedy.crownorbit/.CrownDreamService",
+    "repo": "jeremykenedy/crown-orbit",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/crown-orbit/releases/download/v1.0.0/crown-orbit.apk",
+    "sha256": "cefe43e1b0c7657d25a027250925415f2d43e1aa5c6d1fcdc3a9902783d9b9d9",
+    "bytes": 70565,
+    "preview": "com.jeremykenedy.crownorbit/.PreviewActivity",
+    "description": "A floating mechanical watch with a live date and moving hands."
+  },
+  {
+    "id": "prism-dial",
+    "name": "Prism Dial",
+    "package": "com.jeremykenedy.prismdial",
+    "dream": "com.jeremykenedy.prismdial/.PrismDreamService",
+    "repo": "jeremykenedy/prism-dial",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/prism-dial/releases/download/v1.0.0/prism-dial.apk",
+    "sha256": "24c7231a5bd132f46c2fe1bfc27ce4394569c25c1b4944ff4eee070190a83db1",
+    "bytes": 62373,
+    "preview": "com.jeremykenedy.prismdial/.PreviewActivity",
+    "description": "A curved digital watch with live time and a moving seconds light."
   }
 ]

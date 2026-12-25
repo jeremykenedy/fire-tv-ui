@@ -106,6 +106,12 @@ Open **Install screensavers** to add [Solar Atlas or Cloud Passage](screensaver-
   <tr><td><img src="../art/screenshots/solar-atlas-firetv-code1-api30.png" alt="Solar Atlas on Fire TV"><br>Solar Atlas</td><td><img src="../art/screenshots/cloud-passage-firetv-code1-api28.png" alt="Cloud Passage on Fire TV"><br>Cloud Passage</td></tr>
 </table>
 
+Open **Install screensavers** to add [Crown Orbit or Prism Dial](screensaver-previews.md#crown-orbit-and-prism-dial). In **Configure**, choose a model, adjust lighting or toggle diamonds.
+
+<table>
+  <tr><td><img src="../art/screenshots/crown-orbit-firetv-code1-api30.png" alt="Crown Orbit on Fire TV"><br>Crown Orbit</td><td><img src="../art/screenshots/prism-dial-firetv-code1-api28.png" alt="Prism Dial on Fire TV"><br>Prism Dial</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

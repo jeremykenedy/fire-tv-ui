@@ -108,6 +108,15 @@
     "source_sha256": "28004b89ce1c47ebe67659e975530e241b9300413f99021038f0a3d5bf5840d6",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/contour-flow/v1.2.0/art/screenshots/contour-preview-code7-fire-tv-1920.png"
   },
+  "com.jeremykenedy.crownorbit/com.jeremykenedy.crownorbit.CrownDreamService": {
+    "capture_note": "Crown Orbit 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales a 1600x900 surface to 1920x1080.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "410f431384fae1b387a75df853393ecae89b12dcc545266a1be17e021895585b",
+    "source_file": "art/screenshots/crown-orbit-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/crown-orbit",
+    "source_sha256": "51dd4b1aba7535787f956ddd77a0bc236d44aaf8e52d0261eb7ee413ecd92dae",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/crown-orbit/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.earthboundorbit/com.jeremykenedy.earthboundorbit.EarthboundOrbitDreamService": {
     "capture_note": "Android TV emulator capture of the running Earthbound Orbit release preview.",
     "captured_on": "2026-10-08",
@@ -353,6 +362,15 @@
     "source_project": "jeremykenedy/prism-clock",
     "source_sha256": "fa716030ec0baeed32a627998977284aeff1743e5296a7320d4e7a90a5a4b303",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/prism-clock/v1.1.0/art/screenshots/clock-visible-fire-tv-api28.png"
+  },
+  "com.jeremykenedy.prismdial/com.jeremykenedy.prismdial.PrismDreamService": {
+    "capture_note": "Prism Dial 1.0.0 on a physical Fire TV AFTALMO API 28. The TV scales a 1600x900 surface to 1920x1080.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "4f617deeec164c0ee6853f8a10931f2f4fa56aa00d1a724eed6faf825decda34",
+    "source_file": "art/screenshots/prism-dial-firetv-code1-api28.png",
+    "source_project": "jeremykenedy/prism-dial",
+    "source_sha256": "5e91326053300b735b81bc0dc0958d129d9d6d7823aff15816e0a9997e3e7160",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/prism-dial/v1.0.0/art/screenshots/preview-firetv.png"
   },
   "com.jeremykenedy.pulsecircuit/com.jeremykenedy.pulsecircuit.PulseDreamService": {
     "capture_note": "Running Pulse Circuit PreviewActivity on Google TV emulator API 34 at 1920x1080.",
