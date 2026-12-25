@@ -56,6 +56,8 @@ Other Android TV remotes can still use app keys delivered to Fire TV UI Home. Th
 
 ## Screensavers
 
+Open **Install screensavers > Install all** to check the missing count and download size. The TV asks you to confirm each installation. Cancel to stop. Run **Install all** again to finish only the missing apps. Your active screensaver stays selected. Use **Updates** for installed versions.
+
 Use **Left** and **Right** to move across a single screensaver's actions. Pressing toward the outside edge keeps focus on the end button. Use **Up** and **Down** for other rows or the toolbar. **Back** from a saver's settings returns to its Configure button.
 
 Settings > Screensavers opens the picker directly. The current name appears at the top and its row is labeled Active. Each installed saver offers **Configure**, **Preview** and **Set active**. Configure opens that saver's options without changing the active saver. Preview opens a reviewed, accessible full-screen preview provided by the app. **Preview controls** opens the app's own settings or launcher instead; choose its Preview or Show aquarium control there. Back returns to the picker. These app routes leave the system selection, enabled state and timers unchanged. A callable system preview starter is used only when an app preview is unavailable; that temporary system selection is restored after the preview or a failed launch.

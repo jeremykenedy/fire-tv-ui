@@ -303,10 +303,10 @@
     "package": "com.jeremykenedy.rainonglass",
     "dream": "com.jeremykenedy.rainonglass/.RainDreamService",
     "repo": "jeremykenedy/rain-on-glass",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/rain-on-glass/releases/download/v1.0.0/rain-on-glass.apk",
-    "bytes": 33485,
-    "sha256": "99c7c1c130644c8057db65a6a2398c98d69daa3f20bacc77588c4870624e340e",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/rain-on-glass/releases/download/v1.1.0/rain-on-glass.apk",
+    "bytes": 1942951,
+    "sha256": "ca700f7717ed7d5e5aae1aa26da0615805a55cd8e0e8c066db81e69941aaf730",
     "preview": "com.jeremykenedy.rainonglass/.PreviewActivity"
   },
   {

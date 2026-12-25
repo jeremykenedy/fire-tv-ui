@@ -18,7 +18,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.149.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.149.0) | [Upgrade guide](docs/releases/v1.149.0.md)
+[Download Fire TV UI 1.150.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.150.0) | [Upgrade guide](docs/releases/v1.150.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -57,7 +57,7 @@ Open **Fire TV UI**, choose **Yes** or **No** on the welcome screen, and use the
 
 Press **Back** to return one level in [Settings](docs/device-controls.md#remote-navigation) or **Menu** to close the panel. Leaving Layout and focus keeps the row you opened highlighted. **Home** returns to the launcher with the panel closed when Home routing is enabled.
 
-Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Timers, the installation catalog and memory usage remain available.
+Choose **Settings > Screensavers** to select an installed screensaver. Each saver has its own **Configure**, **Preview** and **Set active** actions. Configure and Preview leave the selected saver unchanged; returning restores your position in the list. Open **Install screensavers > Install all** to add every missing screensaver. Confirm each install on the TV. Cancel to stop and resume later.
 
 In **Settings > Startup and protection**, choose whether Fire TV UI handles Home and startup. On supported Android TV devices, you can also [choose the default Home app](docs/device-controls.md#default-home-app-on-android-tv). Use **Check startup status** to review accessibility services. If Home stops responding, choose **Repair Home** to reconnect both services when secure settings permission is available. Pressing Home retries a missing startup target. On Fire TV, the [Home service](docs/device-controls.md#startup-and-protection) can return to your grid if an update leaves Amazon Home on screen. Repeated presses while closing an app menu share one reset. You can also protect selected settings. Amazon update controls appear only on Fire TV hardware. Streaming, weather, CDNs, and screensaver downloads remain available. No analytics, tracking, rating, or project prompts are included.
 

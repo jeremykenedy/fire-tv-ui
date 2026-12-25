@@ -43,6 +43,10 @@ Pipeworks Dream uses an October 22, 2026 capture of its final signed 1.1.0 OpenG
 
 Hearth Presence uses the [unretouched Large-wood capture](../art/screenshots/hearth-presence-wood-large-fire-tv-api30.png) from the exact published 1.1.0/code 7 APK on physical Fire TV AFTDEC012E/API 30 at 1920x1080. The catalog pins SHA-256 9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781, 121,223,466 bytes. Eleven provider keys are unchanged; wood now honors the existing flame_size preference while keeping the logs fixed. The preview derives from free video library's licensed wood recording, CC BY 3.0, with height adaptation and resize. The tagged NOTICE and complete CC BY 3.0 license are bundled in offline Preview media credits. Modern linear remains the prior composite, not newly filmed gas. Audible crackle quality and thermal durability remain open.
 
+## Rain on Glass
+
+The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.png) shows version 1.1.0 running on Fire TV. Open **Install screensavers** to download the same version.
+
 ## Water, metal and fire
 
 Select a name to see the full Fire TV frame.

@@ -344,12 +344,12 @@
     "source_sha256": "214dd8d65d6c5380de0ef96b29686b13c73e309d62d38df08f0c1a9516365c29"
   },
   "com.jeremykenedy.rainonglass/com.jeremykenedy.rainonglass.RainDreamService": {
-    "capture_note": "Rain on Glass v1.0.0 signed public release running in native PreviewActivity after45seconds on Android TV API31 emulator-5584 at1920x1080, host GPU. Current release output; broader visual quality correction remains in progress.",
-    "captured_on": "2026-10-15",
-    "preview_sha256": "4721c5423ff7e7caaa9e419de93e938296826e5156d373587cb9ce2e2a1b77fd",
-    "source_file": "art/screenshots/rain-on-glass-native-api31-1920.png",
+    "capture_note": "Rain on Glass 1.1.0 in Preview on a Fire TV AFTDEC012E running API 30.",
+    "captured_on": "2026-12-24",
+    "preview_sha256": "c34698be0e55e0521dbadb93651ece474cb78c76b8ba9b38ba6f5fa9c366eb76",
+    "source_file": "art/screenshots/rain-on-glass-firetv-code2-api30.png",
     "source_project": "jeremykenedy/rain-on-glass",
-    "source_sha256": "cf0a12ba0f0ecf3843d90c0d2945ebcd16b2c30aef517e4563e706f0ca19088a"
+    "source_sha256": "1986d68f47fb5ae6e897838c804cc7c966448ec58eac7f4e8043c317e2a0fbf7"
   },
   "com.jeremykenedy.reelatrium/com.jeremykenedy.reelatrium.ReelAtriumDreamService": {
     "capture_note": "Slot Vision 1.1.0 classic cabinet in the casino. Google TV API 34 display capture at 1920x1080 with a 1280x720 Filament surface.",

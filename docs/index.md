@@ -17,6 +17,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.150.0 Install all and Rain on Glass preview](releases/v1.150.0.md)
+
 - [Fire TV UI 1.149.0 Pool, tunnel, harbor and fire screensavers](releases/v1.149.0.md)
 
 - [Fire TV UI 1.148.0 Four new screensavers](releases/v1.148.0.md)

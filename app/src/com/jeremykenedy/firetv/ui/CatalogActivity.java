@@ -13,6 +13,9 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.ScrollView;
 import java.io.File;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -24,6 +27,11 @@ public final class CatalogActivity extends CardActivity {
     private ScreensaverCatalog.Entry pending;
     private File installing;
     private boolean downloading;
+    private TextView installAll;
+    private TextView updates;
+    private final List<ScreensaverCatalog.Entry> missing = new ArrayList<>();
+    private final ArrayDeque<ScreensaverCatalog.Entry> queue = new ArrayDeque<>();
+    private int total;
     private String focusPackage;
     private int scrollPosition;
 
@@ -37,12 +45,19 @@ public final class CatalogActivity extends CardActivity {
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setVisibility(View.GONE);
         card.addView(progress, new LinearLayout.LayoutParams(-1, dp(8)));
-        addButton(card, button("Check for updates to installed apps", new View.OnClickListener() {
+        installAll = button("Install all", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                confirmAll();
+            }
+        });
+        addButton(card, installAll);
+        updates = button("Check for updates to installed apps", new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(CatalogActivity.this, UpdatesActivity.class));
             }
-        }));
+        });
+        addButton(card, updates);
         rows = scrollBody();
     }
 
@@ -70,6 +85,10 @@ public final class CatalogActivity extends CardActivity {
     private void load() {
         if (rows.getChildCount() > 0) scrollPosition = ((ScrollView) rows.getParent()).getScrollY();
         rows.removeAllViews();
+        updates.setEnabled(!downloading);
+        updates.setAlpha(downloading ? 0.6f : 1f);
+        missing.clear();
+        installAll.setEnabled(false);
         View returnFocus = null;
         try {
             for (final ScreensaverCatalog.Entry entry : ScreensaverCatalog.load(this)) {
@@ -82,6 +101,7 @@ public final class CatalogActivity extends CardActivity {
                     rows.addView(text("Installation unavailable after a Play Protect warning.", 16, MUTED));
                     continue;
                 }
+                if (!installed) missing.add(entry);
                 rows.addView(text((installed ? "Installed: " : "Available: ") + version, 16, MUTED));
                 if (!entry.description.isEmpty()) rows.addView(text(entry.description, 14, MUTED));
                 rows.addView(text(installed ? PackageStorage.summary(this, entry.pkg)
@@ -119,6 +139,10 @@ public final class CatalogActivity extends CardActivity {
                     if ((entry.pkg + ":uninstall").equals(focusPackage)) returnFocus = remove;
                 }
             }
+            installAll.setText(missing.isEmpty() ? "All available screensavers installed"
+                    : "Install all (" + missing.size() + " missing)");
+            installAll.setEnabled(!downloading && !missing.isEmpty());
+            installAll.setAlpha(installAll.isEnabled() ? 1f : 0.6f);
             final View focus = returnFocus;
             final int position = scrollPosition;
             rows.post(new Runnable() {
@@ -132,6 +156,52 @@ public final class CatalogActivity extends CardActivity {
         }
     }
 
+    private void confirmAll() {
+        if (downloading || missing.isEmpty()) return;
+        final List<ScreensaverCatalog.Entry> selected = new ArrayList<>(missing);
+        long bytes = 0;
+        for (ScreensaverCatalog.Entry entry : selected) bytes += entry.bytes;
+        new AlertDialog.Builder(this).setTitle("Install all (" + selected.size() + " missing)?")
+                .setMessage("Download " + PackageStorage.size(bytes) + ". Confirm each install on your TV. "
+                        + "Cancel any install to stop. Installed apps and your active screensaver stay unchanged.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Continue", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        focusPackage = null;
+                        queue.addAll(selected);
+                        total = queue.size();
+                        installNext();
+                    }
+                }).show();
+    }
+
+    private void installNext() {
+        while (!queue.isEmpty()) {
+            ScreensaverCatalog.Entry next = queue.removeFirst();
+            if (!installed(next.pkg)) {
+                install(next);
+                return;
+            }
+        }
+        finishInstall("All selected screensavers are installed.");
+    }
+
+    private String position() {
+        return total == 0 ? "" : (total - queue.size()) + " of " + total + " - ";
+    }
+
+    private void finishInstall(String message) {
+        boolean batch = total > 0;
+        queue.clear();
+        total = 0;
+        pending = null;
+        downloading = false;
+        progress.setVisibility(View.GONE);
+        status.setText(message);
+        load();
+        if (batch) (installAll.isEnabled() ? installAll : updates).requestFocus();
+    }
+
     private void install(final ScreensaverCatalog.Entry entry) {
         if (downloading) {
             return;
@@ -142,6 +212,7 @@ public final class CatalogActivity extends CardActivity {
                 startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + getPackageName())), 20);
             } catch (Exception unavailable) {
+                finishInstall("Installation permission is required.");
                 error(new IllegalStateException("Use the CLI installer to allow Fire TV UI to install screensavers on this TV."));
             }
             return;
@@ -149,7 +220,7 @@ public final class CatalogActivity extends CardActivity {
         downloading = true;
         progress.setVisibility(View.VISIBLE);
         progress.setProgress(0);
-        status.setText("Downloading " + entry.name + "...");
+        status.setText(position() + "Downloading " + entry.name + "...");
         load();
         worker.submit(new Runnable() {
             @Override
@@ -163,7 +234,7 @@ public final class CatalogActivity extends CardActivity {
                                         @Override
                                         public void run() {
                                             progress.setProgress(percent);
-                                            status.setText("Downloading " + entry.name + ": " + percent + "%");
+                                            status.setText(position() + "Downloading " + entry.name + ": " + percent + "%");
                                         }
                                     });
                                 }
@@ -176,7 +247,7 @@ public final class CatalogActivity extends CardActivity {
                                 return;
                             }
                             installing = apk;
-                            status.setText("Checksum verified. Confirm the install on your TV.");
+                            status.setText(position() + entry.name + " verified. Confirm the install on your TV.");
                             progress.setVisibility(View.GONE);
                             Uri uri = new Uri.Builder().scheme("content").authority(getPackageName() + ".install")
                                     .appendPath(apk.getName()).build();
@@ -188,9 +259,7 @@ public final class CatalogActivity extends CardActivity {
                             } catch (RuntimeException unavailable) {
                                 apk.delete();
                                 installing = null;
-                                downloading = false;
-                                status.setText("Installer could not open. Select the screensaver to retry.");
-                                load();
+                                finishInstall("Installer could not open for " + entry.name + ". Try again.");
                                 error(unavailable);
                             }
                         }
@@ -199,11 +268,8 @@ public final class CatalogActivity extends CardActivity {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            downloading = false;
                             if (!isFinishing() && !isDestroyed()) {
-                                progress.setVisibility(View.GONE);
-                                status.setText("Download did not complete. You can try again.");
-                                load();
+                                finishInstall("Download failed for " + entry.name + ". Try again.");
                                 error(failed);
                             }
                         }
@@ -232,14 +298,25 @@ public final class CatalogActivity extends CardActivity {
         if (request == 20 && pending != null && getPackageManager().canRequestPackageInstalls()) {
             install(pending);
         } else if (request == 20) {
-            status.setText("Installation permission was not granted. Select the screensaver to try again.");
-        } else if (request == 21 || request == 22) {
+            finishInstall("Installation permission was not granted. Try again.");
+        } else if (request == 22) {
+            status.setText(result == RESULT_OK ? "The TV completed the change." : "No change was completed.");
+        } else if (request == 21 && pending != null) {
             downloading = false;
             if (installing != null) {
                 installing.delete();
                 installing = null;
             }
-            status.setText(result == RESULT_OK ? "The TV completed the change." : "No change was completed.");
+            if (!installed(pending.pkg)) {
+                finishInstall(total == 0 ? pending.name + " was not installed."
+                        : "Stopped at " + pending.name + ". Choose Install all to continue.");
+            } else if (total == 0) {
+                finishInstall("Installed " + pending.name + ".");
+            } else if (result != RESULT_OK) {
+                finishInstall("Stopped after " + pending.name + ". Choose Install all to continue.");
+            } else {
+                installNext();
+            }
         }
     }
 
