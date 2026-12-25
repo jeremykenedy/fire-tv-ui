@@ -148,6 +148,12 @@ Open **Install screensavers** to add [Fireworks Bay](screensaver-previews.md#fir
   <tr><td><img src="../art/screenshots/fireworks-bay-firetv-code1-api30.png" alt="Fireworks Bay on Fire TV"><br>Fireworks Bay</td></tr>
 </table>
 
+Open **Install screensavers** to add [Enamel Bloom](screensaver-previews.md#enamel-bloom). In **Configure**, adjust veins, palette, motion, lighting, gold seams and flow.
+
+<table>
+  <tr><td><img src="../art/screenshots/enamel-bloom-firetv-code1-api30.png" alt="Enamel Bloom on Fire TV"><br>Enamel Bloom</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

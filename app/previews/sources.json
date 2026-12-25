@@ -134,6 +134,15 @@
     "source_sha256": "e5e0313fba97aa136d96b50337299ff2bfbc335675537844a00aef2f29dfb502",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/ember-bed/v1.0.0/art/screenshots/preview-firetv.png"
   },
+  "com.jeremykenedy.enamelbloom/com.jeremykenedy.enamelbloom.BloomDreamService": {
+    "capture_note": "Enamel Bloom 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 using the default settings. The render surface is limited to 1280 pixels on the long edge.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "b4e73bf4f70e9ec2ec13658dd1a207cf0516dbcaa3aa94d8f510f3a831ab8f1e",
+    "source_file": "art/screenshots/enamel-bloom-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/enamel-bloom",
+    "source_sha256": "9b84781b7fd32d3b4cdbbe3460b853357f3f2a3ad10dfe2ccfbacda22fbb8d74",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/enamel-bloom/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.fireflygrove/com.jeremykenedy.fireflygrove.FireflyDreamService": {
     "capture_note": "Running Firefly Grove on Android TV, reused from the published screensaver project.",
     "captured_on": "2026-10-08",

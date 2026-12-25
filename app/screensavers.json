@@ -703,5 +703,18 @@
     "bytes": 29082662,
     "preview": "com.jeremykenedy.fireworksbay/.PreviewActivity",
     "description": "Watch fireworks above a dark bay with moving reflections."
+  },
+  {
+    "id": "enamel-bloom",
+    "name": "Enamel Bloom",
+    "package": "com.jeremykenedy.enamelbloom",
+    "dream": "com.jeremykenedy.enamelbloom/.BloomDreamService",
+    "repo": "jeremykenedy/enamel-bloom",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/enamel-bloom/releases/download/v1.0.0/enamel-bloom.apk",
+    "sha256": "9acaf8137b27a7f3a0fefaa245514962d339bad64507c4cfc8885a33a08b690b",
+    "bytes": 95141,
+    "preview": "com.jeremykenedy.enamelbloom/.PreviewActivity",
+    "description": "Watch layers of lacquer curl around fine seams of gold."
   }
 ]

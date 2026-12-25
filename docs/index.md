@@ -20,6 +20,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.160.0 Enamel Bloom](releases/v1.160.0.md)
+
 - [Fire TV UI 1.159.0 Fireworks Bay](releases/v1.159.0.md)
 
 - [Fire TV UI 1.158.0 Jellyfish Tides](releases/v1.158.0.md)
