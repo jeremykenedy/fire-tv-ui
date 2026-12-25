@@ -7,6 +7,8 @@
 
 <p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#guided-setup-and-updates">Setup assistant</a>.</p>
 
+<p align="center"><strong><a href="docs/screensaver-gallery.md">Screensaver gallery</a></strong> with screenshots and repository links</p>
+
 <p align="center">
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/fire-tv-ui/total" alt="Total downloads"></a>
   <a href="https://github.com/jeremykenedy/fire-tv-ui/releases/latest"><img src="https://img.shields.io/github/v/release/jeremykenedy/fire-tv-ui" alt="Latest stable version"></a>
@@ -151,6 +153,8 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Persistent backups | Check for missing or disabled apps before restoring a text backup. Include wallpaper and icons in a ZIP. Choose Layout only to bring over another TV’s layout while keeping this room’s input names, icons and device settings. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
 ## Screensavers
+
+[View all screenshots and repositories on a separate page](docs/screensaver-gallery.md).
 
 Open a screenshot or name to visit the screensaver’s repository. **Install all** adds eligible missing screensavers and keeps your active choice.
 

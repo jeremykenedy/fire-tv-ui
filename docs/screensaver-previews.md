@@ -163,4 +163,4 @@ The public 1.0.0/code 3 APK is pinned at 74,551 bytes and SHA-256 `fc0513f85fc85
 
 ## Updating the README grid
 
-After changing the catalog or screenshots, run `python3 scripts/screensaver_grid.py` from the repository root and commit the updated README.
+After changing the catalog or screenshots, run `python3 scripts/screensaver_grid.py` from the repository root and commit the updated README and gallery.

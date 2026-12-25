@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def screensaver_grid():
+def screensaver_grid(prefix=''):
     catalog = json.loads((ROOT / 'app/screensavers.json').read_text())
     previews = json.loads((ROOT / 'app/previews/index.json').read_text())
     rows = ['<table>']
@@ -23,10 +23,14 @@ def screensaver_grid():
         if i % 3 == 0:
             rows.append('  <tr>')
         rows.append(f'    <td align="center" width="33%"><a href="https://github.com/{repo}">'
-                    f'<img src="{image}" alt="{name} preview"><br>{name}</a></td>')
+                    f'<img src="{prefix}{image}" alt="{name} preview"><br>{name}</a></td>')
         if i % 3 == 2 or i == len(catalog) - 1:
             rows.append('  </tr>')
     return '\n'.join([*rows, '</table>'])
+
+
+def gallery_page():
+    return '# Screensaver repositories\n\nSelect a screenshot or name to open the repository on GitHub.\n\n' + screensaver_grid('../') + '\n'
 
 
 if __name__ == '__main__':
@@ -35,3 +39,4 @@ if __name__ == '__main__':
     _, after = rest.split('\n<!-- screensavers:end -->')
     readme.write_text(before + '<!-- screensavers:start -->\n' + screensaver_grid()
                       + '\n<!-- screensavers:end -->' + after)
+    (ROOT / 'docs/screensaver-gallery.md').write_text(gallery_page())
