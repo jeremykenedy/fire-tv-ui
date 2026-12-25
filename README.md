@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.156.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.156.0) | [Upgrade guide](docs/releases/v1.156.0.md)
+[Download Fire TV UI 1.157.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.157.0) | [Upgrade guide](docs/releases/v1.157.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -169,7 +169,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
 | Remote app buttons | Choose which app each branded button opens on supported remotes. Amazon remotes need one-time setup. Home stays separate. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
-| Screensavers | Preview Grand Hearth and use Back to return to the same row. | [Screensavers](docs/device-controls.md#screensavers) |
+| Screensavers | Preview Shark Passage and use Back to return to the same row. | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |
 | Timers and Home routing | Manage TV timers and the startup and Home app. | [Device controls](docs/device-controls.md) |
 | Local protection | Preserve saved choices and optionally block known Amazon updater traffic. | [Protection](docs/device-controls.md#startup-and-protection) |
@@ -258,23 +258,26 @@ Open a screenshot or name to visit the screensaver’s repository. **Install all
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/retro-flight"><img src="app/previews/0f1cc38b01d9c89fafb42e09548388c84cf7201d6a327db8c1a284a425ce05a6.jpg" alt="Retro Flight preview"><br>Retro Flight</a></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/shark-passage"><img src="app/previews/b290b588a9e4a7b856291a1ed906bdac9cea6f9e3ce72a30d113a64c176fa91a.jpg" alt="Shark Passage preview"><br>Shark Passage</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/signal-rain"><img src="app/previews/ed7b95dbdc1c0c3a4523551b4d6cddce37e924b9a84d0e0a895211447746b7f6.jpg" alt="Signal Rain preview"><br>Signal Rain</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/skyburst-nocturne"><img src="app/previews/64fdc74c5e5d23a9397cc81faaa331404405ccde7e8f01264ee04e91c38daa80.jpg" alt="Skyburst Nocturne preview"><br>Skyburst Nocturne</a></td>
-    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/skycast-weather"><img src="app/previews/d0aa7b5dff2d6aed1ca0af47297c491473a36bc7ce25868c065f5e2cddb9eef1.jpg" alt="Skycast Weather preview"><br>Skycast Weather</a></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/skycast-weather"><img src="app/previews/d0aa7b5dff2d6aed1ca0af47297c491473a36bc7ce25868c065f5e2cddb9eef1.jpg" alt="Skycast Weather preview"><br>Skycast Weather</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/slot-vision"><img src="app/previews/d4c99da3be34c14e061e1968439f9e7c2b1bd6ffa1e00578a29ec423a37a1bab.jpg" alt="Slot Vision preview"><br>Slot Vision</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/Snoozy"><img src="app/previews/012f69b91edf10288491b59ad20df162cb8483a69558c1268c4affec6bc8975f.jpg" alt="Snoozy preview"><br>Snoozy</a></td>
-    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/solar-atlas"><img src="app/previews/d3af1ccb4726d83588979176949fdb508e37dbece5cbe2ad13462826d198d263.jpg" alt="Solar Atlas preview"><br>Solar Atlas</a></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/solar-atlas"><img src="app/previews/d3af1ccb4726d83588979176949fdb508e37dbece5cbe2ad13462826d198d263.jpg" alt="Solar Atlas preview"><br>Solar Atlas</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/spectral-silk"><img src="app/previews/8939e7031d9fdb30f96bad71bf91ee2f09abd05a50e4815fa95b3be8ba491e67.jpg" alt="Spectral Silk preview"><br>Spectral Silk</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/split-flap-drift"><img src="app/previews/982f942f0f840c97179a8be9447f316c6c2e87123d456cf65468af4a98921c76.jpg" alt="Split-Flap Drift preview"><br>Split-Flap Drift</a></td>
-    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/starfield-drift"><img src="app/previews/7618604ede1568dc621d94a59bf606a248b21fb9cfce8fb92c82abb994aae60c.jpg" alt="Starfield Drift preview"><br>Starfield Drift</a></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://github.com/jeremykenedy/starfield-drift"><img src="app/previews/7618604ede1568dc621d94a59bf606a248b21fb9cfce8fb92c82abb994aae60c.jpg" alt="Starfield Drift preview"><br>Starfield Drift</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/thin-film-drift"><img src="app/previews/f6653f3d9aaaba2dc8edcf1350dac3fde811829e782f36afa0f6335485a2e99d.jpg" alt="Thin Film preview"><br>Thin Film</a></td>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/twilight-hearth"><img src="app/previews/04a47365101c10630b5dca5723dc54ed4ec957a1f5d07be1ab37dbbafaf394f4.jpg" alt="Twilight Hearth preview"><br>Twilight Hearth</a></td>
+  </tr>
+  <tr>
     <td align="center" width="33%"><a href="https://github.com/jeremykenedy/vortex-spiral"><img src="app/previews/b5f3f097e1450796f0f893d56fc17b4f7bb2046d17125d6f661ac3eb160b66fd.jpg" alt="Vortex Spiral preview"><br>Vortex Spiral</a></td>
   </tr>
 </table>

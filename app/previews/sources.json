@@ -440,6 +440,15 @@
     "source_project": "jeremykenedy/retro-flight",
     "source_sha256": "aa21a5f3cc4bb2f894165561d17d9629ce67d6a172129d973b2ae5ad9c5feb15"
   },
+  "com.jeremykenedy.sharkpassage/com.jeremykenedy.sharkpassage.PassageDreamService": {
+    "capture_note": "Shark Passage 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 with the whale shark scene.",
+    "captured_on": "2026-12-25",
+    "preview_sha256": "284f9e66b868f9ce3a9f7319d70b6d4342bcccb231c9b374d1c43ebde05e9c38",
+    "source_file": "art/screenshots/shark-passage-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/shark-passage",
+    "source_sha256": "c7dacad4c2ae78b5ab01fb7cc8bc834cdcb1986c856cfab87f85fea4b1ac63a9",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/shark-passage/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.signalrain/com.jeremykenedy.signalrain.SignalRainDreamService": {
     "capture_note": "Running Signal Rain screensaver on Android TV emulator emulator-5586.",
     "captured_on": "2026-10-08",

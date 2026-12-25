@@ -130,6 +130,12 @@ Open **Install screensavers** to add [Grand Hearth](screensaver-previews.md#gran
   <tr><td><img src="../art/screenshots/grand-hearth-firetv-code1-api30.png" alt="Grand Hearth on Fire TV"><br>Grand Hearth</td></tr>
 </table>
 
+Open **Install screensavers** to add [Shark Passage](screensaver-previews.md#shark-passage). In **Configure**, select a scene, framing, speed and water color.
+
+<table>
+  <tr><td><img src="../art/screenshots/shark-passage-firetv-code1-api30.png" alt="Shark Passage on Fire TV"><br>Shark Passage</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>
