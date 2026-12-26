@@ -18,7 +18,7 @@ import java.util.Locale;
 
 public final class UiSettingsActivity extends CardActivity {
     private static final String[] IDLE_LABELS = {"Off", "10 seconds", "20 seconds", "30 seconds", "1 minute", "2 minutes", "5 minutes"};
-    private TextView wallpaperIdle;
+    private TextView wallpaperIdle, wallpaperClock;
     private static final String[] LAYOUT_NAMES = {"Classic", "Panorama", "App wall"};
     private TextView layout, layoutHint;
     private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow, focusSpeed, borderOpacity, borderWidth;
@@ -70,6 +70,11 @@ public final class UiSettingsActivity extends CardActivity {
         wallpaperIdle.setTag(WallpaperIdle.KEY);
         addButton(body, wallpaperIdle);
         body.addView(text("Hide Home controls after inactivity. Press a direction or Select once to bring them back. Screensaver timing stays the same.", 16, MUTED));
+        wallpaperClock = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseWallpaperClock(); }
+        });
+        wallpaperClock.setTag(WallpaperClock.KEY);
+        addButton(body, wallpaperClock);
         TextView tracks = button(TrackStrip.label(this), new View.OnClickListener() {
             @Override public void onClick(View view) { TrackStrip.choose(UiSettingsActivity.this, (TextView) view); }
         });
@@ -231,10 +236,23 @@ public final class UiSettingsActivity extends CardActivity {
                 }).setNegativeButton("Cancel", null).show();
     }
 
+    private void chooseWallpaperClock() {
+        new AlertDialog.Builder(this).setTitle("Wallpaper clock")
+                .setSingleChoiceItems(WallpaperClock.OPTIONS, WallpaperClock.choice(this), new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (!saveLayout(WallpaperClock.KEY, which == 0 ? null : which)) return;
+                        dialog.dismiss();
+                        wallpaperClock.requestFocus();
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
+
     private void refreshColumns() {
         SharedPreferences prefs = DeviceSettings.prefs(this);
         int style = LauncherLayout.style(prefs);
         wallpaperIdle.setText("Show wallpaper after: " + IDLE_LABELS[idleChoice()]);
+        wallpaperClock.setVisibility(idleChoice() == 0 ? View.GONE : View.VISIBLE);
+        wallpaperClock.setText("Wallpaper clock: " + WallpaperClock.OPTIONS[WallpaperClock.choice(this)]);
         layout.setText("Home layout: " + LAYOUT_NAMES[style]);
         layoutHint.setText(style == 0 ? "Choose the number of apps per row and the scroll direction."
                 : style == 1 ? "Scroll sideways through your apps. Switch to Classic to restore your previous layout."

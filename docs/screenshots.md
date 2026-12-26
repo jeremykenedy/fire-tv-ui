@@ -87,6 +87,16 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 <td><a href="../art/tour/wallpaper-idle-code309.png"><img src="../art/tour/wallpaper-idle-code309.png" alt="Custom image with controls hidden"></a><br>Custom image with controls hidden</td>
 </tr></table>
 
+## Wallpaper clock
+
+These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpaper. Choose a delay under [Show wallpaper after](configuration.md#show-wallpaper-after) to reveal **Wallpaper clock**. All three positions support the date.
+
+<table><tr>
+<td><a href="../art/tour/clock-left-code316-api34.png"><img src="../art/tour/clock-left-code316-api34.png" alt="Time alone on the left"></a><br>Left</td>
+<td><a href="../art/tour/clock-center-code316-api34.png"><img src="../art/tour/clock-center-code316-api34.png" alt="Clock and date in the center"></a><br>Center with date</td>
+<td><a href="../art/tour/clock-right-code316-api34.png"><img src="../art/tour/clock-right-code316-api34.png" alt="Time and date on the right"></a><br>Right with date</td>
+</tr></table>
+
 ## Playback capabilities
 
 These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on a physical Fire TV Edition running Fire OS API 30. They show the display mode and available formats Android reports. Confirm actual playback on your receiver.

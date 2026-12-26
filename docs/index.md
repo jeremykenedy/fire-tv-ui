@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.172.0 wallpaper clock](releases/v1.172.0.md)
 - [Fire TV UI 1.171.0 offline release history](releases/v1.171.0.md)
 - [Fire TV UI 1.170.0 Koi Pond live looks](releases/v1.170.0.md)
 - [Fire TV UI 1.169.1 startup focus](releases/v1.169.1.md)

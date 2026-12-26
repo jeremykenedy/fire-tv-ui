@@ -47,6 +47,10 @@ Open **Settings > UI settings > Layout and focus > Show wallpaper after**. Choos
 
 On Home, stop navigating to let the controls fade away. Press a direction, Select, Menu or Back once to restore them. The next press works as usual. Reduce motion skips the fade. Choose a delay shorter than your screensaver timer to see the wallpaper first. This setting leaves the system timers alone.
 
+Once you choose a delay, **Wallpaper clock** appears directly below it. Pick **Left**, **Center** or **Right** to see the time alone. Pick the same position **with date** to show the weekday and date too. The clock follows the TV’s local time and 12 or 24-hour format. [Compare placements](screenshots.md#wallpaper-clock).
+
+The clock starts off. Choose **Wallpaper clock > Off** to keep the wallpaper without the time. Turning off the wallpaper delay hides this setting and remembers your choice for next time.
+
 [See the timer and preview](screenshots.md#wallpaper-mode)
 
 ## Layout and focus

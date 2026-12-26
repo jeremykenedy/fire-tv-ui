@@ -14,6 +14,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
     private int delay;
     private boolean hidden;
     private int wakeKey;
+    private WallpaperClock clock;
     private ValueAnimator fade;
     private TrackStrip tracks;
     private ShortcutShelf shelf;
@@ -59,6 +60,10 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         if (!hidden) return;
         hidden = false;
         if (fade != null) fade.cancel();
+        if (clock != null) {
+            ((android.view.ViewGroup) clock.getParent()).removeView(clock);
+            clock = null;
+        }
         opacity(1f);
     }
 
@@ -70,6 +75,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         }
         if (tracks != null) tracks.hide();
         hidden = true;
+        clock = WallpaperClock.show(home);
         if (DeviceSettings.prefs(home).getBoolean(MenuMotionOptions.REDUCED, false)) {
             opacity(0f);
             return;
@@ -78,7 +84,9 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         fade.setDuration(550);
         fade.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override public void onAnimationUpdate(ValueAnimator animation) {
-                opacity((Float) animation.getAnimatedValue());
+                float amount = (Float) animation.getAnimatedValue();
+                opacity(amount);
+                if (clock != null) clock.setAlpha(1f - amount);
             }
         });
         fade.start();

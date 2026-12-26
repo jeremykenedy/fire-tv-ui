@@ -19,6 +19,10 @@ final class SavedSetupSettings {
 
     static final java.util.List<Integer> IDLE_TIMES = Arrays.asList(0, 10, 20, 30, 60, 120, 300);
 
+    static boolean validWallpaperClock(Object value) {
+        return value instanceof Integer && (Integer) value >= 0 && (Integer) value <= 6;
+    }
+
     static boolean validHomeLayout(Object value) {
         return "classic".equals(value) || "dock".equals(value) || "wall".equals(value);
     }
@@ -37,7 +41,7 @@ final class SavedSetupSettings {
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
                 "text_outside_cards", "tinted_status_bar", "use_24h_clock", "white_border",
                 "menu_animation_frozen", "menu_overlay_frozen");
-        add(result, "Int", "wallpaper_idle_seconds", FeaturedCardSize.CROP_LIMIT, FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
+        add(result, "Int", "wallpaper_idle_seconds", "wallpaper_clock", FeaturedCardSize.CROP_LIMIT, FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
                 "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
@@ -169,6 +173,7 @@ final class SavedSetupSettings {
         if ("icon_focus_border_width".equals(key) && ((Integer) value < 1 || (Integer) value > 6)) throw invalid();
         if ("icon_focus_border_opacity".equals(key) && ((Integer) value < 0 || (Integer) value > 100)) throw invalid();
         if ("app_max_rows".equals(key) && ((Integer) value < 0 || (Integer) value > 6)) throw invalid();
+        if ("wallpaper_clock".equals(key) && !validWallpaperClock(value)) throw invalid();
         if ("wallpaper_idle_seconds".equals(key) && !IDLE_TIMES.contains(value)) throw invalid();
         if ("home_layout".equals(key) && !validHomeLayout(value)) throw invalid();
         if ("app_scroll_direction".equals(key) && !Arrays.asList("vertical", "horizontal").contains(value)) throw invalid();
