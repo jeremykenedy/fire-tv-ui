@@ -46,7 +46,7 @@ final class TvAudio {
         return names.isEmpty() ? "None reported" : android.text.TextUtils.join(", ", names);
     }
 
-    private static String outputName(int type) {
+    static String outputName(int type) {
         switch (type) {
             case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER: return "Built-in speaker";
             case AudioDeviceInfo.TYPE_HDMI: return "HDMI";
@@ -61,6 +61,8 @@ final class TvAudio {
             case AudioDeviceInfo.TYPE_USB_ACCESSORY:
             case AudioDeviceInfo.TYPE_USB_HEADSET:
             case AudioDeviceInfo.TYPE_USB_DEVICE: return "USB audio";
+            case AudioDeviceInfo.TYPE_REMOTE_SUBMIX: return "Remote submix";
+            case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE: return "Built-in speaker (safe)";
             case AudioDeviceInfo.TYPE_LINE_DIGITAL: return "Digital line";
             case AudioDeviceInfo.TYPE_LINE_ANALOG: return "Analog line";
             default: return "Other";

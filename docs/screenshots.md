@@ -19,6 +19,14 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Playback capabilities
+
+These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on the API 34 TV emulator. Your TV and audio equipment determine which values appear.
+
+| Display | Audio | Players |
+| --- | --- | --- |
+| ![Display mode, HDR types and refresh rates](../art/tour/playback-display-code308.png) | ![Available audio outputs](../art/tour/playback-audio-code308.png) | ![Device build and separate Kodi installations](../art/tour/playback-players-code308.png) |
+
 ## Home and settings
 
 These 1920 × 1080 screenshots show Fire TV UI 1.154.0 on a physical Fire TV. Select an image to open it at full size. [Follow the navigation tree](navigation.md) to find each screen.

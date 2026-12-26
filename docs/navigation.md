@@ -57,7 +57,13 @@ Home
       ├─ Help
       ├─ Startup and protection
       ├─ Advanced
-      │  └─ Diagnostics
+      │  ├─ Diagnostics
+      │  ├─ Updates
+      │  ├─ Preview media credits
+      │  └─ Playback capabilities
+      │     ├─ Display
+      │     ├─ Audio
+      │     └─ Players
       ├─ Updates
       └─ Network and IP
 ```

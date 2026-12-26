@@ -48,6 +48,11 @@ public final class AdvancedActivity extends CardActivity {
                                                 PreviewCreditsActivity.class));
                             }
                         }));
+        addButton(body, button("Playback capabilities", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(AdvancedActivity.this, PlaybackActivity.class));
+            }
+        }));
         diagnostics.requestFocus();
     }
 }

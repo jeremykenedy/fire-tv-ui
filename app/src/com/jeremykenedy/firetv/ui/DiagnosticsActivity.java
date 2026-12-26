@@ -203,6 +203,11 @@ public final class DiagnosticsActivity extends CardActivity {
                                 : android.text.TextUtils.join("\n\n", installed.values());
                     }
                 });
+        section(text, "Playback capabilities", new Reading() {
+            @Override public String read() {
+                return PlaybackReport.snapshot(DiagnosticsActivity.this);
+            }
+        });
         section(
                 text,
                 "Display and rendering",

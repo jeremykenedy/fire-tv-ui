@@ -284,6 +284,16 @@ Amazon auto-update blocking needs the TV's VPN permission. The tunnel includes o
 
 The optional Amazon Appstore toggle also blocks manual Appstore downloads. Turn it off when you want Appstore access. Android allows one active VPN; change another always-on VPN before enabling this blocker. The page reports actual active state. Firmware can restrict these controls or add updater packages; future Amazon firmware may need additional support.
 
+## Playback capabilities
+
+Open **Settings > Advanced > Playback capabilities**. Press Left or Right to switch sections, Select to refresh and Back to return. [See the three screens](screenshots.md#playback-capabilities).
+
+- **Display** shows the current display mode, refresh rates at that resolution and the HDR types Android lists.
+- **Audio** lists available outputs, advertised formats, sample rates and channel counts. Empty lists mean Android supplied no specific values. An available output can be idle.
+- **Players** shows the device model and firmware build. It checks the standard Kodi and [Kodi FEL](https://github.com/signde/xbmc/blob/Piers/docs/README.FireTV-FEL.md) package names independently. An app hidden from the launcher may still be installed.
+
+To keep a copy, use **Advanced > Diagnostics > Save report on TV**. For a receiver check, start a known title and inspect the format on the receiver. The report cannot establish passthrough, an active Atmos or DTS:X stream, or Dolby Vision enhancement layer decoding. It leaves playback, firmware and system settings alone.
+
 ## Advanced diagnostics
 
 Open Settings > Advanced > Diagnostics. Refresh report reads the selected screensaver and enabled setting, visible installed DreamService package versions, Android-reported display modes, TV RAM and internal storage, and recent Fire TV UI process exits on Android API 30 or later. The report never repairs, resets or reapplies a setting. Missing values and permission/API restrictions appear as unavailable.

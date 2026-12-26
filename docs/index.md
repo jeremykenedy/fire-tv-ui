@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.165.0 Playback capabilities](releases/v1.165.0.md)
 - [Fire TV UI 1.164.0 Home layouts](releases/v1.164.0.md)
 - [Fire TV UI 1.163.0 Koi Pond](releases/v1.163.0.md)
 

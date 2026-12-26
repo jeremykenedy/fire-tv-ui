@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.164.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.164.0) | [Upgrade guide](docs/releases/v1.164.0.md)
+[Download Fire TV UI 1.165.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.165.0) | [Upgrade guide](docs/releases/v1.165.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -177,6 +177,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | App updates | [Check one app](docs/updates.md#checking-one-app) or all apps, review release notes and install available updates with [Update All](docs/updates.md#update-all). Update All stays visible as you scroll. Press Back in [Updates only](docs/updates.md#updates-only) to restore all results. The launcher [removes old installers](docs/updates.md#installer-storage) after an upgrade. See the [Fire OS 7 upgrade instructions](docs/installation.md#updating) if a check reports a certificate mismatch. | [Updates](docs/updates.md) |
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
+| Playback capabilities | Check HDR types, refresh rates, audio outputs and separate Kodi and Kodi FEL installations. | [Playback report](docs/device-controls.md#playback-capabilities) |
 | Advanced diagnostics | Inspect device status and save a local report with explicit measurement limits. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
 | Persistent backups | Check for missing or disabled apps before restoring a text backup. Include wallpaper and icons in a ZIP. Choose Layout only to bring over another TV’s layout while keeping this room’s input names, icons and device settings. | [Backups](docs/device-controls.md#persistent-tv-backups) |
 
