@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.165.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.165.0) | [Upgrade guide](docs/releases/v1.165.0.md)
+[Download Fire TV UI 1.166.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.166.0) | [Upgrade guide](docs/releases/v1.166.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -112,6 +112,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Title order | Move titles with the remote or switch one channel back to publisher order without unhiding anything. | [Title order](docs/featured-cards.md#title-order) |
 | Featured cards | Browse shared titles by app, open a title or save it to Tonight. Use Left and Right to choose a title for Home. Hide one feed or every feed from an app. When the last card goes away, Home closes the gap and returns focus to your app. Keep channel positions when feeds go offline. Arrange cards alongside widgets and optionally reserve space for missing feeds. Check recommendation access and limit how many cards each app contributes. Put unfinished Plex titles first or show only those titles. Combine new movies and episodes into Recently Added or keep separate feeds. Pick different viewers for Currently playing and Recently watched. Filter watch history by the last 24 hours, 7 days or 30 days. Compare ratings, open review links and request title details in Plex. Adjust card size and timers. Choose a 5%, 10% or 20% crop limit for Smart fit. | [Featured cards](docs/featured-cards.md) |
 | Gradient previews | See the colors across the TV before applying a gradient. | [Gradient previews](docs/backgrounds-and-overlays.md#gradient-previews) |
+| Wallpaper mode | Hide Home controls after a delay. Press Select once to bring them back. | [Show wallpaper](docs/configuration.md#show-wallpaper-after) |
 | Custom wallpaper | Preview a picture from an HTTPS link or choose a local picture or video for Home. | [Wallpaper setup](docs/backgrounds-and-overlays.md#custom-wallpaper) |
 | Backgrounds and overlays | Preview backgrounds and overlays together across the whole TV before applying either one. | [Backgrounds and overlays](docs/backgrounds-and-overlays.md) |
 | Text size | Follow the TV or select 100%, 115%, 130%, 150% or 200% for Fire TV UI. | [Layout and focus](docs/configuration.md#layout-and-focus) |

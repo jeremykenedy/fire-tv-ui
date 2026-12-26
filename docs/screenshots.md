@@ -19,6 +19,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Wallpaper mode
+
+Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured from Koi Pond. [Set the delay](configuration.md#show-wallpaper-after).
+
+<table><tr>
+<td><a href="../art/tour/wallpaper-timer-code309.png"><img src="../art/tour/wallpaper-timer-code309.png" alt="Wallpaper delay options"></a><br>Wallpaper delay options</td>
+<td><a href="../art/tour/wallpaper-dock-code309.png"><img src="../art/tour/wallpaper-dock-code309.png" alt="Panorama controls after Select"></a><br>Panorama controls after Select</td>
+<td><a href="../art/tour/wallpaper-idle-code309.png"><img src="../art/tour/wallpaper-idle-code309.png" alt="Custom image with controls hidden"></a><br>Custom image with controls hidden</td>
+</tr></table>
+
 ## Playback capabilities
 
 These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on a physical Fire TV Edition running Fire OS API 30. They show the display mode and available formats Android reports. Confirm actual playback on your receiver.

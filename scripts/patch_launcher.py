@@ -601,6 +601,8 @@ def patch(decoded):
         '    invoke-static {p1, v0}, Lo4/j;->e(Ljava/lang/Object;Ljava/lang/String;)V',
         '    const-string v0, "event"\n\n'
         '    invoke-static {p1, v0}, Lo4/j;->e(Ljava/lang/Object;Ljava/lang/String;)V\n\n'
+        '    invoke-static {p0, p1}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->key(Landroid/app/Activity;Landroid/view/KeyEvent;)Z\n'
+        '    move-result v0\n    if-eqz v0, :wallpaper_awake\n    return v0\n    :wallpaper_awake\n'
         '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I\n'
         '    move-result v1\n'
         # The waiting panel has no focusable rows. Keep D-pad presses off the menu behind it.
@@ -717,6 +719,9 @@ def patch(decoded):
     resume = replace_once(resume,
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V',
         '    invoke-super {p0}, Landroid/app/Activity;->onResume()V\n'
+        '    new-instance v0, Lcom/jeremykenedy/firetv/ui/HomeFade;\n'
+        '    invoke-direct {v0}, Lcom/jeremykenedy/firetv/ui/HomeFade;-><init>()V\n'
+        '    invoke-static {p0, v0}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->start(Landroid/app/Activity;Lcom/jeremykenedy/firetv/ui/WallpaperIdle;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->resumed(Landroid/app/Activity;)V\n'
         '    new-instance v0, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;\n'
         '    invoke-direct {v0}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;-><init>()V\n'
@@ -743,6 +748,7 @@ def patch(decoded):
     text += '    :done\n    return-void\n.end method\n'
     text += '\n.method public onPause()V\n    .locals 1\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/AppPin;->dismiss(Landroid/app/Activity;)V\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->stop(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->stop()V\n'
@@ -750,6 +756,7 @@ def patch(decoded):
     text += '    invoke-super {p0}, Landroid/app/Activity;->onPause()V\n    return-void\n.end method\n'
     text += '\n.method public onUserInteraction()V\n    .locals 0\n'
     text += '    invoke-super {p0}, Landroid/app/Activity;->onUserInteraction()V\n'
+    text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->postpone()V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->postpone()V\n'
     text += '    return-void\n.end method\n'
     main.write_text(text)
@@ -1096,7 +1103,20 @@ def patch(decoded):
         '    iget-object v1, v0, LQ3/T5;->z:Landroid/content/Context;\n'
         '    invoke-static {v1, v7}, Lcom/jeremykenedy/firetv/ui/MenuOverlayLayer;->draw(Landroid/content/Context;LN/p;)Z'))
 
+    # Keep the wallpaper and overlay live. Scale only the foreground controls.
+    controls = '    invoke-static {v2, v3}, La/a;->s(LZ/o;F)LZ/o;'
+    main_background.write_text(replace_once(main_background.read_text(), controls,
+        '    invoke-static {v3}, Lcom/jeremykenedy/firetv/ui/HomeFade;->scale(F)F\n'
+        '    move-result v3\n' + controls))
+
     featured_image = class_paths["La/a;"]
+    # Haze draws the dock blur on the wallpaper itself, outside the controls' alpha layer.
+    dock_blur = ('    invoke-static/range {v21 .. v21}, LC/e;->b(F)LC/d;\n\n    move-result-object v9\n\n'
+                 '    invoke-static {v1, v4, v9}, Ldev/chrisbanes/haze/a;->a(LZ/o;LZ3/h;LC/d;)LZ/o;')
+    featured_image.write_text(replace_once(featured_image.read_text(), dock_blur,
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/HomeFade;->visible()Z\n'
+        '    move-result v9\n    if-eqz v9, :cond_25\n' + dock_blur))
+
     image_signature = '.method public static final n(LQ3/S8;IILC/d;LN2/k;LN/Z;Landroid/content/Context;LN/Z;LN/p;)V'
     image = featured_image.read_text()
     image_pattern = re.compile(r'^' + re.escape(image_signature) + r'\n.*?^\.end method', re.M | re.S)
@@ -1579,6 +1599,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/FeaturedGroupBridge.smali', destination)
     shutil.copy(ROOT / 'app/smali/FeaturedProgramMapper.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuBackgroundLayer.smali', destination)
+    shutil.copy(ROOT / 'app/smali/HomeFade.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuOverlayLayer.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuBackgroundAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SavedSetupsAction.smali', destination)

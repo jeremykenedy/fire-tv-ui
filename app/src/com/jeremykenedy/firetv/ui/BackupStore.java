@@ -265,6 +265,9 @@ public final class BackupStore {
             if (MenuMotionOptions.SETTING.equals(key) && !MenuMotionOptions.valid(value)) {
                 throw new JSONException("Invalid settings transition style.");
             }
+            if ("wallpaper_idle_seconds".equals(key) && !SavedSetupSettings.IDLE_TIMES.contains(value)) {
+                throw new JSONException("Invalid wallpaper delay.");
+            }
             if ("home_layout".equals(key) && !SavedSetupSettings.validHomeLayout(value)) {
                 throw new JSONException("Invalid Home layout.");
             }

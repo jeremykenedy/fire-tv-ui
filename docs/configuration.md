@@ -41,6 +41,14 @@ Press **Left** on a topic for larger text. Choose **Credits** for the software n
 
 You can read these notices offline. The screensaver media notices are in **Advanced**.
 
+## Show wallpaper after
+
+Open **Settings > UI settings > Layout and focus > Show wallpaper after**. Choose 10, 20 or 30 seconds, or 1, 2 or 5 minutes. Off keeps the controls visible and is the default.
+
+On Home, stop navigating to let the controls fade away. Press a direction, Select, Menu or Back once to restore them. The next press works as usual. Reduce motion skips the fade. Choose a delay shorter than your screensaver timer to see the wallpaper first. This setting leaves the system timers alone.
+
+[See the timer and preview](screenshots.md#wallpaper-mode)
+
 ## Layout and focus
 
 Open **Settings > UI settings > Layout and focus > Home layout**. Choose a layout and press Back to see Home. [Compare the layouts](screenshots.md#home-layouts).

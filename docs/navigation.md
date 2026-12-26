@@ -43,7 +43,8 @@ Home
       │  ├─ Status bar
       │  ├─ Favorites
       │  └─ Layout and focus
-      │     └─ Home layout (Classic, Panorama, App wall)
+      │     ├─ Home layout (Classic, Panorama, App wall)
+      │     └─ Show wallpaper after
       ├─ Remote controls
       │  ├─ Accessibility Service
       │  └─ Remote buttons
