@@ -19,6 +19,12 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Feeding koi
+
+Open **Settings > Screensavers**, find Koi Pond and choose **Preview**. Press the D-pad to move the feeding spot and Select to call the koi. This Google TV API 34 preview shows Koi Pond 1.3.0. [Preview controls](screensaver-previews.md#koi-pond)
+
+![Koi approaching the feeding spot on the right of the pond](../art/tour/koi-feeding-code322-api34.png)
+
 ## Koi Pond weather
 
 [Connect a forecast](configuration.md#koi-pond-weather) to change the light and water in Koi Pond. These Google TV API 34 captures show Fire TV UI 1.175.0 with Koi Pond 1.2.0.

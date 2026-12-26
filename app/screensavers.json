@@ -749,11 +749,11 @@
     "package": "com.jeremykenedy.koipond",
     "dream": "com.jeremykenedy.koipond/.PondDreamService",
     "repo": "jeremykenedy/koi-pond",
-    "tag": "v1.2.0",
-    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.2.0/koi-pond.apk",
-    "sha256": "e26dd3a747b945930ddc702e591cfd1028fdf936d072679af17e5d9393c897e2",
-    "bytes": 1197407,
+    "tag": "v1.3.0",
+    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.3.0/koi-pond.apk",
+    "sha256": "aa969093e05492c7d92fe8f9967488173c1854d7433ebc15adc433f14774e2bd",
+    "bytes": 1201503,
     "preview": "com.jeremykenedy.koipond/.PreviewActivity",
-    "description": "Watch individual koi swim below lotus flowers and send ripples across the pond."
+    "description": "Move the feeding spot with the D-pad in Preview. Press Select to call the koi."
   }
 ]

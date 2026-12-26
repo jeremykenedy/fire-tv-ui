@@ -49,6 +49,8 @@ The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.
 
 ## Koi Pond
 
+In version 1.3.0 or later, choose **Preview** and move the feeding spot with the D-pad. With Ripples enabled, rings show where it moved. Press Select to [call the koi](screenshots.md#feeding-koi). A new preview starts in the center. Back closes the preview. This leaves the active screensaver and automatic feeding schedule unchanged.
+
 The sample below shows the original pond. To see all six scenes in motion on your TV, open [Configure](screenshots.md#koi-pond-live-looks) with Koi Pond 1.1.0 or later installed. Version 1.2.0 can also [follow weather from an Hourly Forecast widget](screenshots.md#koi-pond-weather).
 
 | Screensaver | Motion | Preview device |
