@@ -44,7 +44,8 @@ Home
       │  ├─ Favorites
       │  └─ Layout and focus
       │     ├─ Home layout (Classic, Panorama, App wall)
-      │     └─ Show wallpaper after
+      │     ├─ Show wallpaper after
+      │     └─ Now Playing strip
       ├─ Remote controls
       │  ├─ Accessibility Service
       │  └─ Remote buttons

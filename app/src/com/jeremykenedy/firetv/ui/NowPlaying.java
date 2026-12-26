@@ -53,7 +53,7 @@ final class NowPlaying extends MediaController.Callback implements MediaSessionM
         current = null;
     }
 
-    private boolean access() {
+    boolean access() {
         return notifications != null && notifications.isNotificationListenerAccessGranted(component);
     }
 

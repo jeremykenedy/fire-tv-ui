@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.167.0 Now Playing strip](releases/v1.167.0.md)
 - [Fire TV UI 1.166.0 Wallpaper mode](releases/v1.166.0.md)
 - [Fire TV UI 1.165.0 Playback capabilities](releases/v1.165.0.md)
 - [Fire TV UI 1.164.0 Home layouts](releases/v1.164.0.md)

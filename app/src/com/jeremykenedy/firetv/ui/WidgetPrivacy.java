@@ -106,6 +106,10 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
                 }).show();
     }
 
+    static boolean showTracks(Context context) {
+        return mode(context, "mode") == STANDARD && mode(context, "NowPlaying") == STANDARD;
+    }
+
     static boolean personal(String type) {
         return TYPES.contains(type);
     }

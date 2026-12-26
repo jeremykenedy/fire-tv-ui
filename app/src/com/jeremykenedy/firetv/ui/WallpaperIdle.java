@@ -15,6 +15,9 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
     private boolean hidden;
     private int wakeKey;
     private ValueAnimator fade;
+    private TrackStrip tracks;
+
+    boolean sleeping() { return hidden; }
 
     protected abstract void opacity(float amount);
     protected abstract boolean clearHome(Activity activity);
@@ -22,7 +25,9 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
     public static void start(Activity home, WallpaperIdle controls) {
         if (active != null) stop(active.home);
         int seconds = DeviceSettings.prefs(home).getInt(KEY, 0);
-        if (seconds == 0 || !SavedSetupSettings.IDLE_TIMES.contains(seconds)) return;
+        controls.tracks = TrackStrip.attach(home, controls);
+        if (!SavedSetupSettings.IDLE_TIMES.contains(seconds)) seconds = 0;
+        if (seconds == 0 && controls.tracks == null) return;
         active = controls;
         controls.home = home;
         controls.root = home.getWindow().getDecorView();
@@ -35,6 +40,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         if (active == null || active.home != home) return;
         active.root.getViewTreeObserver().removeOnWindowFocusChangeListener(active);
         active.onWindowFocusChanged(false);
+        if (active.tracks != null) active.tracks.detach();
         active = null;
     }
 
@@ -42,7 +48,8 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         root.removeCallbacks(this);
         reveal();
         wakeKey = 0;
-        if (focused) root.postDelayed(this, delay);
+        if (tracks != null) tracks.focus(focused);
+        if (focused && delay > 0) root.postDelayed(this, delay);
     }
 
     private void reveal() {
@@ -58,6 +65,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
             root.postDelayed(this, delay);
             return;
         }
+        if (tracks != null) tracks.hide();
         hidden = true;
         if (DeviceSettings.prefs(home).getBoolean(MenuMotionOptions.REDUCED, false)) {
             opacity(0f);
@@ -74,7 +82,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
     }
 
     public static void postpone() {
-        if (active == null) return;
+        if (active == null || active.delay == 0) return;
         active.reveal();
         active.root.removeCallbacks(active);
         active.root.postDelayed(active, active.delay);
@@ -93,6 +101,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
                     || code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_BUTTON_B;
             controls.wakeKey = asleep && navigation ? code : 0;
         }
+        if (controls.tracks != null && controls.tracks.key(event)) return true;
         if (code == 0 || code != controls.wakeKey) return false;
         if (event.getAction() == KeyEvent.ACTION_UP) controls.wakeKey = 0;
         return true;

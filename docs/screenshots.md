@@ -19,6 +19,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Now Playing strip
+
+Fire TV UI 1.167.0 on Google TV API 34 using a local test media session. [Choose a mode](configuration.md#now-playing-strip).
+
+<table><tr>
+<td><a href="../art/tour/playing-options-code310.png"><img src="../art/tour/playing-options-code310.png" alt="Now Playing strip choices"></a><br>Now Playing strip choices</td>
+<td><a href="../art/tour/playing-track-code310.png"><img src="../art/tour/playing-track-code310.png" alt="Sample artwork, title and artist on Home"></a><br>Sample artwork, title and artist on Home</td>
+<td><a href="../art/tour/playing-change-code310.png"><img src="../art/tour/playing-change-code310.png" alt="New track after a skip request"></a><br>New track after a skip request</td>
+</tr></table>
+
 ## Wallpaper mode
 
 Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured from Koi Pond. [Set the delay](configuration.md#show-wallpaper-after).

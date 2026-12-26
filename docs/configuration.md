@@ -139,6 +139,22 @@ Select the widget to open controls. If prompted, choose **Manage notification ac
 
 Start music or video in an app that shares an Android media session. A playing session takes priority over a paused session. Select the widget for Play, Pause, Previous or Next when the player supports them. Back returns to the same tile. Playback details stay in memory and are excluded from launcher backups.
 
+### Now Playing strip
+
+Open **Settings > UI settings > Layout and focus > Now Playing strip**. This optional display works even if you have no Now Playing widget.
+
+| Choice | On Home |
+| --- | --- |
+| Off | Keeps the strip hidden and preserves normal button behavior. This is the default. |
+| Track changes | Briefly shows artwork, title and artist for an active player. |
+| Track changes and skip buttons | Also lets Rewind request the previous track and Fast Forward request the next. |
+
+Choosing either active mode opens Now Playing. If prompted, read the notification access explanation. Only grant it if you are comfortable sharing notifications with the launcher. Android controls the grant. Turning the strip off does not revoke it.
+
+Start a track and return to Home. Long titles scroll once unless Reduce motion is on. The strip clears after six seconds, or ten for longer titles. Navigation dismisses it. A new title does not wake wallpaper mode. Both the global and Now Playing widget privacy settings must be Standard. This preference stays on this TV.
+
+The player must advertise the requested action and Fire OS must deliver the key to Home. Other keys, including the branded app buttons, keep their normal mappings. [See the controls](screenshots.md#now-playing-strip).
+
 ## Countdown
 
 Enable **Settings > UI settings > Widgets**. On Home choose **Add Widget > Countdown** and pick **Add** or **Add Small**. Select the new widget and choose **Label** to name the event.

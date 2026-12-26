@@ -70,6 +70,12 @@ public final class UiSettingsActivity extends CardActivity {
         wallpaperIdle.setTag(WallpaperIdle.KEY);
         addButton(body, wallpaperIdle);
         body.addView(text("Hide Home controls after inactivity. Press a direction or Select once to bring them back. Screensaver timing stays the same.", 16, MUTED));
+        TextView tracks = button(TrackStrip.label(this), new View.OnClickListener() {
+            @Override public void onClick(View view) { TrackStrip.choose(UiSettingsActivity.this, (TextView) view); }
+        });
+        tracks.setTag("track_strip");
+        addButton(body, tracks);
+        body.addView(text("Show each new track briefly on Home. Optionally use Rewind and Fast Forward for previous and next. Requires notification access and standard widget privacy.", 16, MUTED));
         columns = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseColumns(); }
         });

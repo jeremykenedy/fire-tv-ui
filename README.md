@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.166.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.166.0) | [Upgrade guide](docs/releases/v1.166.0.md)
+[Download Fire TV UI 1.167.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.167.0) | [Upgrade guide](docs/releases/v1.167.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -119,7 +119,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Reduce motion | Keep Settings rows still as focus moves. Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Match Home and Settings with Dusk or Ember, or use their menu colors alone. Undo a preset even after restarting. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
 | Saved setups | Save named layouts or reuse just the background, overlay, Settings colors and app focus without moving your apps. | [Saved setups](docs/saved-setups.md) |
-| Now Playing | See the current track and use the playback controls the player supports. | [Now Playing](docs/configuration.md#now-playing) |
+| Now Playing | Show new tracks on Home and optionally use Rewind and Fast Forward to skip tracks. | [Now Playing](docs/configuration.md#now-playing) |
 | Countdown | Count down to a named event in the time zone where you set it up. | [Countdown](docs/configuration.md#countdown) |
 | World Clock | Show the local time and date in different cities side by side. | [World Clock](docs/configuration.md#world-clock) |
 | Household slideshow | Rotate selected local photos on Home, hide them or clear the selection without deleting files. | [Household slideshow](docs/configuration.md#household-slideshow) |
