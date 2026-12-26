@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.174.1 Home wallpaper recovery](releases/v1.174.1.md)
 - [Fire TV UI 1.174.0 current conditions](releases/v1.174.0.md)
 - [Fire TV UI 1.173.0 video decoder report](releases/v1.173.0.md)
 - [Fire TV UI 1.172.0 wallpaper clock](releases/v1.172.0.md)

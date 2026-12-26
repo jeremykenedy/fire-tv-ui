@@ -77,6 +77,12 @@ Fire TV UI 1.167.0 on Google TV API 34 using a local test media session. [Choose
 <td><a href="../art/tour/playing-change-code310.png"><img src="../art/tour/playing-change-code310.png" alt="New track after a skip request"></a><br>New track after a skip request</td>
 </tr></table>
 
+## Video wallpaper recovery
+
+A damaged video triggered this message on Google TV API 34. Home restored the last picture, a still from Koi Pond. [Choose a different wallpaper](backgrounds-and-overlays.md#custom-wallpaper)
+
+![Home with the saved pond picture and a message confirming recovery](../art/tour/wallpaper-recovery-code319-api34.png)
+
 ## Wallpaper mode
 
 Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured from Koi Pond. [Set the delay](configuration.md#show-wallpaper-after).

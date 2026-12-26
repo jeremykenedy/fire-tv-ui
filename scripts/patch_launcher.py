@@ -147,6 +147,23 @@ def patch_wallpaper_preview(class_paths):
         apply + '    return-void\n.end method\n\n')
 
 
+def patch_video_recovery(class_paths):
+    video = class_paths['Lq0/c;']
+    text = video.read_text()
+    start = text.index('.method public static final e(Landroid/net/Uri;ILZ/o;LN/p;I)V')
+    end = text.index('.end method', start)
+    if 'WallpaperVideoListener;' in text[start:end]:
+        raise ValueError('Custom video recovery was already patched')
+    method = replace_once(text[start:end],
+        '    invoke-virtual {v3}, LI1/o;->a()LI1/E;\n\n    move-result-object v3',
+        '    invoke-virtual {v3}, LI1/o;->a()LI1/E;\n\n    move-result-object v3\n'
+        '    new-instance v5, Lcom/jeremykenedy/firetv/ui/WallpaperVideoListener;\n'
+        '    invoke-direct {v5, v2, p0}, Lcom/jeremykenedy/firetv/ui/WallpaperVideoListener;-><init>(Landroid/content/Context;Landroid/net/Uri;)V\n'
+        '    iget-object v6, v3, LI1/E;->l:LE1/o;\n'
+        '    invoke-virtual {v6, v5}, LE1/o;->a(Ljava/lang/Object;)V')
+    video.write_text(text[:start] + method + text[end:])
+
+
 def patch_app_discovery(text):
     # Keep the waiting panel separate from the editor's remembered choices and focus.
     entry = ('    move/from16 v6, p29\n\n    move-object/from16 v5, p51\n\n'
@@ -1528,6 +1545,7 @@ def patch(decoded):
 
     patch_gradient_preview(class_paths['LQ3/A2;'])
     patch_wallpaper_preview(class_paths)
+    patch_video_recovery(class_paths)
 
     project = class_paths['LQ3/F2;']
     text = project.read_text()
@@ -1636,6 +1654,7 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/FeaturedProgramMapper.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuBackgroundLayer.smali', destination)
     shutil.copy(ROOT / 'app/smali/HomeFade.smali', destination)
+    shutil.copy(ROOT / 'app/smali/WallpaperVideoListener.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuOverlayLayer.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuBackgroundAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SavedSetupsAction.smali', destination)

@@ -50,6 +50,8 @@ Select **Use wallpaper** to save the picture on this TV. Choose **Cancel** or pr
 
 If the picture will not load, check that the link opens an image directly and contains no embedded username or password. You can also choose **Pick from device instead**.
 
+If a video fails to play, Home restores your saved picture. If that picture is missing or unreadable, Home selects Light. The video stays on your TV. After fixing the file, select **Custom Video** again to retry. [See the recovery message](screenshots.md#video-wallpaper-recovery)
+
 ## Reduce motion
 
 Open **Settings > Theme and wallpaper > Backgrounds and overlays** and select **Reduce motion**. Both decorative layers hold still, supported settings panels skip their transitions and app focus changes immediately. In Settings and UI settings the highlight moves without enlarging the row. Select Reduce motion again to restore the 5% menu zoom and resume your saved choices. A layer already set to Still stays still.
