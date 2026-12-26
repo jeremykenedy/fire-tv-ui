@@ -8,6 +8,18 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Update All storage
+
+Open [Update All](updates.md#update-all) to see what will download before you confirm. These captures show the same 11 updates on Google TV API 34 with Fire TV UI 1.184.0.
+
+<table>
+  <tr>
+    <td><img src="../art/tour/updates-storage-code331-api34.png" alt="Total download and available storage above the app list"><br>Download and free space</td>
+    <td><img src="../art/tour/updates-large-code331-api34.png" alt="Update All with large text and the first three packages"><br>200% text</td>
+    <td><img src="../art/tour/updates-cancel-code331-api34.png" alt="Cancel selected after scrolling to the last package at 200%"><br>Last package and Cancel</td>
+  </tr>
+</table>
+
 ## Home layouts
 
 Open [Home layout](configuration.md#layout-and-focus) to try these options. These captures show Fire TV UI 1.164.0 on the Android TV API 34 emulator. Classic keeps the original layout shown above.

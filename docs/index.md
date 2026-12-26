@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.184.0 Update All download review](releases/v1.184.0.md)
 - [Fire TV UI 1.183.0 App wall columns](releases/v1.183.0.md)
 - [Fire TV UI 1.182.0 Panorama row size](releases/v1.182.0.md)
 - [Fire TV UI 1.181.1 Panorama with widgets](releases/v1.181.1.md)

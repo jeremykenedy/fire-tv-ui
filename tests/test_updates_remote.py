@@ -43,6 +43,18 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.keys(23)
         self.focused('Check for updates')
 
+    def move_to_icons(self):
+        self.keys(20)
+        self.focused("What's new in Fire TV UI")
+        self.keys(20)
+        self.focused('Add missing icon files')
+
+    def check_aerial(self):
+        self.move_to_icons()
+        self.keys(20, 20)
+        self.focused('Aerial Views: Check this app')
+        self.keys(23)
+
     def test_individual_check_refreshes_a_recent_result(self):
         self.open_updates()
         for attempt in range(2):
@@ -50,16 +62,16 @@ class UpdatesRemoteChecks(unittest.TestCase):
                 self.keys(4)
                 self.keys(23)
                 self.focused('Check for updates')
-            self.keys(20, 20, 20, 23)
+            self.check_aerial()
             root = self.focused('Aerial Views: Check again')
             self.assertTrue(any(n.get('text') == 'Aerial Views  |  Update available.'
                                 for n in root.iter('node')))
 
     def test_updates_only_keeps_checked_results_and_returns_to_all_apps(self):
         self.open_updates()
-        self.keys(20, 20, 20, 23)
+        self.check_aerial()
         self.focused('Aerial Views: Check again')
-        self.keys(19, 19, 19, 19, 21)
+        self.keys(19, 19, 19, 19, 19, 21)
         filtered = self.focused('Aerial Views: Check again')
         labels = [n.get('text', '') for n in filtered.iter('node')]
         self.assertTrue(any('Updates only (1)' in item for item in labels))
@@ -78,14 +90,13 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.focused('Check for updates')
         self.keys(20)
         self.focused('Update All (1)')
-        self.keys(20)
-        self.focused('Add missing icon files')
+        self.move_to_icons()
         self.keys(20, 20)
         self.focused('Aerial Views: Check again')
 
     def test_launcher_result_survives_text_size_change(self):
         self.open_updates()
-        self.keys(20, 20, 20, 23)
+        self.check_aerial()
         self.focused('Aerial Views: Check again')
         self.keys(19, 23)
         self.focused('Fire TV UI: Check again')
@@ -111,15 +122,14 @@ class UpdatesRemoteChecks(unittest.TestCase):
         try:
             self.shell('settings', 'put', 'system', 'font_scale', '2.0')
             self.open_updates()
-            self.keys(20, 20, 20, 23)
+            self.check_aerial()
             self.focused('Aerial Views: Check again')
             self.keys(22)
             details = self.focused('Aerial Views release details')
             self.assertIsNotNone(details.find('.//node[@text="Update All (1)"]'))
-            self.keys(19, 19, 19)
+            self.keys(19, 19, 19, 19)
             self.focused('Update All (1)')
-            self.keys(20)
-            self.focused('Add missing icon files')
+            self.move_to_icons()
         finally:
             if scale == 'null':
                 self.shell('settings', 'delete', 'system', 'font_scale')
@@ -129,8 +139,7 @@ class UpdatesRemoteChecks(unittest.TestCase):
     def test_icon_retry_and_aerial_install_focus(self):
         self.open_updates()
         self.assertTrue(self.shell('pm', 'path', 'com.neilturner.aerialviews'))
-        self.keys(20)
-        self.focused('Add missing icon files')
+        self.move_to_icons()
         self.keys(23)
         self.focused('Add missing icon files')
         self.keys(20, 20)
@@ -141,11 +150,14 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.focused('Aerial Views release details')
         self.keys(82)
         self.focused('Aerial Views: Check again')
-        self.keys(19, 19, 19)
+        self.keys(19, 19, 19, 19)
         self.focused('Update All (1)')
         self.keys(23)
         dialog = self.focused('Update All')
-        self.assertTrue(any('Aerial Views' in node.get('text', '') for node in dialog.iter('node')))
+        review = next(n.get('text') for n in dialog.iter('node') if n.get('text', '').startswith('Download '))
+        self.assertIn('Aerial Views', review)
+        self.assertIn(' free', review)
+        self.assertNotIn('Fire TV UI', review)
         self.keys(4)
         self.focused('Update All (1)')
         self.keys(19)
@@ -157,7 +169,7 @@ class UpdatesRemoteChecks(unittest.TestCase):
         self.keys(22, 21)
         self.focused('Aerial Views: Check again')
 
-        if self.shell('pm', 'path', 'com.androsaver'):
+        if 'package:com.androsaver' in self.shell('pm', 'list', 'packages', 'com.androsaver').splitlines():
             self.keys(20)
             self.focused('AndroSaver: Check this app')
             self.keys(23)

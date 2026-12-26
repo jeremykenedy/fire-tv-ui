@@ -837,12 +837,38 @@ public final class UpdatesActivity extends CardActivity {
         return queue;
     }
 
+    private static String updateReview(List<Row> queue, long available) {
+        long download = 0;
+        Row largest = null;
+        for (Row app : queue) {
+            if (!app.staged) download += app.published.bytes;
+            if (largest == null || app.published.bytes > largest.published.bytes) largest = app;
+        }
+        StringBuilder message = new StringBuilder("Download ").append(PackageStorage.size(download));
+        if (available > 0) {
+            message.append("   |   ").append(PackageStorage.size(available)).append(" free");
+            if (largest != null && largest.published.bytes > available) {
+                message.append("\nFree up space for ").append(largest.name).append(" before updating.");
+            }
+        } else {
+            message.append("   |   Free space unknown");
+        }
+        message.append("\nConfirm each installation on your TV. Cancelling stops the remaining updates.");
+        for (Row app : queue) {
+            message.append("\n\n").append(app.name).append("   ")
+                    .append(app.publishedAppVersion == null ? app.published.tag : app.publishedAppVersion)
+                    .append("   ").append(PackageStorage.size(app.published.bytes));
+            if (app.staged) message.append(" (sent by computer)");
+        }
+        return message.toString();
+    }
+
     private void confirmUpdates() {
         if (busy) return;
         final List<Row> queue = installationOrder(apps, getPackageName());
         if (queue.isEmpty()) return;
-        StringBuilder message = new StringBuilder("Confirm each installation on your TV. Cancelling stops the remaining updates.");
-        for (Row app : queue) message.append("\n\n").append(app.name).append("   ").append(app.published.tag);
+        File cache = getCacheDir();
+        String message = updateReview(queue, cache == null ? 0 : cache.getUsableSpace());
         new AlertDialog.Builder(this).setTitle("Update All (" + queue.size() + ")")
                 .setMessage(message).setNegativeButton("Cancel", null)
                 .setPositiveButton("Update All", new DialogInterface.OnClickListener() {

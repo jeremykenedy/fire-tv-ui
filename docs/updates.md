@@ -27,13 +27,17 @@ If an older Fire OS 7 installation reports a different signing certificate durin
 
 ## Update All
 
-Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. The button stays above the list as you scroll. Its count includes every available update from completed checks. Review the list and select **Update All** to begin.
+Choose **Check for updates**, wait for the check to finish, then press **Down** to reach **Update All**. The button stays above the list as you scroll. Its count includes every available update from completed checks. [Review the total download, free space and each app's size](screenshots.md#update-all-storage). Press Up from the buttons to scroll through a long list. Select **Update All** again to begin or **Cancel** to keep the results without installing anything.
+
+The download total excludes files sent from a computer. Fire TV UI checks available space where it saves installers, including local copies of those files. The review warns when the largest package exceeds that space. Updates install one at a time and Android may need extra room. If the TV cannot report available space, the review shows **Free space unknown**.
+
+To update only Aerial Views, open Updates and check just that app. Press Up to reach **Update All (1)**. Check the name in the review, confirm and choose **Update** in the Android installer. This example shows Fire TV UI 1.184.0 on Google TV API 34.
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/updates-batch-code277-api34.png" alt="Two updates ready"><br>Two updates ready</td>
-    <td><img src="../art/screenshots/updates-review-code277-api34.png" alt="Review apps and versions"><br>Review apps and versions</td>
-    <td><img src="../art/screenshots/updates-complete-code277-api34.png" alt="Both installations verified"><br>Both installations verified</td>
+    <td><img src="../art/tour/aerial-available-code331-api34.png" alt="Aerial Views 1.8.5 with the 1.9.1 update available"><br>Check Aerial Views</td>
+    <td><img src="../art/tour/aerial-review-code331-api34.png" alt="Update All lists only Aerial Views and a 9.6 MB download"><br>Review one update</td>
+    <td><img src="../art/tour/aerial-complete-code331-api34.png" alt="Aerial Views 1.9.1 installed and verified"><br>Verify the new version</td>
   </tr>
 </table>
 

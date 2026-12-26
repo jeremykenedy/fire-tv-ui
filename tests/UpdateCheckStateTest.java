@@ -77,6 +77,16 @@ public final class UpdateCheckStateTest {
         List<Object> batch = Arrays.asList(launcher, rows.get(1), rows.get(2), rows.get(0));
         check(queue.invoke(null, batch, "ui.app").equals(Arrays.asList(rows.get(1), rows.get(0), launcher)),
                 "Blocked release included or launcher did not go last");
+        Method review = UpdatesActivity.class.getDeclaredMethod("updateReview", List.class, long.class);
+        review.setAccessible(true);
+        Object ready = queue.invoke(null, batch, "ui.app");
+        String mixedReview = (String) review.invoke(null, ready, 150L);
+        check(mixedReview.contains("Download 100 B") && mixedReview.contains("150 B free")
+                && mixedReview.contains("sent by computer") && !mixedReview.contains("Free up space"), mixedReview);
+        String low = (String) review.invoke(null, Collections.singletonList(launcher), 99L);
+        check(low.contains("Free up space for Fire TV UI"), low);
+        String local = (String) review.invoke(null, Collections.singletonList(rows.get(1)), 0L);
+        check(local.contains("Download 0 B") && local.contains("Free space unknown"), local);
         set(rows.get(1), "checking", true); set(rows.get(0), "canInstall", false);
         check(queue.invoke(null, batch, "ui.app").equals(Collections.singletonList(launcher)),
                 "Current or in-progress rows were queued");
