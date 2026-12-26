@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.176.0 Kodi player controls](releases/v1.176.0.md)
 - [Fire TV UI 1.175.0 Koi Pond weather](releases/v1.175.0.md)
 - [Fire TV UI 1.174.1 Home wallpaper recovery](releases/v1.174.1.md)
 - [Fire TV UI 1.174.0 current conditions](releases/v1.174.0.md)

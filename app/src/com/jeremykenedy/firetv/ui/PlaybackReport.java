@@ -1,8 +1,6 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.app.Activity;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
@@ -69,8 +67,10 @@ final class PlaybackReport {
             } else {
                 results.add("Device\n" + Build.MODEL + " (" + Build.DEVICE + ")   Android API " + Build.VERSION.SDK_INT);
                 results.add("Firmware build\n" + Build.DISPLAY);
-                player(activity, results, "Kodi", "org.xbmc.kodi");
-                player(activity, results, "Kodi FEL", "org.xbmc.kodi.fel");
+                for (int i = 0; i < KodiPlayers.PLAYERS.length; i++) {
+                    KodiPlayers.Player player = KodiPlayers.read(activity, i);
+                    results.add(player.name + "\n" + player.summary());
+                }
                 results.add("The two players keep separate settings. Check device and firmware support before installing a player.");
             }
         } catch (RuntimeException unavailable) {
@@ -79,15 +79,4 @@ final class PlaybackReport {
         return results;
     }
 
-    private static void player(Activity activity, List<String> results, String name, String id) {
-        String version;
-        try {
-            PackageInfo app = activity.getPackageManager().getPackageInfo(id, 0);
-            version = app.versionName == null ? "Installed" : app.versionName;
-            if (app.applicationInfo != null && !app.applicationInfo.enabled) version += " (disabled)";
-        } catch (PackageManager.NameNotFoundException | SecurityException unavailable) {
-            version = "Not visible to Fire TV UI";
-        }
-        results.add(name + "   " + version + "\n" + id);
-    }
 }

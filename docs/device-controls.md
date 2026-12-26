@@ -303,6 +303,14 @@ To keep a copy, use **Advanced > Diagnostics > Save report on TV**. For a receiv
 
 ## Advanced diagnostics
 
+### Kodi players
+
+Go to **Settings > Advanced > Diagnostics > Kodi players**. The page checks Kodi and Kodi FEL separately. Compare their versions, build numbers and launch status. Choose **Open** for the player you want or **App info** to see its Android settings. Use Back to return and check the updated status. [See the controls](screenshots.md#kodi-players)
+
+A missing or hidden package has no actions. Disabled apps can still have an App info button. Opening a player can interrupt playback. These checks leave player settings, libraries and firmware alone. They cannot verify Dolby Vision FEL playback.
+
+### Device report
+
 Open Settings > Advanced > Diagnostics. Refresh report reads the selected screensaver and enabled setting, visible installed DreamService package versions, Android-reported display modes, TV RAM and internal storage, and recent Fire TV UI process exits on Android API 30 or later. The report never repairs, resets or reapplies a setting. Missing values and permission/API restrictions appear as unavailable.
 
 The selected component does not establish which DreamService is currently bound or drawing. Active Dream inspection is available only if Android already grants the app system inspection access; this feature does not request or grant that permission. A current system Dream record is identified separately and does not prove rendered frames. Use Fire TV Toolkit's ADB diagnostics for broader system inspection.

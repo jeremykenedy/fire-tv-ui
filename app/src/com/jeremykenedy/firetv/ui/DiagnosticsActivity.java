@@ -76,6 +76,11 @@ public final class DiagnosticsActivity extends CardActivity {
                         });
         addButton(body, refresh);
         addButton(body, save);
+        addButton(body, button("Kodi players", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(DiagnosticsActivity.this, KodiPlayersActivity.class));
+            }
+        }));
         status = text("", 16, MUTED);
         body.addView(status);
         report = text("", 17, INK);

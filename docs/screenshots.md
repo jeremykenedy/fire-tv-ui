@@ -119,6 +119,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 | --- | --- |
 | [![Drizzle and wind in mph](../art/tour/forecast-us-code318-api34.png)](../art/tour/forecast-us-code318-api34.png) | [![Wind in km/h with Refresh selected](../art/tour/forecast-metric-code318-api34.png)](../art/tour/forecast-metric-code318-api34.png) |
 
+## Kodi players
+
+[Open Kodi players](device-controls.md#kodi-players) to check the two installations independently. These Google TV API 34 emulator captures use test packages with example version numbers. The second screen shows the disabled test package at 200% font scale and 720p.
+
+| Launch and settings | Disabled app |
+| --- | --- |
+| ![Kodi test package with Open and App info actions](../art/tour/kodi-players-code321-api34.png) | ![Disabled Kodi FEL test package with App info available](../art/tour/kodi-large-code321-api34.png) |
+
 ## Video decoders
 
 Fire TV UI 1.173.0 on a Fire TV Edition running Fire OS API 30. This TV lists five hardware Dolby Vision decoders. Its AV1 hardware and software decoders report different frame rates. These readings do not verify playback of a particular file.
