@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -8,11 +9,26 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from patch_launcher import classes, java_hash, replace_once
+from patch_launcher import classes, launcher_history, java_hash, replace_once
 from capture_previews import full_component, preview_file
 
 
 class BuildChecks(unittest.TestCase):
+    def test_offline_release_history_includes_skipped_patches_and_excludes_future_builds(self):
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            for version in ('1.169.2', '1.169.10', '1.170.0', '1.169.10-beta', '1.162.0'):
+                (folder / f'v{version}.md').write_text(
+                    f'# Fire TV UI {version}\n\nOpen [HDMI](https://example.org)\n\n'
+                    '## Upgrade guide\n\nInstall instructions\n\n## Major changes\n\nNone.\n\n'
+                    '## Minor changes and fixes\n\nRestore **focus**.')
+            notes = launcher_history(folder, '1.169.10')
+            self.assertEqual([note['version'] for note in notes], ['1.169.10', '1.169.2'])
+            self.assertEqual(notes[0]['summary'], 'Open HDMI')
+            self.assertEqual(notes[0]['changes'], 'Restore focus.')
+            with self.assertRaisesRegex(ValueError, 'Missing notes'):
+                launcher_history(folder, '1.171.0')
+
     def test_app_focus_sizes_reach_home_folder_and_return_without_changing_card_scale(self):
         decoded = ROOT / '.build/decoded'
         if not decoded.exists():

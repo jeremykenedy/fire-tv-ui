@@ -39,7 +39,7 @@ public final class UpdatesActivity extends CardActivity {
     private LinearLayout rows;
     private TextView status;
     private String summaryPackage;
-    private TextView check, updateAll, retryFailed;
+    private TextView check, updateAll, retryFailed, history;
     private final List<Row> remaining = new ArrayList<>();
     private int updateCount;
     private ProgressBar progress;
@@ -142,6 +142,13 @@ public final class UpdatesActivity extends CardActivity {
         });
         addButton(rows, retryFailed);
         addNavigation(retryFailed, null);
+        history = button("What's new in Fire TV UI", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(UpdatesActivity.this, LauncherHistoryActivity.class));
+            }
+        });
+        addButton(rows, history);
+        addNavigation(history, null);
         LinearLayout icons = actionRow();
         iconStatus = rowSummary(icons, "Shared icons");
         iconAction = button("Add missing icon files", new View.OnClickListener() {
@@ -225,6 +232,7 @@ public final class UpdatesActivity extends CardActivity {
             if (state.getBoolean("retryFailed") && retryFailed.getVisibility() == View.VISIBLE)
                 target = retryFailed;
             if (state.getBoolean("updateAll") && updateAll.getVisibility() == View.VISIBLE) target = updateAll;
+            if (state.getBoolean("history") && !updatesOnly) target = history;
             if (state.getBoolean("icons")) target = iconAction;
             for (Row app : apps) {
                 if (app.pkg.equals(state.getString("package"))) {
@@ -241,6 +249,7 @@ public final class UpdatesActivity extends CardActivity {
         state.putString("summaryPackage", summaryPackage);
         state.putBoolean("updatesOnly", updatesOnly);
         state.putBoolean("updateAll", updateAll.hasFocus());
+        state.putBoolean("history", history.hasFocus());
         state.putBoolean("icons", iconAction.hasFocus());
         state.putBoolean("retryFailed", retryFailed.hasFocus());
         for (Row app : apps) {
@@ -508,6 +517,7 @@ public final class UpdatesActivity extends CardActivity {
         int failures = busy || updatesOnly ? 0 : failedChecks(apps).size();
         retryFailed.setVisibility(failures == 0 ? View.GONE : View.VISIBLE);
         if (failures > 0) retryFailed.setText("Retry failed checks (" + failures + ")");
+        history.setVisibility(updatesOnly ? View.GONE : View.VISIBLE);
         ((View) iconAction.getParent()).setVisibility(updatesOnly ? View.GONE : View.VISIBLE);
         for (Row app : apps) {
             View row = (View) app.action.getParent();

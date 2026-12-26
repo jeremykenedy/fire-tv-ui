@@ -27,6 +27,16 @@ In **Screensavers**, choose **Configure** on the Koi Pond row, then **Browse six
 | --- | --- |
 | [![Configure selected beside Koi Pond](../art/tour/koi-configure-code314-api34.png)](../art/tour/koi-configure-code314-api34.png) | [![Maple rain in the live preview](../art/tour/koi-maple-1.1-firetv.png)](../art/tour/koi-maple-1.1-firetv.png) |
 
+## Launcher history
+
+[What's new in Fire TV UI](updates.md#launcher-history) on Google TV API 34. Selecting 1.168.0 as the previous version shows four newer releases through the installed 1.171.0.
+
+<table><tr>
+<td><a href="../art/tour/history-entry-code315-api34.png"><img src="../art/tour/history-entry-code315-api34.png" alt="Open launcher history in Updates"></a><br>Updates</td>
+<td><a href="../art/tour/history-list-code315-api34.png"><img src="../art/tour/history-list-code315-api34.png" alt="Four releases since 1.168.0"></a><br>Filtered history</td>
+<td><a href="../art/tour/history-details-code315-api34.png"><img src="../art/tour/history-details-code315-api34.png" alt="HDMI shortcut changes in 1.169.0"></a><br>Release details</td>
+</tr></table>
+
 ## Startup focus
 
 Fire TV UI 1.169.1 with App wall on Google TV API 34. [Status bar shortcuts](configuration.md#status-bar-shortcuts) keep focus when you move to them before the first apps appear.

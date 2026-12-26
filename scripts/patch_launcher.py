@@ -558,6 +558,33 @@ def manager_back(field, action, otherwise):
         '    goto :settings_key_consumed\n')
 
 
+def launcher_history(folder, version):
+    current = tuple(map(int, version.split('.')))
+    notes = {}
+    for path in folder.glob('v*.md'):
+        if not re.fullmatch(r'v\d+\.\d+\.\d+', path.stem):
+            continue
+        number = tuple(map(int, path.stem[1:].split('.')))
+        if not (1, 162, 0) < number <= current:
+            continue
+        parts = path.read_text(encoding='utf-8').strip().split('\n## ')
+        summary = parts[0].split('\n', 1)[-1].strip()
+        changes = []
+        for section in parts[1:]:
+            heading, _, body = section.partition('\n')
+            if heading in ('Breaking changes', 'Major changes', 'Minor changes and fixes'):
+                if body.strip() and not body.strip().startswith('None.'):
+                    changes.append(body.strip())
+        if not summary or not changes:
+            raise ValueError(f'Missing release summary or changes in {path.name}')
+        def plain(text):
+            return re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', text).replace('**', '').replace(chr(96), '')
+        notes[number] = dict(version=path.stem[1:], summary=plain(summary), changes=plain('\n\n'.join(changes)))
+    if current not in notes:
+        raise ValueError(f'Missing notes for {version}')
+    return [notes[key] for key in sorted(notes, reverse=True)]
+
+
 def patch(decoded):
     class_paths = classes(decoded)
     menu_rows = class_paths['LA3/a;']
@@ -1684,6 +1711,8 @@ def patch(decoded):
     (decoded / 'assets/input-icons/manifest.json').write_text(json.dumps(icon_manifest))
     shutil.copy(ROOT / 'icons/NOTICE.txt', decoded / 'assets/input-icons/NOTICE.txt')
     shutil.copy(ROOT / 'icons/catalog.json', decoded / 'assets/input-icons/catalog.json')
+    history = launcher_history(ROOT / 'docs/releases', CONFIG['version'])
+    (decoded / 'assets/launcher-history.json').write_text(json.dumps(history))
     shutil.copy(ROOT / 'app/screensavers.json', decoded / 'assets/screensavers.json')
     shutil.copy(ROOT / 'app/preference-types.json', decoded / 'assets/preference-types.json')
 
@@ -1763,7 +1792,7 @@ def patch_manifest(decoded):
         ANDROID + 'name': 'android.hardware.input.metadata.KEYBOARD_LAYOUTS',
         ANDROID + 'resource': '@xml/fire_remote_layouts',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'PlaybackActivity', 'UpdatesActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'PlaybackActivity', 'UpdatesActivity', 'LauncherHistoryActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',

@@ -2,6 +2,15 @@
 
 Open **Settings > Updates** (also available through Advanced), or **Screensavers > Install screensavers > Check for updates to installed apps**. Select **Check for updates** to request stable published releases. The screen includes Fire TV UI and installed catalog screensavers, launchers and IPTV apps. Other discovered DreamServices show an unavailable publisher source rather than an invented update status.
 
+## Launcher history
+
+Open **Settings > Updates > What's new in Fire TV UI**. This works offline, even before you check for updates. If the list only shows apps with updates, press Back to restore the full list.
+
+1. Select **Since** and pick your previous launcher version. If you came from 1.168.0, for example, the list includes both 1.169.0 and the 1.169.1 startup fix.
+2. Select any release to read its changes. Back returns to that release. Back again returns to Updates.
+
+[See the TV screens](screenshots.md#launcher-history). Each visit starts with all bundled changes after 1.162.0, newest first. The history ends with your installed build. For other apps and newer downloads, use **Check for updates** and **Release details**.
+
 ## Checking one app
 
 Select **Check this app** beside the app name. The result appears on the same row. Press **Right** for release details or move up to **Update All** to install the available updates. To install just one update, reopen Updates and check only that app.
