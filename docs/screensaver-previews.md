@@ -49,6 +49,8 @@ The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.
 
 ## Koi Pond
 
+The sample below shows the original pond. To see all six scenes in motion on your TV, open [Configure](screenshots.md#koi-pond-live-looks) with Koi Pond 1.1.0 installed.
+
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |
 | [Koi Pond](../art/screenshots/koi-pond-firetv-code1-api30.png) | Watch individual koi swim below lotus flowers and send ripples across the pond. | AFTDEC012E API 30 |

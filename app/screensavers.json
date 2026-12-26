@@ -749,10 +749,10 @@
     "package": "com.jeremykenedy.koipond",
     "dream": "com.jeremykenedy.koipond/.PondDreamService",
     "repo": "jeremykenedy/koi-pond",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.0.0/koi-pond.apk",
-    "sha256": "f102ec715ebd0bde649b34c2ee6a59764441fe659aaeaa6b175a30f92bb5c85c",
-    "bytes": 1193311,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.1.0/koi-pond.apk",
+    "sha256": "6990bb25686d9c324ec7b5d4ee89d98cda447668c2f8fc073923bacc694db819",
+    "bytes": 1197407,
     "preview": "com.jeremykenedy.koipond/.PreviewActivity",
     "description": "Watch individual koi swim below lotus flowers and send ripples across the pond."
   }

@@ -166,7 +166,11 @@ Open **Install screensavers** to add [Glass Cadence](screensaver-previews.md#gla
   <tr><td><img src="../art/screenshots/glass-cadence-firetv-code1-api30.png" alt="Glass Cadence on Fire TV"><br>Glass Cadence</td></tr>
 </table>
 
-Open **Install screensavers** to add [Koi Pond](screensaver-previews.md#koi-pond). In **Configure**, choose fish size, colors, feeding, weather, ripples and lighting.
+Open **Install screensavers** to add [Koi Pond](screensaver-previews.md#koi-pond). For an existing copy, check [Updates](updates.md) for Koi Pond 1.1.0.
+
+Choose **Configure > Browse six live looks** and press Left or Right to [preview each pond](screenshots.md#koi-pond-live-looks). Back leaves the pond unchanged. If the controls disappear, press Select to show them. Press Select again and confirm **Use look** to replace the scene settings and turn off Randomize all.
+
+Fine-tune fish size, colors, feeding, weather, ripples and lighting in **Configure**. **Undo last look > Restore** brings back your settings from before the last look, replacing later edits. Only one restore point is kept.
 
 <table>
   <tr><td><img src="../art/screenshots/koi-pond-firetv-code1-api30.png" alt="Koi Pond on Fire TV"><br>Koi Pond</td></tr>

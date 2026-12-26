@@ -19,6 +19,14 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Koi Pond live looks
+
+In **Screensavers**, choose **Configure** on the Koi Pond row, then **Browse six live looks**. Use Left or Right to compare scenes. [Apply or undo a look](device-controls.md#screensavers) without changing which screensaver starts when the TV is idle.
+
+| Fire TV UI 1.170.0 on Google TV API 34 | Koi Pond 1.1.0 on Fire TV |
+| --- | --- |
+| [![Configure selected beside Koi Pond](../art/tour/koi-configure-code314-api34.png)](../art/tour/koi-configure-code314-api34.png) | [![Maple rain in the live preview](../art/tour/koi-maple-1.1-firetv.png)](../art/tour/koi-maple-1.1-firetv.png) |
+
 ## Startup focus
 
 Fire TV UI 1.169.1 with App wall on Google TV API 34. [Status bar shortcuts](configuration.md#status-bar-shortcuts) keep focus when you move to them before the first apps appear.
