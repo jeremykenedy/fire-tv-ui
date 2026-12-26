@@ -14,7 +14,7 @@ import org.json.JSONObject;
 
 public final class HourlyActivity extends CardActivity implements Runnable {
     private HourlyStore store;
-    private TextView place, readings, message, page, search, units, refresh;
+    private TextView place, conditions, readings, message, page, search, units, refresh;
     private int offset, searchId, requestId;
     private boolean loading;
 
@@ -27,6 +27,9 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         LinearLayout body = scrollBody();
         place = text("", 19, INK);
         body.addView(place);
+        conditions = text("", 19, focusColor());
+        conditions.setVisibility(View.GONE);
+        body.addView(conditions);
         message = text("", 16, MUTED);
         body.addView(message);
         readings = text("", 18, INK);
@@ -54,7 +57,7 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         });
         addButton(body, units);
         refresh = button("Refresh", new View.OnClickListener() {
-            @Override public void onClick(View view) { load(true); }
+            @Override public void onClick(View view) { if (!loading) load(true); }
         });
         addButton(body, refresh);
         render();
@@ -97,13 +100,17 @@ public final class HourlyActivity extends CardActivity implements Runnable {
         search.setText(city == null ? "Choose a city" : "Change city");
         units.setText(store.fahrenheit() ? "Switch to Celsius" : "Switch to Fahrenheit");
         refresh.setVisibility(city == null ? View.GONE : View.VISIBLE);
-        refresh.setEnabled(!loading);
         refresh.setText(loading ? "Updating..." : "Refresh");
         if (store.airQuality) {
             page.setVisibility(View.GONE);
             units.setVisibility(View.GONE);
             renderAir(city);
             return;
+        }
+        HourlyForecast.Current now = city == null ? null : store.current();
+        conditions.setVisibility(now == null ? View.GONE : View.VISIBLE);
+        if (now != null) {
+            conditions.setText((store.stale() ? "Saved " : "Now ") + now.summary(store.fahrenheit()));
         }
         List<HourlyForecast.Hour> hours = store.hours();
         if (offset >= hours.size()) offset = 0;

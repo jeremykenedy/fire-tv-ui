@@ -97,6 +97,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 <td><a href="../art/tour/clock-right-code316-api34.png"><img src="../art/tour/clock-right-code316-api34.png" alt="Time and date on the right"></a><br>Right with date</td>
 </tr></table>
 
+## Current conditions
+
+[Hourly Forecast](configuration.md#hourly-forecast) on Google TV API 34 running Fire TV UI 1.174.0. These captures show the same city and observation in both unit systems.
+
+| Fahrenheit and mph | Celsius and km/h |
+| --- | --- |
+| [![Drizzle and wind in mph](../art/tour/forecast-us-code318-api34.png)](../art/tour/forecast-us-code318-api34.png) | [![Wind in km/h with Refresh selected](../art/tour/forecast-metric-code318-api34.png)](../art/tour/forecast-metric-code318-api34.png) |
+
 ## Video decoders
 
 Fire TV UI 1.173.0 on a Fire TV Edition running Fire OS API 30. This TV lists five hardware Dolby Vision decoders. Its AV1 hardware and software decoders report different frame rates. These readings do not verify playback of a particular file.

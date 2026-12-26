@@ -44,11 +44,73 @@ final class HourlyForecast {
         }
 
         String temperature(boolean fahrenheit) {
-            return Math.round(fahrenheit ? celsius * 1.8 + 32 : celsius) + (fahrenheit ? "°F" : "°C");
+            return HourlyForecast.temperature(celsius, fahrenheit);
         }
 
         String precipitation() {
             return probability < 0 ? "Unavailable" : probability + "%";
+        }
+    }
+
+    static final class Current {
+        final long observedAt;
+        final int code, daylight;
+        private final double temperature, feels, wind;
+
+        Current(JSONObject data) throws JSONException {
+            observedAt = Math.multiplyExact(data.getLong("time"), 1000);
+            code = data.getInt("weather_code");
+            daylight = data.getInt("is_day");
+            temperature = data.getDouble("temperature_2m");
+            feels = data.getDouble("apparent_temperature");
+            wind = data.getDouble("wind_speed_10m");
+            if (daylight < 0 || daylight > 1 || condition() == null
+                    || !(temperature >= -100 && temperature <= 70 && feels >= -150 && feels <= 120
+                    && wind >= 0 && wind <= 600)) throw new JSONException("Invalid current conditions");
+        }
+
+        String condition() {
+            switch (code) {
+                case 0: return daylight == 1 ? "Sunny" : "Clear";
+                case 1: return "Mostly clear";
+                case 2: return "Partly cloudy";
+                case 3: return "Overcast";
+                case 45: case 48: return "Fog";
+                case 51: case 53: case 55: return "Drizzle";
+                case 56: case 57: return "Freezing drizzle";
+                case 61: case 63: case 65: return "Rain";
+                case 66: case 67: return "Freezing rain";
+                case 71: case 73: case 75: case 77: return "Snow";
+                case 80: case 81: case 82: return "Showers";
+                case 85: case 86: return "Snow showers";
+                case 95: case 96: case 99: return "Thunderstorm";
+                default: return null;
+            }
+        }
+
+        String summary(boolean fahrenheit) {
+            return temperature(temperature, fahrenheit) + "   " + condition()
+                    + "     Feels like " + temperature(feels, fahrenheit)
+                    + "     Wind " + Math.round(fahrenheit ? wind / 1.609344 : wind)
+                    + (fahrenheit ? " mph" : " km/h");
+        }
+    }
+
+    private static String temperature(double celsius, boolean fahrenheit) {
+        return Math.round(fahrenheit ? celsius * 1.8 + 32 : celsius) + (fahrenheit ? "°F" : "°C");
+    }
+
+    static Current current(JSONObject response, Instant now) {
+        try {
+            JSONObject units = response.getJSONObject("current_units");
+            if (!"unixtime".equals(units.getString("time")) || !"°C".equals(units.getString("temperature_2m"))
+                    || !"°C".equals(units.getString("apparent_temperature"))
+                    || !"km/h".equals(units.getString("wind_speed_10m"))) return null;
+            Current reading = new Current(response.getJSONObject("current"));
+            long age = now.toEpochMilli() - reading.observedAt;
+            return age >= 0 && age < 3 * 3600000L ? reading : null;
+        } catch (JSONException | ArithmeticException unavailable) {
+            return null;
         }
     }
 
@@ -74,6 +136,7 @@ final class HourlyForecast {
     static JSONObject query(City city) throws Exception {
         return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + city.latitude
                 + "&longitude=" + city.longitude
+                + "&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code,is_day"
                 + "&hourly=temperature_2m,precipitation_probability&timeformat=unixtime&forecast_hours=24");
     }
 

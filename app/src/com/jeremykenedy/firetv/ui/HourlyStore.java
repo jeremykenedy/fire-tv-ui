@@ -62,6 +62,15 @@ final class HourlyStore {
         return reading == null || saved(reading);
     }
 
+    HourlyForecast.Current current() {
+        try {
+            String cached = prefs.getString(id + "forecast", null);
+            return cached == null ? null : HourlyForecast.current(new JSONObject(cached), Instant.now());
+        } catch (org.json.JSONException invalid) {
+            return null;
+        }
+    }
+
     List<HourlyForecast.Hour> hours() {
         try {
             String cached = prefs.getString(id + "forecast", null);

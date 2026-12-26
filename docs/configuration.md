@@ -697,6 +697,10 @@ Press Back to dismiss the keyboard and again to cancel. The tile stays available
 
 ## Hourly Forecast
 
+[Current conditions](screenshots.md#current-conditions) show the weather, temperature, apparent temperature and wind. Change units to switch between Fahrenheit with mph and Celsius with km/h. The unit setting belongs to this widget. Select **Refresh** after an upgrade to get the new fields immediately. Refresh keeps focus during loading.
+
+A failed update labels the last reading **Saved**. The widget hides readings that are three hours old or dated in the future. A missing reading leaves the hourly forecast intact.
+
 Enable **Settings > UI settings > Widgets**, then choose **Add Widget > Hourly Forecast** on Home. Select either size. Open the tile, choose **Choose a city**, enter at least two characters, dismiss the keyboard and select **Search**. Pick the region and country that match your city.
 
 The tile shows the next hour in the city’s local time. Select **Next hours** for later temperatures and precipitation probabilities, then **First hours** to return. The detail view shows up to twelve upcoming hours in groups of three. Each tile starts in Fahrenheit. Switch units or change cities on the detail screen. These choices are separate from status bar weather and portable settings exports.

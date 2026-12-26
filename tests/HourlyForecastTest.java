@@ -34,6 +34,25 @@ public final class HourlyForecastTest {
                 || !HourlyForecast.upcoming(response, now.plusSeconds(86400)).isEmpty()) {
             throw new AssertionError("Incorrect hourly values across the fall clock change");
         }
+        if (HourlyForecast.current(response, now) != null) throw new AssertionError("Legacy data has no reading");
+        JSONObject current = new JSONObject().put("time", now.getEpochSecond()).put("is_day", 0)
+                .put("weather_code", 0).put("temperature_2m", 0).put("apparent_temperature", -5)
+                .put("wind_speed_10m", 16);
+        response.put("current", current).put("current_units", new JSONObject().put("time", "unixtime")
+                .put("temperature_2m", "°C").put("apparent_temperature", "°C").put("wind_speed_10m", "km/h"));
+        HourlyForecast.Current reading = HourlyForecast.current(response, now);
+        if (!reading.summary(true).contains("32°F   Clear") || !reading.summary(true).contains("23°F")
+                || !reading.summary(true).endsWith("10 mph") || !reading.summary(false).endsWith("16 km/h")
+                || HourlyForecast.current(response, now.minusSeconds(1)) != null
+                || HourlyForecast.current(response, now.plusSeconds(10800)) != null) {
+            throw new AssertionError("Incorrect units, sky or freshness");
+        }
+        current.put("weather_code", 55).put("is_day", 1);
+        if (!HourlyForecast.current(response, now).condition().equals("Drizzle")) throw new AssertionError();
+        current.put("weather_code", JSONObject.NULL);
+        if (HourlyForecast.current(response, now) != null || HourlyForecast.upcoming(response, now).size() != 12) {
+            throw new AssertionError("Missing current conditions affected the forecast");
+        }
         chances.remove(0);
         try {
             HourlyForecast.upcoming(response, now);
