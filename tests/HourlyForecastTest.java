@@ -41,6 +41,9 @@ public final class HourlyForecastTest {
         response.put("current", current).put("current_units", new JSONObject().put("time", "unixtime")
                 .put("temperature_2m", "°C").put("apparent_temperature", "°C").put("wind_speed_10m", "km/h"));
         HourlyForecast.Current reading = HourlyForecast.current(response, now);
+        if (!"32°F   Clear".equals(reading.brief(true)) || !"0°C   Clear".equals(reading.brief(false))) {
+            throw new AssertionError("Wallpaper needs current temperature and condition only");
+        }
         if (!reading.summary(true).contains("32°F   Clear") || !reading.summary(true).contains("23°F")
                 || !reading.summary(true).endsWith("10 mph") || !reading.summary(false).endsWith("16 km/h")
                 || HourlyForecast.current(response, now.minusSeconds(1)) != null

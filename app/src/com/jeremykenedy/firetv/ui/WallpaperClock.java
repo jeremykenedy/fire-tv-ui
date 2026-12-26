@@ -9,6 +9,7 @@ import android.view.Gravity;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextClock;
+import android.widget.TextView;
 
 final class WallpaperClock extends LinearLayout {
     static final String KEY = "wallpaper_clock";
@@ -33,22 +34,53 @@ final class WallpaperClock extends LinearLayout {
         return clock;
     }
 
+    private TextView conditions, location;
+    private final Runnable update = new Runnable() {
+        @Override public void run() {
+            HourlyStore store = HourlyView.firstForecast(getRootView());
+            HourlyForecast.Current reading = store == null || store.stale() ? null : store.current();
+            HourlyForecast.City city = reading == null ? null : store.city();
+            conditions.setVisibility(city == null ? GONE : VISIBLE);
+            location.setVisibility(conditions.getVisibility());
+            if (city != null) {
+                conditions.setText(reading.brief(store.fahrenheit()));
+                location.setText(city.name + "    Open-Meteo");
+            }
+            postDelayed(this, 60000);
+        }
+    };
+
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (conditions != null) update.run();
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        removeCallbacks(update);
+        super.onDetachedFromWindow();
+    }
+
     private WallpaperClock(Activity home, int gravity, boolean date) {
         super(home);
         setOrientation(VERTICAL);
         setGravity(gravity);
-        addLine(78, "sans-serif-light");
+        addLine(new TextClock(home), 78, "sans-serif-light");
         if (date) {
             String pattern = DateFormat.getBestDateTimePattern(
                     getResources().getConfiguration().getLocales().get(0), "EEEEMMMMd");
-            TextClock calendar = addLine(21, "sans-serif-medium");
+            TextClock calendar = addLine(new TextClock(home), 21, "sans-serif-medium");
             calendar.setFormat12Hour(pattern);
             calendar.setFormat24Hour(pattern);
         }
+        if (WidgetPrivacy.wallpaperWeather(home)) {
+            conditions = addLine(new TextView(home), 24, "sans-serif-medium");
+            conditions.setPadding(0, Math.round(14 * getResources().getDisplayMetrics().density), 0, 0);
+            location = addLine(new TextView(home), 16, "sans-serif");
+            location.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+        }
     }
 
-    private TextClock addLine(int size, String font) {
-        TextClock line = new TextClock(getContext());
+    private <T extends TextView> T addLine(T line, int size, String font) {
         line.setTextColor(Color.WHITE);
         line.setTypeface(Typeface.create(font, Typeface.NORMAL));
         line.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size);

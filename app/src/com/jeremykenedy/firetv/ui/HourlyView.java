@@ -5,11 +5,18 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 final class HourlyView extends StatusWidget {
+    private static final Object FORECAST = new Object();
     private final HourlyStore store;
+
+    static HourlyStore firstForecast(android.view.View root) {
+        HourlyView view = root.findViewWithTag(FORECAST);
+        return view != null && view.isShown() ? view.store : null;
+    }
     private boolean loading;
 
     HourlyView(Context context, String id, boolean airQuality) {
         super(context, 60000);
+        if (!airQuality) setTag(FORECAST);
         store = new HourlyStore(context, id, airQuality);
         render();
     }

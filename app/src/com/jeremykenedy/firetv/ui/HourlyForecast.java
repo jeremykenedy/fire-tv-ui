@@ -88,8 +88,12 @@ final class HourlyForecast {
             }
         }
 
+        String brief(boolean fahrenheit) {
+            return temperature(temperature, fahrenheit) + "   " + condition();
+        }
+
         String summary(boolean fahrenheit) {
-            return temperature(temperature, fahrenheit) + "   " + condition()
+            return brief(fahrenheit)
                     + "     Feels like " + temperature(feels, fahrenheit)
                     + "     Wind " + Math.round(fahrenheit ? wind / 1.609344 : wind)
                     + (fahrenheit ? " mph" : " km/h");

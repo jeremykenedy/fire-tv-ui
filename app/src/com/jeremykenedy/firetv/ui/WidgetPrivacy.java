@@ -106,6 +106,14 @@ final class WidgetPrivacy extends FrameLayout implements SharedPreferences.OnSha
                 }).show();
     }
 
+    static boolean wallpaperWeather(Context context) {
+        return settings(context).getBoolean("wallpaper_weather", false);
+    }
+
+    static void toggleWallpaperWeather(Context context) {
+        settings(context).edit().putBoolean("wallpaper_weather", !wallpaperWeather(context)).apply();
+    }
+
     static boolean showTracks(Context context) {
         return mode(context, "mode") == STANDARD && mode(context, "NowPlaying") == STANDARD;
     }

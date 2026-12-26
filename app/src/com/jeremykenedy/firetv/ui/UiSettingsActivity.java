@@ -18,7 +18,7 @@ import java.util.Locale;
 
 public final class UiSettingsActivity extends CardActivity {
     private static final String[] IDLE_LABELS = {"Off", "10 seconds", "20 seconds", "30 seconds", "1 minute", "2 minutes", "5 minutes"};
-    private TextView wallpaperIdle, wallpaperClock;
+    private TextView wallpaperIdle, wallpaperClock, wallpaperWeather, weatherHint;
     private static final String[] LAYOUT_NAMES = {"Classic", "Panorama", "App wall"};
     private TextView layout, layoutHint;
     private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow, focusSpeed, borderOpacity, borderWidth;
@@ -75,6 +75,16 @@ public final class UiSettingsActivity extends CardActivity {
         });
         wallpaperClock.setTag(WallpaperClock.KEY);
         addButton(body, wallpaperClock);
+        wallpaperWeather = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                WidgetPrivacy.toggleWallpaperWeather(UiSettingsActivity.this);
+                refreshColumns();
+            }
+        });
+        wallpaperWeather.setTag("wallpaper_weather");
+        addButton(body, wallpaperWeather);
+        weatherHint = text("Uses the first Hourly Forecast widget on Home. Choose a city and use Standard widget privacy to see current conditions.", 16, MUTED);
+        body.addView(weatherHint);
         TextView tracks = button(TrackStrip.label(this), new View.OnClickListener() {
             @Override public void onClick(View view) { TrackStrip.choose(UiSettingsActivity.this, (TextView) view); }
         });
@@ -253,6 +263,10 @@ public final class UiSettingsActivity extends CardActivity {
         wallpaperIdle.setText("Show wallpaper after: " + IDLE_LABELS[idleChoice()]);
         wallpaperClock.setVisibility(idleChoice() == 0 ? View.GONE : View.VISIBLE);
         wallpaperClock.setText("Wallpaper clock: " + WallpaperClock.OPTIONS[WallpaperClock.choice(this)]);
+        boolean showWeather = idleChoice() != 0 && WallpaperClock.choice(this) != 0;
+        wallpaperWeather.setVisibility(showWeather ? View.VISIBLE : View.GONE);
+        weatherHint.setVisibility(wallpaperWeather.getVisibility());
+        wallpaperWeather.setText("Wallpaper weather: " + (WidgetPrivacy.wallpaperWeather(this) ? "On" : "Off"));
         layout.setText("Home layout: " + LAYOUT_NAMES[style]);
         layoutHint.setText(style == 0 ? "Choose the number of apps per row and the scroll direction."
                 : style == 1 ? "Scroll sideways through your apps. Switch to Classic to restore your previous layout."

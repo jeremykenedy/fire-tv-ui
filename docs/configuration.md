@@ -53,6 +53,12 @@ The clock starts off. Choose **Wallpaper clock > Off** to keep the wallpaper wit
 
 [See the timer and preview](screenshots.md#wallpaper-mode)
 
+## Wallpaper weather
+
+With a [wallpaper clock](#show-wallpaper-after) selected, turn on **Settings > UI settings > Layout and focus > Wallpaper weather**. It starts off and stays local to this TV. The first [Hourly Forecast](#hourly-forecast) widget on Home supplies the city, current temperature, unit and conditions. Change the city or switch between Celsius and Fahrenheit in that widget. The clock makes no additional network requests.
+
+The clock checks for new readings every minute. It hides weather when the widget is unavailable, the reading is stale, or [Widget privacy](#widget-privacy) limits details globally or for Hourly Forecast. [Compare both views](screenshots.md#wallpaper-weather).
+
 ## Layout and focus
 
 Open **Settings > UI settings > Layout and focus > Home layout**. Choose a layout and press Back to see Home. [Compare the layouts](screenshots.md#home-layouts).

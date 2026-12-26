@@ -107,6 +107,14 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 <td><a href="../art/tour/wallpaper-idle-code309.png"><img src="../art/tour/wallpaper-idle-code309.png" alt="Custom image with controls hidden"></a><br>Custom image with controls hidden</td>
 </tr></table>
 
+## Wallpaper weather
+
+[Wallpaper weather](configuration.md#wallpaper-weather) uses your Home forecast. These Google TV API 34 captures show the same photo and clock in Fire TV UI 1.180.0.
+
+| Standard widget privacy | Hide details |
+| --- | --- |
+| ![Clock and date with drizzle and current temperature in Portland](../art/tour/wallpaper-weather-code326-api34.png) | ![Clock and date without the city or forecast](../art/tour/wallpaper-private-code326-api34.png) |
+
 ## Wallpaper clock
 
 These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpaper. Choose a delay under [Show wallpaper after](configuration.md#show-wallpaper-after) to reveal **Wallpaper clock**. All three positions support the date.
