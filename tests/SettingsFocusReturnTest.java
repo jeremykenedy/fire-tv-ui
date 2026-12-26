@@ -25,7 +25,27 @@ public final class SettingsFocusReturnTest {
         if (home.focused != expected) throw new AssertionError(expected + " != " + home.focused);
     }
 
+    private static void startupFocus() {
+        Home home = new Home();
+        home.apps = new String[0];
+        SettingsFocusReturn.register(home, home);
+        if (SettingsFocusReturn.keepStartupFocus()) throw new AssertionError("Untouched startup lost tile focus");
+        SettingsFocusReturn.direction();
+        home.apps = new String[]{"first"};
+        SettingsFocusReturn.register(home, home);
+        if (!SettingsFocusReturn.keepStartupFocus()) throw new AssertionError("App discovery stole navigation");
+        SettingsFocusReturn.direction();
+        if (SettingsFocusReturn.keepStartupFocus()) throw new AssertionError("Later tile focus suppressed");
+
+        home.apps = new String[0];
+        SettingsFocusReturn.direction();
+        Home next = new Home();
+        SettingsFocusReturn.register(next, next);
+        if (SettingsFocusReturn.keepStartupFocus()) throw new AssertionError("Navigation leaked to another Home");
+    }
+
     public static void main(String[] args) {
+        startupFocus();
         Home home = visit("middle");
         SettingsFocusReturn.selected(null);
         SettingsFocusReturn.selected("first");

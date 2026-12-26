@@ -669,6 +669,8 @@ The widget cycles through 31 original prompts using the TV’s local date. Both 
 
 ## Status bar shortcuts
 
+You can move to the status bar while the first apps are still loading. When the grid appears, focus stays on the shortcut you selected. If you leave the remote alone, the first app receives focus as usual. [See the focus indicators](screenshots.md#startup-focus).
+
 Move up to the status bar on Home. Select the network icon for network settings, the gear for TV settings or the sliders for launcher preferences.
 
 To use the quick panel, turn on **Settings > UI settings > Status Bar > Minimal status bar**. Return to Home, move up to the clock and press Select. Use the directional pad to choose a shortcut. Press Back to dismiss the panel. To restore the full bar, open **Preferences > UI settings > Status Bar** and turn off **Minimal status bar**.

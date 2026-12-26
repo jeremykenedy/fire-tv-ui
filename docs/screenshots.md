@@ -19,6 +19,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Startup focus
+
+Fire TV UI 1.169.1 with App wall on Google TV API 34. [Status bar shortcuts](configuration.md#status-bar-shortcuts) keep focus when you move to them before the first apps appear.
+
+<table><tr>
+<td><a href="../art/tour/startup-tile-code313-api34.png"><img src="../art/tour/startup-tile-code313-api34.png" alt="First app selected"></a><br>First app selected</td>
+<td><a href="../art/tour/startup-status-code313-api34.png"><img src="../art/tour/startup-status-code313-api34.png" alt="Launcher settings selected in the status bar"></a><br>Launcher settings selected in the status bar</td>
+<td><a href="../art/tour/startup-panel-code313-api34.png"><img src="../art/tour/startup-panel-code313-api34.png" alt="Settings open over the app grid"></a><br>Settings open over the app grid</td>
+</tr></table>
+
 ## HDMI shortcuts
 
 Fire TV UI 1.169.0 on a physical Fire TV with four HDMI ports. [Pin a port](configuration.md#hdmi-shortcuts).

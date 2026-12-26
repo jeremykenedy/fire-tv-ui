@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.169.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.169.0) | [Upgrade guide](docs/releases/v1.169.0.md)
+[Download Fire TV UI 1.169.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.169.1) | [Upgrade guide](docs/releases/v1.169.1.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -134,7 +134,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Household reminders | Schedule recurring chores, see what is due and mark tasks done. | [Household reminders](docs/configuration.md#household-reminders) |
 | Notes and Lists | Keep notes and check off household tasks on this TV. Home shows counts only. | [Notes and Lists](docs/configuration.md#notes-and-lists) |
 | Daily Inspiration | Read an original daily prompt or revisit yesterday’s idea offline. | [Daily Inspiration](docs/configuration.md#daily-inspiration) |
-| Status bar | Open TV shortcuts from the clock in minimal mode. Choose a clock format, weather city and unit. | [Quick panel](docs/configuration.md#status-bar-shortcuts) and [weather](docs/configuration.md#status-bar-weather-and-clock) |
+| Status bar | Choose a clock format, weather city and unit. Open shortcuts from the clock in minimal mode. | [Quick panel](docs/configuration.md#status-bar-shortcuts), [weather](docs/configuration.md#status-bar-weather-and-clock) and [startup focus](docs/screenshots.md#startup-focus) |
 | Weather setup | Select a weather tile with no location to choose a city and temperature unit. | [Weather setup](docs/configuration.md#weather-setup) |
 | Hourly Forecast | See hourly temperatures and precipitation chances for a city you choose. | [Hourly Forecast](docs/configuration.md#hourly-forecast) |
 | Calendar Agenda | Show the next event time and open a seven-day agenda for one calendar on your TV. | [Calendar Agenda](docs/configuration.md#calendar-agenda) |

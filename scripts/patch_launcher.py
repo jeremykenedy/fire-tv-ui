@@ -267,7 +267,11 @@ def patch_app_manager(text):
         '    check-cast v0, Ljava/lang/Boolean;\n'
         '    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z\n'
         '    move-result v0\n'
+        '    if-nez v0, :skip_tile_focus\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->keepStartupFocus()Z\n'
+        '    move-result v0\n'
         '    if-eqz v0, :tile_focus_ready\n'
+        '    :skip_tile_focus\n'
         '    const/4 v10, 0x0\n'
         '    :tile_focus_ready\n' + request)
     # Keep the panel compact until discovery supplies the rows.
@@ -675,9 +679,14 @@ def patch(decoded):
         '    return v1\n'
         '    :settings_key_done\n'
         '    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I\n'
-        '    move-result v1\n'
-        '    if-nez v1, :settings_navigation_done\n'
+        '    move-result v0\n'
+        '    if-nez v0, :settings_navigation_done\n'
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->navigation()V\n'
+        '    const/16 v2, 0x13\n'
+        '    if-lt v1, v2, :settings_navigation_done\n'
+        '    const/16 v2, 0x16\n'
+        '    if-gt v1, v2, :settings_navigation_done\n'
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->direction()V\n'
         '    :settings_navigation_done')
     text = replace_once(text,
         '    const-string v5, "is_premium"\n\n'

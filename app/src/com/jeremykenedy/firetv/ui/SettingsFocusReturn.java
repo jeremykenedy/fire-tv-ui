@@ -23,6 +23,7 @@ public final class SettingsFocusReturn {
     private static boolean pending;
     private static boolean queued;
     private static boolean submenu;
+    private static boolean movedBeforeTiles;
 
     private SettingsFocusReturn() {}
 
@@ -35,7 +36,10 @@ public final class SettingsFocusReturn {
     }
 
     public static void selected(String identity) {
-        if (!pending && identity != null) selected = identity;
+        if (!pending && identity != null) {
+            selected = identity;
+            movedBeforeTiles = false;
+        }
     }
 
     static Runnable leavingCard() {
@@ -113,12 +117,26 @@ public final class SettingsFocusReturn {
         };
     }
 
+    public static void direction() {
+        if (selected == null && !pending && !movedBeforeTiles && target != null
+                && !target.settingsOpen() && target.identities().length == 0) {
+            movedBeforeTiles = true;
+        }
+    }
+
+    public static boolean keepStartupFocus() {
+        boolean keep = movedBeforeTiles;
+        movedBeforeTiles = false;
+        return keep;
+    }
+
     public static void navigation() {
         cardVisit++;
         if (queued) clearPending();
     }
 
     public static void reset() {
+        movedBeforeTiles = false;
         submenu = false;
         clearPending();
         owner.clear();
