@@ -47,6 +47,7 @@ Home
       │     ├─ Show wallpaper after
       │     ├─ Now Playing strip
       │     └─ Shortcut shelf (Off, Menu on Home, Edit shortcuts)
+      │        └─ Add app, TV setting, launcher setting or available HDMI input
       ├─ Remote controls
       │  ├─ Accessibility Service
       │  └─ Remote buttons

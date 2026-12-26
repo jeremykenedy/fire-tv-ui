@@ -19,6 +19,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## HDMI shortcuts
+
+Fire TV UI 1.169.0 on a physical Fire TV with four HDMI ports. [Pin a port](configuration.md#hdmi-shortcuts).
+
+<table><tr>
+<td><a href="../art/tour/hdmi-add-code312-firetv.png"><img src="../art/tour/hdmi-add-code312-firetv.png" alt="Edit shortcut shelf on Fire TV"></a><br>Edit shortcut shelf on Fire TV</td>
+<td><a href="../art/tour/hdmi-picker-code312-firetv.png"><img src="../art/tour/hdmi-picker-code312-firetv.png" alt="HDMI input picker on Fire TV"></a><br>HDMI input picker on Fire TV</td>
+<td><a href="../art/tour/hdmi-saved-code312-firetv.png"><img src="../art/tour/hdmi-saved-code312-firetv.png" alt="Saved HDMI shortcut on Fire TV"></a><br>Saved HDMI shortcut on Fire TV</td>
+</tr></table>
+
 ## Shortcut shelf
 
 Fire TV UI 1.168.0 on Google TV API 34 with the optional App wall layout. [Set up Menu on Home](configuration.md#shortcut-shelf).

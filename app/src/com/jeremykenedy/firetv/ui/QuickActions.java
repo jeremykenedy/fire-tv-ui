@@ -7,6 +7,9 @@ import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.media.tv.TvContract;
+import android.media.tv.TvInputInfo;
+import android.media.tv.TvInputManager;
 import android.provider.Settings;
 import android.text.TextUtils;
 import java.util.ArrayList;
@@ -16,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 
 final class QuickActions {
+    private static final String HDMI = "hdmi:";
+
     private enum Page {
         UPDATES("Updates", UpdatesActivity.class),
         SETUPS("Saved setups", SavedSetupsActivity.class),
@@ -71,7 +76,47 @@ final class QuickActions {
         prefs.edit().putString(id, TextUtils.join("\n", actions)).apply();
     }
 
+    private boolean physicalPort(TvInputInfo info) {
+        return info != null && info.getType() == TvInputInfo.TYPE_HDMI && info.getParentId() == null
+                && !info.isHidden(context) && !info.getId().contains("\n");
+    }
+
+    private TvInputInfo port(String key) {
+        try {
+            TvInputManager manager = context.getSystemService(TvInputManager.class);
+            if (manager == null) return null;
+            TvInputInfo info = manager.getTvInputInfo(key.substring(HDMI.length()));
+            return physicalPort(info) ? info : null;
+        } catch (RuntimeException unavailable) {
+            return null;
+        }
+    }
+
+    List<String> ports() {
+        List<String> keys = new ArrayList<>();
+        try {
+            TvInputManager manager = context.getSystemService(TvInputManager.class);
+            if (manager == null) return keys;
+            for (TvInputInfo info : manager.getTvInputList()) {
+                if (physicalPort(info)) keys.add(HDMI + info.getId());
+            }
+        } catch (RuntimeException unavailable) {
+            keys.clear();
+        }
+        keys.removeAll(selected());
+        java.util.Collections.sort(keys);
+        return keys;
+    }
+
     String label(String key) {
+        if (key.startsWith(HDMI)) {
+            TvInputInfo info = port(key);
+            if (info == null) return "HDMI input";
+            CharSequence label = info.loadLabel(context);
+            String factory = label == null ? "HDMI" : label.toString();
+            String name = InputNames.displayName(context, "tvinput_name:" + factory, factory);
+            return factory.equals(name) ? name : name + " (" + factory + ")";
+        }
         Page page = Page.find(key);
         if (page != null) return page.title;
         if (settings.containsKey(key)) return settings.get(key);
@@ -86,6 +131,13 @@ final class QuickActions {
     boolean open(Activity owner, String key) {
         try {
             Intent intent = resolve(key);
+            if (intent != null && key.startsWith(HDMI)) {
+                if (TvInputs.openFireTv(owner, key.substring(HDMI.length()))) return true;
+                ResolveInfo match = owner.getPackageManager().resolveActivity(intent, PackageManager.MATCH_SYSTEM_ONLY
+                        | PackageManager.MATCH_DEFAULT_ONLY);
+                if (match == null || match.activityInfo == null || !match.activityInfo.exported) return false;
+                intent.setClassName(match.activityInfo.packageName, match.activityInfo.name);
+            }
             if (intent == null) return false;
             if (!AppPin.prompt(owner, intent)) owner.startActivity(intent);
             return true;
@@ -96,6 +148,11 @@ final class QuickActions {
     }
 
     Intent resolve(String key) {
+        if (key.startsWith(HDMI)) {
+            TvInputInfo info = port(key);
+            return info == null ? null : new Intent(Intent.ACTION_VIEW,
+                    TvContract.buildChannelUriForPassthroughInput(info.getId()));
+        }
         Page page = Page.find(key);
         if (page != null) return new Intent(context, page.activity);
         Intent intent;

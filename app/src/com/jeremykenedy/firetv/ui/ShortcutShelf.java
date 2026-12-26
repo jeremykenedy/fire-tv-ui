@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
+import android.media.tv.TvContract;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -126,10 +127,9 @@ final class ShortcutShelf {
         tile.setBackground(surface(0x20ffffff));
         if (key != null) {
             Intent intent = actions.resolve(key);
-            ActivityInfo info = intent == null ? null : intent.resolveActivityInfo(home.getPackageManager(), 0);
-            if (info == null) tile.setText(actions.label(key) + " (unavailable)");
+            if (intent == null) tile.setText(actions.label(key) + " (unavailable)");
             else {
-                Drawable icon = info.loadIcon(home.getPackageManager());
+                Drawable icon = icon(intent);
                 if (icon != null) {
                     icon.setBounds(0, 0, dp(44), dp(44));
                     tile.setCompoundDrawables(null, icon, null, null);
@@ -157,6 +157,14 @@ final class ShortcutShelf {
         size.setMarginEnd(dp(10));
         row.addView(tile, size);
         return tile;
+    }
+
+    private Drawable icon(Intent intent) {
+        if (intent.getData() != null && TvContract.isChannelUriForPassthroughInput(intent.getData())) {
+            return home.getDrawable(android.R.drawable.ic_menu_slideshow);
+        }
+        ActivityInfo info = intent.resolveActivityInfo(home.getPackageManager(), 0);
+        return info == null ? null : info.loadIcon(home.getPackageManager());
     }
 
     private GradientDrawable surface(int color) {

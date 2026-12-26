@@ -248,6 +248,14 @@ The shelf starts off. Enabling it replaces the normal Menu action on Home, inclu
 
 The list and switch stay on this TV. The shelf works independently of Quick Actions widgets, Home and the branded remote buttons. [See the shelf](screenshots.md#shortcut-shelf).
 
+### HDMI shortcuts
+
+Open **Shortcut shelf > Edit shortcuts** or select a Quick Actions widget. Choose **Add HDMI input** and pick a port. Saving leaves the current source alone. Select the saved shortcut to switch. Use **Move shortcut** to put it beside an app or **Remove shortcut** to remove only the link.
+
+The picker appears when the TV exposes a visible HDMI port you have not already added to that list. It excludes secondary device entries and ports hidden by the TV. A Fire TV Stick may have no inputs. A listed port can still have no signal.
+
+The shortcut follows the TV input ID. [Renaming the input](icons.md) changes its displayed name. If the TV stops reporting the port, the shortcut stays in place and shows as unavailable. Changing the list leaves Home, the branded remote buttons and the TV's input configuration alone. [See the picker](screenshots.md#hdmi-shortcuts).
+
 ## Quick Actions
 
 Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app**, **Add TV setting** or **Add launcher setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.

@@ -59,6 +59,9 @@ public final class QuickActionsActivity extends CardActivity {
         addButton(body, button("Add launcher setting", new View.OnClickListener() {
             @Override public void onClick(View view) { choose("Add launcher setting", actions.launcherPages(), false); }
         }));
+        if (!actions.ports().isEmpty()) addButton(body, button("Add HDMI input", new View.OnClickListener() {
+            @Override public void onClick(View view) { choose("Add HDMI input", actions.ports(), false); }
+        }));
         if (selected.size() > 1) addButton(body, button("Move shortcut", new View.OnClickListener() {
             @Override public void onClick(View view) { move(selected); }
         }));
