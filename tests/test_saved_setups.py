@@ -91,6 +91,7 @@ final class DeviceSettings {static android.content.SharedPreferences prefs(andro
             subprocess.run(['javac', '-cp', str(jar), '-d', temp, *files,
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupSettings.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/AppearancePresets.java'),
+                            str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/StatusBarStyle.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/PresetUndo.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/SavedSetupStore.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/ImageBackup.java'),
@@ -101,8 +102,12 @@ final class DeviceSettings {static android.content.SharedPreferences prefs(andro
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/HomeContentOrderRules.java'),
                             str(ROOT / 'app/src/com/jeremykenedy/firetv/ui/InputNameValues.java'),
                             str(ROOT / 'tests/SavedSetupsTest.java'),
-                            str(ROOT / 'tests/AppearancePresetsTest.java')], check=True)
+                            str(ROOT / 'tests/AppearancePresetsTest.java'),
+                            str(ROOT / 'tests/StatusBarStyleTest.java')], check=True)
             subprocess.run(['java', '-cp', temp + os.pathsep + str(jar),
                             'com.jeremykenedy.firetv.ui.SavedSetupsTest', temp], check=True)
             subprocess.run(['java', '-cp', temp + os.pathsep + str(jar),
                             'com.jeremykenedy.firetv.ui.AppearancePresetsTest', temp], check=True)
+
+            subprocess.run(['java', '-cp', temp + os.pathsep + str(jar),
+                            'com.jeremykenedy.firetv.ui.StatusBarStyleTest', temp], check=True)

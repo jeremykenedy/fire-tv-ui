@@ -207,6 +207,23 @@ def patch_video_recovery(class_paths):
     video.write_text(text[:start] + method + text[end:])
 
 
+def patch_status_bar_style(class_paths):
+    settings = class_paths['LQ3/M7;']
+    text = settings.read_text()
+    start = text.index('    const-string v2, "StatusBar_Weather"')
+    end = text.index('    invoke-virtual {v10}, LN/p;->t()LN/o0;', start)
+    weather = replace_once(text[start:end], '    const/4 v8, 0x0',
+        '    new-instance v8, Lcom/jeremykenedy/firetv/ui/CardFocusAction;\n'
+        '    const-string v9, "StatusBar_Style"\n'
+        '    invoke-direct {v8, v13, v9}, Lcom/jeremykenedy/firetv/ui/CardFocusAction;-><init>(Ljava/util/Map;Ljava/lang/String;)V\n'
+        '    const/4 v9, 0x0')
+    anchor = '    invoke-static/range {v0 .. v12}, LA3/a;->A(Ljava/lang/String;ZZZLe0/p;Ln4/a;Ln4/a;Ln4/a;Ln4/a;Ln4/c;LN/p;II)V'
+    weather = replace_once(weather, anchor, anchor + '\n'
+        '    move-object/from16 v0, p1\n'
+        '    invoke-static {v13, v10, v0}, Lcom/jeremykenedy/firetv/ui/StatusBarStyleRow;->draw(Ljava/util/Map;LN/p;Ln4/a;)V')
+    settings.write_text(text[:start] + weather + text[end:])
+
+
 def patch_app_discovery(text):
     # Keep the waiting panel separate from the editor's remembered choices and focus.
     entry = ('    move/from16 v6, p29\n\n    move-object/from16 v5, p51\n\n'
@@ -1589,6 +1606,7 @@ def patch(decoded):
     patch_gradient_preview(class_paths['LQ3/A2;'])
     patch_wallpaper_preview(class_paths)
     patch_video_recovery(class_paths)
+    patch_status_bar_style(class_paths)
 
     project = class_paths['LQ3/F2;']
     text = project.read_text()
@@ -1699,6 +1717,8 @@ def patch(decoded):
     shutil.copy(ROOT / 'app/smali/MenuBackgroundLayer.smali', destination)
     shutil.copy(ROOT / 'app/smali/HomeFade.smali', destination)
     shutil.copy(ROOT / 'app/smali/WallpaperVideoListener.smali', destination)
+    shutil.copy(ROOT / 'app/smali/StatusBarStyleAction.smali', destination)
+    shutil.copy(ROOT / 'app/smali/StatusBarStyleRow.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuOverlayLayer.smali', destination)
     shutil.copy(ROOT / 'app/smali/MenuBackgroundAction.smali', destination)
     shutil.copy(ROOT / 'app/smali/SavedSetupsAction.smali', destination)

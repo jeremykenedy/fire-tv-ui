@@ -683,6 +683,12 @@ The [quick panel](screenshots.md#quick-panel-labels) widens as you increase the 
 
 Some TVs only offer a general settings screen for Network, Sound, Accessibility or Display. Google Home requires a compatible app on the TV. If a shortcut has no available destination, the launcher displays a message.
 
+## Status bar style
+
+Open **Settings > UI settings > Status Bar > Status bar style**. Choose [High contrast dark or High contrast light](screenshots.md#status-bar-styles) and confirm with **Use style**. Both work with the full bar and the minimal clock. Use **Back** or **Cancel** to leave the current colors alone.
+
+**Restore default colors** removes the custom background and text colors, their opacity settings and tint. It keeps the clock format, position, minimal mode, visibility and weather. To fine-tune either color, use the separate background and text/icon color controls.
+
 ## Status bar weather and clock
 
 Open **Settings > UI settings > Status Bar**. Toggle **Use 24-hour clock** to change the time format. The clock follows the TV time zone.

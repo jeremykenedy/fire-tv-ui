@@ -125,6 +125,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 | --- | --- |
 | [![Drizzle and wind in mph](../art/tour/forecast-us-code318-api34.png)](../art/tour/forecast-us-code318-api34.png) | [![Wind in km/h with Refresh selected](../art/tour/forecast-metric-code318-api34.png)](../art/tour/forecast-metric-code318-api34.png) |
 
+## Status bar styles
+
+[Choose a style](configuration.md#status-bar-style) to keep the clock and shortcuts visible against a photo. Both captures show the same wallpaper in Fire TV UI 1.179.0 on Google TV API 34.
+
+| High contrast dark | High contrast light |
+| --- | --- |
+| ![White clock and shortcut icons on a dark bar](../art/tour/status-dark-code325-api34.png) | ![Dark clock and shortcut icons on a light bar](../art/tour/status-light-code325-api34.png) |
+
 ## Quick panel labels
 
 [Open the quick panel](configuration.md#status-bar-shortcuts) from the minimal clock. Fire TV UI 1.178.1 on Google TV API 34 shows the full shortcut labels and date at both sizes.
