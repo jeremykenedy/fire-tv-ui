@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel, panorama=5; public boolean allApps, reduced, widgets; public boolean getBoolean(String key,boolean fallback){return key.equals("enable_widgets")?widgets:key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", style="classic", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("panorama_columns")?panorama:key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("home_layout")?style:key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel, panorama=5, wall=7; public boolean allApps, reduced, widgets; public boolean getBoolean(String key,boolean fallback){return key.equals("enable_widgets")?widgets:key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", style="classic", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("wall_columns")?wall:key.equals("panorama_columns")?panorama:key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("home_layout")?style:key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             config = path / 'android/content/res/Configuration.java'
@@ -185,6 +185,12 @@ public class LauncherLayoutTest {
   if(home.recreates!=10 || LauncherLayout.horizontal() || LauncherLayout.columns(prefs)!=7
       || LauncherLayout.dockInset()!=0 || !LauncherLayout.homeFlag(prefs,"hide_favorites_background",false))
     throw new AssertionError("App wall should show seven columns without a tray");
+  for (int count=5;count<=10;count++) {
+    prefs.wall=count;
+    if(LauncherLayout.columns(prefs)!=count || LauncherLayout.horizontal())throw new AssertionError("App wall lost its own column count");
+  }
+  prefs.wall=11;
+  if(LauncherLayout.columns(prefs)!=7)throw new AssertionError("Invalid App wall size");
   prefs.style="classic";LauncherLayout.resumed(home);
   if(home.recreates!=11 || LauncherLayout.widgetHeight()!=270 || LauncherLayout.columns(prefs)!=8 || LauncherLayout.maximumRows(prefs)!=2
       || !LauncherLayout.homeFlag(prefs,"show_all_apps_button",false) || LauncherLayout.horizontal())

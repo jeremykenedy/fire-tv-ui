@@ -274,6 +274,9 @@ public final class BackupStore {
             if ("panorama_columns".equals(key) && !SavedSetupSettings.validPanoramaColumns(value)) {
                 throw new JSONException("Invalid Panorama row size.");
             }
+            if ("wall_columns".equals(key) && !SavedSetupSettings.validWallColumns(value)) {
+                throw new JSONException("Invalid App wall column count.");
+            }
             if ("home_layout".equals(key) && !SavedSetupSettings.validHomeLayout(value)) {
                 throw new JSONException("Invalid Home layout.");
             }

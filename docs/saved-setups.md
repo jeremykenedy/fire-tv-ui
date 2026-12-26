@@ -12,7 +12,7 @@ The selected setup stays in view after renaming or a screen reload. Deleting it 
 
 Select a saved setup and choose **Apply Home grid only**. [Compare the current and saved grids](screenshots.md#restore-a-home-grid). Press **Apply grid** to return to Home or **Cancel** to keep your current layout.
 
-Classic uses the saved apps per row, scrolling direction and horizontal row limit. Panorama restores its own [row size](screenshots.md#panorama-row-size). Both Panorama and App wall keep the Classic preferences on this TV. If an older setup lacks a setting, the launcher keeps the current value.
+Classic uses the saved apps per row, scrolling direction and horizontal row limit. Panorama restores its own [row size](screenshots.md#panorama-row-size). App wall restores its [column count](screenshots.md#app-wall-columns). Both Panorama and App wall keep the Classic preferences on this TV. If an older setup lacks a setting, the launcher keeps the current value.
 
 The order of your apps, folders, widgets, wallpaper, icons and input names stays the same. An unavailable video wallpaper in the saved setup does not prevent a grid restore. If the saved grid changes while the confirmation is open, reopen the setup to review it.
 

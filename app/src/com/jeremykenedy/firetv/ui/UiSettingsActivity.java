@@ -99,7 +99,8 @@ public final class UiSettingsActivity extends CardActivity {
         body.addView(text("Use Menu on Home for a second row of shortcuts. This replaces the usual Menu action on Home while enabled.", 16, MUTED));
         columns = button("", new View.OnClickListener() {
             @Override public void onClick(View view) {
-                if (LauncherLayout.style(DeviceSettings.prefs(UiSettingsActivity.this)) == 1) choosePanoramaSize();
+                int style = LauncherLayout.style(DeviceSettings.prefs(UiSettingsActivity.this));
+                if (style != 0) chooseLayoutSize(style == 1);
                 else chooseColumns();
             }
         });
@@ -221,7 +222,7 @@ public final class UiSettingsActivity extends CardActivity {
     }
 
     private void chooseLayout() {
-        String[] labels = {"Classic (your settings)", "Panorama (one row along the bottom)", "App wall (seven apps per row)"};
+        String[] labels = {"Classic (your settings)", "Panorama (one row along the bottom)", "App wall (vertical grid)"};
         new AlertDialog.Builder(this).setTitle("Home layout")
                 .setSingleChoiceItems(labels, LauncherLayout.style(DeviceSettings.prefs(this)),
                     new DialogInterface.OnClickListener() {
@@ -274,12 +275,12 @@ public final class UiSettingsActivity extends CardActivity {
         layoutHint.setText(style == 0 ? "Choose the number of apps per row and the scroll direction."
                 : style == 1 ? "Scroll sideways through your apps. Switch to Classic to restore your previous layout."
                 : "Scroll up and down through a compact grid. Classic keeps your original settings.");
-        columns.setVisibility(style == 2 ? View.GONE : View.VISIBLE);
         direction.setVisibility(style == 0 ? View.VISIBLE : View.GONE);
         boolean horizontal = LauncherLayout.horizontal(prefs);
         columns.setText((horizontal ? "Visible apps per row: " : "Apps per row: ") + LauncherLayout.columns(prefs)
                 + (prefs.contains(LauncherLayout.COLUMNS) ? "" : " (Auto / default)"));
         if (style == 1) columns.setText("Visible apps in Panorama: " + LauncherLayout.columns(prefs));
+        if (style == 2) columns.setText("Apps per row in App wall: " + LauncherLayout.columns(prefs));
         direction.setText("App scrolling: " + (horizontal ? "Horizontal" : "Vertical (Default)"));
         int rows = prefs.getInt(LauncherLayout.MAX_ROWS, 0);
         maximumRows.setText("Maximum rows (horizontal): "
@@ -344,14 +345,19 @@ public final class UiSettingsActivity extends CardActivity {
         return true;
     }
 
-    private void choosePanoramaSize() {
-        String[] choices = {"4 (Largest tiles)", "5 (Default)", "6", "7", "8 (Smallest tiles)"};
-        new AlertDialog.Builder(this).setTitle("Visible apps in Panorama")
-                .setSingleChoiceItems(choices, LauncherLayout.columns(DeviceSettings.prefs(this)) - 4,
+    private void chooseLayoutSize(boolean panorama) {
+        String[] choices = panorama
+                ? new String[] {"4 (Largest tiles)", "5 (Default)", "6", "7", "8 (Smallest tiles)"}
+                : new String[] {"5 (Largest tiles)", "6", "7 (Default)", "8", "9", "10 (Smallest tiles)"};
+        final int first = panorama ? 4 : 5;
+        final int defaultSize = panorama ? LauncherLayout.DEFAULT_COLUMNS : LauncherLayout.DEFAULT_WALL;
+        final String key = panorama ? LauncherLayout.PANORAMA : LauncherLayout.WALL;
+        new AlertDialog.Builder(this).setTitle(panorama ? "Visible apps in Panorama" : "Apps per row in App wall")
+                .setSingleChoiceItems(choices, LauncherLayout.columns(DeviceSettings.prefs(this)) - first,
                     new DialogInterface.OnClickListener() {
                         @Override public void onClick(DialogInterface dialog, int which) {
-                            int count = which + 4;
-                            if (saveLayout(LauncherLayout.PANORAMA, count == LauncherLayout.DEFAULT_COLUMNS ? null : count)) {
+                            int count = which + first;
+                            if (saveLayout(key, count == defaultSize ? null : count)) {
                                 dialog.dismiss();
                                 columns.requestFocus();
                             }

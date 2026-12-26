@@ -348,6 +348,17 @@ public class SavedSetupsTest {
         gridExpected.put("home_layout", "classic");
         store.applyGrid(grid, preview);
         check(c.prefs.values.equals(gridExpected), "Classic restores grid only");
+        c.prefs.values.put("home_layout", "wall");
+        c.prefs.values.put("wall_columns", 10);
+        String wall = store.save("Dense", null);
+        c.prefs.values.put("home_layout", "dock");
+        c.prefs.values.put("panorama_columns", 6);
+        c.prefs.values.remove("wall_columns");
+        store.applyGrid(wall, Map.of("home_layout", "wall", "wall_columns", 10));
+        gridExpected.put("home_layout", "wall");
+        gridExpected.put("wall_columns", 10);
+        gridExpected.put("panorama_columns", 6);
+        check(c.prefs.values.equals(gridExpected), "App wall restores its density without changing other layouts");
     }
 
     private static void videoReferences(File directory) throws Exception {

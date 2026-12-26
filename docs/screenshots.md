@@ -115,6 +115,14 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 | --- | --- |
 | ![Apply Home grid only in the saved setup menu](../art/tour/grid-choice-code327-api34.png) | ![Switch from seven across in App wall to five across in Classic](../art/tour/grid-compare-code327-api34.png) |
 
+## App wall columns
+
+Select **Settings > UI settings > Layout and focus > Home layout > App wall**. Under **Apps per row in App wall**, choose five through ten. These Fire TV UI 1.183.0 captures show the same app selected on Google TV API 34.
+
+| Five across | Ten across |
+| --- | --- |
+| ![Pipeworks Dream focused in a five-column grid](../art/tour/wall-five-code330-api34.png) | ![Pipeworks Dream wraps to two lines with ten columns](../art/tour/wall-ten-code330-api34.png) |
+
 ## Panorama row size
 
 Choose **Settings > UI settings > Layout and focus > Home layout > Panorama**. Under **Visible apps in Panorama**, choose four through eight. Both captures show the first app selected on Google TV API 34 with Fire TV UI 1.182.0.

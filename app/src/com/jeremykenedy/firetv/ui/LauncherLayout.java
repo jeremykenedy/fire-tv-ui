@@ -15,6 +15,8 @@ public final class LauncherLayout {
     static final String[] STYLES = {"classic", "dock", "wall"};
     static final String COLUMNS = "apps_per_row";
     static final String PANORAMA = "panorama_columns";
+    static final String WALL = "wall_columns";
+    static final int DEFAULT_WALL = 7;
     static final int DEFAULT_COLUMNS = 5;
     static final int[] PRESETS = {3, 4, 5, 6, 7, 8, 10, 12};
     static final String DIRECTION = "app_scroll_direction";
@@ -108,8 +110,23 @@ public final class LauncherLayout {
             case 1:
                 int count = prefs.getInt(PANORAMA, DEFAULT_COLUMNS);
                 return count >= 4 && count <= 8 ? count : DEFAULT_COLUMNS;
-            case 2: return 7;
+            case 2:
+                int wall = prefs.getInt(WALL, DEFAULT_WALL);
+                return wall >= 5 && wall <= 10 ? wall : DEFAULT_WALL;
             default: return prefs.getInt(key, fallback);
+        }
+    }
+
+    public static int appLabelLines() {
+        return current != null && style(current) == 2 ? 2 : 1;
+    }
+
+    public static int appLabelSize(int size) {
+        if (current == null || style(current) != 2) return size;
+        switch (columns(current)) {
+            case 10: return Math.min(12, size);
+            case 9: return Math.min(14, size);
+            default: return size;
         }
     }
 
@@ -153,7 +170,9 @@ public final class LauncherLayout {
     }
 
     private static String signature(SharedPreferences preferences) {
-        return style(preferences) + ":" + preferences.getInt(PANORAMA, DEFAULT_COLUMNS) + ":" + horizontal(preferences) + ":" + maximumRows(preferences)
+        int style = style(preferences);
+        return style + ":" + (style == 0 ? 0 : columns(preferences))
+                + ":" + horizontal(preferences) + ":" + maximumRows(preferences)
                 + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + settingsFocus();
     }
 

@@ -65,7 +65,7 @@ Open **Settings > UI settings > Layout and focus > Home layout**. Choose a layou
 
 - **Classic** uses your saved column count, scroll direction, row limit and favorites settings. This is the default.
 - **Panorama** places a single app row at the bottom. Choose [Visible apps in Panorama](screenshots.md#panorama-row-size) in Layout and focus to fit four through eight apps across. Four gives you larger tiles. Five is the default. Classic keeps its own column count. With [widgets enabled](screenshots.md#panorama-with-widgets), the row fits beneath them. Scroll left or right to reach all your apps. Press Up through any widgets and select the clock to open the quick panel. Choose the sliders icon for launcher settings.
-- **App wall** fits seven apps per row. Scroll up or down through the grid. Press Up from the first row to reach the status bar.
+- **App wall** starts at seven apps per row. Choose [Apps per row in App wall](screenshots.md#app-wall-columns) for five to ten across. Five gives you the largest tiles and ten shows the most apps. App names can wrap to two lines. For long titles or larger text, choose fewer columns. Scroll up or down through the grid. Press Up from the first row to reach the status bar.
 
 Panorama and App wall hide Watch Next and the All Apps button. They share your app order, folders, wallpaper and focus style. Choose Classic to restore the individual layout controls and their saved values.
 

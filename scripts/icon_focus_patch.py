@@ -34,6 +34,14 @@ def patch_icon_focus(class_paths):
         '    check-cast v5, Landroid/content/Context;\n\n'
         '    invoke-static {v5}, Lcom/jeremykenedy/firetv/ui/IconFocus;->configure(Landroid/content/Context;)V\n'
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocusRevision;->observe()V')
+    method = replace_once(method,
+        '    const/4 v15, 0x1\n\n    move-object/from16 v18, v16\n\n    const/16 v16, 0x0',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->appLabelLines()I\n'
+        '    move-result v15\n\n    move-object/from16 v18, v16\n\n    const/16 v16, 0x0')
+    method = replace_once(method,
+        '    invoke-static/range {v74 .. v74}, Lq0/c;->E(I)J',
+        '    invoke-static/range {v74 .. v74}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->appLabelSize(I)I\n'
+        '    move-result v6\n    invoke-static {v6}, Lq0/c;->E(I)J')
     # Compose remembers the draw lambda across pack changes. Its artwork model
     # must follow the currently rendered tile, including a reused lambda.
     method = replace_once(method,

@@ -27,6 +27,10 @@ final class SavedSetupSettings {
         return value instanceof Integer && (Integer) value >= 4 && (Integer) value <= 8;
     }
 
+    static boolean validWallColumns(Object value) {
+        return value instanceof Integer && (Integer) value >= 5 && (Integer) value <= 10;
+    }
+
     static boolean validHomeLayout(Object value) {
         return "classic".equals(value) || "dock".equals(value) || "wall".equals(value);
     }
@@ -45,7 +49,7 @@ final class SavedSetupSettings {
                 "mini_mode", "minimal_status_bar", "poster_mode", "show_all_apps_button",
                 "text_outside_cards", "tinted_status_bar", "use_24h_clock", "white_border",
                 "menu_animation_frozen", "menu_overlay_frozen");
-        add(result, "Int", "panorama_columns", "wallpaper_idle_seconds", "wallpaper_clock", FeaturedCardSize.CROP_LIMIT, FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
+        add(result, "Int", "wall_columns", "panorama_columns", "wallpaper_idle_seconds", "wallpaper_clock", FeaturedCardSize.CROP_LIMIT, FeaturedCardSize.WIDGET_GAP, "apps_per_row", "app_max_rows", "featured_card_width_dp", "featured_card_height_dp", "featured_rotation_seconds", "icon_radius",
                 "menu_animation_speed", "menu_animation_intensity", "menu_animation_brightness",
                 "icon_focus_background", "icon_focus_border", "icon_focus_growth", "icon_focus_shadow_size", "icon_focus_duration_ms", "icon_focus_border_opacity", "icon_focus_border_width", "menu_overlay_speed",
                 "menu_overlay_intensity", "menu_overlay_opacity");
@@ -180,6 +184,7 @@ final class SavedSetupSettings {
         if ("wallpaper_clock".equals(key) && !validWallpaperClock(value)) throw invalid();
         if ("wallpaper_idle_seconds".equals(key) && !IDLE_TIMES.contains(value)) throw invalid();
         if ("panorama_columns".equals(key) && !validPanoramaColumns(value)) throw invalid();
+        if ("wall_columns".equals(key) && !validWallColumns(value)) throw invalid();
         if ("home_layout".equals(key) && !validHomeLayout(value)) throw invalid();
         if ("app_scroll_direction".equals(key) && !Arrays.asList("vertical", "horizontal").contains(value)) throw invalid();
         if ("menu_transition_style".equals(key) && !Arrays.asList("default", "none", "fade", "slide").contains(value)) throw invalid();
@@ -194,11 +199,11 @@ final class SavedSetupSettings {
     static Map<String, Object> grid(JSONObject snapshot) throws JSONException {
         Map<String, Object> values = validate(snapshot);
         Object layout = values.get("home_layout");
-        if ("dock".equals(layout)) {
-            values.keySet().retainAll(Arrays.asList("home_layout", "panorama_columns"));
+        if ("dock".equals(layout) || "wall".equals(layout)) {
+            String columns = "dock".equals(layout) ? "panorama_columns" : "wall_columns";
+            values.keySet().retainAll(Arrays.asList("home_layout", columns));
             return values;
         }
-        if ("wall".equals(layout)) return java.util.Collections.singletonMap("home_layout", layout);
         values.keySet().retainAll(Arrays.asList("home_layout", "apps_per_row", "app_scroll_direction", "app_max_rows"));
         Integer columns = (Integer) values.get("apps_per_row");
         if (values.isEmpty() || columns != null && (columns < 1 || columns > 20)) throw invalid();

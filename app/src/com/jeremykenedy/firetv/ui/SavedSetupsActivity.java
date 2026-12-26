@@ -189,7 +189,10 @@ public final class SavedSetupsActivity extends CardActivity {
             Object count = values.get(LauncherLayout.PANORAMA);
             return "Panorama, " + (count == null ? LauncherLayout.DEFAULT_COLUMNS : count) + " across";
         }
-        if ("wall".equals(style)) return "App wall, seven across";
+        if ("wall".equals(style)) {
+            Object count = values.get(LauncherLayout.WALL);
+            return "App wall, " + (count == null ? LauncherLayout.DEFAULT_WALL : count) + " across";
+        }
         Object columns = values.get(LauncherLayout.COLUMNS);
         String label = "Classic, " + (columns == null ? LauncherLayout.DEFAULT_COLUMNS : columns) + " across";
         if (!"horizontal".equals(values.get(LauncherLayout.DIRECTION))) return label + ", vertical";
