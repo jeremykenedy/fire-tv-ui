@@ -13,9 +13,13 @@ final class TrackingCode extends View {
     private final Paint ink = new Paint();
 
     TrackingCode(Context context, Delivery delivery) {
+        this(context, delivery.url(), delivery.label() + " tracking link");
+    }
+
+    TrackingCode(Context context, String url, String description) {
         super(context);
-        code = QrCode.encodeText(delivery.url(), QrCode.Ecc.MEDIUM);
-        setContentDescription(delivery.label() + " tracking link");
+        code = QrCode.encodeText(url, QrCode.Ecc.MEDIUM);
+        setContentDescription(description);
         setMinimumHeight(Math.round(264 * getResources().getDisplayMetrics().density));
     }
 

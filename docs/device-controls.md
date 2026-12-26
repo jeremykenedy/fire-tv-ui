@@ -24,7 +24,9 @@ From **Layout and focus**, press **Back** to highlight the same row in UI settin
 
 ## Remote buttons
 
-Open **Settings > Remote controls > Remote buttons**. Use **Learn a button** when you know the printed name, or choose **App button 1** through **App button 4** if you know the slot. The numbers refer to the remote's app keys. Printed names and positions can vary.
+Open **Settings > Remote controls > Remote buttons**. If **Set up app buttons** appears, [check the layout first](screenshots.md#remote-setup-check). Wait until the setup warning clears before pressing a printed key. The QR code opens this guide. It contains no device details and changes no settings.
+
+Use **Learn a button** when you know the printed name, or choose **App button 1** through **App button 4** if you know the slot. The numbers refer to the remote's app keys. Printed names and positions can vary.
 
 <table>
   <tr>
@@ -42,7 +44,7 @@ Fire OS normally opens the factory app before Learn or Test can see the press. T
 adb -s YOUR_TV_IP:5555 shell 'CLASSPATH=$(pm path com.jeremykenedy.firetv.ui | head -1 | cut -d: -f2) app_process /system/bin com.jeremykenedy.firetv.ui.FireRemoteLayout enable'
 ```
 
-Wait for `Fire TV app shortcuts enabled`, then reopen Remote buttons. No computer connection is needed during use. Replace `enable` with `status` to check the layout or `disable` to remove it without deleting your saved assignments. The setup leaves another selected layout in place. If the TV cannot apply the layout or you only see a setup message, do not press a branded key to learn it. The TV can still open its original app.
+Wait for `Fire TV app shortcuts enabled`, then choose **Check again** in Remote buttons. When a supported Amazon remote needs setup, Learn and Test pause for all connected remotes. If the warning remains, use the status command before trying again. No computer connection is needed during use. Replace `enable` with `status` to check the layout or `disable` to remove it without deleting your saved assignments. The setup leaves another selected layout in place. If the TV cannot apply the layout or you only see a setup message, do not press a branded key to learn it. The TV can still open its original app.
 
 ### Choose and check an app
 

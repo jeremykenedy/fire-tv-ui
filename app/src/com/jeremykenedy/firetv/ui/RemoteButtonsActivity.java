@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class RemoteButtonsActivity extends CardActivity {
+    private static final String INTRO = "Learn a shortcut to choose its app, or test a button without making changes.";
     private static final String[] BUTTON_NAMES = {
         "Disney+", "Netflix", "Prime Video", "Hulu", "YouTube", "Amazon Music", "Peacock",
         "Paramount+", "Max", "Other name"
@@ -59,6 +60,10 @@ public final class RemoteButtonsActivity extends CardActivity {
     private long downTime, deadline;
     private final Runnable tick = new Runnable() {
         @Override public void run() {
+            if (needsSetup(fireRemotes())) {
+                render(INTRO);
+                return;
+            }
             long remaining = deadline - SystemClock.elapsedRealtime();
             if (remaining <= 0) {
                 render(pressed == null ? "No supported shortcut received. Try another app button or remote."
@@ -74,7 +79,7 @@ public final class RemoteButtonsActivity extends CardActivity {
         super.onCreate(state);
         title("Remote buttons");
         body = scrollBody();
-        render("Learn a shortcut to choose its app, or test a button without making changes.");
+        render(INTRO);
     }
 
     private void addSlots(InputDevice device, List<RemoteButtons.Button> mappings) {
@@ -99,6 +104,41 @@ public final class RemoteButtonsActivity extends CardActivity {
         }
     }
 
+    private static List<InputDevice> fireRemotes() {
+        List<InputDevice> remotes = new ArrayList<>();
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice device = InputDevice.getDevice(id);
+            if (RemoteButtons.fireRemote(device)) remotes.add(device);
+        }
+        return remotes;
+    }
+
+    private static boolean needsSetup(List<InputDevice> remotes) {
+        for (InputDevice device : remotes) {
+            if (!FireRemoteLayout.active(device)) return true;
+        }
+        return false;
+    }
+
+    private void setupGuide() {
+        String guide = "https://github.com/jeremykenedy/fire-tv-ui/blob/main/docs/device-controls.md#remote-buttons";
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16), dp(8), dp(16), dp(8));
+        row.addView(new TrackingCode(this, guide, "Remote button setup guide"), dp(182), dp(182));
+        TextView help = text("Scan for the setup guide. Use a computer to enable the app buttons with ADB, then check again. Home stays separate.", 16, INK);
+        help.setPadding(dp(16), 0, 0, 0);
+        row.addView(help, new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.addView(row);
+        AlertDialog guideDialog = new AlertDialog.Builder(this).setTitle("Set up the four app buttons")
+                .setView(scroll)
+                .setPositiveButton("Check again", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) { render(INTRO); }
+                }).setNegativeButton("Back", null).show();
+        guideDialog.getButton(AlertDialog.BUTTON_POSITIVE).requestFocus();
+    }
+
     private void render(String message) {
         listening = false;
         handler.removeCallbacks(tick);
@@ -108,23 +148,38 @@ public final class RemoteButtonsActivity extends CardActivity {
         status = text(message, 20, INK);
         status.setPadding(0, 0, 0, dp(14));
         body.addView(status);
-        TextView learn = button("Learn a button", new View.OnClickListener() {
-            @Override public void onClick(View view) { begin(false); }
-        });
-        addButton(body, learn);
-        TextView test = button("Test a button", new View.OnClickListener() {
-            @Override public void onClick(View view) { begin(true); }
-        });
-        addButton(body, test);
+        List<InputDevice> remotes = fireRemotes();
+        boolean setup = needsSetup(remotes);
+        TextView first;
+        if (setup) {
+            status.setText("Fire TV shortcuts need setup. A printed app button can still open its factory app. Wait until setup is complete.");
+            first = button("Set up app buttons", new View.OnClickListener() {
+                @Override public void onClick(View view) { setupGuide(); }
+            });
+            addButton(body, first);
+        } else {
+            if (!remotes.isEmpty() && INTRO.equals(message)) {
+                status.setText("Fire TV shortcuts are ready. Choose a slot below or use Learn to identify a printed button.");
+            }
+            TextView learn = button("Learn a button", new View.OnClickListener() {
+                @Override public void onClick(View view) { begin(false); }
+            });
+            addButton(body, learn);
+            TextView test = button("Test a button", new View.OnClickListener() {
+                @Override public void onClick(View view) { begin(true); }
+            });
+            addButton(body, test);
+            first = testing ? test : learn;
+        }
+        if (setup || remotes.isEmpty() && DeviceSettings.isFireTv(this)) {
+            addButton(body, button("Check again", new View.OnClickListener() {
+                @Override public void onClick(View view) { render(INTRO); }
+            }));
+        }
         List<RemoteButtons.Button> mappings = RemoteButtons.saved(this);
         List<String> active = new ArrayList<>();
-        for (int id : InputDevice.getDeviceIds()) {
-            InputDevice device = InputDevice.getDevice(id);
-            if (!RemoteButtons.fireRemote(device)) continue;
-            if (!FireRemoteLayout.active(device)) {
-                status.setText("Fire TV app buttons need one-time setup. Enable the shortcut layout with ADB before pressing a branded key.");
-                continue;
-            }
+        for (InputDevice device : remotes) {
+            if (!FireRemoteLayout.active(device)) continue;
             active.add(device.getDescriptor());
             addSlots(device, mappings);
         }
@@ -139,12 +194,16 @@ public final class RemoteButtonsActivity extends CardActivity {
                 @Override public void onClick(View view) { restore(null); }
             }));
         }
-        body.addView(text(!active.isEmpty() ? "Use Learn to identify a printed button. Unassigned buttons keep their original action."
+        if (!setup) body.addView(text(!active.isEmpty() ? "Use Learn to identify a printed button. Unassigned buttons keep their original action."
                 : "Other supported remotes work on Fire TV UI Home with menus closed.", 17, MUTED));
-        (testing ? test : learn).requestFocus();
+        first.requestFocus();
     }
 
     private void begin(boolean test) {
+        if (needsSetup(fireRemotes())) {
+            render(INTRO);
+            return;
+        }
         testing = test;
         shortcuts.cancel();
         listening = true;

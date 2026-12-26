@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import time
@@ -23,7 +24,7 @@ class RemoteButtonMenuChecks(unittest.TestCase):
         self.assertEqual(root.find('.//node[@focused="true"]').get('text'), focus)
         self.assertIn(message, ' '.join(node.get('text', '') for node in root.iter('node')))
 
-    def test_listening_cancel_and_timeout(self):
+    def open_remote_buttons(self):
         self.assertTrue(SERIAL.startswith('emulator-'))
         self.assertEqual(self.adb('shell', 'getprop', 'ro.kernel.qemu').strip(), '1')
         self.adb('shell', 'am', 'force-stop', PACKAGE)
@@ -33,6 +34,31 @@ class RemoteButtonMenuChecks(unittest.TestCase):
         self.keys(20, 20, 20, 23)
         self.keys(20, 23)
         self.screen('Learn a button', 'Test a button')
+
+    def test_unconfigured_fire_remote_stops_listening_until_setup_is_checked(self):
+        self.open_remote_buttons()
+        self.keys(23)
+        self.screen('Cancel', 'Next, name the button')
+        remote = {'id': 2, 'command': 'register', 'name': 'Test app shortcuts',
+                  'vid': 0x0171, 'pid': 0x0424, 'bus': 'usb',
+                  'configuration': [{'type': 100, 'data': [1]},
+                                    {'type': 101, 'data': [96, 103, 105, 106, 108, 158, 744, 745, 746, 747]}]}
+        with subprocess.Popen(['adb', '-s', SERIAL, 'shell', 'uinput', '-'],
+                              stdin=subprocess.PIPE, text=True) as driver:
+            driver.stdin.write(json.dumps(remote) + '\n')
+            driver.stdin.flush()
+            time.sleep(2)
+            self.screen('Set up app buttons', 'factory app')
+            self.keys(23)
+            self.screen('Check again', 'Home stays separate')
+            self.keys(4)
+            self.keys(20, 23)
+            self.screen('Set up app buttons', 'Check again')
+        self.keys(20, 23)
+        self.screen('Learn a button', 'Test a button')
+
+    def test_listening_cancel_and_timeout(self):
+        self.open_remote_buttons()
         self.keys(23)
         self.screen('Cancel', 'Next, name the button')
         self.keys(4)

@@ -8,6 +8,18 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Remote setup check
+
+Fire TV UI 1.185.0 checks the four branded app keys before listening. If a supported Amazon remote needs setup, scan the [guide](device-controls.md#remote-buttons) and choose **Check again** after enabling the shortcut layout. The screenshots show a simulated Amazon remote on Google TV API 34.
+
+<table>
+  <tr>
+    <td><img src="../art/tour/remote-check-code332-api34.png" alt="Remote setup required before Learn or Test"><br>Setup required</td>
+    <td><img src="../art/tour/remote-guide-code332-api34.png" alt="Setup guide with Check again focused"><br>Open the guide</td>
+    <td><img src="../art/tour/remote-large-code332-api34.png" alt="Remote guide at twice the standard text size"><br>200% text</td>
+  </tr>
+</table>
+
 ## Update All storage
 
 Open [Update All](updates.md#update-all) to see what will download before you confirm. These captures show the same 11 updates on Google TV API 34 with Fire TV UI 1.184.0.
