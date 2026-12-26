@@ -21,7 +21,13 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 ## Playback capabilities
 
-These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on the API 34 TV emulator. Your TV and audio equipment determine which values appear.
+These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on a physical Fire TV Edition running Fire OS API 30. They show the display mode and available formats Android reports. Confirm actual playback on your receiver.
+
+| Display | Audio | Players |
+| --- | --- | --- |
+| [![Display mode at 3840 by 2160 with four HDR types](../art/tour/playback-display-code308-firetv.png)](../art/tour/playback-display-code308-firetv.png) | [![Speaker formats, sample rates and channel counts](../art/tour/playback-audio-code308-firetv.png)](../art/tour/playback-audio-code308-firetv.png) | [![Fire TV model, firmware build and Kodi checks](../art/tour/playback-players-code308-firetv.png)](../art/tour/playback-players-code308-firetv.png) |
+
+The API 34 TV emulator below supplies fewer values. An empty list means Android did not specify the formats.
 
 | Display | Audio | Players |
 | --- | --- | --- |
