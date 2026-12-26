@@ -115,6 +115,14 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 | --- | --- |
 | ![Apply Home grid only in the saved setup menu](../art/tour/grid-choice-code327-api34.png) | ![Switch from seven across in App wall to five across in Classic](../art/tour/grid-compare-code327-api34.png) |
 
+## Panorama with widgets
+
+Turn on **Settings > UI settings > Widgets > Enable widgets** in [Panorama](configuration.md#layout-and-focus). Press Up from the app row to reach your widgets. Both screenshots show Fire TV UI 1.181.1 on Google TV API 34.
+
+| 1080p with default text | 720p with 200% text |
+| --- | --- |
+| ![Panorama app row below Hourly Forecast](../art/tour/panorama-widgets-code328-api34.png) | ![Large forecast text and the full dock on a smaller screen](../art/tour/panorama-large-code328-api34.png) |
+
 ## Wallpaper weather
 
 [Wallpaper weather](configuration.md#wallpaper-weather) uses your Home forecast. These Google TV API 34 captures show the same photo and clock in Fire TV UI 1.180.0.

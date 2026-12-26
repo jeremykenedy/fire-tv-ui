@@ -118,7 +118,15 @@ public final class LauncherLayout {
     private static float dockPadding;
 
     public static float dockInset() {
-        return current != null && style(current) == 1 ? dockPadding : 0f;
+        if (current == null || style(current) != 1) return 0f;
+        // The widget row already occupies the wallpaper space above the dock.
+        return current.getBoolean("enable_widgets", false) ? 0f : dockPadding;
+    }
+
+    public static float widgetHeight() {
+        if (current == null || style(current) != 1) return 270f;
+        // Leave the dock's focus halo and bottom margin inside the screen.
+        return Math.min(270f, Math.max(156f, dockPadding - 20f));
     }
 
     public static void created(Activity activity) {

@@ -29,6 +29,8 @@ def patch_mixed_home(paths):
     # Both the normal row and the mixed columns use this spacing for stacked widgets.
     anchor = '    invoke-virtual {v12, v14}, LN/p;->X(I)LN/p;'
     spaced = once(original, anchor, anchor + '\n    invoke-static {}, ' + package + 'FeaturedCardSizeRevision;->observe()V')
+    spaced = once(spaced, '    const/16 v15, 0x10e\n\n    int-to-float v15, v15',
+                  '    invoke-static {}, ' + package + 'LauncherLayout;->widgetHeight()F\n    move-result v15')
     spaced = once(spaced, '    const/16 v0, 0x10\n\n    int-to-float v0, v0',
                   '    invoke-static {}, ' + package + 'FeaturedCardSize;->widgetSpacing()F\n    move-result v0')
     for register, args in (('v15', 'v7, v8, v12, v15'), ('v8', 'v9, v15, v12, v8')):

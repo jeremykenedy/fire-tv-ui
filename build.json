@@ -1,8 +1,8 @@
 {
   "name": "Fire TV UI",
   "package": "com.jeremykenedy.firetv.ui",
-  "version": "1.181.0",
-  "version_code": 327,
+  "version": "1.181.1",
+  "version_code": 328,
   "base_sha256": "ac34c0abf1ceee5d5133dc3e99bde9173a00c5a16132852507ed23c0fbd41341",
   "qrcodegen_version": "1.8.0",
   "qrcodegen_sha256": "1d1aef3caea19387e7dd8034835054bab83db57a02b69cfc6dbc849746f0be21",

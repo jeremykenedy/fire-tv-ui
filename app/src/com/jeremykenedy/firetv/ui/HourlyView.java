@@ -16,9 +16,22 @@ final class HourlyView extends StatusWidget {
 
     HourlyView(Context context, String id, boolean airQuality) {
         super(context, 60000);
-        if (!airQuality) setTag(FORECAST);
+        if (!airQuality) {
+            setTag(FORECAST);
+            fit(title, 1);
+            fit(detail, 2);
+        }
         store = new HourlyStore(context, id, airQuality);
         render();
+    }
+
+    private void fit(android.widget.TextView line, int lines) {
+        line.setSingleLine(false);
+        line.setMaxLines(lines);
+        int min = Math.round(12 * getResources().getDisplayMetrics().density);
+        int max = Math.round(line.getTextSize());
+        if (max > min) line.setAutoSizeTextTypeUniformWithConfiguration(
+                min, max, 1, android.util.TypedValue.COMPLEX_UNIT_PX);
     }
 
     @Override void update() {

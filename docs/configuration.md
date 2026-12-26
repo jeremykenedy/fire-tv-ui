@@ -64,7 +64,7 @@ The clock checks for new readings every minute. It hides weather when the widget
 Open **Settings > UI settings > Layout and focus > Home layout**. Choose a layout and press Back to see Home. [Compare the layouts](screenshots.md#home-layouts).
 
 - **Classic** uses your saved column count, scroll direction, row limit and favorites settings. This is the default.
-- **Panorama** places a single row at the bottom. Scroll left or right to reach all your apps. Press Up and select the clock to open the quick panel. Choose the sliders icon for launcher settings.
+- **Panorama** places a single app row at the bottom. With [widgets enabled](screenshots.md#panorama-with-widgets), the row fits beneath them. Scroll left or right to reach all your apps. Press Up through any widgets and select the clock to open the quick panel. Choose the sliders icon for launcher settings.
 - **App wall** fits seven apps per row. Scroll up or down through the grid. Press Up from the first row to reach the status bar.
 
 Panorama and App wall hide Watch Next and the All Apps button. They share your app order, folders, wallpaper and focus style. Choose Classic to restore the individual layout controls and their saved values.
