@@ -34,6 +34,49 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_quick_panel(class_paths):
+    # The original quick panel truncates Preferences and Accessibility in its three-column rows.
+    shortcuts = class_paths['LQ3/M7;']
+    text = replace_once(shortcuts.read_text(),
+        '    const/16 v3, 0x104\n\n    int-to-float v3, v3\n\n'
+        '    invoke-static {v0, v3}, Landroidx/compose/foundation/layout/d;->n(LZ/o;F)LZ/o;',
+        '    invoke-static/range {p14 .. p14}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->quickPanelWidth(Landroid/content/Context;)F\n'
+        '    move-result v3\n\n'
+        '    invoke-static {v0, v3}, Landroidx/compose/foundation/layout/d;->n(LZ/o;F)LZ/o;')
+
+    # Tile captions have their own fixed width independent of the popup.
+    text = replace_once(text,
+        '    if-eqz v10, :cond_e\n\n'
+        '    const/16 v9, 0x56\n\n    int-to-float v9, v9\n\n'
+        '    move-object/from16 v18, v0\n\n    goto :goto_d\n\n'
+        '    :cond_e\n    move-object/from16 v18, v0\n\n'
+        '    const/16 v9, 0x34\n\n    int-to-float v0, v9\n\n'
+        '    move v9, v0\n\n    :goto_d\n',
+        '    move-object/from16 v18, v0\n'
+        '    invoke-static {v10}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->quickTileWidth(Z)F\n'
+        '    move-result v9\n')
+
+    start = text.index('.method public static final A(ILjava/lang/String;Le0/p;')
+    end = text.index('.end method', start)
+    tile = text[start:end]
+    if tile.count('    const/16 v13, 0x34\n') != 2:
+        raise ValueError('Unexpected quick panel icon sizes')
+    tile = tile.replace('    const/16 v13, 0x34\n',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->quickIconSize()I\n'
+        '    move-result v13\n')
+    shortcuts.write_text(text[:start] + tile + text[end:])
+
+    rows = class_paths['LQ3/g7;']
+    text = replace_once(rows.read_text(),
+        '    const/16 v5, 0x14\n\n    int-to-float v5, v5',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->quickPadding()I\n'
+        '    move-result v5\n    int-to-float v5, v5')
+    rows.write_text(replace_once(text,
+        '    const/16 v7, 0xc\n\n    int-to-float v7, v7',
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SystemSettings;->quickRowGap()I\n'
+        '    move-result v7\n    int-to-float v7, v7'))
+
+
 def patch_gradient_preview(action):
     text = replace_once(action.read_text(), '.implements Ln4/a;',
                         '.implements Ln4/a;\n.implements Ljava/lang/Runnable;')
@@ -1565,6 +1608,7 @@ def patch(decoded):
         'invoke-virtual {v1, v2}, ' + start_activity,
         'invoke-static {v1, v2}, ' + settings + 'Landroid/content/Intent;)V'))
 
+    patch_quick_panel(class_paths)
     panel = class_paths['LQ3/i4;']
     text = panel.read_text()
     direct = 'invoke-virtual {v1, v0}, ' + start_activity

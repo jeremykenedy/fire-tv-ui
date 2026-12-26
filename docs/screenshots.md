@@ -125,6 +125,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 | --- | --- |
 | [![Drizzle and wind in mph](../art/tour/forecast-us-code318-api34.png)](../art/tour/forecast-us-code318-api34.png) | [![Wind in km/h with Refresh selected](../art/tour/forecast-metric-code318-api34.png)](../art/tour/forecast-metric-code318-api34.png) |
 
+## Quick panel labels
+
+[Open the quick panel](configuration.md#status-bar-shortcuts) from the minimal clock. Fire TV UI 1.178.1 on Google TV API 34 shows the full shortcut labels and date at both sizes.
+
+| 1080p with default text | 720p with 200% text |
+| --- | --- |
+| ![Full Preferences label with remote focus](../art/tour/quick-panel-code324-api34.png) | ![Full Accessibility label and date on a 720p display](../art/tour/quick-panel-large-code324-api34.png) |
+
 ## Setup health
 
 [Check your setup](device-controls.md#setup-health) in Fire TV UI 1.178.0. These Google TV API 34 examples show different Home destinations and the screensaver permission dialog at 200% text size.

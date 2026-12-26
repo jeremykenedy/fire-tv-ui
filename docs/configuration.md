@@ -679,6 +679,8 @@ Move up to the status bar on Home. Select the network icon for network settings,
 
 To use the quick panel, turn on **Settings > UI settings > Status Bar > Minimal status bar**. Return to Home, move up to the clock and press Select. Use the directional pad to choose a shortcut. Press Back to dismiss the panel. To restore the full bar, open **Preferences > UI settings > Status Bar** and turn off **Minimal status bar**.
 
+The [quick panel](screenshots.md#quick-panel-labels) widens as you increase the TV text size. On shorter displays it uses smaller gaps and icons to keep the bottom row and date visible.
+
 Some TVs only offer a general settings screen for Network, Sound, Accessibility or Display. Google Home requires a compatible app on the TV. If a shortcut has no available destination, the launcher displays a message.
 
 ## Status bar weather and clock
