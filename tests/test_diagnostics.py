@@ -33,7 +33,13 @@ class DiagnosticsChecks(unittest.TestCase):
     def test_report_navigation_save_and_settings_preservation(self):
         before = self.settings()
         self.adb('shell', 'am', 'start', '-W', '-n', 'com.jeremykenedy.firetv.ui/.MainActivity')
-        self.tap('Preferences')
+        if not any(n.get('text') == 'Settings' for n in self.screen().iter('node')):
+            self.tap('Preferences')
+        # Short panels put Advanced below the fold, outside the accessibility tree.
+        for _ in range(12):
+            if any(n.get('text') == 'Advanced' for n in self.screen().iter('node')):
+                break
+            self.adb('shell', 'input', 'keyevent', '20')
         self.tap('Advanced')
         self.tap('Diagnostics')
         if any(n.get('text') == 'Diagnostics' and n.get('focused') == 'true'
@@ -64,6 +70,8 @@ class DiagnosticsChecks(unittest.TestCase):
         name = re.search(r'Saved to TV Downloads/(fire-tv-ui-diagnostics-\d+\.txt)', text).group(1)
         saved = self.adb('shell', 'cat', '/sdcard/Download/' + name)
         self.assertIn('Fire TV UI diagnostics', saved)
+        self.assertIn('Decoders', saved)
+        self.assertIn('HEVC / H.265', saved)
         self.assertIn('This is not a screensaver crash check.', saved)
         self.adb('shell', 'input', 'keyevent', '4')
         self.assertTrue(any(n.get('text') == 'Advanced' for n in self.screen().iter('node')))

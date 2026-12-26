@@ -99,6 +99,12 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 
 ## Video decoders
 
+Fire TV UI 1.173.0 on a Fire TV Edition running Fire OS API 30. This TV lists five hardware Dolby Vision decoders. Its AV1 hardware and software decoders report different frame rates. These readings do not verify playback of a particular file.
+
+| Dolby Vision and HEVC | AV1, VP9 and AVC |
+| --- | --- |
+| [![Five Dolby Vision decoders on Fire TV](../art/tour/decoder-display-code317-firetv.png)](../art/tour/decoder-display-code317-firetv.png) | [![Hardware and software decoder modes on Fire TV](../art/tour/decoder-scroll-code317-firetv.png)](../art/tour/decoder-scroll-code317-firetv.png) |
+
 Fire TV UI 1.173.0 on the Google TV API 34 emulator. The [Decoders tab](device-controls.md#playback-capabilities) lists each implementation separately. Scroll down to compare the two VP9 decoders. The results describe the emulator and will vary on a physical TV.
 
 | Codec list | Additional decoders |
