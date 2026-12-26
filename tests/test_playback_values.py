@@ -25,6 +25,8 @@ public class CheckPlayback {
         assert PlaybackValues.formats(new int[]{ENCODING_E_AC3_JOC, ENCODING_DTS_HD,
                 ENCODING_DOLBY_TRUEHD, 999}, false)
                 .equals("Dolby Digital Plus JOC, DTS-HD, Dolby TrueHD, Format 999");
+        assert PlaybackValues.modes(false, true, false).equals("1080p60 no     4K24 yes     4K60 no");
+        assert PlaybackValues.modes(true, false, true).equals("1080p60 yes     4K24 no     4K60 yes");
         assert PlaybackValues.numbers(new int[]{-1, 0}).equals("Not specified");
         assert PlaybackValues.numbers(new int[]{48000, 44100, 48000}).equals("44100, 48000");
     }

@@ -45,6 +45,7 @@ Home
       │  └─ Layout and focus
       │     ├─ Home layout (Classic, Panorama, App wall)
       │     ├─ Show wallpaper after
+      │     │  └─ Wallpaper clock (when a delay is selected)
       │     ├─ Now Playing strip
       │     └─ Shortcut shelf (Off, Menu on Home, Edit shortcuts)
       │        └─ Add app, TV setting, launcher setting or available HDMI input
@@ -67,8 +68,10 @@ Home
       │  └─ Playback capabilities
       │     ├─ Display
       │     ├─ Audio
-      │     └─ Players
+      │     ├─ Players
+      │     └─ Decoders
       ├─ Updates
+      │  └─ What's new in Fire TV UI
       └─ Network and IP
 ```
 

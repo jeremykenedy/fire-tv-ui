@@ -290,11 +290,14 @@ The optional Amazon Appstore toggle also blocks manual Appstore downloads. Turn 
 
 ## Playback capabilities
 
-Open **Settings > Advanced > Playback capabilities**. Press Left or Right to switch sections, Select to refresh and Back to return. [See the three screens](screenshots.md#playback-capabilities).
+Open **Settings > Advanced > Playback capabilities**. Press Left or Right to switch sections, Up or Down to scroll, Select to refresh and Back to return. [See the screens](screenshots.md#playback-capabilities).
 
 - **Display** shows the current display mode, refresh rates at that resolution and the HDR types Android lists.
 - **Audio** lists available outputs, advertised formats, sample rates and channel counts. Empty lists mean Android supplied no specific values. An available output can be idle.
 - **Players** shows the device model and firmware build. It checks the standard Kodi and [Kodi FEL](https://github.com/signde/xbmc/blob/Piers/docs/README.FireTV-FEL.md) package names independently. An app hidden from the launcher may still be installed.
+- **Decoders** lists [regular video decoders](https://developer.android.com/reference/android/media/MediaCodecList#REGULAR_CODECS) for Dolby Vision, HEVC, AV1, VP9 and AVC. On Android 10 or later, the [decoder type](https://developer.android.com/reference/android/media/MediaCodecInfo#isHardwareAccelerated()) comes from the device when available.
+
+[Compare modes](screenshots.md#video-decoders) for each decoder. **1080p60** means 1920 by 1080 at 60 fps. **4K24** and **4K60** mean 3840 by 2160 at 24 and 60 fps. A yes applies only to the [size and frame rate](https://developer.android.com/reference/android/media/MediaCodecInfo.VideoCapabilities#areSizeAndRateSupported(int,%20int,%20double)) the decoder reports. It does not establish smooth playback, secure playback or support for a specific file. A missing entry means no regular decoder was listed.
 
 To keep a copy, use **Advanced > Diagnostics > Save report on TV**. For a receiver check, start a known title and inspect the format on the receiver. The report cannot establish passthrough, an active Atmos or DTS:X stream, or Dolby Vision enhancement layer decoding. It leaves playback, firmware and system settings alone.
 

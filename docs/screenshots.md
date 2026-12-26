@@ -97,6 +97,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 <td><a href="../art/tour/clock-right-code316-api34.png"><img src="../art/tour/clock-right-code316-api34.png" alt="Time and date on the right"></a><br>Right with date</td>
 </tr></table>
 
+## Video decoders
+
+Fire TV UI 1.173.0 on the Google TV API 34 emulator. The [Decoders tab](device-controls.md#playback-capabilities) lists each implementation separately. Scroll down to compare the two VP9 decoders. The results describe the emulator and will vary on a physical TV.
+
+| Codec list | Additional decoders |
+| --- | --- |
+| [![Dolby Vision, HEVC, AV1 and VP9 on Google TV](../art/tour/decoder-list-code317-api34.png)](../art/tour/decoder-list-code317-api34.png) | [![Different mode reports for the two VP9 implementations](../art/tour/decoder-modes-code317-api34.png)](../art/tour/decoder-modes-code317-api34.png) |
+
 ## Playback capabilities
 
 These 1.165.0 captures show the [playback report](device-controls.md#playback-capabilities) on a physical Fire TV Edition running Fire OS API 30. They show the display mode and available formats Android reports. Confirm actual playback on your receiver.

@@ -3,6 +3,11 @@ package com.jeremykenedy.firetv.ui;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.KeyEvent;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -10,6 +15,9 @@ import android.widget.TextView;
 public final class PlaybackActivity extends CardActivity {
     private LinearLayout body;
     private int selected;
+    private int request;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private Future<?> reading;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -35,6 +43,7 @@ public final class PlaybackActivity extends CardActivity {
             tabs.addView(tab, params);
         }
         body = scrollBody();
+        ((ScrollView) body.getParent()).setFocusable(false);
         tabs.getChildAt(selected).requestFocus();
     }
 
@@ -48,13 +57,51 @@ public final class PlaybackActivity extends CardActivity {
         super.onSaveInstanceState(state);
     }
 
+    @Override protected void onDestroy() {
+        request++;
+        worker.shutdownNow();
+        super.onDestroy();
+    }
+
+    @Override public boolean onKeyDown(int code, KeyEvent event) {
+        if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) {
+            ScrollView scroll = (ScrollView) body.getParent();
+            int amount = scroll.getHeight() / 3;
+            scroll.scrollBy(0, code == KeyEvent.KEYCODE_DPAD_UP ? -amount : amount);
+            return true;
+        }
+        return super.onKeyDown(code, event);
+    }
+
     private void show(int page) {
         selected = page;
         body.removeAllViews();
         TextView heading = text(PlaybackReport.PAGES[page] + "     Press Select to refresh", 16, MUTED);
         heading.setPadding(0, dp(14), 0, dp(10));
         body.addView(heading);
-        for (String row : PlaybackReport.rows(this, page)) {
+        final int current = ++request;
+        if (reading != null) reading.cancel(false);
+        if (page != PlaybackReport.DECODERS) {
+            render(PlaybackReport.rows(this, page));
+            return;
+        }
+        heading.setText("Checking video decoders...");
+        reading = worker.submit(new Runnable() {
+            @Override public void run() {
+                final List<String> rows = PlaybackReport.rows(PlaybackActivity.this, PlaybackReport.DECODERS);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (current != request || isFinishing()) return;
+                        heading.setText("Decoders     Up or Down to scroll     Select to refresh");
+                        render(rows);
+                    }
+                });
+            }
+        });
+    }
+
+    private void render(List<String> rows) {
+        for (String row : rows) {
             int split = row.indexOf('\n');
             if (split >= 0) body.addView(text(row.substring(0, split), 17, INK));
             TextView detail = text(row.substring(split + 1), 16, MUTED);

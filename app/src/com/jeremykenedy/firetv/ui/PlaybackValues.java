@@ -16,6 +16,13 @@ final class PlaybackValues {
         return names.isEmpty() ? "None listed" : String.join(", ", names);
     }
 
+    static String modes(boolean fullHd60, boolean uhd24, boolean uhd60) {
+        StringBuilder result = new StringBuilder("1080p60 ").append(fullHd60 ? "yes" : "no");
+        result.append("     4K24 ").append(uhd24 ? "yes" : "no");
+        result.append("     4K60 ").append(uhd60 ? "yes" : "no");
+        return result.toString();
+    }
+
     static String numbers(int[] values) {
         Set<Integer> unique = new TreeSet<>();
         for (int value : values) if (value > 0) unique.add(value);

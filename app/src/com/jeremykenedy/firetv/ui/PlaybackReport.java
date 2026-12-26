@@ -16,7 +16,8 @@ import java.util.TreeSet;
 final class PlaybackReport {
     private PlaybackReport() {}
 
-    static final String[] PAGES = {"Display", "Audio", "Players"};
+    static final int DECODERS = 3;
+    static final String[] PAGES = {"Display", "Audio", "Players", "Decoders"};
 
     static String snapshot(Activity activity) {
         StringBuilder result = new StringBuilder();
@@ -30,6 +31,7 @@ final class PlaybackReport {
     static List<String> rows(Activity activity, int page) {
         List<String> results = new ArrayList<>();
         try {
+            if (page == DECODERS) return VideoDecoders.rows();
             if (page == 0) {
                 Display display = activity.getWindowManager().getDefaultDisplay();
                 results.add("Current display mode\n" + TvAudio.displayMode(display));
