@@ -11,6 +11,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class LauncherLayout {
+    static final String STYLE = "home_layout";
+    static final String[] STYLES = {"classic", "dock", "wall"};
     static final String COLUMNS = "apps_per_row";
     static final int DEFAULT_COLUMNS = 5;
     static final int[] PRESETS = {3, 4, 5, 6, 7, 8, 10, 12};
@@ -76,12 +78,53 @@ public final class LauncherLayout {
         return columns;
     }
 
+    static int style(SharedPreferences prefs) {
+        return Math.max(0, Arrays.asList(STYLES).indexOf(prefs.getString(STYLE, "classic")));
+    }
+
+    // Only the Home presentation uses overrides. Returning to Classic reveals the saved settings.
+    public static boolean homeFlag(SharedPreferences prefs, String key, boolean fallback) {
+        int style = style(prefs);
+        if (style == 0) return prefs.getBoolean(key, fallback);
+        switch (key) {
+            case "keep_dock_bottom":
+            case "blur_favorites_background":
+            case "minimal_status_bar":
+                return style == 1;
+            case "hide_favorites_background":
+                return style == 2;
+            case "hide_watch_next":
+                return true;
+            case "show_all_apps_button":
+                return false;
+            default:
+                return prefs.getBoolean(key, fallback);
+        }
+    }
+
+    public static int homeColumns(SharedPreferences prefs, String key, int fallback) {
+        switch (style(prefs)) {
+            case 1: return 5;
+            case 2: return 7;
+            default: return prefs.getInt(key, fallback);
+        }
+    }
+
     public static Integer columns(SharedPreferences preferences) {
-        int value = preferences.getInt(COLUMNS, DEFAULT_COLUMNS);
+        int value = homeColumns(preferences, COLUMNS, DEFAULT_COLUMNS);
         return Integer.valueOf(value > 0 && value <= 20 ? value : DEFAULT_COLUMNS);
     }
 
+    private static float dockPadding;
+
+    public static float dockInset() {
+        return current != null && style(current) == 1 ? dockPadding : 0f;
+    }
+
     public static void created(Activity activity) {
+        // Leave room for the status bar, a 16:9 tile row, focus zoom and TV overscan.
+        android.content.res.Configuration screen = activity.getResources().getConfiguration();
+        dockPadding = Math.max(0f, screen.screenHeightDp - screen.screenWidthDp * 9f / 80f - 148f);
         current = DeviceSettings.prefs(activity);
         layouts.put(activity, signature(current));
     }
@@ -94,7 +137,7 @@ public final class LauncherLayout {
     }
 
     private static String signature(SharedPreferences preferences) {
-        return horizontal(preferences) + ":" + maximumRows(preferences)
+        return style(preferences) + ":" + horizontal(preferences) + ":" + maximumRows(preferences)
                 + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + settingsFocus();
     }
 
@@ -124,7 +167,7 @@ public final class LauncherLayout {
     }
 
     static boolean horizontal(SharedPreferences preferences) {
-        return "horizontal".equals(preferences.getString(DIRECTION, "vertical"));
+        return style(preferences) == 1 || (style(preferences) == 0 && "horizontal".equals(preferences.getString(DIRECTION, "vertical")));
     }
 
     public static boolean horizontal() {
@@ -132,7 +175,7 @@ public final class LauncherLayout {
     }
 
     public static boolean expandHomeApps() {
-        return horizontal() && !current.getBoolean("show_all_apps_button", false);
+        return horizontal() && !homeFlag(current, "show_all_apps_button", false);
     }
 
     public static boolean multipleHomeRows() {
@@ -140,6 +183,7 @@ public final class LauncherLayout {
     }
 
     static int maximumRows(SharedPreferences preferences) {
+        if (style(preferences) == 1) return 1;
         int rows = preferences.getInt(MAX_ROWS, 0);
         return rows >= 1 && rows <= 6 ? rows : 1;
     }

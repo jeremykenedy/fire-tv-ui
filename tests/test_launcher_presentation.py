@@ -60,10 +60,13 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel; public boolean allApps, reduced; public boolean getBoolean(String key,boolean fallback){return key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel; public boolean allApps, reduced; public boolean getBoolean(String key,boolean fallback){return key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", style="classic", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("home_layout")?style:key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
-            activity.write_text('package android.app; public class Activity { public int recreates; public void recreate(){recreates++;} }')
+            config = path / 'android/content/res/Configuration.java'
+            config.parent.mkdir()
+            config.write_text('package android.content.res; public class Configuration { public int screenHeightDp=540, screenWidthDp=960; }')
+            activity.write_text('package android.app; public class Activity { public Activity getResources(){return this;} public android.content.res.Configuration getConfiguration(){return new android.content.res.Configuration();} public int recreates; public void recreate(){recreates++;} }')
             settings = path / 'DeviceSettings.java'
             settings.write_text('package com.jeremykenedy.firetv.ui; public class DeviceSettings { public static android.content.SharedPreferences prefs=new android.content.SharedPreferences(); public static android.content.SharedPreferences prefs(android.app.Activity activity){return prefs;} }')
             check = path / 'LauncherLayoutTest.java'
@@ -161,13 +164,27 @@ public class LauncherLayoutTest {
   prefs.panel=0x12121212;LauncherLayout.resumed(home);
   if(home.recreates!=8 || LauncherLayout.settingsFocus()!=0xffffffff || LauncherLayout.settingsBackground()!=0xff3b3b3bL)
     throw new AssertionError("Unknown panel color did not restore standard settings");
+  prefs.style="dock";prefs.allApps=true;LauncherLayout.resumed(home);LauncherLayout.resumed(home);
+  if(home.recreates!=9 || !LauncherLayout.expandHomeApps() || LauncherLayout.maximumRows(prefs)!=1
+      || LauncherLayout.columns(prefs)!=5 || LauncherLayout.dockInset()<=0)
+    throw new AssertionError("Panorama must show all apps along the bottom");
+  prefs.style="wall";LauncherLayout.resumed(home);
+  if(home.recreates!=10 || LauncherLayout.horizontal() || LauncherLayout.columns(prefs)!=7
+      || LauncherLayout.dockInset()!=0 || !LauncherLayout.homeFlag(prefs,"hide_favorites_background",false))
+    throw new AssertionError("App wall should show seven columns without a tray");
+  prefs.style="classic";LauncherLayout.resumed(home);
+  if(home.recreates!=11 || LauncherLayout.columns(prefs)!=8 || LauncherLayout.maximumRows(prefs)!=2
+      || !LauncherLayout.homeFlag(prefs,"show_all_apps_button",false) || LauncherLayout.horizontal())
+    throw new AssertionError("Classic must recover saved preferences");
+  prefs.style="invalid";LauncherLayout.resumed(home);
+  if(home.recreates!=11 || LauncherLayout.columns(prefs)!=8)throw new AssertionError("Unknown layout must use Classic");
   prefs.direction="invalid";if(LauncherLayout.horizontal(prefs))throw new AssertionError("Invalid direction enabled");
   prefs.rows=-1;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Invalid row fallback");
   prefs.rows=7;if(LauncherLayout.maximumRows(prefs)!=1)throw new AssertionError("Excess row fallback");
  }
 }''')
             source = ROOT / 'app/src/com/jeremykenedy/firetv/ui'
-            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(settings), str(check),
+            subprocess.run(['javac', '-d', temp, str(prefs), str(activity), str(config), str(settings), str(check),
                             str(source / 'AppearancePresets.java'), str(source / 'LauncherText.java'),
                             str(source / 'MenuMotionOptions.java'), str(source / 'LauncherLayout.java')], check=True)
             subprocess.run(['java', '-cp', temp, 'com.jeremykenedy.firetv.ui.LauncherLayoutTest'], check=True)

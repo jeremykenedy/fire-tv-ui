@@ -265,6 +265,9 @@ public final class BackupStore {
             if (MenuMotionOptions.SETTING.equals(key) && !MenuMotionOptions.valid(value)) {
                 throw new JSONException("Invalid settings transition style.");
             }
+            if ("home_layout".equals(key) && !SavedSetupSettings.validHomeLayout(value)) {
+                throw new JSONException("Invalid Home layout.");
+            }
             if ("app_scroll_direction".equals(key)
                     && !("vertical".equals(value) || "horizontal".equals(value))) {
                 throw new JSONException("Invalid app scroll direction.");

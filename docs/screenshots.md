@@ -8,6 +8,17 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Home layouts
+
+Open [Home layout](configuration.md#layout-and-focus) to try these options. These captures show Fire TV UI 1.164.0 on the Android TV API 34 emulator. Classic keeps the original layout shown above.
+
+| Panorama | App wall |
+| --- | --- |
+| [![One app row below an open wallpaper area](../art/tour/panorama-code307.png)](../art/tour/panorama-code307.png) | [![Seven columns of apps with the full status bar](../art/tour/app-wall-code307.png)](../art/tour/app-wall-code307.png) |
+| Scroll left and right through one row. | Scroll up and down through a compact grid. |
+
+[View the layout picker](../art/tour/layouts-code307.png)
+
 ## Home and settings
 
 These 1920 × 1080 screenshots show Fire TV UI 1.154.0 on a physical Fire TV. Select an image to open it at full size. [Follow the navigation tree](navigation.md) to find each screen.

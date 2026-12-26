@@ -17,6 +17,8 @@ import android.widget.TextView;
 import java.util.Locale;
 
 public final class UiSettingsActivity extends CardActivity {
+    private static final String[] LAYOUT_NAMES = {"Classic", "Panorama", "App wall"};
+    private TextView layout, layoutHint;
     private TextView columns, direction, maximumRows, transitions, focusStyle, focusBackground, focusBorder, focusGrowth, focusShadow, focusSpeed, borderOpacity, borderWidth;
     private LinearLayout body;
     private static final int[] FOCUS_COLORS = {
@@ -53,7 +55,13 @@ public final class UiSettingsActivity extends CardActivity {
         }
         title("Layout and focus");
         body = scrollBody();
-        body.addView(text("Arrange the apps on Home. Horizontal scrolls sideways; the visible app count controls tile size. Your app order and All apps button choice are preserved.", 18, MUTED));
+        layout = button("", new View.OnClickListener() {
+            @Override public void onClick(View view) { chooseLayout(); }
+        });
+        layout.setTag(LauncherLayout.STYLE);
+        addButton(body, layout);
+        layoutHint = text("", 18, MUTED);
+        body.addView(layoutHint);
         columns = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseColumns(); }
         });
@@ -113,7 +121,7 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, focusBorder);
         addFocusSizes(body);
         refreshFocus();
-        restoreFocus(state, columns);
+        restoreFocus(state, layout);
     }
 
     private String transitionLabel() {
@@ -174,8 +182,28 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, borderWidth);
     }
 
+    private void chooseLayout() {
+        String[] labels = {"Classic (your settings)", "Panorama (one row along the bottom)", "App wall (seven apps per row)"};
+        new AlertDialog.Builder(this).setTitle("Home layout")
+                .setSingleChoiceItems(labels, LauncherLayout.style(DeviceSettings.prefs(this)),
+                    new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface dialog, int which) {
+                            if (!saveLayout(LauncherLayout.STYLE, which == 0 ? null : LauncherLayout.STYLES[which])) return;
+                            dialog.dismiss();
+                            layout.requestFocus();
+                        }
+                    }).setNegativeButton("Cancel", null).show();
+    }
+
     private void refreshColumns() {
         SharedPreferences prefs = DeviceSettings.prefs(this);
+        int style = LauncherLayout.style(prefs);
+        layout.setText("Home layout: " + LAYOUT_NAMES[style]);
+        layoutHint.setText(style == 0 ? "Choose the number of apps per row and the scroll direction."
+                : style == 1 ? "Scroll sideways through your apps. Switch to Classic to restore your previous layout."
+                : "Scroll up and down through a compact grid. Classic keeps your original settings.");
+        columns.setVisibility(style == 0 ? View.VISIBLE : View.GONE);
+        direction.setVisibility(style == 0 ? View.VISIBLE : View.GONE);
         boolean horizontal = LauncherLayout.horizontal(prefs);
         columns.setText((horizontal ? "Visible apps per row: " : "Apps per row: ") + LauncherLayout.columns(prefs)
                 + (prefs.contains(LauncherLayout.COLUMNS) ? "" : " (Auto / default)"));
@@ -183,7 +211,7 @@ public final class UiSettingsActivity extends CardActivity {
         int rows = prefs.getInt(LauncherLayout.MAX_ROWS, 0);
         maximumRows.setText("Maximum rows (horizontal): "
                 + (rows == 0 ? "Auto / default (1)" : LauncherLayout.maximumRows(prefs)));
-        maximumRows.setVisibility(horizontal ? View.VISIBLE : View.GONE);
+        maximumRows.setVisibility(style == 0 && horizontal ? View.VISIBLE : View.GONE);
     }
 
     private void chooseTextSize(final View control, final int percent) {

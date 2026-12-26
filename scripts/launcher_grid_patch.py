@@ -304,6 +304,24 @@ def patch_launcher_grid(paths):
     (destination / 'LauncherAppGrid.smali').write_text(grid)
 
     menu = paths['LQ3/M7;'].read_text()
+    # Resolve presentation flags at the pinned launcher's preference read, before composition.
+    for key, register, fallback in (
+            ('apps_per_row', 'v2', 'v4'), ('hide_watch_next', 'v8', 'v6'),
+            ('keep_dock_bottom', 'v11', 'v6'), ('show_all_apps_button', 'v15', 'v6'),
+            ('minimal_status_bar', 'v5', 'v6'), ('hide_favorites_background', 'v3', 'v6'),
+            ('blur_favorites_background', 'v0', 'v6')):
+        columns = key == 'apps_per_row'
+        prefix = f'    const-string {register}, "{key}"\n\n'
+        if columns:
+            prefix += '    const/4 v4, 0x5\n\n'
+        args = '{v1, ' + register + ', ' + fallback + '}, '
+        result = 'I)I' if columns else 'Z)Z'
+        read = 'getInt' if columns else 'getBoolean'
+        override = 'homeColumns' if columns else 'homeFlag'
+        menu = once(menu, prefix + '    invoke-interface ' + args + 'Landroid/content/SharedPreferences;->'
+                    + read + '(Ljava/lang/String;' + result,
+                    prefix + '    invoke-static ' + args + 'Lcom/jeremykenedy/firetv/ui/LauncherLayout;->'
+                    + override + '(Landroid/content/SharedPreferences;Ljava/lang/String;' + result)
     renderer = method(menu, 'd').replace(' final d(', ' final appGrid(')
     renderer = renderer.replace('LQ3/Z4;', 'Lcom/jeremykenedy/firetv/ui/LauncherAppGrid;')
     renderer = renderer.replace('LQ3/k4;', 'Lcom/jeremykenedy/firetv/ui/LauncherAppGridRecompose;')
@@ -326,6 +344,12 @@ def patch_launcher_grid(paths):
     paths['LQ3/F5;'].write_text(focus)
     home = paths['La/a;'].read_text()
     first = method(home, 'a')
+    padding = ('    invoke-static {v4, v3, v6, v3, v6}, Landroidx/compose/foundation/layout/a;->l(LZ/o;FFFF)LZ/o;\n\n'
+               '    move-result-object v4')
+    first = once(first, padding,
+                 '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->dockInset()F\n'
+                 '    move-result v5\n' + padding.replace('v4, v3, v6,', 'v4, v3, v5,') +
+                 '\n    const/4 v5, 0x0')
     first = once(first,
                  '    invoke-static/range {p0 .. p1}, Lc4/r;->O0(Ljava/lang/Iterable;I)Ljava/util/List;\n\n    move-result-object v4',
                  '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->expandHomeApps()Z\n'

@@ -17,13 +17,17 @@ final class SavedSetupSettings {
 
     private SavedSetupSettings() {}
 
+    static boolean validHomeLayout(Object value) {
+        return "classic".equals(value) || "dock".equals(value) || "wall".equals(value);
+    }
+
     private static Map<String, String> types() {
         Map<String, String> result = new LinkedHashMap<>();
         add(result, "String", "app_order", "app_visibility", "channel_visibility", "custom_gradient",
                 "custom_wallpaper_uri", "custom_video_uri", "display_order", "favorites_bg_mode", "folders",
                 "icon_pack_package", "mode", "size", "status_bar_position", "status_bar_weather_loc",
                 "status_bar_weather_unit", "subreddit_wallpaper_name", "widgets_config",
-                "menu_animation", "menu_transition_style", "app_scroll_direction", "icon_focus_style",
+                "menu_animation", "menu_transition_style", "home_layout", "app_scroll_direction", "icon_focus_style",
                 "menu_background_palette", "menu_overlay", "menu_overlay_palette", "input_names");
         add(result, "Boolean", "blur_favorites_background", "blur_on_scroll", "enable_widgets", "mix_widgets_and_cards", "reserve_card_positions",
                 FeaturedCardSize.FIT, FeaturedCardSize.SMART, "hide_favorites_background", "hide_status_bar_unless_focused",
@@ -163,6 +167,7 @@ final class SavedSetupSettings {
         if ("icon_focus_border_width".equals(key) && ((Integer) value < 1 || (Integer) value > 6)) throw invalid();
         if ("icon_focus_border_opacity".equals(key) && ((Integer) value < 0 || (Integer) value > 100)) throw invalid();
         if ("app_max_rows".equals(key) && ((Integer) value < 0 || (Integer) value > 6)) throw invalid();
+        if ("home_layout".equals(key) && !validHomeLayout(value)) throw invalid();
         if ("app_scroll_direction".equals(key) && !Arrays.asList("vertical", "horizontal").contains(value)) throw invalid();
         if ("menu_transition_style".equals(key) && !Arrays.asList("default", "none", "fade", "slide").contains(value)) throw invalid();
         if ("featured_feed_rotation_seconds".equals(key)) {
