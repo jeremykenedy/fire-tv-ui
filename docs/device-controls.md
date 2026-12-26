@@ -166,7 +166,7 @@ Open **Install screensavers** to add [Glass Cadence](screensaver-previews.md#gla
   <tr><td><img src="../art/screenshots/glass-cadence-firetv-code1-api30.png" alt="Glass Cadence on Fire TV"><br>Glass Cadence</td></tr>
 </table>
 
-Open **Install screensavers** to add [Koi Pond](screensaver-previews.md#koi-pond). For an existing copy, check [Updates](updates.md) for Koi Pond 1.1.0.
+Open **Install screensavers** to add [Koi Pond](screensaver-previews.md#koi-pond). For an existing copy, check [Updates](updates.md) for Koi Pond 1.2.0. You can also [link the pond to a forecast](configuration.md#koi-pond-weather).
 
 Choose **Configure > Browse six live looks** and press Left or Right to [preview each pond](screenshots.md#koi-pond-live-looks). Back leaves the pond unchanged. If the controls disappear, press Select to show them. Press Select again and confirm **Use look** to replace the scene settings and turn off Randomize all.
 

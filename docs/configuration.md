@@ -709,6 +709,16 @@ The widget checks for fresh data hourly while visible. If a refresh fails, **Sav
 
 [Open-Meteo](https://open-meteo.com/en/docs) receives the city search and the selected coordinates. It provides the forecasts and uses [GeoNames](https://www.geonames.org/) for [city search](https://open-meteo.com/en/docs/geocoding-api). The launcher rounds temperatures, converts units and displays times in the selected city’s time zone. Data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [free service](https://open-meteo.com/en/terms) is for noncommercial use and has request limits.
 
+### Koi Pond weather
+
+1. Install or update [Koi Pond](screensaver-previews.md#koi-pond) to 1.2.0 or later. Open its settings on the TV and turn on **Use local weather from Fire TV UI**.
+2. Open the Hourly Forecast widget with the city you want. Choose **Koi Pond weather > Use this forecast**. If the reading is missing, select **Refresh**.
+3. Start a new Koi Pond preview. Daylight and surface conditions follow the selected forecast. The six live looks keep their own settings.
+
+Only one widget supplies observations. The launcher shares the condition code, daylight flag and reading time with Koi Pond on this TV. It omits city names and coordinates. The transfer uses the existing forecast refresh.
+
+To go back to your saved Sky and Surface, open **Koi Pond weather > Stop sharing** and start a new preview. Missing or expired readings also restore those settings. [See the controls and rain preview](screenshots.md#koi-pond-weather)
+
 ## Calendar Agenda
 
 Enable **Settings > UI settings > Widgets**. Select **Add Widget > Calendar Agenda** and open the tile. Choose **Allow calendar access** to request Android read access to calendars on this TV. The picker shows visible calendar names and their accounts. Choose one for this tile. The TV needs a calendar provider and an existing visible calendar. The launcher cannot add or sync an account.

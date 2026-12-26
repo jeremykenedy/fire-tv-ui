@@ -49,7 +49,7 @@ The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.
 
 ## Koi Pond
 
-The sample below shows the original pond. To see all six scenes in motion on your TV, open [Configure](screenshots.md#koi-pond-live-looks) with Koi Pond 1.1.0 installed.
+The sample below shows the original pond. To see all six scenes in motion on your TV, open [Configure](screenshots.md#koi-pond-live-looks) with Koi Pond 1.1.0 or later installed. Version 1.2.0 can also [follow weather from an Hourly Forecast widget](screenshots.md#koi-pond-weather).
 
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |

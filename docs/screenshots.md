@@ -19,6 +19,14 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Koi Pond weather
+
+[Connect a forecast](configuration.md#koi-pond-weather) to change the light and water in Koi Pond. These Google TV API 34 captures show Fire TV UI 1.175.0 with Koi Pond 1.2.0.
+
+| Selected forecast | Preview during drizzle |
+| --- | --- |
+| ![Selected forecast with Use this forecast, Cancel and Stop sharing](../art/tour/pond-source-code320-api34.png) | ![Rain rings among swimming koi during drizzle](../art/tour/pond-rain-code320-api34.png) |
+
 ## Koi Pond live looks
 
 In **Screensavers**, choose **Configure** on the Koi Pond row, then **Browse six live looks**. Use Left or Right to compare scenes. [Apply or undo a look](device-controls.md#screensavers) without changing which screensaver starts when the TV is idle.

@@ -11,6 +11,8 @@ import org.json.JSONObject;
 
 final class HourlyStore {
     static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
+    private final Context context;
+    final String widgetId;
     private final SharedPreferences prefs;
     private final String id;
 
@@ -18,6 +20,8 @@ final class HourlyStore {
 
     HourlyStore(Context context, String id, boolean airQuality) {
         this.airQuality = airQuality;
+        this.context = context.getApplicationContext();
+        widgetId = id;
         prefs = context.getSharedPreferences(airQuality ? "air_quality" : "hourly", Context.MODE_PRIVATE);
         this.id = id + "/";
     }
@@ -34,6 +38,7 @@ final class HourlyStore {
     void choose(JSONObject city) {
         prefs.edit().putString(id + "city", city.toString()).remove(id + "forecast")
                 .remove(id + "updated").remove(id + "failed").apply();
+        if (!airQuality) KoiWeather.cityChanged(context, widgetId);
     }
 
     boolean fahrenheit() {
@@ -112,6 +117,7 @@ final class HourlyStore {
                             if (!HourlyForecast.upcoming(result, Instant.now()).isEmpty()) forecast = result;
                         }
                     } else {
+                        KoiWeather.sync(context, HourlyStore.this);
                         main.post(complete);
                         return;
                     }
@@ -128,6 +134,7 @@ final class HourlyStore {
                                     .putLong(id + "updated", System.currentTimeMillis()).remove(id + "failed");
                             edit.apply();
                         }
+                        KoiWeather.sync(context, HourlyStore.this);
                         complete.run();
                     }
                 });

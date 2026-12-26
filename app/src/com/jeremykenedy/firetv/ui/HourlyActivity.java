@@ -14,6 +14,8 @@ import org.json.JSONObject;
 
 public final class HourlyActivity extends CardActivity implements Runnable {
     private HourlyStore store;
+    private TextView pond;
+    private boolean pondBusy;
     private TextView place, conditions, readings, message, page, search, units, refresh;
     private int offset, searchId, requestId;
     private boolean loading;
@@ -60,6 +62,12 @@ public final class HourlyActivity extends CardActivity implements Runnable {
             @Override public void onClick(View view) { if (!loading) load(true); }
         });
         addButton(body, refresh);
+        if (!store.airQuality) {
+            pond = button("Koi Pond weather", new View.OnClickListener() {
+                @Override public void onClick(View view) { choosePond(); }
+            });
+            addButton(body, pond);
+        }
         render();
         (page.getVisibility() == View.VISIBLE ? page : search).requestFocus();
     }
@@ -91,6 +99,84 @@ public final class HourlyActivity extends CardActivity implements Runnable {
                 if (current != requestId || isFinishing() || isDestroyed()) return;
                 loading = false;
                 render();
+            }
+        });
+    }
+
+    private void choosePond() {
+        if (pondBusy) return;
+        if (store.city() == null) {
+            new AlertDialog.Builder(this).setMessage("Choose a forecast city first.")
+                    .setPositiveButton("Close", null).show();
+            return;
+        }
+        pondBusy = true;
+        pond.setText("Checking Koi Pond...");
+        HourlyStore.WORKER.execute(new Runnable() {
+            @Override public void run() {
+                boolean allowed = false;
+                String problem = null;
+                try { allowed = KoiWeather.enabled(HourlyActivity.this); }
+                catch (Exception unavailable) { problem = unavailable.getMessage(); }
+                final boolean enabled = allowed;
+                final String failure = problem;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        pondBusy = false;
+                        pond.setText("Koi Pond weather");
+                        if (isFinishing() || isDestroyed()) return;
+                        showPond(enabled, failure);
+                    }
+                });
+            }
+        });
+    }
+
+    private void showPond(boolean enabled, String failure) {
+        String source = KoiWeather.source(this);
+        String description = failure != null ? "Koi Pond is unavailable. Install or update the supported release."
+                : !enabled ? "Open Koi Pond and enable Use local weather from Fire TV UI first."
+                : "Share current daylight and weather for " + store.city().label
+                        + ". One forecast can control the pond at a time. Saved pond settings return if readings expire.";
+        if (!source.isEmpty()) description += KoiWeather.selected(this, store.widgetId)
+                ? " This forecast is the selected source." : " Another forecast is currently selected.";
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle("Koi Pond weather")
+                .setMessage(description).setNegativeButton("Cancel", null);
+        if (enabled) dialog.setPositiveButton("Use this forecast", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int which) { changePond(true); }
+        });
+        if (!source.isEmpty()) dialog.setNeutralButton("Stop sharing", new DialogInterface.OnClickListener() {
+            @Override public void onClick(DialogInterface d, int which) { changePond(false); }
+        });
+        dialog.show();
+    }
+
+    private void changePond(final boolean use) {
+        if (!use) KoiWeather.revoke(this);
+        pondBusy = true;
+        pond.setText(use ? "Sharing forecast..." : "Stopping weather sharing...");
+        HourlyStore.WORKER.execute(new Runnable() {
+            @Override public void run() {
+                String result;
+                try {
+                    if (use) result = KoiWeather.use(HourlyActivity.this, store);
+                    else {
+                        result = KoiWeather.stop(HourlyActivity.this);
+                    }
+                } catch (Exception unavailable) {
+                    result = "The pond could not be updated. Refresh this forecast and try again.";
+                }
+                final String message = result;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        pondBusy = false;
+                        pond.setText("Koi Pond weather");
+                        if (isFinishing() || isDestroyed()) return;
+                        new AlertDialog.Builder(HourlyActivity.this).setTitle("Koi Pond weather")
+                                .setMessage(message).setPositiveButton("Close", null).show();
+                        pond.requestFocus();
+                    }
+                });
             }
         });
     }
