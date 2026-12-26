@@ -45,7 +45,8 @@ Home
       │  └─ Layout and focus
       │     ├─ Home layout (Classic, Panorama, App wall)
       │     ├─ Show wallpaper after
-      │     └─ Now Playing strip
+      │     ├─ Now Playing strip
+      │     └─ Shortcut shelf (Off, Menu on Home, Edit shortcuts)
       ├─ Remote controls
       │  ├─ Accessibility Service
       │  └─ Remote buttons

@@ -16,6 +16,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
     private int wakeKey;
     private ValueAnimator fade;
     private TrackStrip tracks;
+    private ShortcutShelf shelf;
 
     boolean sleeping() { return hidden; }
 
@@ -27,7 +28,8 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         int seconds = DeviceSettings.prefs(home).getInt(KEY, 0);
         controls.tracks = TrackStrip.attach(home, controls);
         if (!SavedSetupSettings.IDLE_TIMES.contains(seconds)) seconds = 0;
-        if (seconds == 0 && controls.tracks == null) return;
+        if (ShortcutShelf.enabled(home)) controls.shelf = new ShortcutShelf(home);
+        if (seconds == 0 && controls.tracks == null && controls.shelf == null) return;
         active = controls;
         controls.home = home;
         controls.root = home.getWindow().getDecorView();
@@ -41,6 +43,7 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
         active.root.getViewTreeObserver().removeOnWindowFocusChangeListener(active);
         active.onWindowFocusChanged(false);
         if (active.tracks != null) active.tracks.detach();
+        if (active.shelf != null) active.shelf.dismiss();
         active = null;
     }
 
@@ -102,6 +105,11 @@ public abstract class WallpaperIdle implements Runnable, ViewTreeObserver.OnWind
             controls.wakeKey = asleep && navigation ? code : 0;
         }
         if (controls.tracks != null && controls.tracks.key(event)) return true;
+        if (code == KeyEvent.KEYCODE_MENU && code != controls.wakeKey && controls.shelf != null
+                && activity.hasWindowFocus() && controls.clearHome(activity)) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) controls.shelf.show();
+            return true;
+        }
         if (code == 0 || code != controls.wakeKey) return false;
         if (event.getAction() == KeyEvent.ACTION_UP) controls.wakeKey = 0;
         return true;

@@ -1,5 +1,6 @@
 package com.jeremykenedy.firetv.ui;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -79,6 +80,18 @@ final class QuickActions {
             return pm.getApplicationLabel(pm.getApplicationInfo(key, 0)).toString();
         } catch (PackageManager.NameNotFoundException missing) {
             return key;
+        }
+    }
+
+    boolean open(Activity owner, String key) {
+        try {
+            Intent intent = resolve(key);
+            if (intent == null) return false;
+            if (!AppPin.prompt(owner, intent)) owner.startActivity(intent);
+            return true;
+        } catch (RuntimeException unavailable) {
+            // A package can disappear between resolution and launch.
+            return false;
         }
     }
 

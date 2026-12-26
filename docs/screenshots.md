@@ -19,6 +19,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Shortcut shelf
+
+Fire TV UI 1.168.0 on Google TV API 34 with the optional App wall layout. [Set up Menu on Home](configuration.md#shortcut-shelf).
+
+<table><tr>
+<td><a href="../art/tour/shelf-options-code311-api34.png"><img src="../art/tour/shelf-options-code311-api34.png" alt="Shortcut shelf choices"></a><br>Shortcut shelf choices</td>
+<td><a href="../art/tour/shelf-home-code311-api34.png"><img src="../art/tour/shelf-home-code311-api34.png" alt="Apps and settings on the shortcut shelf"></a><br>Apps and settings on the shortcut shelf</td>
+<td><a href="../art/tour/shelf-move-code311-api34.png"><img src="../art/tour/shelf-move-code311-api34.png" alt="Moving Network settings to a new position"></a><br>Moving Network settings to a new position</td>
+</tr></table>
+
 ## Now Playing strip
 
 Fire TV UI 1.167.0 on Google TV API 34 using a local test media session. [Choose a mode](configuration.md#now-playing-strip).

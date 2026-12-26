@@ -237,6 +237,17 @@ Select a running timer to pause or reset it. Resume continues from the remaining
 
 **Sound** switches between **Silent** and **Chime**. The optional chime uses media volume when the timer finishes on Home or in its panel. The timer counts elapsed time during standby. It does not wake the TV, play an alarm in another app or sound later when you return. The Timer widget is separate from the TV sleep timer.
 
+## Shortcut shelf
+
+1. Open **Settings > UI settings > Layout and focus > Shortcut shelf**. Choose **Menu on Home**. If the shelf is empty, the editor opens.
+2. Add apps, TV settings or launcher pages. Each selection adds one shortcut without opening it. Press Back to return to Home.
+3. Press **Menu** on Home. Move left or right, then press Select to open a shortcut. Back closes the shelf. A locked app still asks for its app PIN.
+4. Choose **Edit shortcuts** at the end of the row or in the original setting. Use **Move shortcut**, select the item and choose its new position. Press Back in either picker to cancel. **Remove shortcut** removes only the link.
+
+The shelf starts off. Enabling it replaces the normal Menu action on Home, including the featured card menu. Choose **Off** to restore that behavior without losing the list. While wallpaper mode hides the controls, the first press only wakes them. This requires a remote that sends Menu to the launcher.
+
+The list and switch stay on this TV. The shelf works independently of Quick Actions widgets, Home and the branded remote buttons. [See the shelf](screenshots.md#shortcut-shelf).
+
 ## Quick Actions
 
 Enable **Settings > UI settings > Widgets** and choose **Add Widget > Quick Actions** on Home. Select either size. Select the tile and choose **Add app**, **Add TV setting** or **Add launcher setting**. Choosing an entry saves it without opening it. Press Back to cancel the picker.

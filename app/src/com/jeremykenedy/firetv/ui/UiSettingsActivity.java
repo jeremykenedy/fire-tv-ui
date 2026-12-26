@@ -76,6 +76,12 @@ public final class UiSettingsActivity extends CardActivity {
         tracks.setTag("track_strip");
         addButton(body, tracks);
         body.addView(text("Show each new track briefly on Home. Optionally use Rewind and Fast Forward for previous and next. Requires notification access and standard widget privacy.", 16, MUTED));
+        TextView shelf = button(ShortcutShelf.label(this), new View.OnClickListener() {
+            @Override public void onClick(View view) { ShortcutShelf.choose(UiSettingsActivity.this, (TextView) view); }
+        });
+        shelf.setTag(ShortcutShelf.ID);
+        addButton(body, shelf);
+        body.addView(text("Use Menu on Home for a second row of shortcuts. This replaces the usual Menu action on Home while enabled.", 16, MUTED));
         columns = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseColumns(); }
         });

@@ -2,7 +2,6 @@ package com.jeremykenedy.firetv.ui;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -20,7 +19,7 @@ public final class QuickActionsActivity extends CardActivity {
         String id = getIntent().getStringExtra("widget");
         if (id == null) { finish(); return; }
         actions = new QuickActions(this, id);
-        title("Quick Actions");
+        title(ShortcutShelf.ID.equals(id) ? "Edit shortcut shelf" : "Quick Actions");
         message = text("", 17, MUTED);
         message.setPadding(0, 0, 0, dp(10));
         card.addView(message);
@@ -60,10 +59,39 @@ public final class QuickActionsActivity extends CardActivity {
         addButton(body, button("Add launcher setting", new View.OnClickListener() {
             @Override public void onClick(View view) { choose("Add launcher setting", actions.launcherPages(), false); }
         }));
+        if (selected.size() > 1) addButton(body, button("Move shortcut", new View.OnClickListener() {
+            @Override public void onClick(View view) { move(selected); }
+        }));
         if (!selected.isEmpty()) addButton(body, button("Remove shortcut", new View.OnClickListener() {
             @Override public void onClick(View view) { choose("Remove shortcut", actions.selected(), true); }
         }));
         (focus == null ? body.getChildAt(0) : focus).requestFocus();
+    }
+
+    private void move(final List<String> keys) {
+        final String[] labels = new String[keys.size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = actions.label(keys.get(i));
+        AlertDialog picker = new AlertDialog.Builder(this).setTitle("Move shortcut")
+                .setItems(labels, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, final int from) {
+                        String[] positions = new String[labels.length];
+                        for (int i = 0; i < labels.length; i++) positions[i] = (i + 1) + ". " + labels[i];
+                        AlertDialog target = new AlertDialog.Builder(QuickActionsActivity.this)
+                                .setTitle("New position for " + labels[from])
+                                .setSingleChoiceItems(positions, from, new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface choice, int to) {
+                                        choice.dismiss();
+                                        last = keys.remove(from);
+                                        keys.add(to, last);
+                                        actions.save(keys);
+                                        render();
+                                        message.setText(labels[from] + " is in position " + (to + 1));
+                                    }
+                                }).show();
+                        RemotePaging.enable(target);
+                    }
+                }).show();
+        RemotePaging.enable(picker);
     }
 
     private void choose(String title, final List<String> options, final boolean remove) {
@@ -90,15 +118,8 @@ public final class QuickActionsActivity extends CardActivity {
 
     private void open(String key) {
         last = key;
-        try {
-            Intent intent = actions.resolve(key);
-            if (intent != null) {
-                if (!AppPin.prompt(this, intent)) startActivity(intent);
-                return;
-            }
-        } catch (RuntimeException unavailable) {
-            // The target can disappear between resolution and launch.
+        if (!actions.open(this, key)) {
+            message.setText("Shortcut unavailable. Remove it or check the app in TV settings.");
         }
-        message.setText("Shortcut unavailable. Remove it or check the app in TV settings.");
     }
 }
