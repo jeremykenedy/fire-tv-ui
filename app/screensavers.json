@@ -742,5 +742,18 @@
     "bytes": 74661,
     "preview": "com.jeremykenedy.glasscadence/.PreviewActivity",
     "description": "Watch waves roll across a skyline of luminous glass."
+  },
+  {
+    "id": "koi-pond",
+    "name": "Koi Pond",
+    "package": "com.jeremykenedy.koipond",
+    "dream": "com.jeremykenedy.koipond/.PondDreamService",
+    "repo": "jeremykenedy/koi-pond",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.0.0/koi-pond.apk",
+    "sha256": "f102ec715ebd0bde649b34c2ee6a59764441fe659aaeaa6b175a30f92bb5c85c",
+    "bytes": 1193311,
+    "preview": "com.jeremykenedy.koipond/.PreviewActivity",
+    "description": "Watch individual koi swim below lotus flowers and send ripples across the pond."
   }
 ]

@@ -166,6 +166,12 @@ Open **Install screensavers** to add [Glass Cadence](screensaver-previews.md#gla
   <tr><td><img src="../art/screenshots/glass-cadence-firetv-code1-api30.png" alt="Glass Cadence on Fire TV"><br>Glass Cadence</td></tr>
 </table>
 
+Open **Install screensavers** to add [Koi Pond](screensaver-previews.md#koi-pond). In **Configure**, choose fish size, colors, feeding, weather, ripples and lighting.
+
+<table>
+  <tr><td><img src="../art/screenshots/koi-pond-firetv-code1-api30.png" alt="Koi Pond on Fire TV"><br>Koi Pond</td></tr>
+</table>
+
 Choose [Lagoon Glass, Ion Vault, Harbor Lights or Ember Bed](screensaver-previews.md#water-metal-and-fire) from **Install screensavers**. Use **Preview** to try each scene.
 
 <table>

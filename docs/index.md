@@ -20,6 +20,8 @@
 
 ## Release notes
 
+- [Fire TV UI 1.163.0 Koi Pond](releases/v1.163.0.md)
+
 - [Fire TV UI 1.162.0 Glass Cadence](releases/v1.162.0.md)
 
 - [Fire TV UI 1.161.0 Cobalt Dust](releases/v1.161.0.md)

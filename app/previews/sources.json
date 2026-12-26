@@ -278,6 +278,15 @@
     "source_sha256": "c5d03659c63a1926b481b202e3f91cb2c87f1c4a06be57dc528825145b90c963",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/jellyfish-tides/v1.0.0/art/screenshots/preview-firetv.png"
   },
+  "com.jeremykenedy.koipond/com.jeremykenedy.koipond.PondDreamService": {
+    "capture_note": "Koi Pond 1.0.0 on a physical Fire TV AFTDEC012E API 30. Captured at 1920x1080 using the default settings. The render surface is limited to 1600 pixels on the long edge.",
+    "captured_on": "2026-12-26",
+    "preview_sha256": "f0442e0fda1fe0fb3721f2385cccfe6f48ef006e292b0ba6f31f602730a9caaa",
+    "source_file": "art/screenshots/koi-pond-firetv-code1-api30.png",
+    "source_project": "jeremykenedy/koi-pond",
+    "source_sha256": "138bd4f5e6f4ae76e701c0152cc0d0c5ac654af60af63ce894db4bde026d7c56",
+    "source_url": "https://raw.githubusercontent.com/jeremykenedy/koi-pond/v1.0.0/art/screenshots/preview-firetv.png"
+  },
   "com.jeremykenedy.lagoonglass/com.jeremykenedy.lagoonglass.LagoonDreamService": {
     "capture_note": "Lagoon Glass 1.0.0 on a physical Fire TV AFTDEC012E API 30. The TV scales the 1280x720 render to 1920x1080.",
     "captured_on": "2026-12-24",
