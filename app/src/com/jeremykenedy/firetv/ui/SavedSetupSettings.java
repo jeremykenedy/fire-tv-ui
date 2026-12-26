@@ -186,6 +186,18 @@ final class SavedSetupSettings {
         return value;
     }
 
+    static Map<String, Object> grid(JSONObject snapshot) throws JSONException {
+        Map<String, Object> values = validate(snapshot);
+        Object layout = values.get("home_layout");
+        if ("dock".equals(layout) || "wall".equals(layout)) {
+            return java.util.Collections.singletonMap("home_layout", layout);
+        }
+        values.keySet().retainAll(Arrays.asList("home_layout", "apps_per_row", "app_scroll_direction", "app_max_rows"));
+        Integer columns = (Integer) values.get("apps_per_row");
+        if (values.isEmpty() || columns != null && (columns < 1 || columns > 20)) throw invalid();
+        return values;
+    }
+
     static Map<String, Object> appearance(JSONObject snapshot) throws JSONException {
         Map<String, Object> result = validate(snapshot);
         result.keySet().retainAll(Arrays.asList(

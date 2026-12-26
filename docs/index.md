@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.181.0 Restore a saved Home grid](releases/v1.181.0.md)
 - [Fire TV UI 1.180.0 Wallpaper weather](releases/v1.180.0.md)
 - [Fire TV UI 1.179.0 Status bar contrast](releases/v1.179.0.md)
 - [Fire TV UI 1.178.1 Readable quick panel labels](releases/v1.178.1.md)

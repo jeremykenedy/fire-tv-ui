@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.180.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.180.0) | [Upgrade guide](docs/releases/v1.180.0.md)
+[Download Fire TV UI 1.181.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.181.0) | [Upgrade guide](docs/releases/v1.181.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -118,7 +118,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Text size | Follow the TV or select 100%, 115%, 130%, 150% or 200% for Fire TV UI. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | Reduce motion | Keep Settings rows still as focus moves. Pause backgrounds, overlays, settings transitions and app focus animation together. | [Reduce motion](docs/backgrounds-and-overlays.md#reduce-motion) |
 | Appearance presets | Match Home and Settings with Dusk or Ember, or use their menu colors alone. Undo a preset even after restarting. | [Appearance presets](docs/backgrounds-and-overlays.md#appearance-presets) |
-| Saved setups | Save named layouts or reuse just the background, overlay, Settings colors and app focus without moving your apps. | [Saved setups](docs/saved-setups.md) |
+| Saved setups | [Compare and restore just the Home grid](docs/saved-setups.md#apply-home-grid-only) or reuse the background, overlay, Settings colors and app focus without moving your apps. | [Saved setups](docs/saved-setups.md) |
 | Now Playing | Show new tracks on Home and optionally use Rewind and Fast Forward to skip tracks. | [Now Playing](docs/configuration.md#now-playing) |
 | Countdown | Count down to a named event in the time zone where you set it up. | [Countdown](docs/configuration.md#countdown) |
 | World Clock | Show the local time and date in different cities side by side. | [World Clock](docs/configuration.md#world-clock) |

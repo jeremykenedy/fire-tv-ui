@@ -107,6 +107,14 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 <td><a href="../art/tour/wallpaper-idle-code309.png"><img src="../art/tour/wallpaper-idle-code309.png" alt="Custom image with controls hidden"></a><br>Custom image with controls hidden</td>
 </tr></table>
 
+## Restore a Home grid
+
+[Saved setups](saved-setups.md#apply-home-grid-only) lets you compare the grids before switching. Fire TV UI 1.181.0 on Google TV API 34.
+
+| Choose the restore scope | Compare both grids |
+| --- | --- |
+| ![Apply Home grid only in the saved setup menu](../art/tour/grid-choice-code327-api34.png) | ![Switch from seven across in App wall to five across in Classic](../art/tour/grid-compare-code327-api34.png) |
+
 ## Wallpaper weather
 
 [Wallpaper weather](configuration.md#wallpaper-weather) uses your Home forecast. These Google TV API 34 captures show the same photo and clock in Fire TV UI 1.180.0.

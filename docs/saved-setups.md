@@ -8,6 +8,14 @@ Press Back to return to Theme and wallpaper. If you reopen Saved setups before l
 
 The selected setup stays in view after renaming or a screen reload. Deleting it moves focus to the next setup, or the previous setup at the end of the list. If the list cannot load, choose **Retry loading saved setups**. An empty list keeps **Save current setup** selected.
 
+## Apply Home grid only
+
+Select a saved setup and choose **Apply Home grid only**. [Compare the current and saved grids](screenshots.md#restore-a-home-grid). Press **Apply grid** to return to Home or **Cancel** to keep your current layout.
+
+Classic uses the saved apps per row, scrolling direction and horizontal row limit. Panorama and App wall switch the layout while preserving the Classic preferences on this TV. If an older setup lacks a setting, the launcher keeps the current value.
+
+The order of your apps, folders, widgets, wallpaper, icons and input names stays the same. An unavailable video wallpaper in the saved setup does not prevent a grid restore. If the saved grid changes while the confirmation is open, reopen the setup to review it.
+
 ## Apply appearance only
 
 Select a setup, choose **Apply appearance only**, then **Apply**. For example, you can reuse the look you saved with four columns and keep the six columns you use now. Press Back at the confirmation to leave everything as it was.

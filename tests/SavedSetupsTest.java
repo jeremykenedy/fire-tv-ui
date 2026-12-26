@@ -241,6 +241,11 @@ public class SavedSetupsTest {
         check(sizes.prefs.values.get(FeaturedCardSize.WIDTH).equals(600) && sizes.prefs.values.get(FeaturedCardSize.HEIGHT).equals(300), "setup restores paired custom size");
         JSONObject older = new JSONObject().put("keys", new JSONArray().put("apps_per_row"))
                 .put("values", new JSONObject().put("apps_per_row", 7));
+        check(SavedSetupSettings.grid(older).equals(Collections.singletonMap("apps_per_row", 7)),
+                "older grid leaves absent direction, layout and row limit alone");
+        older.getJSONObject("values").put("apps_per_row", 999);
+        rejects(() -> SavedSetupSettings.grid(older), "invalid column count");
+        older.getJSONObject("values").put("apps_per_row", 7);
         SavedSetupSettings.apply(sizes.prefs, SavedSetupSettings.toApply(older, sizes.prefs.getAll(), true));
         check(Integer.valueOf(7).equals(sizes.prefs.values.get("apps_per_row"))
                 && Integer.valueOf(600).equals(sizes.prefs.values.get(FeaturedCardSize.WIDTH))
@@ -257,6 +262,7 @@ public class SavedSetupsTest {
             check(beforeSize.equals(sizes.prefs.values), "malformed setup cannot partially apply");
         }
         inactiveWallpapers(new File(args[0], "inactive-wallpaper-data"));
+        homeGrid(new File(args[0], "home-grid-data"));
         videoReferences(new File(args[0], "video-data"));
         System.out.println("Saved setups: "+checks+" checks passed");
     }
@@ -308,6 +314,36 @@ public class SavedSetupsTest {
         check(c.prefs.values.get("custom_wallpaper_uri").equals(Uri.fromFile(dormant).toString()), "older inactive missing asset remains restorable without rewriting its URI");
         c.prefs.values.put("app_visibility", new JSONObject().put("app.one",new JSONObject().put("customIconUri",missing)).toString());
         rejects(() -> store.save("Missing icon",null), "inactive wallpaper does not bypass custom icon validation");
+    }
+
+    private static void homeGrid(File directory) throws Exception {
+        Context c = new Context(directory);
+        SavedSetupStore store = new SavedSetupStore(c);
+        c.prefs.values.put("widgets_config", "saved widgets");
+        c.prefs.values.put("app_order", "saved apps");
+        c.prefs.values.put("home_layout", "dock");
+        String dock = store.save("Panorama", null);
+        c.prefs.values.put("home_layout", "classic");
+        c.prefs.values.put("apps_per_row", 8);
+        c.prefs.values.put("app_scroll_direction", "horizontal");
+        c.prefs.values.put("app_max_rows", 3);
+        String grid = store.save("Three rows", null);
+        c.prefs.values.put("app_order", "reordered");
+        c.prefs.values.put("widgets_config", "updated widgets");
+        Map<String, Object> gridExpected = new LinkedHashMap<>(c.prefs.values);
+        store.applyGrid(dock, Collections.singletonMap("home_layout", "dock"));
+        gridExpected.put("home_layout", "dock");
+        check(c.prefs.values.equals(gridExpected), "Panorama preserves Classic grid and current settings");
+        Map<String, Object> preview = SavedSetupSettings.grid(store.list().stream()
+                .filter(item -> grid.equals(item.optString("id"))).findFirst().get().getJSONObject("settings"));
+        rejects(() -> store.applyGrid(dock, preview), "grid must still match preview");
+        check(c.prefs.values.equals(gridExpected), "stale preview leaves preferences alone");
+        c.prefs.values.remove("app_max_rows");
+        c.prefs.values.put("apps_per_row", 4);
+        c.prefs.values.remove("app_scroll_direction");
+        gridExpected.put("home_layout", "classic");
+        store.applyGrid(grid, preview);
+        check(c.prefs.values.equals(gridExpected), "Classic restores grid only");
     }
 
     private static void videoReferences(File directory) throws Exception {

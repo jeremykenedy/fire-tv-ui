@@ -99,6 +99,14 @@ final class SavedSetupStore {
         return items.getJSONObject(index).getJSONObject("settings");
     }
 
+    void applyGrid(String id, Map<String, Object> preview) throws Exception {
+        synchronized (LOCK) {
+            Map<String, Object> grid = SavedSetupSettings.grid(settings(id));
+            if (!grid.equals(preview)) throw new IOException("This setup changed. Reopen it and check the grid again.");
+            SavedSetupSettings.apply(DeviceSettings.prefs(context), grid);
+        }
+    }
+
     void applyAppearance(String id) throws Exception {
         synchronized (LOCK) {
             SavedSetupSettings.apply(DeviceSettings.prefs(context), SavedSetupSettings.appearance(settings(id)));

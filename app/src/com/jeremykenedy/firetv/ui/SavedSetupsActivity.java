@@ -14,6 +14,8 @@ import org.json.JSONObject;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -128,7 +130,7 @@ public final class SavedSetupsActivity extends CardActivity {
         rememberFocus();
         final String id = item.optString("id");
         new AlertDialog.Builder(this).setTitle(item.optString("name"))
-                .setItems(new String[]{"Apply setup", "Apply appearance only", "Rename", "Update with current setup", "Delete"}, new DialogInterface.OnClickListener() {
+                .setItems(new String[]{"Apply setup", "Apply appearance only", "Apply Home grid only", "Rename", "Update with current setup", "Delete"}, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int selected) {
                         if (selected == 0) applyDialog(item);
                         else if (selected == 1) confirm("Apply appearance from " + item.optString("name") + "?",
@@ -139,8 +141,9 @@ public final class SavedSetupsActivity extends CardActivity {
                                         return returnHome(id);
                                     }
                                 });
-                        else if (selected == 2) nameDialog(item, true);
-                        else if (selected == 3) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", "Updating saved setup...", new Job() {
+                        else if (selected == 2) gridDialog(item);
+                        else if (selected == 3) nameDialog(item, true);
+                        else if (selected == 4) confirm("Update saved setup?", "Replace this saved setup with your current UI settings?", "Update", "Updating saved setup...", new Job() {
                             public Runnable run() throws Exception {
                                 store.save(item.getString("name"), id);
                                 return new Runnable() { public void run() { load(id); } };
@@ -178,6 +181,40 @@ public final class SavedSetupsActivity extends CardActivity {
         } });
         dialog.show();
         input.requestFocus();
+    }
+
+    private static String gridLabel(Map<String, ?> values) {
+        Object style = values.get(LauncherLayout.STYLE);
+        if ("dock".equals(style)) return "Panorama, one horizontal row";
+        if ("wall".equals(style)) return "App wall, seven across";
+        Object columns = values.get(LauncherLayout.COLUMNS);
+        String label = "Classic, " + (columns == null ? LauncherLayout.DEFAULT_COLUMNS : columns) + " across";
+        if (!"horizontal".equals(values.get(LauncherLayout.DIRECTION))) return label + ", vertical";
+        Object rows = values.get(LauncherLayout.MAX_ROWS);
+        int limit = rows instanceof Integer ? Math.max(1, (Integer) rows) : 1;
+        return label + ", horizontal, " + limit + (limit == 1 ? " row" : " rows");
+    }
+
+    private void gridDialog(JSONObject item) {
+        final Map<String, Object> grid;
+        final String id = item.optString("id");
+        try {
+            grid = SavedSetupSettings.grid(item.getJSONObject("settings"));
+        } catch (org.json.JSONException invalid) {
+            status.setText("This setup has no usable Home grid.");
+            return;
+        }
+        Map<String, ?> current = DeviceSettings.prefs(this).getAll();
+        Map<String, Object> next = new LinkedHashMap<>(current);
+        next.putAll(grid);
+        confirm("Apply Home grid only?", "Current: " + gridLabel(current) + "\nSaved: " + gridLabel(next)
+                + "\n\nKeep app order, folders, widgets, wallpaper and icons.",
+                "Apply grid", "Applying Home grid...", new Job() {
+                    public Runnable run() throws Exception {
+                        store.applyGrid(id, grid);
+                        return returnHome(id);
+                    }
+                });
     }
 
     private void applyDialog(final JSONObject item) {
