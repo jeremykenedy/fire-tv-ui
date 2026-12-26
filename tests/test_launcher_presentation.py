@@ -60,7 +60,7 @@ public class HomePresentationTest {
             path = Path(temp)
             prefs = path / 'android/content/SharedPreferences.java'
             prefs.parent.mkdir(parents=True)
-            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel; public boolean allApps, reduced, widgets; public boolean getBoolean(String key,boolean fallback){return key.equals("enable_widgets")?widgets:key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", style="classic", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("home_layout")?style:key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
+            prefs.write_text('package android.content; public class SharedPreferences { public int value=5, rows, textSize, panel, panorama=5; public boolean allApps, reduced, widgets; public boolean getBoolean(String key,boolean fallback){return key.equals("enable_widgets")?widgets:key.equals("reduce_motion")?reduced:allApps;} public String direction="vertical", style="classic", order="", legacy="", folders=""; public int getInt(String key,int fallback){return key.equals("panorama_columns")?panorama:key.equals("apps_per_row")?value:key.equals("launcher_text_percent")?textSize:key.equals("color_settings_focus_argb")?panel:rows;} public String getString(String key,String fallback){return key.equals("home_layout")?style:key.equals("folders")?folders:key.equals("display_order")?order:key.equals("app_order")?legacy:direction;} }')
             activity = path / 'android/app/Activity.java'
             activity.parent.mkdir(parents=True)
             config = path / 'android/content/res/Configuration.java'
@@ -168,6 +168,14 @@ public class LauncherLayoutTest {
   if(home.recreates!=9 || !LauncherLayout.expandHomeApps() || LauncherLayout.maximumRows(prefs)!=1
       || LauncherLayout.columns(prefs)!=5 || LauncherLayout.dockInset()<=0)
     throw new AssertionError("Panorama must show all apps along the bottom");
+  float baseline=LauncherLayout.dockInset();
+  prefs.panorama=4;
+  if(LauncherLayout.columns(prefs)!=4 || LauncherLayout.dockInset()>=baseline)throw new AssertionError("Large Panorama tiles need extra space");
+  prefs.panorama=8;
+  if(LauncherLayout.columns(prefs)!=8 || LauncherLayout.dockInset()<=baseline)throw new AssertionError("Small Panorama tiles should leave more wallpaper visible");
+  prefs.panorama=99;
+  if(LauncherLayout.columns(prefs)!=5)throw new AssertionError("Invalid Panorama size");
+  prefs.panorama=5;
   prefs.widgets=true;
   if(LauncherLayout.dockInset()!=0 || LauncherLayout.widgetHeight()>=270 || !LauncherLayout.horizontal() || LauncherLayout.columns(prefs)!=5)
     throw new AssertionError("The widget row and Panorama apps must share the viewport");

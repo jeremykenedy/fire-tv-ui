@@ -291,9 +291,10 @@ public final class BackupMigrationTest {
         }
         Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).toString());
         BackupStore.restore(context,true);
-        for (String key : new String[] {"wallpaper_clock", "wallpaper_idle_seconds", "home_layout", "menu_transition_style", "app_scroll_direction", "app_max_rows", "launcher_text_percent"}) {
+        for (String key : new String[] {"wallpaper_clock", "wallpaper_idle_seconds", "panorama_columns", "home_layout", "menu_transition_style", "app_scroll_direction", "app_max_rows", "launcher_text_percent"}) {
             Object[] good = key.equals("menu_transition_style") ? new Object[] {"default", "none", "fade", "slide"}
                     : key.equals("wallpaper_idle_seconds") ? new Object[] {0, 10, 20, 30, 60, 120, 300}
+                    : key.equals("panorama_columns") ? new Object[] {4, 5, 6, 7, 8}
                     : key.equals("home_layout") ? new Object[] {"classic", "dock", "wall"}
                     : key.equals("app_scroll_direction") ? new Object[] {"vertical", "horizontal"}
                     : key.equals("launcher_text_percent") ? new Object[] {100, 115, 130, 150, 200}
@@ -307,7 +308,7 @@ public final class BackupMigrationTest {
             }
             Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore).toString());
             BackupStore.restore(context, true);
-            for (Object bad : new Object[] {"unknown", "1", -1, 7, 1.5, true}) {
+            for (Object bad : new Object[] {"unknown", "1", -1, key.equals("panorama_columns") ? 3 : 7, 9, 1.5, true}) {
                 Files.writeString(BackupStore.file(true).toPath(), new JSONObject(hiddenBefore)
                         .put("theme", "must-not-be-committed").put(key, bad).toString());
                 try { BackupStore.restore(context, true); throw new AssertionError("Invalid layout/motion accepted"); }

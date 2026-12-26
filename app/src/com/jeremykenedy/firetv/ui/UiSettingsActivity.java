@@ -98,7 +98,10 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, shelf);
         body.addView(text("Use Menu on Home for a second row of shortcuts. This replaces the usual Menu action on Home while enabled.", 16, MUTED));
         columns = button("", new View.OnClickListener() {
-            @Override public void onClick(View view) { chooseColumns(); }
+            @Override public void onClick(View view) {
+                if (LauncherLayout.style(DeviceSettings.prefs(UiSettingsActivity.this)) == 1) choosePanoramaSize();
+                else chooseColumns();
+            }
         });
         columns.setTag(LauncherLayout.COLUMNS);
         addButton(body, columns);
@@ -271,11 +274,12 @@ public final class UiSettingsActivity extends CardActivity {
         layoutHint.setText(style == 0 ? "Choose the number of apps per row and the scroll direction."
                 : style == 1 ? "Scroll sideways through your apps. Switch to Classic to restore your previous layout."
                 : "Scroll up and down through a compact grid. Classic keeps your original settings.");
-        columns.setVisibility(style == 0 ? View.VISIBLE : View.GONE);
+        columns.setVisibility(style == 2 ? View.GONE : View.VISIBLE);
         direction.setVisibility(style == 0 ? View.VISIBLE : View.GONE);
         boolean horizontal = LauncherLayout.horizontal(prefs);
         columns.setText((horizontal ? "Visible apps per row: " : "Apps per row: ") + LauncherLayout.columns(prefs)
                 + (prefs.contains(LauncherLayout.COLUMNS) ? "" : " (Auto / default)"));
+        if (style == 1) columns.setText("Visible apps in Panorama: " + LauncherLayout.columns(prefs));
         direction.setText("App scrolling: " + (horizontal ? "Horizontal" : "Vertical (Default)"));
         int rows = prefs.getInt(LauncherLayout.MAX_ROWS, 0);
         maximumRows.setText("Maximum rows (horizontal): "
@@ -338,6 +342,21 @@ public final class UiSettingsActivity extends CardActivity {
         }
         refreshColumns();
         return true;
+    }
+
+    private void choosePanoramaSize() {
+        String[] choices = {"4 (Largest tiles)", "5 (Default)", "6", "7", "8 (Smallest tiles)"};
+        new AlertDialog.Builder(this).setTitle("Visible apps in Panorama")
+                .setSingleChoiceItems(choices, LauncherLayout.columns(DeviceSettings.prefs(this)) - 4,
+                    new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface dialog, int which) {
+                            int count = which + 4;
+                            if (saveLayout(LauncherLayout.PANORAMA, count == LauncherLayout.DEFAULT_COLUMNS ? null : count)) {
+                                dialog.dismiss();
+                                columns.requestFocus();
+                            }
+                        }
+                    }).setNegativeButton("Cancel", null).show();
     }
 
     private void chooseColumns() {

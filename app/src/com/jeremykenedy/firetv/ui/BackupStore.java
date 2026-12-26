@@ -271,6 +271,9 @@ public final class BackupStore {
             if ("wallpaper_idle_seconds".equals(key) && !SavedSetupSettings.IDLE_TIMES.contains(value)) {
                 throw new JSONException("Invalid wallpaper delay.");
             }
+            if ("panorama_columns".equals(key) && !SavedSetupSettings.validPanoramaColumns(value)) {
+                throw new JSONException("Invalid Panorama row size.");
+            }
             if ("home_layout".equals(key) && !SavedSetupSettings.validHomeLayout(value)) {
                 throw new JSONException("Invalid Home layout.");
             }

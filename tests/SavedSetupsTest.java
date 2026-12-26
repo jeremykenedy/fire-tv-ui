@@ -322,7 +322,10 @@ public class SavedSetupsTest {
         c.prefs.values.put("widgets_config", "saved widgets");
         c.prefs.values.put("app_order", "saved apps");
         c.prefs.values.put("home_layout", "dock");
+        c.prefs.values.put("panorama_columns", 8);
         String dock = store.save("Panorama", null);
+        Map<String, Object> dockGrid = SavedSetupSettings.grid(store.list().get(0).getJSONObject("settings"));
+        c.prefs.values.put("panorama_columns", 4);
         c.prefs.values.put("home_layout", "classic");
         c.prefs.values.put("apps_per_row", 8);
         c.prefs.values.put("app_scroll_direction", "horizontal");
@@ -331,7 +334,8 @@ public class SavedSetupsTest {
         c.prefs.values.put("app_order", "reordered");
         c.prefs.values.put("widgets_config", "updated widgets");
         Map<String, Object> gridExpected = new LinkedHashMap<>(c.prefs.values);
-        store.applyGrid(dock, Collections.singletonMap("home_layout", "dock"));
+        store.applyGrid(dock, dockGrid);
+        gridExpected.put("panorama_columns", 8);
         gridExpected.put("home_layout", "dock");
         check(c.prefs.values.equals(gridExpected), "Panorama preserves Classic grid and current settings");
         Map<String, Object> preview = SavedSetupSettings.grid(store.list().stream()

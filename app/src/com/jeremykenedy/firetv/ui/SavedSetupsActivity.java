@@ -185,7 +185,10 @@ public final class SavedSetupsActivity extends CardActivity {
 
     private static String gridLabel(Map<String, ?> values) {
         Object style = values.get(LauncherLayout.STYLE);
-        if ("dock".equals(style)) return "Panorama, one horizontal row";
+        if ("dock".equals(style)) {
+            Object count = values.get(LauncherLayout.PANORAMA);
+            return "Panorama, " + (count == null ? LauncherLayout.DEFAULT_COLUMNS : count) + " across";
+        }
         if ("wall".equals(style)) return "App wall, seven across";
         Object columns = values.get(LauncherLayout.COLUMNS);
         String label = "Classic, " + (columns == null ? LauncherLayout.DEFAULT_COLUMNS : columns) + " across";

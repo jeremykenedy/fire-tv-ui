@@ -14,6 +14,7 @@ public final class LauncherLayout {
     static final String STYLE = "home_layout";
     static final String[] STYLES = {"classic", "dock", "wall"};
     static final String COLUMNS = "apps_per_row";
+    static final String PANORAMA = "panorama_columns";
     static final int DEFAULT_COLUMNS = 5;
     static final int[] PRESETS = {3, 4, 5, 6, 7, 8, 10, 12};
     static final String DIRECTION = "app_scroll_direction";
@@ -104,7 +105,9 @@ public final class LauncherLayout {
 
     public static int homeColumns(SharedPreferences prefs, String key, int fallback) {
         switch (style(prefs)) {
-            case 1: return 5;
+            case 1:
+                int count = prefs.getInt(PANORAMA, DEFAULT_COLUMNS);
+                return count >= 4 && count <= 8 ? count : DEFAULT_COLUMNS;
             case 2: return 7;
             default: return prefs.getInt(key, fallback);
         }
@@ -115,24 +118,29 @@ public final class LauncherLayout {
         return Integer.valueOf(value > 0 && value <= 20 ? value : DEFAULT_COLUMNS);
     }
 
-    private static float dockPadding;
+    private static int screenWidth, screenHeight;
+
+    private static float dockPadding() {
+        return Math.max(0f, screenHeight - screenWidth * 9f / (16 * columns(current)) - 148f);
+    }
 
     public static float dockInset() {
         if (current == null || style(current) != 1) return 0f;
         // The widget row already occupies the wallpaper space above the dock.
-        return current.getBoolean("enable_widgets", false) ? 0f : dockPadding;
+        return current.getBoolean("enable_widgets", false) ? 0f : dockPadding();
     }
 
     public static float widgetHeight() {
         if (current == null || style(current) != 1) return 270f;
         // Leave the dock's focus halo and bottom margin inside the screen.
-        return Math.min(270f, Math.max(156f, dockPadding - 20f));
+        return Math.min(270f, Math.max(156f, dockPadding() - 20f));
     }
 
     public static void created(Activity activity) {
         // Leave room for the status bar, a 16:9 tile row, focus zoom and TV overscan.
         android.content.res.Configuration screen = activity.getResources().getConfiguration();
-        dockPadding = Math.max(0f, screen.screenHeightDp - screen.screenWidthDp * 9f / 80f - 148f);
+        screenWidth = screen.screenWidthDp;
+        screenHeight = screen.screenHeightDp;
         current = DeviceSettings.prefs(activity);
         layouts.put(activity, signature(current));
     }
@@ -145,7 +153,7 @@ public final class LauncherLayout {
     }
 
     private static String signature(SharedPreferences preferences) {
-        return style(preferences) + ":" + horizontal(preferences) + ":" + maximumRows(preferences)
+        return style(preferences) + ":" + preferences.getInt(PANORAMA, DEFAULT_COLUMNS) + ":" + horizontal(preferences) + ":" + maximumRows(preferences)
                 + ":" + preferences.getInt(LauncherText.SETTING, 0) + ":" + settingsFocus();
     }
 

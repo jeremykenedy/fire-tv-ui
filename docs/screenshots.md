@@ -115,6 +115,14 @@ Fire TV UI 1.166.0 on Google TV API 34. The custom image is a still captured fro
 | --- | --- |
 | ![Apply Home grid only in the saved setup menu](../art/tour/grid-choice-code327-api34.png) | ![Switch from seven across in App wall to five across in Classic](../art/tour/grid-compare-code327-api34.png) |
 
+## Panorama row size
+
+Choose **Settings > UI settings > Layout and focus > Home layout > Panorama**. Under **Visible apps in Panorama**, choose four through eight. Both captures show the first app selected on Google TV API 34 with Fire TV UI 1.182.0.
+
+| Four across | Eight across |
+| --- | --- |
+| ![Four larger apps in the Panorama row](../art/tour/panorama-four-code329-api34.png) | ![Eight smaller apps in the same order](../art/tour/panorama-eight-code329-api34.png) |
+
 ## Panorama with widgets
 
 Turn on **Settings > UI settings > Widgets > Enable widgets** in [Panorama](configuration.md#layout-and-focus). Press Up from the app row to reach your widgets. Both screenshots show Fire TV UI 1.181.1 on Google TV API 34.
