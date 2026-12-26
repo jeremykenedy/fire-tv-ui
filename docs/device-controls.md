@@ -301,6 +301,19 @@ Open **Settings > Advanced > Playback capabilities**. Press Left or Right to swi
 
 To keep a copy, use **Advanced > Diagnostics > Save report on TV**. For a receiver check, start a known title and inspect the format on the receiver. The report cannot establish passthrough, an active Atmos or DTS:X stream, or Dolby Vision enhancement layer decoding. It leaves playback, firmware and system settings alone.
 
+## Setup health
+
+Open **Settings > Advanced > Setup health**. Use **Refresh setup checks** to read the current status. Opening the page leaves your settings alone. Choose a settings button to inspect that part of setup, then press Back to refresh the results. Some TVs hide system settings. In that case the launcher shows instructions.
+
+| Section | What to check |
+| --- | --- |
+| Home routing | Compare the saved preference with the Android Home destination and Home redirect service. Fire TV can keep its factory destination while routing Home through accessibility. Test with the physical Home button. |
+| Branded app buttons | Check saved mappings, remote accessibility and visible shortcut layouts. Wake the remote before refreshing. Use **Remote button settings** to learn or test a shortcut. Home stays separate. |
+| Media session access | Compare notification access with listener and media session status. Notification access is optional and can expose notification contents. A player may have no active session. |
+| Screensaver permissions | Check the secure settings grant, enabled state and selected service. Permission help shows whether Toolkit setup is needed. |
+
+An enabled service may still be disconnected. A selected screensaver may be idle. The page marks runtime states it cannot verify as unknown. [See screenshots](screenshots.md#setup-health)
+
 ## Advanced diagnostics
 
 ### Kodi players

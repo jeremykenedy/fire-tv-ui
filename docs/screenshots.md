@@ -125,6 +125,14 @@ These Google TV API 34 captures show Fire TV UI 1.172.0 with a still pond wallpa
 | --- | --- |
 | [![Drizzle and wind in mph](../art/tour/forecast-us-code318-api34.png)](../art/tour/forecast-us-code318-api34.png) | [![Wind in km/h with Refresh selected](../art/tour/forecast-metric-code318-api34.png)](../art/tour/forecast-metric-code318-api34.png) |
 
+## Setup health
+
+[Check your setup](device-controls.md#setup-health) in Fire TV UI 1.178.0. These Google TV API 34 examples show different Home destinations and the screensaver permission dialog at 200% text size.
+
+| Home routing | Permission help at 720p |
+| --- | --- |
+| ![Setup health comparing the saved choice and Android Home destination](../art/tour/setup-health-code323-api34.png) | ![Confirmation that screensaver permission has already been granted](../art/tour/setup-health-large-code323-api34.png) |
+
 ## Kodi players
 
 [Open Kodi players](device-controls.md#kodi-players) to check the two installations independently. These Google TV API 34 emulator captures use test packages with example version numbers. The second screen shows the disabled test package at 200% font scale and 720p.

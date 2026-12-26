@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.178.0 Setup health](releases/v1.178.0.md)
 - [Fire TV UI 1.177.0 Feed koi from Preview](releases/v1.177.0.md)
 - [Fire TV UI 1.176.0 Kodi player controls](releases/v1.176.0.md)
 - [Fire TV UI 1.175.0 Koi Pond weather](releases/v1.175.0.md)
