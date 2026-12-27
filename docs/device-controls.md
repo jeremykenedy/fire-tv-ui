@@ -26,6 +26,8 @@ From **Layout and focus**, press **Back** to highlight the same row in UI settin
 
 Open **Settings > Remote controls > Remote buttons**. On a supported Amazon remote, [choose an app for each numbered button](screenshots.md#remote-app-choices) even if setup is pending. The menu refreshes when the remote reconnects. If **Set up app buttons** appears, [check the layout](screenshots.md#remote-setup-check) before using Learn or Test. Wait until the setup warning clears before pressing a printed key. The QR code opens this guide. It contains no device details and changes no settings.
 
+Highlight a numbered row and press **Select**, or tap the row once with a pointer. For a button that already has an assignment, choose **Choose another app**. Pick the app to save it. **Back** closes the picker without changing the assignment.
+
 Use **Learn a button** when you know the printed name, or choose **App button 1** through **App button 4** if you know the slot. The numbers refer to the remote's app keys. Printed names and positions can vary.
 
 <table>

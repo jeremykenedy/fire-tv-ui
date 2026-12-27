@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import time
 import unittest
@@ -61,6 +62,14 @@ class RemoteButtonMenuChecks(unittest.TestCase):
             self.keys(4)
             self.keys(20, 23)
             self.screen('App button 1  |  Choose app', 'Check again')
+
+            xml = self.adb('exec-out', 'uiautomator', 'dump', '/dev/tty').split('</hierarchy>')[0]
+            row = ET.fromstring(xml + '</hierarchy>').find('.//node[@text="App button 2  |  Choose app"]')
+            left, top, right, bottom = map(int, re.findall(r'\d+', row.get('bounds')))
+            self.adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
+            self.assertIn('Open an app with App button 2',
+                          self.adb('exec-out', 'uiautomator', 'dump', '/dev/tty'))
+            self.keys(4)
         time.sleep(1)
         self.screen('Learn a button', 'Test a button')
 

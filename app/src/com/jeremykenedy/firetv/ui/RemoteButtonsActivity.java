@@ -113,6 +113,13 @@ public final class RemoteButtonsActivity extends CardActivity implements InputMa
         if (!deviceState.equals(state(fireRemotes()))) render(INTRO);
     }
 
+    private void addSlot(String title, View.OnClickListener action) {
+        TextView row = button(title, action);
+        // A focusable-in-touch-mode row consumes the first tap just to take focus.
+        row.setFocusableInTouchMode(false);
+        addButton(body, row);
+    }
+
     private void addSlots(InputDevice device, List<RemoteButtons.Button> mappings) {
         for (int i = 0; i < 4; i++) {
             final RemoteButtons.Button slot = RemoteButtons.slot(device, i);
@@ -121,16 +128,16 @@ public final class RemoteButtonsActivity extends CardActivity implements InputMa
             for (final RemoteButtons.Button saved : mappings) {
                 if (!saved.id.equals(slot.id)) continue;
                 String name = label.equals(saved.label) ? label : label + "  |  " + saved.label;
-                addButton(body, button(name + " opens " + appLabel(saved.app), new View.OnClickListener() {
+                addSlot(name + " opens " + appLabel(saved.app), new View.OnClickListener() {
                     @Override public void onClick(View view) { edit(saved); }
-                }));
+                });
                 assigned = true;
                 break;
             }
             if (!assigned) {
-                addButton(body, button(label + "  |  Choose app", new View.OnClickListener() {
+                addSlot(label + "  |  Choose app", new View.OnClickListener() {
                     @Override public void onClick(View view) { chooseApp(slot, label); }
-                }));
+                });
             }
         }
     }

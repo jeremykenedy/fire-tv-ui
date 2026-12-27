@@ -60,9 +60,9 @@ In **Settings > Remote controls > Remote buttons**, select a numbered button to 
 
 | Four numbered buttons | Choose an app | Saved choices |
 | --- | --- | --- |
-| ![All four buttons available before setup](../art/tour/remote-slots-code337-api34.png) | ![App picker for button 4](../art/tour/remote-picker-code337-api34.png) | ![All four buttons assigned to the same app for testing](../art/tour/remote-assigned-code337-api34.png) |
+| ![All four buttons available before setup](../art/tour/remote-slots-code340-api34.png) | ![App picker for button 4](../art/tour/remote-picker-code340-api34.png) | ![All four buttons assigned to the same app for testing](../art/tour/remote-assigned-code340-api34.png) |
 
-Captured on Google TV API 34 with a simulated Amazon remote in Fire TV UI 1.190.0. Each button can open a different app. Printed labels and positions vary by remote.
+Captured on Google TV API 34 with a simulated Amazon remote in Fire TV UI 1.192.1. Each button can open a different app. Printed labels and positions vary by remote.
 
 ## Remote setup check
 
