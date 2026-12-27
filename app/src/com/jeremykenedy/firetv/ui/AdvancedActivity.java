@@ -58,6 +58,11 @@ public final class AdvancedActivity extends CardActivity {
                 startActivity(new Intent(AdvancedActivity.this, SetupHealthActivity.class));
             }
         }));
+        addButton(body, button("Recover Home layout", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(AdvancedActivity.this, HomeRecoveryActivity.class));
+            }
+        }));
         diagnostics.requestFocus();
     }
 }

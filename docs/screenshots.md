@@ -8,6 +8,24 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Home recovery
+
+Open **Settings > Advanced > Recover Home layout**. This screen also opens after two detected Home startup crashes on the same version. It leaves your layout in place until you choose a different one and confirm.
+
+1. Choose **Try current layout** to restart Home with your settings.
+2. If Panorama or App wall fails again, choose **Use Classic Home**. The confirmation starts on **Cancel**. Select **Continue** to change only the layout choice.
+3. To switch back, return here and choose **Restore previous layout**. The button names the saved layout. Confirm to restore it.
+
+<table>
+  <tr>
+    <td><img src="../art/tour/recover-startup-code333-api34.png" alt="Recovery after two failed starts"><br>Retry Home</td>
+    <td><img src="../art/tour/recover-confirm-code333-api34.png" alt="Use Classic Home with Cancel initially selected"><br>Confirm a change</td>
+    <td><img src="../art/tour/recover-restore-code333-api34.png" alt="Restore the previous Panorama layout"><br>Switch back</td>
+  </tr>
+</table>
+
+Fire TV UI 1.186.0 on Google TV API 34. Recovery counts uncaught errors on the main thread during Home startup. Normal exits do not count. After eight seconds of stable focus or a version change, the counter resets. Failures before recovery starts, operating system kills and device restarts can bypass it.
+
 ## Remote setup check
 
 Fire TV UI 1.185.0 checks the four branded app keys before listening. If a supported Amazon remote needs setup, scan the [guide](device-controls.md#remote-buttons) and choose **Check again** after enabling the shortcut layout. The screenshots show a simulated Amazon remote on Google TV API 34.

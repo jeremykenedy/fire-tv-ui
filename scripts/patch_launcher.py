@@ -798,7 +798,10 @@ def patch(decoded):
         '    move-result p1', '    const/4 p1, 0x1')
     text = replace_once(text,
         '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V',
-        '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V\n\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->started(Landroid/app/Activity;)V\n'
+        '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->redirect(Landroid/app/Activity;)Z\n'
+        '    move-result v1\n    if-eqz v1, :home_startup_normal\n    return-void\n    :home_startup_normal\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/DeviceSettings;->initialize(Landroid/content/Context;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeContentOrder;->initialize(Landroid/content/Context;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->created(Landroid/app/Activity;)V')
@@ -858,11 +861,13 @@ def patch(decoded):
     text += '    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V\n'
     text += '    if-eqz p1, :done\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->focused(Landroid/app/Activity;)V\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->focused(Landroid/app/Activity;)V\n'
     text += '    :done\n    return-void\n.end method\n'
     text += '\n.method public onPause()V\n    .locals 1\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/AppPin;->dismiss(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->stop(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/DashboardRotation;->stop()V\n'
     text += '    const/4 v0, 0x0\n    invoke-static {v0}, Lcom/jeremykenedy/firetv/ui/MenuBackgroundView;->resumed(Z)V\n'
@@ -1875,7 +1880,7 @@ def patch_manifest(decoded):
         ANDROID + 'name': 'android.hardware.input.metadata.KEYBOARD_LAYOUTS',
         ANDROID + 'resource': '@xml/fire_remote_layouts',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'SetupHealthActivity', 'KodiPlayersActivity', 'PlaybackActivity', 'UpdatesActivity', 'LauncherHistoryActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'SetupHealthActivity', 'HomeRecoveryActivity', 'KodiPlayersActivity', 'PlaybackActivity', 'UpdatesActivity', 'LauncherHistoryActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',

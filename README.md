@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.185.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.185.0) | [Upgrade guide](docs/releases/v1.185.0.md)
+[Download Fire TV UI 1.186.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.186.0) | [Upgrade guide](docs/releases/v1.186.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -180,6 +180,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Native TV tiles | Open Amazon Home or the built-in Live TV guide on supported Fire TVs. | [Native tiles](docs/factory-home.md) |
 | Network and IP | View local connection details and open the TV's IP configuration. | [Network settings](docs/device-controls.md#network-and-ip) |
 | Playback capabilities | Compare [1080p and 4K decoder modes](docs/screenshots.md#video-decoders), HDR types, refresh rates, audio outputs and separate Kodi and Kodi FEL installations. | [Playback report](docs/device-controls.md#playback-capabilities) |
+| Home recovery | Retry Home after startup crashes or confirm a return to Classic. Your previous layout stays available. | [Recovery options](docs/screenshots.md#home-recovery) |
 | Setup health | Check Home routing, remote services, media access and screensaver permissions together. | [Setup checks](docs/device-controls.md#setup-health) |
 | Advanced diagnostics | Inspect device status, [open Kodi or Kodi FEL](docs/screenshots.md#kodi-players) and save a local report. | [Diagnostics](docs/device-controls.md#advanced-diagnostics) |
 | Persistent backups | Check for missing or disabled apps before restoring a text backup. Include wallpaper and icons in a ZIP. Choose Layout only to bring over another TV’s layout while keeping this room’s input names, icons and device settings. | [Backups](docs/device-controls.md#persistent-tv-backups) |

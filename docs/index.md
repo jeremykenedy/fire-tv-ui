@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.186.0 Recover Home without resetting preferences](releases/v1.186.0.md)
 - [Fire TV UI 1.185.0 Remote button setup check](releases/v1.185.0.md)
 - [Fire TV UI 1.184.0 Update All download review](releases/v1.184.0.md)
 - [Fire TV UI 1.183.0 App wall columns](releases/v1.183.0.md)
