@@ -34,6 +34,25 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def patch_home_startup(class_paths):
+    # The intro held Home at zero opacity for 780 + 400 ms. Finish it
+    # immediately, preserving the final idle timestamp and screensaver logic.
+    intro = class_paths['LQ3/B6;']
+    text = replace_once(intro.read_text(), 'const-wide/16 v5, 0x30c', 'const-wide/16 v5, 0x0')
+    intro.write_text(replace_once(text, 'const-wide/16 v4, 0x190', 'const-wide/16 v4, 0x0'))
+    model = class_paths['LQ3/T3;']
+    model.write_text(replace_once(model.read_text(), 'const v6, 0x3f59999a    # 0.85f',
+                                 'const/high16 v6, 0x3f800000    # 1.0f'))
+
+    # Let nonempty rows render while artwork loads. Leave the completion
+    # flag alone for the code that saves app order and edits folders.
+    rows = class_paths['LQ3/Q6;']
+    rows.write_text(replace_once(rows.read_text(),
+        '    if-nez v0, :cond_0\n\n    goto :goto_0\n\n    :cond_0\n'
+        '    iget-object v0, p0, LQ3/Q6;->l:Ljava/util/List;',
+        '    iget-object v0, p0, LQ3/Q6;->l:Ljava/util/List;'))
+
+
 def patch_quick_panel(class_paths):
     # The original quick panel truncates Preferences and Accessibility in its three-column rows.
     shortcuts = class_paths['LQ3/M7;']
@@ -679,6 +698,8 @@ def patch(decoded):
     patch_widget_contrast(class_paths)
     patch_home_widgets(class_paths)
     patch_builtin_icon_packs(class_paths)
+
+    patch_home_startup(class_paths)
     patch_launcher_grid(class_paths)
     patch_tile_appearance(class_paths)
     dismiss = class_paths['LQ3/S3;']

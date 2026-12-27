@@ -8,6 +8,14 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Home startup
+
+Home starts at full size. You can move through the app row while the launcher loads the rest of the artwork. This works with Classic, Panorama and App wall without switching your layout.
+
+![Panorama on a Google TV API 34 emulator with the second app focused after pressing Right during startup](../art/tour/home-start-code335-api34.png)
+
+Fire TV UI 1.188.0 on Google TV API 34. The emulator received a single Right press 350 ms after Android reported the first window. The second app has focus. [Choose a layout](#home-layouts)
+
 ## Home recovery
 
 Open **Settings > Advanced > Recover Home layout**. This screen also opens after two detected Home startup crashes on the same version. It leaves your layout in place until you choose a different one and confirm.
