@@ -49,6 +49,8 @@ The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.
 
 ## Koi Pond
 
+With [Koi Pond 1.4.0](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.4.0), choose **Configure > Ripples** to adjust [the wake behind each fish](screenshots.md#koi-pond-wakes). **Gentle** and **Strong** respond to how fast, how deep and in which direction the koi swim. **Off** keeps wakes off. Upgrading preserves your choice.
+
 In version 1.3.0 or later, choose **Preview** and move the feeding spot with the D-pad. With Ripples enabled, rings show where it moved. Press Select to [call the koi](screenshots.md#feeding-koi). A new preview starts in the center. Back closes the preview. This leaves the active screensaver and automatic feeding schedule unchanged.
 
 The sample below shows the original pond. To see all six scenes in motion on your TV, open [Configure](screenshots.md#koi-pond-live-looks) with Koi Pond 1.1.0 or later installed. Version 1.2.0 can also [follow weather from an Hourly Forecast widget](screenshots.md#koi-pond-weather).

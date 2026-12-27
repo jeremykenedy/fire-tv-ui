@@ -61,6 +61,16 @@ Open [Home layout](configuration.md#layout-and-focus) to try these options. Thes
 
 [View the layout picker](../art/tour/layouts-code307.png)
 
+## Koi Pond wakes
+
+Choose **Settings > Screensavers > Koi Pond > Preview**. Watch the water behind each fish as it turns or swims toward the surface. Press **Back** to return to the same button. Only **Set active** changes which screensaver starts when the TV is idle.
+
+| Preview in Fire TV UI 1.187.0 | Live water in Koi Pond 1.4.0 |
+| --- | --- |
+| ![Koi Pond Preview button focused while Aquarium Live remains active](../art/tour/koi-list-code334-api34.png) | ![Koi swimming beneath ripples and lily pads](../art/tour/koi-wakes-code334-api34.png) |
+
+Both captures are from Google TV API 34. [Adjust the water](screensaver-previews.md#koi-pond)
+
 ## Feeding koi
 
 Open **Settings > Screensavers**, find Koi Pond and choose **Preview**. Press the D-pad to move the feeding spot and Select to call the koi. This Google TV API 34 preview shows Koi Pond 1.3.0. [Preview controls](screensaver-previews.md#koi-pond)

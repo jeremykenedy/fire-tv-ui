@@ -749,11 +749,11 @@
     "package": "com.jeremykenedy.koipond",
     "dream": "com.jeremykenedy.koipond/.PondDreamService",
     "repo": "jeremykenedy/koi-pond",
-    "tag": "v1.3.0",
-    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.3.0/koi-pond.apk",
-    "sha256": "aa969093e05492c7d92fe8f9967488173c1854d7433ebc15adc433f14774e2bd",
+    "tag": "v1.4.0",
+    "url": "https://github.com/jeremykenedy/koi-pond/releases/download/v1.4.0/koi-pond.apk",
+    "sha256": "5a9ed5441991a92074ef0f75c43fc784b82e0470b075ef6a56fe3535029d39ad",
     "bytes": 1201503,
     "preview": "com.jeremykenedy.koipond/.PreviewActivity",
-    "description": "Move the feeding spot with the D-pad in Preview. Press Select to call the koi."
+    "description": "Move the feeding spot and press Select. With Ripples on, each koi leaves a wake as it turns."
   }
 ]
