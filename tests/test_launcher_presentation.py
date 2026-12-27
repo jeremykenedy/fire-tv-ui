@@ -150,7 +150,7 @@ public class LauncherLayoutTest {
   if(LauncherLayout.settingsScale()!=1f || LauncherLayout.settingsDuration()!=0)
     throw new AssertionError("Reduced motion still animates the settings selection");
   prefs.reduced=false;
-  if(LauncherLayout.settingsScale()!=1.05f || LauncherLayout.settingsDuration()!=150)
+  if(LauncherLayout.settingsScale()!=1.05f || LauncherLayout.settingsDuration()!=90)
     throw new AssertionError("Settings focus animation did not resume");
   prefs.panel=AppearancePresets.HIGH_CONTRAST;LauncherLayout.resumed(home);
   if(home.recreates!=5 || LauncherLayout.settingsFocus()!=0xffffe45c || LauncherLayout.settingsBackground()!=0xff000000L || LauncherLayout.settingsLabelAlpha(.8f)!=1f)

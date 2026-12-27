@@ -40,6 +40,14 @@ def patch_home_discovery(class_paths):
         '    :cond_c\n    move/from16 v16, v2',
         '    :cond_c\n    invoke-static {}, Lcom/jeremykenedy/firetv/ui/HomeDiscovery;->invalidate()V\n'
         '    move/from16 v16, v2')
+    # Match saved entries in constant time, preserving discovery order for new apps.
+    text = replace_once(text, '    :cond_19\n    new-instance v5, Ljava/util/ArrayList;',
+        '    :cond_19\n'
+        '    new-instance v12, Ljava/util/HashSet;\n'
+        '    invoke-direct {v12, v15}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V\n'
+        '    new-instance v5, Ljava/util/ArrayList;')
+    text = replace_once(text, '    invoke-interface {v15, v11}, Ljava/util/List;->contains(Ljava/lang/Object;)Z',
+                        '    invoke-virtual {v12, v11}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z')
     apps.write_text(text)
     receiver = class_paths['Lcom/overdevs/at4k/PackageChangedReceiver;']
     text = replace_once(receiver.read_text(),
@@ -62,7 +70,25 @@ def patch_home_discovery(class_paths):
 .end method
 """)
     loader = class_paths['LQ3/A7;']
-    loader.write_text(replace_once(loader.read_text(),
+    # B7 already puts saved apps first. A7 used to repartition the same
+    # list with two linear searches per tile before decoding the first one.
+    text = loader.read_text()
+    start = text.index('    :cond_4\n    move-object/from16 v21, v0')
+    end = text.index('    iget-object v3, v6, LQ3/A7;->I:Ljava/util/Map;', start)
+    if text[start:end].count('Ljava/util/List;->contains(') != 2:
+        raise ValueError('Unexpected artwork ordering loop')
+    text = text[:start] + """
+    :cond_4
+    move-object/from16 v21, v0
+    move-object/from16 p1, v3
+    move-object/from16 v22, v4
+    move-object/from16 v23, v11
+    iget-object v12, v6, LQ3/A7;->G:Ljava/util/List;
+    invoke-interface {v12}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v0
+
+""" + text[end:]
+    loader.write_text(replace_once(text,
         '    invoke-static {v7, v1, v5}, Lx4/v;->w(Lf4/h;Ln4/e;Lf4/c;)Ljava/lang/Object;\n\n'
         '    move-result-object v1',
         '    invoke-virtual {v7, v7, v1}, Ly4/c;->B(Lf4/h;Ljava/lang/Runnable;)V\n'

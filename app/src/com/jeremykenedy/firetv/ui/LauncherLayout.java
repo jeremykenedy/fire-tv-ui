@@ -82,7 +82,11 @@ public final class LauncherLayout {
     }
 
     static int style(SharedPreferences prefs) {
-        return Math.max(0, Arrays.asList(STYLES).indexOf(prefs.getString(STYLE, "classic")));
+        String style = prefs.getString(STYLE, "classic");
+        for (int i = 1; i < STYLES.length; i++) {
+            if (STYLES[i].equals(style)) return i;
+        }
+        return 0;
     }
 
     // Only the Home presentation uses overrides. Returning to Classic reveals the saved settings.
@@ -185,7 +189,7 @@ public final class LauncherLayout {
     }
 
     public static int settingsDuration() {
-        return reducedMotion() ? 0 : 150;
+        return reducedMotion() ? 0 : 90;
     }
 
     public static long settingsBackground() {

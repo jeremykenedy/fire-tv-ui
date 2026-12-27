@@ -139,7 +139,9 @@ public final class DeviceSettings {
     }
 
     public static boolean deepSleepEnabled(Context context) {
-        return prefs(context).getBoolean(DEEP_SLEEP_ENABLED, hasAutoWake(context) && !autoWake(context));
+        SharedPreferences prefs = prefs(context);
+        return prefs.contains(DEEP_SLEEP_ENABLED) ? prefs.getBoolean(DEEP_SLEEP_ENABLED, false)
+                : hasAutoWake(context) && !autoWake(context);
     }
 
     public static int deepSleepTimeout(Context context) {
@@ -309,7 +311,9 @@ public final class DeviceSettings {
                     || Settings.Secure.getInt(context.getContentResolver(), SLEEP, -1) != wantedSleep)) {
                 throw new IllegalStateException("The TV did not apply your saved sleep choice.");
             }
-            prefs.edit().putInt(SLEEP_PREFERENCE, wantedSleep).commit();
+            if (prefs.getInt(SLEEP_PREFERENCE, -1) != wantedSleep) {
+                prefs.edit().putInt(SLEEP_PREFERENCE, wantedSleep).commit();
+            }
         } catch (RuntimeException failed) {
             failure = failed;
         }
@@ -321,7 +325,9 @@ public final class DeviceSettings {
                         || Settings.Secure.getInt(context.getContentResolver(), AUTO_WAKE, -1) != wantedAutoWake)) {
                     throw new IllegalStateException("The TV did not apply your deep sleep choice.");
                 }
-                prefs.edit().putInt("fire_tv_ui_auto_wake", wantedAutoWake).commit();
+                if (prefs.getInt("fire_tv_ui_auto_wake", -1) != wantedAutoWake) {
+                    prefs.edit().putInt("fire_tv_ui_auto_wake", wantedAutoWake).commit();
+                }
             }
         } catch (RuntimeException failed) {
             if (failure == null) {
@@ -351,8 +357,9 @@ public final class DeviceSettings {
             return;
         }
         if (prefs.contains("fire_tv_ui_auto_wake") && hasAutoWake(context)) {
-            int wanted = prefs.getInt("fire_tv_ui_auto_wake", autoWake(context) ? 1 : 0);
-            if ((autoWake(context) ? 1 : 0) != wanted) {
+            int actual = autoWake(context) ? 1 : 0;
+            int wanted = prefs.getInt("fire_tv_ui_auto_wake", actual);
+            if (actual != wanted) {
                 Settings.Secure.putInt(context.getContentResolver(), AUTO_WAKE, wanted);
             }
         }
@@ -371,12 +378,15 @@ public final class DeviceSettings {
                 prefs.edit().remove("fire_tv_ui_dream").putBoolean("fire_tv_ui_dream_enabled", false).commit();
             }
         }
-        boolean enabled = prefs.getBoolean("fire_tv_ui_dream_enabled", isEnabled(context.getContentResolver()));
-        if (isEnabled(context.getContentResolver()) != enabled) {
-            setEnabled(context.getContentResolver(), enabled);
+        ContentResolver resolver = context.getContentResolver();
+        boolean active = isEnabled(resolver);
+        boolean enabled = prefs.getBoolean("fire_tv_ui_dream_enabled", active);
+        if (active != enabled) {
+            setEnabled(resolver, enabled);
         }
-        int idle = prefs.getInt("fire_tv_ui_idle", idle(context));
-        if (idle(context) != idle) {
+        int currentIdle = idle(context);
+        int idle = prefs.getInt("fire_tv_ui_idle", currentIdle);
+        if (currentIdle != idle) {
             Settings.System.putInt(context.getContentResolver(), IDLE, idle);
         }
     }

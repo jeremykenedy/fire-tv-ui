@@ -150,14 +150,30 @@ def patch_icon_focus(class_paths):
     if-eq v3, v4, :goto_1
     :animate_focus
     new-instance v4, Ljava/lang/Float;""")
-    # Use the launcher's quicker ease-out curve for Fast. Other speeds
-    # retain their selected timing and original acceleration.
+    # Front-load Fast focus while retaining the full settling interval
+    # for smooth repeated presses. Share one curve across all tiles.
+    text = replace_once(text, '# direct methods', """
+.field private static final fastCurve:Lr/v;
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+    new-instance v0, Lr/v;
+    const/high16 v1, 0x3e000000    # 0.125f
+    const/high16 v2, 0x3f400000    # 0.75f
+    const/high16 v3, 0x3e800000    # 0.25f
+    const/high16 v4, 0x3f800000    # 1.0f
+    invoke-direct {v0, v1, v2, v3, v4}, Lr/v;-><init>(FFFF)V
+    sput-object v0, LQ3/i1;->fastCurve:Lr/v;
+    return-void
+.end method
+""")
     focus_motion.write_text(replace_once(text, '    const/16 v3, 0xb4', """
     invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I
     move-result v3
     sget v6, Lcom/jeremykenedy/firetv/ui/IconFocus;->FAST_MS:I
     if-ne v3, v6, :focus_curve_ready
-    sget-object p1, Lr/A;->a:Lr/v;
+    sget-object p1, LQ3/i1;->fastCurve:Lr/v;
     :focus_curve_ready"""))
 
     revision = renderer.parents[1] / 'com/jeremykenedy/firetv/ui/IconFocusRevision.smali'
