@@ -64,6 +64,13 @@ public final class UiSettingsActivity extends CardActivity {
         addButton(body, layout);
         layoutHint = text("", 18, MUTED);
         body.addView(layoutHint);
+        TextView loader = button("Home loader", new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                startActivity(new Intent(UiSettingsActivity.this, LoaderActivity.class));
+            }
+        });
+        loader.setTag("home_loader");
+        addButton(body, loader);
         wallpaperIdle = button("", new View.OnClickListener() {
             @Override public void onClick(View view) { chooseWallpaperIdle(); }
         });

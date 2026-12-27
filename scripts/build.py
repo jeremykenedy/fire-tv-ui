@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
-from zipfile import ZipFile
+from zipfile import ZIP_STORED, ZipFile
 
 from patch_launcher import patch
 from install_icons import icon_files
@@ -80,7 +80,8 @@ def build(unsigned=False):
     classes.mkdir()
     sources = sorted((ROOT / 'app/src').rglob('*.java'))
     run('javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8',
-        '-Xlint:-options', '-bootclasspath', android_jar, '-classpath', qr, '-d', classes, *sources)
+        '-Xlint:-options', '-bootclasspath', os.pathsep.join(map(str, [android_jar, tools / 'core-lambda-stubs.jar'])),
+        '-classpath', qr, '-d', classes, *sources)
     dex = work / 'dex'
     dex.mkdir()
     class_list = work / 'classes.txt'
@@ -89,7 +90,10 @@ def build(unsigned=False):
         '--output', dex, qr, '@' + str(class_list))
     with ZipFile(work / 'launcher.apk') as source, ZipFile(work / 'combined.apk', 'w') as archive:
         for entry in source.infolist():
-            archive.writestr(entry, source.read(entry))
+            data = source.read(entry)
+            if entry.filename == 'classes.dex':
+                entry.compress_type = ZIP_STORED
+            archive.writestr(entry, data)
         archive.write(dex / 'classes.dex', 'classes2.dex')
     run(tools / 'zipalign', '-P', '16', '-f', '4',
         work / 'combined.apk', work / 'aligned.apk')

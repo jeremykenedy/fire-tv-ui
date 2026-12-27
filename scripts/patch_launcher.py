@@ -21,6 +21,7 @@ from featured_artwork_patch import patch_featured_artwork
 from settings_focus_patch import patch_settings_focus, pin_settings_heading, patch_side_menu_colors, patch_settings_motion
 from remote_buttons_patch import patch_remote_buttons
 from mixed_home_patch import patch_mixed_home
+from home_discovery_patch import patch_home_discovery
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "build.json").read_text())
@@ -702,6 +703,13 @@ def patch(decoded):
     patch_home_startup(class_paths)
     patch_launcher_grid(class_paths)
     patch_tile_appearance(class_paths)
+    patch_home_discovery(class_paths)
+    # The composer has resolved actual artwork for a visible tile.
+    tile = class_paths['LA3/a;']
+    icon = '    :cond_c8\n    if-eqz v0, :cond_ca\n'
+    tile.write_text(replace_once(tile.read_text(), icon, icon +
+        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/HomeLoading;->ready()V\n'))
+
     dismiss = class_paths['LQ3/S3;']
     dismiss_text = dismiss.read_text()
     dismiss_anchor = ('    sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n\n'
@@ -823,9 +831,11 @@ def patch(decoded):
         '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->redirect(Landroid/app/Activity;)Z\n'
         '    move-result v1\n    if-eqz v1, :home_startup_normal\n    return-void\n    :home_startup_normal\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeDiscovery;->start(Landroid/app/Activity;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/DeviceSettings;->initialize(Landroid/content/Context;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeContentOrder;->initialize(Landroid/content/Context;)V\n'
-        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->created(Landroid/app/Activity;)V')
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/LauncherLayout;->created(Landroid/app/Activity;)V\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeLoading;->begin(Landroid/app/Activity;)V')
     home_signature = '.method public final onNewIntent(Landroid/content/Intent;)V'
     home_pattern = re.compile(r'^' + re.escape(home_signature) + r'\n.*?^\.end method', re.M | re.S)
     home = home_pattern.search(text).group(0)
@@ -887,6 +897,7 @@ def patch(decoded):
     text += '\n.method public onPause()V\n    .locals 1\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/AppPin;->dismiss(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/WallpaperIdle;->stop(Landroid/app/Activity;)V\n'
+    text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeLoading;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomePresentation;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->paused(Landroid/app/Activity;)V\n'
     text += '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/FeaturedCardClock;->stop()V\n'
@@ -1901,7 +1912,7 @@ def patch_manifest(decoded):
         ANDROID + 'name': 'android.hardware.input.metadata.KEYBOARD_LAYOUTS',
         ANDROID + 'resource': '@xml/fire_remote_layouts',
     })
-    for name in ('TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'SetupHealthActivity', 'HomeRecoveryActivity', 'KodiPlayersActivity', 'PlaybackActivity', 'UpdatesActivity', 'LauncherHistoryActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
+    for name in ('LoaderActivity', 'TimersActivity', 'WidgetTimerActivity', 'SmartLightsActivity', 'MusicVisualizerActivity', 'DailyComicActivity', 'MemoryActivity', 'CatalogActivity', 'SystemControlsActivity', 'AdvancedActivity', 'PreviewCreditsActivity', 'DiagnosticsActivity', 'SetupHealthActivity', 'HomeRecoveryActivity', 'KodiPlayersActivity', 'PlaybackActivity', 'UpdatesActivity', 'LauncherHistoryActivity', 'HelpActivity', 'NowPlayingActivity', 'CountdownActivity', 'RemindersActivity', 'RecipeActivity', 'DailyPuzzleActivity', 'BreathingActivity', 'AmbientActivity', 'CustomFeedActivity', 'PlexRecentActivity', 'LiveFavoritesActivity', 'NatureCamActivity', 'DeliveriesActivity', 'CommuteActivity', 'ReleaseDatesActivity', 'ServerStatusActivity', 'FavoriteTitlesActivity', 'LocalEventsActivity', 'WorldClockActivity', 'PhotoFrameActivity', 'TvAudioActivity', 'QuickActionsActivity', 'SunMoonActivity', 'HoroscopeActivity', 'NotesActivity', 'InspirationActivity', 'HourlyActivity', 'AgendaActivity', 'TriviaActivity', 'RadarActivity', 'ScoreboardActivity', 'AstronomyActivity', 'HistoryActivity', 'DailyWordActivity', 'WhatToWatchActivity', 'DailyArtActivity', 'CardSourcesActivity', 'PlexCardsActivity', 'PlexItemActivity', 'FeaturedCardsActivity', 'CardTimersActivity', 'HiddenCardsActivity', 'ChannelCardsActivity', 'PlexFeedSettingsActivity', 'PlexHomeActivity', 'RecommendationCardsActivity', 'RecommendationItemActivity', 'FeedOrderActivity', 'DashboardActivity', 'MenuBackgroundActivity', 'SavedSetupsActivity', 'UiSettingsActivity', 'NetworkSettingsActivity', 'IconPickerActivity', 'RemoteButtonsActivity'):
         ET.SubElement(app, 'activity', {
             ANDROID + 'name': CONFIG['package'] + '.' + name,
             ANDROID + 'exported': 'false',

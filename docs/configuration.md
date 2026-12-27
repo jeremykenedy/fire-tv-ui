@@ -119,6 +119,20 @@ Growth and shadow changes apply on return with Back, including when focusing the
 
 These choices are validated preferences included in launcher backups and saved setups. No new permissions or migration are required.
 
+## Home loader
+
+Open **Settings > UI settings > Layout and focus > Home loader**. Use Left or Right on **Design** to preview each choice, or press Select for the full list. Choose **Apply** to save. Back discards the preview. **Preview defaults** loads Photon into the preview so you can try it before saving. [See the picker](screenshots.md#home-loaders).
+
+Photon appears only if Home still needs icons after 500 ms. The animation ends as soon as Home renders an icon. It never holds up navigation. Returning to an open Home screen skips it. Pick **Off** to disable the loader or adjust **Show after** from Instant to 2 seconds.
+
+Choose a color, speed, size, position, backdrop, glow, direction, frame rate and opacity. **Still** and **Reduce motion** stop animation. Try 15 fps on slower TVs. Imported images keep their original colors.
+
+### Import your own loader
+
+1. Choose **Import a loader > Choose file** and select a GIF, PNG or JPEG. Keep the file at or below 2 MB and 512 by 512 pixels. Animated GIFs play in the preview. Still images pulse gently.
+2. If your TV has no file picker, use Fire TV Toolkit to send the file to Downloads. Choose **TV folders** to see files the launcher can read. If Fire OS blocks Downloads, copy the file to `/sdcard/Android/data/com.jeremykenedy.firetv.ui/files/Loaders/` with ADB and open **TV folders** again.
+3. Review **My image** and choose **Apply**. The launcher keeps one private copy on this TV. Keep your original for other TVs. If the copy cannot load at startup, Photon takes its place.
+
 ## Settings transitions
 
 In **UI settings > Layout and focus**, Settings transitions offers Default, None, Fade and Short slide. These options control native settings pages opening and closing. Default preserves existing behavior; None removes those page transitions. Fade and Short slide finish quickly and respect disabled system animations. Choosing Default removes the override. This control does not replace Home tile focus animation or the upstream pop-up menu animations.

@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.188.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.188.0) | [Upgrade guide](docs/releases/v1.188.0.md)
+[Download Fire TV UI 1.189.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.189.0) | [Upgrade guide](docs/releases/v1.189.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -104,6 +104,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | App artwork | Apps without a TV banner show an icon and name. Blank names fall back to the application or package name. | [Layout and focus](docs/configuration.md#layout-and-focus) |
 | App PINs | Hold Select on an app and scroll down to **App PIN** to require four digits when opening its tile or Quick Actions shortcut. The lock applies only in the launcher and stays on this device. | [PIN setup](docs/configuration.md#layout-and-focus) |
 | Folders | See folder names and up to nine previews. Move or remove members with the remote. Restore hidden folders in App Manager. | [Layout and focus](docs/configuration.md#layout-and-focus) |
+| Home loader | Preview 31 animated designs, import a GIF or image, or turn loading artwork off. [Adjust timing, motion and placement](docs/configuration.md#home-loader). | [See the loader picker](docs/screenshots.md#home-loaders) |
 | Home layout | Move apps and folders with the remote. Keep positions for returning apps and unavailable inputs, including in older layouts. Choose columns, scrolling, app focus speed, growth, shadow, border width and opacity. | [Configuration](docs/configuration.md) |
 | Widget spacing | Set compact, default or wide gaps between widgets. | [Widget spacing](docs/featured-cards.md#widget-spacing) |
 | Full-screen artwork | Enlarge a card picture and open the selected title from the preview. | [Card artwork](docs/featured-cards.md#full-screen-artwork) |

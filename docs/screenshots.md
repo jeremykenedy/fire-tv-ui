@@ -8,6 +8,14 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 [Current release notes](https://github.com/jeremykenedy/fire-tv-ui/releases/latest) | [Configure Home](configuration.md#layout-and-focus) | [Check one app](updates.md#checking-one-app) | [Update All on Android TV](updates.md#update-all)
 
+## Home loaders
+
+[Home loader settings](configuration.md#home-loader) let you preview a design without restarting Home. These captures show Fire TV UI 1.189.0 on the Google TV API 34 emulator.
+
+| Photon | Sapphire gyroscope | Event Horizon |
+| --- | --- | --- |
+| ![Photon with the default half-second delay](../art/tour/home-loader-code336-api34.png) | ![Sapphire gyroscope in the live preview](../art/tour/home-loader-glass-code336-api34.png) | ![Event Horizon with a warm color](../art/tour/home-loader-space-code336-api34.png) |
+
 ## Home startup
 
 Home starts at full size. You can move through the app row while the launcher loads the rest of the artwork. This works with Classic, Panorama and App wall without switching your layout.

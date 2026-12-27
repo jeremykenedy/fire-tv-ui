@@ -20,6 +20,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.189.0 faster app discovery and optional Home loaders](releases/v1.189.0.md)
 - [Fire TV UI 1.188.0 faster Home startup](releases/v1.188.0.md)
 - [Fire TV UI 1.187.0 Koi Pond surface wakes](releases/v1.187.0.md)
 - [Fire TV UI 1.186.0 Recover Home without resetting preferences](releases/v1.186.0.md)

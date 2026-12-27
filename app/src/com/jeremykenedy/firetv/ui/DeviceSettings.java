@@ -66,8 +66,8 @@ public final class DeviceSettings {
         }
         if (canWrite(context)) {
             try {
+                // The service already runs repair on every start command.
                 ProtectionService.start(context);
-                repair(context);
             } catch (RuntimeException ignored) {
                 // Controls display the read-back state and can retry setup.
             }

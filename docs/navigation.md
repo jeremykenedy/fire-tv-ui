@@ -44,6 +44,7 @@ Home
       │  ├─ Favorites
       │  └─ Layout and focus
       │     ├─ Home layout (Classic, Panorama, App wall)
+      │     ├─ Home loader (preview, import, timing, appearance, motion)
       │     ├─ Show wallpaper after
       │     │  └─ Wallpaper clock (when a delay is selected)
       │     ├─ Now Playing strip

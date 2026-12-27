@@ -18,13 +18,14 @@ class UpdateCheckStateChecks(unittest.TestCase):
         android = sdk / 'platforms/android-36/android.jar'
         if not android.is_file():
             self.skipTest('Android SDK36 is required to load actual update activity state.')
+        boot = os.pathsep.join(map(str, [android, sdk / 'build-tools/36.0.0/core-lambda-stubs.jar']))
         jar = json_runtime()
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
             classes = folder / 'classes'
             classes.mkdir()
             subprocess.run(['javac', '-source', '8', '-target', '8', '-Xlint:-options',
-                            '-bootclasspath', str(android), '-classpath', str(qr_library()),
+                            '-bootclasspath', boot, '-classpath', str(qr_library()),
                             '-d', str(classes),
                             *map(str, sorted((ROOT / 'app/src').rglob('*.java')))], check=True)
             color = folder / 'android/graphics/Color.java'
