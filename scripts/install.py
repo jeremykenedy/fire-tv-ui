@@ -34,5 +34,11 @@ if __name__ == '__main__':
     for operation in ('GET_USAGE_STATS', 'REQUEST_INSTALL_PACKAGES'):
         subprocess.run(adb + ['shell', 'appops', 'set', CONFIG['package'], operation, 'allow'], check=True)
     install_icons(options.serial)
+    # Compile just the launcher. Some Fire OS versions restrict the package compiler.
+    try:
+        subprocess.run(adb + ['shell', 'cmd', 'package', 'compile', '-m', 'speed', CONFIG['package']],
+                       check=True, timeout=60)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        print("Ahead-of-time compilation unavailable. Android will optimize the launcher during use.")
     subprocess.run(adb + ['shell', 'am', 'start', '-n',
                          CONFIG['package'] + '/.MainActivity'], check=True)

@@ -11,8 +11,12 @@ public final class MenuMotion {
     private MenuMotion() {}
 
     private static String style(Context context) {
-        Object value = DeviceSettings.prefs(context).getAll().get(MenuMotionOptions.SETTING);
-        return MenuMotionOptions.valid(value) ? (String) value : "default";
+        try {
+            String value = DeviceSettings.prefs(context).getString(MenuMotionOptions.SETTING, "default");
+            return MenuMotionOptions.valid(value) ? value : "default";
+        } catch (ClassCastException invalid) {
+            return "default";
+        }
     }
 
     public static String label(Context context) {

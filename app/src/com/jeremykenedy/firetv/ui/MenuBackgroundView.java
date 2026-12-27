@@ -75,7 +75,7 @@ public final class MenuBackgroundView extends View {
             x[i] = (i * 0.61803399f) % 1f;
             y[i] = (i * 0.41421356f + 0.13f) % 1f;
         }
-        views.add(new WeakReference<>(this));
+        if (mainLayer) views.add(new WeakReference<>(this));
         reload();
     }
 
@@ -95,13 +95,16 @@ public final class MenuBackgroundView extends View {
         while (iterator.hasNext()) {
             MenuBackgroundView view = iterator.next().get();
             if (view == null) iterator.remove();
-            else if (view.mainLayer) { view.reload(); view.updateRunning(); }
+            else {
+                if (resumed) view.reload();
+                view.updateRunning();
+            }
         }
     }
 
     void menuResumed(boolean resumed) {
         settingsResumed = resumed;
-        reload();
+        if (resumed) reload();
         updateRunning();
     }
 
@@ -124,6 +127,14 @@ public final class MenuBackgroundView extends View {
         android.content.SharedPreferences prefs = DeviceSettings.prefs(getContext());
         style = choice >= 0 ? choice : MenuBackgroundOptions.style(prefs.getString(overlay
                 ? MenuBackgroundOptions.OVERLAY : MenuBackgroundOptions.STYLE, "off"));
+        if (style == 0) {
+            setWillNotDraw(true);
+            releaseAmbientScene();
+            holidayScene.release();
+            return;
+        }
+        setWillNotDraw(false);
+        if (base == null && getWidth() > 0 && getHeight() > 0) prepareShaders(getWidth(), getHeight());
         speed = MenuBackgroundOptions.speed(prefs.getInt(overlay
                 ? MenuBackgroundOptions.OVERLAY_SPEED : MenuBackgroundOptions.SPEED, 50));
         intensity = MenuBackgroundOptions.level(prefs.getInt(overlay
@@ -173,7 +184,7 @@ public final class MenuBackgroundView extends View {
 
     private void updateRunning() {
         Choreographer.getInstance().removeFrameCallback(frame);
-        if (!holidaySceneVisible()) holidayScene.release();
+        if (style == 0 || !holidaySceneVisible()) holidayScene.release();
         else prepareHolidayScene();
         boolean running = (mainLayer ? mainResumed : settingsResumed) && isAttachedToWindow()
                 && getWindowVisibility() == VISIBLE && getVisibility() == VISIBLE
@@ -208,6 +219,14 @@ public final class MenuBackgroundView extends View {
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         releaseAmbientScene();
         holidayScene.release();
+        base = null;
+        if (style == 0 || w <= 0 || h <= 0) return;
+        prepareShaders(w, h);
+        prepareAmbientScene();
+        prepareHolidayScene();
+    }
+
+    private void prepareShaders(int w, int h) {
         updatePalette(w, h);
         base = new LinearGradient(0, 0, w, h, new int[]{0xff090e22, 0xff14213d, 0xff100d27}, null, Shader.TileMode.CLAMP);
         ribbon = new LinearGradient(0, 0, w, h, new int[]{0xff44c7d2, 0xff7b61ff, 0xffb7c8e4}, null, Shader.TileMode.CLAMP);
@@ -244,8 +263,6 @@ public final class MenuBackgroundView extends View {
                     new int[]{palette[3], palette[3] & 0x00ffffff}, null,
                     Shader.TileMode.CLAMP);
         }
-        prepareAmbientScene();
-        prepareHolidayScene();
     }
 
     private boolean holidaySceneVisible() {
@@ -253,7 +270,7 @@ public final class MenuBackgroundView extends View {
     }
 
     private void prepareHolidayScene() {
-        if (!holidaySceneVisible()) {
+        if (style == 0 || !holidaySceneVisible()) {
             holidayScene.release();
             return;
         }

@@ -124,7 +124,8 @@ final class ShortcutShelf {
         tile.setTextSize(17);
         tile.setTextColor(Color.WHITE);
         tile.setText(key == null ? "Edit shortcuts" : actions.label(key));
-        tile.setBackground(surface(0x20ffffff));
+        final GradientDrawable highlight = surface(0x20ffffff);
+        tile.setBackground(highlight);
         if (key != null) {
             Intent intent = actions.resolve(key);
             if (intent == null) tile.setText(actions.label(key) + " (unavailable)");
@@ -139,7 +140,7 @@ final class ShortcutShelf {
         }
         tile.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override public void onFocusChange(View view, boolean focused) {
-                tile.setBackground(surface(focused ? accent : 0x20ffffff));
+                highlight.setColor(focused ? accent : 0x20ffffff);
                 tile.setTextColor(focused ? 0xff101620 : Color.WHITE);
             }
         });

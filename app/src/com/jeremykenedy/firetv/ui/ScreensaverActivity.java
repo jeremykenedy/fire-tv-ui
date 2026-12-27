@@ -206,6 +206,7 @@ public final class ScreensaverActivity extends CardActivity {
         if (rows == null) {
             return;
         }
+        cancelRowWork();
         PackageManager pm = getPackageManager();
         List<Screensavers.Choice> found = new ArrayList<>();
         services.clear();
@@ -256,7 +257,7 @@ public final class ScreensaverActivity extends CardActivity {
             return;
         }
         String component = new ComponentName(service.packageName, service.name).flattenToShortString();
-        services.put(Screensavers.fullComponent(component), service);
+        if (services.putIfAbsent(Screensavers.fullComponent(component), service) != null) return;
         found.add(new Screensavers.Choice(component, Screensavers.displayName(service.packageName, service.loadLabel(pm).toString())));
     }
 
@@ -280,13 +281,15 @@ public final class ScreensaverActivity extends CardActivity {
         LinearLayout details = new LinearLayout(this);
         details.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(details);
-        ScreensaverPreviews preview = ScreensaverPreviews.load(this, services.get(Screensavers.fullComponent(choice.component)), choice.component);
+        ServiceInfo service = services.get(Screensavers.fullComponent(choice.component));
         ImageView image = new ImageView(this);
-        image.setImageDrawable(preview.image);
-        image.setScaleType(preview.available ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.CENTER_INSIDE);
+        loadRow(() -> ScreensaverPreviews.load(this, service, choice.component), preview -> {
+            image.setImageDrawable(preview.image);
+            image.setScaleType(preview.available ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.CENTER_INSIDE);
+            image.setContentDescription(preview.available ? "Screenshot of " + choice.label : "Screenshot unavailable");
+        });
         image.setBackground(background(Color.rgb(33, 40, 51), 6));
         image.setClipToOutline(true);
-        image.setContentDescription(preview.available ? "Screenshot of " + choice.label : "Screenshot unavailable");
         details.addView(image, new LinearLayout.LayoutParams(dp(96), dp(54)));
         LinearLayout caption = new LinearLayout(this);
         caption.setOrientation(LinearLayout.VERTICAL);
@@ -297,7 +300,7 @@ public final class ScreensaverActivity extends CardActivity {
         name.setTypeface(null, checked ? Typeface.BOLD : Typeface.NORMAL);
         caption.addView(name);
         String pkg = choice.component.substring(0, choice.component.indexOf('/'));
-        caption.addView(text(PackageStorage.summary(this, pkg), 13, MUTED));
+        caption.addView(storageSummary(pkg, 13));
         LinearLayout actions = new LinearLayout(this);
         actions.setPadding(0, dp(8), 0, 0);
         row.addView(actions);

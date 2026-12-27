@@ -74,16 +74,20 @@ public final class CatalogActivity extends CardActivity {
     }
 
     private boolean installed(String pkg) {
+        return installedPackage(pkg) != null;
+    }
+
+    private android.content.pm.PackageInfo installedPackage(String pkg) {
         try {
-            getPackageManager().getPackageInfo(pkg, 0);
-            return true;
+            return getPackageManager().getPackageInfo(pkg, 0);
         } catch (PackageManager.NameNotFoundException missing) {
-            return false;
+            return null;
         }
     }
 
     private void load() {
         if (rows.getChildCount() > 0) scrollPosition = ((ScrollView) rows.getParent()).getScrollY();
+        cancelRowWork();
         rows.removeAllViews();
         updates.setEnabled(!downloading);
         updates.setAlpha(downloading ? 0.6f : 1f);
@@ -92,8 +96,9 @@ public final class CatalogActivity extends CardActivity {
         View returnFocus = null;
         try {
             for (final ScreensaverCatalog.Entry entry : ScreensaverCatalog.load(this)) {
-                boolean installed = installed(entry.pkg);
-                String version = installed ? getPackageManager().getPackageInfo(entry.pkg, 0).versionName : entry.tag;
+                android.content.pm.PackageInfo info = installedPackage(entry.pkg);
+                boolean installed = info != null;
+                String version = installed ? info.versionName : entry.tag;
                 TextView label = text(entry.name, 21, INK);
                 label.setPadding(0, dp(12), 0, dp(4));
                 rows.addView(label);
@@ -104,8 +109,11 @@ public final class CatalogActivity extends CardActivity {
                 if (!installed) missing.add(entry);
                 rows.addView(text((installed ? "Installed: " : "Available: ") + version, 16, MUTED));
                 if (!entry.description.isEmpty()) rows.addView(text(entry.description, 14, MUTED));
-                rows.addView(text(installed ? PackageStorage.summary(this, entry.pkg)
-                        : "Download " + PackageStorage.size(entry.bytes), 14, MUTED));
+                if (installed) {
+                    rows.addView(storageSummary(entry.pkg, 14));
+                } else {
+                    rows.addView(text("Download " + PackageStorage.size(entry.bytes), 14, MUTED));
+                }
                 TextView action = button(installed ? "Configure " + entry.name : "Install " + entry.name,
                         new View.OnClickListener() {
                             @Override

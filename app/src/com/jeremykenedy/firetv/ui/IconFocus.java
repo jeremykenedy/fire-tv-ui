@@ -55,9 +55,17 @@ public final class IconFocus {
         return number(DeviceSettings.prefs(context), GROWTH, DEFAULT_GROWTH, 0, MAX_GROWTH);
     }
 
+    private static boolean shadowEnabled(SharedPreferences prefs) {
+        try {
+            return prefs.getBoolean("icon_shadow", true);
+        } catch (ClassCastException invalid) {
+            return true;
+        }
+    }
+
     public static int shadow(Context context) {
         SharedPreferences prefs = DeviceSettings.prefs(context);
-        return Boolean.FALSE.equals(prefs.getAll().get("icon_shadow")) ? 0
+        return !shadowEnabled(prefs) ? 0
                 : number(prefs, SHADOW_SIZE, DEFAULT_SHADOW, 1, MAX_SHADOW);
     }
 
@@ -186,7 +194,7 @@ public final class IconFocus {
 
     public static float shadowSize(float original) {
         SharedPreferences prefs = preferences;
-        if (prefs != null && Boolean.FALSE.equals(prefs.getAll().get("icon_shadow"))) return 0f;
+        if (prefs != null && !shadowEnabled(prefs)) return 0f;
         return number(prefs, SHADOW_SIZE, Math.round(original), 1, MAX_SHADOW);
     }
 

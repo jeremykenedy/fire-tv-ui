@@ -15,11 +15,14 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Shared TV card, focus treatment, and error presentation. */
 public abstract class CardActivity extends Activity {
     protected LinearLayout card;
     private int panelFocus;
+    private ExecutorService rowWorker;
     private MenuBackgroundView menuBackground, menuOverlay;
     protected static final int INK = Color.WHITE;
     protected static final int MUTED = Color.rgb(207, 207, 207);
@@ -64,7 +67,6 @@ public abstract class CardActivity extends Activity {
         page.addView(card, new FrameLayout.LayoutParams(-1, -1));
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
-        refreshMenuBackground();
         MenuMotion.apply(this, true);
     }
 
@@ -77,13 +79,48 @@ public abstract class CardActivity extends Activity {
         super.onResume();
         menuBackground.menuResumed(true);
         menuOverlay.menuResumed(true);
-        refreshMenuBackground();
+        updatePanel();
     }
 
     @Override protected void onPause() {
+        cancelRowWork();
         menuBackground.menuResumed(false);
         menuOverlay.menuResumed(false);
         super.onPause();
+    }
+
+    protected void cancelRowWork() {
+        if (rowWorker != null) rowWorker.shutdownNow();
+        rowWorker = null;
+    }
+
+    @Override protected void onDestroy() {
+        cancelRowWork();
+        super.onDestroy();
+    }
+
+    // A rebuilt list owns a new worker. Results from a previous list must not update it.
+    protected <T> void loadRow(java.util.function.Supplier<T> read, java.util.function.Consumer<T> show) {
+        if (rowWorker == null) rowWorker = Executors.newSingleThreadExecutor();
+        ExecutorService worker = rowWorker;
+        worker.execute(() -> {
+            try {
+                T result = read.get();
+                runOnUiThread(() -> {
+                    if (rowWorker == worker && !isFinishing() && !isDestroyed()) show.accept(result);
+                });
+            } catch (RuntimeException unavailable) {
+                runOnUiThread(() -> {
+                    if (rowWorker == worker && !isFinishing() && !isDestroyed()) error(unavailable);
+                });
+            }
+        });
+    }
+
+    protected TextView storageSummary(String pkg, int size) {
+        TextView label = text("Checking storage...", size, MUTED);
+        loadRow(() -> PackageStorage.summary(this, pkg), label::setText);
+        return label;
     }
 
     protected int selectedPanelFocus() {
@@ -98,6 +135,10 @@ public abstract class CardActivity extends Activity {
     protected void refreshMenuBackground() {
         menuBackground.refresh();
         menuOverlay.refresh();
+        updatePanel();
+    }
+
+    private void updatePanel() {
         if (panelFocus == AppearancePresets.HIGH_CONTRAST) {
             GradientDrawable panel = background(Color.BLACK, 16);
             panel.setStroke(dp(2), Color.WHITE);
@@ -143,12 +184,13 @@ public abstract class CardActivity extends Activity {
         final boolean contrast = panelFocus == AppearancePresets.HIGH_CONTRAST;
         final int idle = contrast ? 0xff1c1c1c : Color.argb(28, 255, 255, 255);
         final int activeText = contrast ? Color.BLACK : Color.rgb(35, 35, 35);
-        button.setBackground(background(idle, 8));
+        final GradientDrawable highlight = background(idle, 8);
+        button.setBackground(highlight);
         button.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View view, boolean focused) {
                 button.setTextColor(focused ? activeText : INK);
-                button.setBackground(background(focused ? focusColor() : idle, 8));
+                highlight.setColor(focused ? focusColor() : idle);
             }
         });
         button.setOnClickListener(action);

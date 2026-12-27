@@ -66,6 +66,10 @@ public final class ScreensaverPreviews {
                 // Invalid third-party metadata does not hide the screensaver.
             }
         }
-        return new ScreensaverPreviews(service == null ? null : service.loadIcon(pm), false);
+        try {
+            return new ScreensaverPreviews(service == null ? null : service.loadIcon(pm), false);
+        } catch (RuntimeException removed) {
+            return new ScreensaverPreviews(null, false);
+        }
     }
 }

@@ -18,8 +18,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -362,27 +360,38 @@ public final class RemoteButtonsActivity extends CardActivity implements InputMa
     }
 
     private void chooseApp(final RemoteButtons.Button button, final String label) {
-        Map<String, ResolveInfo> apps = new LinkedHashMap<>();
+        cancelRowWork();
+        String order = LauncherLayout.savedOrder(DeviceSettings.prefs(this));
+        loadRow(() -> appChoices(order), apps -> showChoices(button, label, apps));
+    }
+
+    private Map<String, String> appChoices(String order) {
+        Map<String, String> apps = new LinkedHashMap<>();
         for (String category : new String[]{Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
             Intent query = new Intent(Intent.ACTION_MAIN).addCategory(category);
             for (ResolveInfo info : getPackageManager().queryIntentActivities(query, 0)) {
-                if (info.activityInfo != null && info.activityInfo.exported
-                        && RemoteButtons.launchIntent(this, info.activityInfo.packageName) != null)
-                    apps.put(info.activityInfo.packageName, info);
+                if (Thread.currentThread().isInterrupted()) return apps;
+                if (info.activityInfo == null || !info.activityInfo.exported) continue;
+                String pkg = info.activityInfo.packageName;
+                if (apps.containsKey(pkg) || RemoteButtons.launchIntent(this, pkg) == null) continue;
+                apps.put(pkg, info.activityInfo.applicationInfo.loadLabel(getPackageManager()).toString());
             }
         }
-        final List<String> packages = new ArrayList<>();
-        for (String id : LauncherLayout.savedOrder(DeviceSettings.prefs(this)).split(",")) {
-            if (apps.remove(id) != null) packages.add(id);
+        Map<String, String> sorted = new LinkedHashMap<>();
+        for (String id : order.split(",")) {
+            String title = apps.remove(id);
+            if (title != null) sorted.put(id, title);
         }
         List<String> remaining = new ArrayList<>(apps.keySet());
-        Collections.sort(remaining, new Comparator<String>() {
-            @Override public int compare(String left, String right) { return appLabel(left).compareToIgnoreCase(appLabel(right)); }
-        });
-        packages.addAll(remaining);
+        remaining.sort((left, right) -> apps.get(left).compareToIgnoreCase(apps.get(right)));
+        for (String id : remaining) sorted.put(id, apps.get(id));
+        return sorted;
+    }
+
+    private void showChoices(RemoteButtons.Button button, String label, Map<String, String> apps) {
+        final List<String> packages = new ArrayList<>(apps.keySet());
         if (packages.isEmpty()) { status.setText("No launchable apps found. Nothing was saved."); return; }
-        String[] labels = new String[packages.size()];
-        for (int i = 0; i < labels.length; i++) labels[i] = appLabel(packages.get(i));
+        String[] labels = apps.values().toArray(new String[0]);
         new AlertDialog.Builder(this).setTitle("Open an app with " + label).setItems(labels, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface dialog, int which) {
                 try {

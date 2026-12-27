@@ -78,7 +78,11 @@ public final class ScreensaverCatalog {
     private ScreensaverCatalog() {
     }
 
-    public static List<Entry> load(Context context) throws Exception {
+    // The signed asset can only change when Android replaces this process.
+    private static List<Entry> catalog;
+
+    public static synchronized List<Entry> load(Context context) throws Exception {
+        if (catalog != null) return catalog;
         ByteArrayOutputStream content = new ByteArrayOutputStream();
         try (InputStream input = context.getAssets().open("screensavers.json")) {
             byte[] bytes = new byte[4096];
@@ -92,6 +96,7 @@ public final class ScreensaverCatalog {
         for (int i = 0; i < json.length(); i++) {
             entries.add(new Entry(json.getJSONObject(i)));
         }
-        return entries;
+        catalog = java.util.Collections.unmodifiableList(entries);
+        return catalog;
     }
 }

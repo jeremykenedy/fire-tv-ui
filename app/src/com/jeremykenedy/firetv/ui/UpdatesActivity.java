@@ -468,44 +468,46 @@ public final class UpdatesActivity extends CardActivity {
     }
 
     private void render() {
-        for (Row app : apps) {
-            if (app.action == null) addRow(app);
-            app.canInstall = false;
-            try {
-                PackageInfo installed = getPackageManager().getPackageInfo(app.pkg, 0);
-                String version = app.published == null ? null : app.publishedAppVersion == null
-                        ? app.published.tag : app.publishedAppVersion;
-                Integer order = app.published == null ? null
-                        : UpdateVersions.compare(app.published.tag, installed.versionName,
-                                app.publishedCode, versionCode(installed));
-                app.canInstall = version != null && (order == null || order > 0);
-                String info = "Installed " + installed.versionName;
-                String label = actionLabel(app.checked, app.checking, version);
-                if (app.sourceRepo == null) {
-                    info += "   No publisher source";
-                    label = "How to update";
-                } else if (app.checking) info += "   Checking...";
-                else if (app.blockedTag != null) {
-                    info += "\nRelease blocked after a Play Protect warning.";
-                    label = "Why blocked?";
-                } else if (app.published != null) {
-                    if (app.canInstall) info += "\nUpdate " + version + "   " + PackageStorage.size(app.published.bytes);
-                    else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
-                    if (app.cachedAt != null) info += " (cached " + app.cachedAt + ")";
-                    if (app.staged) info += " (sent by computer)";
-                } else if (app.checked) info += "\n" + app.message;
-                if (busy && pending == app) label = "Installing...";
-                app.detail.setText(info);
-                app.action.setText(label);
-                app.action.setContentDescription(app.name + ": " + label);
-                app.verification.setVisibility(version == null ? View.INVISIBLE : View.VISIBLE);
-            } catch (PackageManager.NameNotFoundException removed) {
-                app.detail.setText("This app is no longer installed.");
-                app.action.setText("Check again");
-                app.verification.setVisibility(View.INVISIBLE);
-            }
-        }
+        for (Row app : apps) renderRow(app);
         filterRows();
+    }
+
+    private void renderRow(Row app) {
+        if (app.action == null) addRow(app);
+        app.canInstall = false;
+        try {
+            PackageInfo installed = getPackageManager().getPackageInfo(app.pkg, 0);
+            String version = app.published == null ? null : app.publishedAppVersion == null
+                    ? app.published.tag : app.publishedAppVersion;
+            Integer order = app.published == null ? null
+                    : UpdateVersions.compare(app.published.tag, installed.versionName,
+                            app.publishedCode, versionCode(installed));
+            app.canInstall = version != null && (order == null || order > 0);
+            String info = "Installed " + installed.versionName;
+            String label = actionLabel(app.checked, app.checking, version);
+            if (app.sourceRepo == null) {
+                info += "   No publisher source";
+                label = "How to update";
+            } else if (app.checking) info += "   Checking...";
+            else if (app.blockedTag != null) {
+                info += "\nRelease blocked after a Play Protect warning.";
+                label = "Why blocked?";
+            } else if (app.published != null) {
+                if (app.canInstall) info += "\nUpdate " + version + "   " + PackageStorage.size(app.published.bytes);
+                else info += order == 0 ? "   Matches checked release" : "   Installed version is newer";
+                if (app.cachedAt != null) info += " (cached " + app.cachedAt + ")";
+                if (app.staged) info += " (sent by computer)";
+            } else if (app.checked) info += "\n" + app.message;
+            if (busy && pending == app) label = "Installing...";
+            app.detail.setText(info);
+            app.action.setText(label);
+            app.action.setContentDescription(app.name + ": " + label);
+            app.verification.setVisibility(version == null ? View.INVISIBLE : View.VISIBLE);
+        } catch (PackageManager.NameNotFoundException removed) {
+            app.detail.setText("This app is no longer installed.");
+            app.action.setText("Check again");
+            app.verification.setVisibility(View.INVISIBLE);
+        }
     }
 
     private void filterRows() {
@@ -752,7 +754,8 @@ public final class UpdatesActivity extends CardActivity {
                                 app.publishedAppVersion = release == null ? null : checkedName;
                                 app.staged = staged;
                                 app.message = result;
-                                render();
+                                // All rows stay visible during a scan. Refresh totals when the scan ends.
+                                renderRow(app);
                             }
                         }
                     });

@@ -1,6 +1,9 @@
 package com.jeremykenedy.firetv.ui;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import java.io.File;
 import java.net.URI;
 import java.nio.file.Files;
@@ -8,6 +11,18 @@ import java.util.Arrays;
 
 public final class NativeTileArtworkTest {
     public static void main(String[] args) throws Exception {
+        BitmapDrawable banner = new BitmapDrawable();
+        banner.bitmap = new Bitmap();
+        if (TileBanner.nativeSize(banner, 480, 270) != banner.bitmap)
+            throw new AssertionError("Compatible banner allocated an intermediate image");
+        if (TileBanner.nativeSize(banner, 480, 320) != null
+                || TileBanner.nativeSize(banner, 160, 90) != null
+                || TileBanner.nativeSize(new Drawable(), 480, 270) != null)
+            throw new AssertionError("Incompatible artwork bypassed the normal decoder");
+        banner.bitmap.recycled = true;
+        if (TileBanner.nativeSize(banner, 480, 270) != null)
+            throw new AssertionError("Recycled artwork must never reach the tile");
+
         Context context = new Context();
         context.directory = new File(args[0], "private");
         context.directory.mkdirs();

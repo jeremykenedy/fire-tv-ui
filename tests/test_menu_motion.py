@@ -21,7 +21,7 @@ public class SharedPreferences {
  public boolean getBoolean(String k,boolean d){return (Boolean)values.getOrDefault(k,d);}
  public boolean commitResult=true;
  public int commits;
- public java.util.Map<String,?> getAll(){return values;}
+ public String getString(String k,String d){return (String)values.getOrDefault(k,d);}
  public Editor edit(){return new Editor();}
  public class Editor {
   private final java.util.Map<String,Object> changed=new java.util.HashMap<>(values);

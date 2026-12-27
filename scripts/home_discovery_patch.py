@@ -8,6 +8,21 @@ def replace_once(text, old, new):
 
 
 def patch_home_discovery(class_paths):
+    # Let the GPU fit native 16:9 TV banners to their tiles. Avoid expanding
+    # them into larger intermediate bitmaps or suspending the decoder.
+    artwork = class_paths['Landroid/support/v4/media/session/b;']
+    load = ('    invoke-virtual {v0, p1}, Landroid/content/pm/PackageItemInfo;'
+            '->loadBanner(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;\n\n'
+            '    move-result-object v0')
+    artwork.write_text(replace_once(artwork.read_text(), load, load + """
+    invoke-static {v0, p3, p4}, Lcom/jeremykenedy/firetv/ui/TileBanner;->nativeSize(Landroid/graphics/drawable/Drawable;II)Landroid/graphics/Bitmap;
+    move-result-object v1
+    if-eqz v1, :render_banner
+    new-instance v2, Lg0/h;
+    invoke-direct {v2, v1}, Lg0/h;-><init>(Landroid/graphics/Bitmap;)V
+    return-object v2
+    :render_banner
+"""))
     apps = class_paths['LQ3/B7;']
     text = apps.read_text()
     for registers in ('v5, v4, v8', 'v5, v7, v8'):
