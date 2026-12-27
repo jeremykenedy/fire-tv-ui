@@ -136,19 +136,19 @@ public final class BackupStore {
     }
 
     public static void freshSetup(Context context) throws IOException, JSONException {
+        SharedPreferences existing = preferences(context);
+        // A restored installation can have fresh timestamps and only part of its layout.
+        for (String key : new String[] {"app_visibility", "app_order", "display_order", "apps_per_row",
+                "folders", "folder_lock_pin", InputNameValues.SETTING, "factory_icon_packages",
+                "icon_pack_package", "mode", "custom_gradient", "widgets_config"}) {
+            if (existing.contains(key)) return;
+        }
         try {
             android.content.pm.PackageInfo info = context.getPackageManager()
                     .getPackageInfo(context.getPackageName(), 0);
             if (info.firstInstallTime != info.lastUpdateTime) return;
         } catch (android.content.pm.PackageManager.NameNotFoundException unavailable) {
             throw new IOException("The initial installation could not be identified.", unavailable);
-        }
-        Map<String, ?> existing = preferences(context).getAll();
-        // A restored installation can have fresh timestamps and only part of its layout.
-        for (String key : new String[] {"app_visibility", "app_order", "display_order", "apps_per_row",
-                "folders", "folder_lock_pin", InputNameValues.SETTING, "factory_icon_packages",
-                "icon_pack_package", "mode", "custom_gradient", "widgets_config"}) {
-            if (existing.containsKey(key)) return;
         }
         try (java.io.InputStream stream = context.getAssets().open("simple-setup.json")) {
             apply(context, inputIcons(context, read(stream)), Mode.FILL_MISSING);

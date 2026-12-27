@@ -30,8 +30,6 @@ public final class ScreensaverActivity extends CardActivity {
     private TextView current;
     private TextView enabled;
     private LinearLayout rows;
-    private List<Screensavers.Choice> choices = new ArrayList<>();
-    private final Map<String, ServiceInfo> services = new HashMap<>();
     private final Map<String, View> focusTargets = new HashMap<>();
     private String focusKey = "toggle";
     private int scrollPosition;
@@ -106,7 +104,6 @@ public final class ScreensaverActivity extends CardActivity {
         heading.setPadding(0, dp(8), 0, dp(8));
         card.addView(heading);
         rows = scrollBody();
-        ((ScrollView) rows.getParent()).setSmoothScrollingEnabled(false);
         TextView hint = text("Configure or preview any saver without changing the active selection. Only Set active changes it. Back returns to this list.", 14, MUTED);
         hint.setPadding(0, dp(8), 0, 0);
         card.addView(hint);
@@ -207,22 +204,39 @@ public final class ScreensaverActivity extends CardActivity {
             return;
         }
         cancelRowWork();
+        enabled.setText("Screensaver: " + (DeviceSettings.isEnabled(getContentResolver()) ? "On" : "Off"));
+        if (rows.getChildCount() == 0) {
+            current.setText("Loading installed screensavers...");
+            View toolbar = focusTargets.get(focusKey);
+            (toolbar == null ? enabled : toolbar).requestFocus();
+        }
+        View initial = getCurrentFocus();
+        Map<String, ServiceInfo> services = new HashMap<>();
+        loadRow(() -> installed(services), choices -> {
+            if (rows.getChildCount() > 0 || getCurrentFocus() != initial) rememberPosition();
+            showChoices(choices, services);
+        });
+    }
+
+    private List<Screensavers.Choice> installed(Map<String, ServiceInfo> services) {
         PackageManager pm = getPackageManager();
         List<Screensavers.Choice> found = new ArrayList<>();
-        services.clear();
         int flags = PackageManager.GET_SERVICES | PackageManager.GET_META_DATA;
         for (PackageInfo pkg : pm.getInstalledPackages(flags)) {
+            if (Thread.currentThread().isInterrupted()) return found;
             if (!Screensavers.isHidden(pkg.packageName) && pkg.services != null) {
                 for (ServiceInfo service : pkg.services) {
-                    addService(service, pm, found);
+                    addService(service, pm, found, services);
                 }
             }
         }
         for (ResolveInfo match : pm.queryIntentServices(new Intent("android.service.dreams.DreamService"), PackageManager.GET_META_DATA)) {
-            addService(match.serviceInfo, pm, found);
+            addService(match.serviceInfo, pm, found, services);
         }
-        choices = Screensavers.sorted(found);
-        if (rows.getChildCount() > 0) rememberPosition();
+        return Screensavers.sorted(found);
+    }
+
+    private void showChoices(List<Screensavers.Choice> choices, Map<String, ServiceInfo> services) {
         rows.removeAllViews();
         java.util.Iterator<String> keys = focusTargets.keySet().iterator();
         while (keys.hasNext()) if (keys.next().contains(":")) keys.remove();
@@ -233,9 +247,9 @@ public final class ScreensaverActivity extends CardActivity {
         current.setText("Active screensaver: " + (selected < 0 ? "None selected" : choices.get(selected).label)
                 + (DeviceSettings.prefs(this).getBoolean(DeviceSettings.DREAM_UNLOCKED, false)
                     ? " (selection unlocked)" : ""));
-        enabled.setText("Screensaver: " + (DeviceSettings.isEnabled(getContentResolver()) ? "On" : "Off"));
         for (int i = 0; i < choices.size(); i++) {
-            row(choices.get(i), i == selected);
+            Screensavers.Choice choice = choices.get(i);
+            row(choice, i == selected, services.get(Screensavers.fullComponent(choice.component)));
         }
         if (choices.isEmpty()) {
             rows.addView(text("No screensavers are installed. Open Install screensavers to add one.", 18, MUTED));
@@ -251,7 +265,8 @@ public final class ScreensaverActivity extends CardActivity {
         });
     }
 
-    private void addService(ServiceInfo service, PackageManager pm, List<Screensavers.Choice> found) {
+    private static void addService(ServiceInfo service, PackageManager pm, List<Screensavers.Choice> found,
+                                   Map<String, ServiceInfo> services) {
         if (service == null || !service.enabled || !service.applicationInfo.enabled
                 || Screensavers.isHidden(service.packageName) || !Screensavers.isScreensaver(service.permission)) {
             return;
@@ -261,7 +276,7 @@ public final class ScreensaverActivity extends CardActivity {
         found.add(new Screensavers.Choice(component, Screensavers.displayName(service.packageName, service.loadLabel(pm).toString())));
     }
 
-    private void row(final Screensavers.Choice choice, final boolean checked) {
+    private void row(final Screensavers.Choice choice, final boolean checked, ServiceInfo service) {
         LinearLayout row = new LinearLayout(this) {
             @Override public void requestChildFocus(View child, View focused) {
                 super.requestChildFocus(child, focused);
@@ -281,7 +296,6 @@ public final class ScreensaverActivity extends CardActivity {
         LinearLayout details = new LinearLayout(this);
         details.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(details);
-        ServiceInfo service = services.get(Screensavers.fullComponent(choice.component));
         ImageView image = new ImageView(this);
         loadRow(() -> ScreensaverPreviews.load(this, service, choice.component), preview -> {
             image.setImageDrawable(preview.image);

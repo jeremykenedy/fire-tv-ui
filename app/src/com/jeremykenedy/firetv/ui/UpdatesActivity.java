@@ -499,9 +499,10 @@ public final class UpdatesActivity extends CardActivity {
                 if (app.staged) info += " (sent by computer)";
             } else if (app.checked) info += "\n" + app.message;
             if (busy && pending == app) label = "Installing...";
-            app.detail.setText(info);
-            app.action.setText(label);
-            app.action.setContentDescription(app.name + ": " + label);
+            if (!info.contentEquals(app.detail.getText())) app.detail.setText(info);
+            if (!label.contentEquals(app.action.getText())) app.action.setText(label);
+            String description = app.name + ": " + label;
+            if (!description.equals(app.action.getContentDescription())) app.action.setContentDescription(description);
             app.verification.setVisibility(version == null ? View.INVISIBLE : View.VISIBLE);
         } catch (PackageManager.NameNotFoundException removed) {
             app.detail.setText("This app is no longer installed.");
@@ -774,7 +775,8 @@ public final class UpdatesActivity extends CardActivity {
                 });
             }
         });
-        render();
+        for (Row app : targets) if (app.checking) renderRow(app);
+        filterRows();
     }
 
     private static int resetCheck(List<Row> apps, Row retry) {

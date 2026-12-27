@@ -23,6 +23,7 @@ public abstract class CardActivity extends Activity {
     protected LinearLayout card;
     private int panelFocus;
     private ExecutorService rowWorker;
+    private FrameLayout root;
     private MenuBackgroundView menuBackground, menuOverlay;
     protected static final int INK = Color.WHITE;
     protected static final int MUTED = Color.rgb(207, 207, 207);
@@ -54,11 +55,7 @@ public abstract class CardActivity extends Activity {
         getWindow().setBackgroundDrawable(new ColorDrawable(0xff232323));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-        FrameLayout root = new FrameLayout(this);
-        menuBackground = new MenuBackgroundView(this, false);
-        root.addView(menuBackground, new FrameLayout.LayoutParams(-1, -1));
-        menuOverlay = new MenuBackgroundView(this, false, true);
-        root.addView(menuOverlay, new FrameLayout.LayoutParams(-1, -1));
+        root = new FrameLayout(this);
         FrameLayout page = new FrameLayout(this);
         page.setPadding(dp(32), dp(24), dp(32), dp(24));
         card = new LinearLayout(this);
@@ -77,15 +74,13 @@ public abstract class CardActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        menuBackground.menuResumed(true);
-        menuOverlay.menuResumed(true);
-        updatePanel();
+        refreshMenuBackground();
     }
 
     @Override protected void onPause() {
         cancelRowWork();
-        menuBackground.menuResumed(false);
-        menuOverlay.menuResumed(false);
+        if (menuBackground != null) menuBackground.menuResumed(false);
+        if (menuOverlay != null) menuOverlay.menuResumed(false);
         super.onPause();
     }
 
@@ -133,8 +128,16 @@ public abstract class CardActivity extends Activity {
     }
 
     protected void refreshMenuBackground() {
-        menuBackground.refresh();
-        menuOverlay.refresh();
+        if (menuBackground == null && MenuBackgroundView.enabled(this)) {
+            menuBackground = new MenuBackgroundView(this, false);
+            root.addView(menuBackground, 0, new FrameLayout.LayoutParams(-1, -1));
+        }
+        if (menuOverlay == null && MenuBackgroundView.overlayEnabled(this)) {
+            menuOverlay = new MenuBackgroundView(this, false, true);
+            root.addView(menuOverlay, root.getChildCount() - 1, new FrameLayout.LayoutParams(-1, -1));
+        }
+        if (menuBackground != null) menuBackground.menuResumed(true);
+        if (menuOverlay != null) menuOverlay.menuResumed(true);
         updatePanel();
     }
 
@@ -165,6 +168,8 @@ public abstract class CardActivity extends Activity {
 
     protected LinearLayout scrollBody() {
         ScrollView scroll = new ScrollView(this);
+        // Keep the focused control visible during repeated D-pad presses.
+        scroll.setSmoothScrollingEnabled(false);
         scroll.setFillViewport(true);
         card.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout body = new LinearLayout(this);

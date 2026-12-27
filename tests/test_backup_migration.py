@@ -48,6 +48,7 @@ class BackupMigrationChecks(unittest.TestCase):
             'android/content/SharedPreferences.java': '''package android.content;
 import java.util.*;
 public interface SharedPreferences {
+ default boolean contains(String key){return getAll().containsKey(key);}
  default java.util.Set<String> getStringSet(String key,java.util.Set<String> fallback){Object v=getAll().get(key);return v==null?fallback:(java.util.Set<String>)v;}
  Map<String,?> getAll(); String getString(String key,String fallback); Editor edit();
  default int getInt(String key,int fallback){Object value=getAll().get(key);return value instanceof Integer?(Integer)value:fallback;}

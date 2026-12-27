@@ -132,10 +132,33 @@ def patch_icon_focus(class_paths):
     folder.write_text(folder_text)
 
     focus_motion = class_paths['LQ3/i1;']
-    focus_motion.write_text(replace_once(focus_motion.read_text(),
-        '    const/16 v3, 0xb4',
-        '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I\n'
-        '    move-result v3'))
+    # Unfocused tiles start at zero. Avoid launching a tween for every idle
+    # tile, but always let an in-flight animation reverse on a quick key press.
+    text = replace_once(focus_motion.read_text(), '    new-instance v4, Ljava/lang/Float;', """
+    iget-object v3, p0, LQ3/i1;->l:Lr/c;
+    invoke-virtual {v3}, Lr/c;->d()Ljava/lang/Object;
+    move-result-object v4
+    check-cast v4, Ljava/lang/Number;
+    invoke-virtual {v4}, Ljava/lang/Number;->floatValue()F
+    move-result v4
+    cmpl-float v4, v4, p1
+    if-nez v4, :animate_focus
+    iget-object v3, v3, Lr/c;->d:LN/g0;
+    invoke-virtual {v3}, LN/g0;->getValue()Ljava/lang/Object;
+    move-result-object v3
+    sget-object v4, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+    if-eq v3, v4, :goto_1
+    :animate_focus
+    new-instance v4, Ljava/lang/Float;""")
+    # Use the launcher's quicker ease-out curve for Fast. Other speeds
+    # retain their selected timing and original acceleration.
+    focus_motion.write_text(replace_once(text, '    const/16 v3, 0xb4', """
+    invoke-static {}, Lcom/jeremykenedy/firetv/ui/IconFocus;->duration()I
+    move-result v3
+    sget v6, Lcom/jeremykenedy/firetv/ui/IconFocus;->FAST_MS:I
+    if-ne v3, v6, :focus_curve_ready
+    sget-object p1, Lr/A;->a:Lr/v;
+    :focus_curve_ready"""))
 
     revision = renderer.parents[1] / 'com/jeremykenedy/firetv/ui/IconFocusRevision.smali'
     revision.parent.mkdir(parents=True, exist_ok=True)
@@ -189,6 +212,22 @@ def patch_icon_focus(class_paths):
     start = text.index('    iget-object p1, p0, LQ3/C0;->g:Lr/c;')
     end = text.index('    move-result-wide v1', text.index('Lg0/M;->u(JJF)J', start))
     color = text[start:end].replace('p1', 'v7')
+    # Do not subscribe idle backgrounds to image changes or convert
+    # endpoint colors through the interpolator's intermediate color space.
+    color = replace_once(color, '    iget-wide v3, p0, LQ3/C0;->i:J', """
+    const/4 v5, 0x0
+    cmpl-float v5, v7, v5
+    if-nez v5, :focus_visible
+    return-wide v1
+    :focus_visible
+    iget-wide v3, p0, LQ3/C0;->i:J""")
+    color = replace_once(color, '    invoke-static {v1, v2, v3, v4, v7}, Lg0/M;->u(JJF)J', """
+    const/high16 v5, 0x3f800000
+    cmpl-float v5, v7, v5
+    if-nez v5, :blend_focus
+    return-wide v3
+    :blend_focus
+    invoke-static {v1, v2, v3, v4, v7}, Lg0/M;->u(JJF)J""")
     text = text[:start] + '    invoke-virtual {p0}, LQ3/C0;->tileColor()J\n' + text[end:]
     text += '\n.method public final tileColor()J\n    .locals 8\n' + color + (
         '    move-result-wide v1\n    return-wide v1\n.end method\n')

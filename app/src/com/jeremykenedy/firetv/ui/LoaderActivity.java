@@ -77,6 +77,7 @@ public final class LoaderActivity extends CardActivity {
         status.setPadding(0, dp(10), 0, 0);
         stage.addView(status);
         ScrollView scroll = new ScrollView(this);
+        scroll.setSmoothScrollingEnabled(false);
         row.addView(scroll, new LinearLayout.LayoutParams(0, -1, 1.2f));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
