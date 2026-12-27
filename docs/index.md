@@ -3,6 +3,7 @@
 - [Navigation tree](navigation.md)
 - [Screenshot tour](screenshots.md#home-and-settings)
 - [Screensaver gallery](screensaver-gallery.md)
+- [Screensaver upgrades](screensaver-upgrades.md)
 - [Configuration](configuration.md)
 - [Featured cards and personal Plex](featured-cards.md)
 - [Menu backgrounds](animated-backgrounds.md)
@@ -20,6 +21,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.191.0 Screensaver previews and controls](releases/v1.191.0.md)
 - [Fire TV UI 1.190.0 direct app button choices](releases/v1.190.0.md)
 - [Fire TV UI 1.189.0 faster app discovery and optional Home loaders](releases/v1.189.0.md)
 - [Fire TV UI 1.188.0 faster Home startup](releases/v1.188.0.md)

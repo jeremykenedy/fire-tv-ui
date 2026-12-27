@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.190.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.190.0) | [Upgrade guide](docs/releases/v1.190.0.md)
+[Download Fire TV UI 1.191.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.191.0) | [Upgrade guide](docs/releases/v1.191.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -188,7 +188,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 
 ## Screensavers
 
-[View all screenshots and repositories on a separate page](docs/screensaver-gallery.md).
+[All screenshots and repositories](docs/screensaver-gallery.md) | [Compare 22 updated scenes and their settings](docs/screensaver-upgrades.md)
 
 Open a screenshot or name to visit the screensaver’s repository. **Install all** adds eligible missing screensavers and keeps your active choice.
 

@@ -37,15 +37,15 @@ Amazon screensaver, AndroSaver and Colors were captured from the connected Fire 
 
 Aerial Views and Snoozy use clear screenshots maintained in the Fire TV CLI project's `docs/screenshots/screensaver-*.jpg` collection. New captures were also checked after 45 seconds. Aerial Views' hardware video remained absent from ADB screenshots. The existing screenshots show recognizable rendered scenes. All app and video content remains the property of its respective owners.
 
-Jellyfish Drift uses the published project's bundled preview, captured from its running Fire TV DreamService. Firefly Grove, Neon Corridor, and Starfield Drift use their published projects' Android TV preview captures. Cloud Drift Clock, Twilight Hearth, Nebula Drift, Vortex Spiral, Signal Rain, Retro Flight, Aqua Surface Drift, Earthbound Orbit, Perseid Passage, Split-Flap Drift, Canopy Drift, Skyburst Nocturne, and Pulse Circuit use screenshots captured from their running Android TV or Google TV emulator builds. Skyburst Nocturne was captured with its Festival rate, Grand size, Tropical palette, and Bright scene settings. Their source captures and hashes are recorded in `app/previews/sources.json`.
+See [22 updated screensavers](screensaver-upgrades.md) for native Google TV API 34 captures, settings and individual release links. Neon Corridor, Cloud Drift Clock, Twilight Hearth, Nebula Drift, Retro Flight, Perseid Passage and Split-Flap Drift retain their earlier Android TV or Google TV captures. The source images and hashes are listed in `app/previews/sources.json`.
 
 Pipeworks Dream uses an October 22, 2026 capture of its final signed 1.1.0 OpenGL ES renderer running on physical Fire TV AFTDEC012E, Android 11/API 30 at 1920x1080. The independently downloaded release APK is 62,276 bytes with SHA-256 a9642a20efe37fd3b39974d04f59b17eb4940935dbaca60c4b6cbf655eef03d0. The source is [the full television capture](../art/screenshots/pipeworks-fire-tv-preview.png).
 
-Hearth Presence uses the [unretouched Large-wood capture](../art/screenshots/hearth-presence-wood-large-fire-tv-api30.png) from the exact published 1.1.0/code 7 APK on physical Fire TV AFTDEC012E/API 30 at 1920x1080. The catalog pins SHA-256 9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781, 121,223,466 bytes. Eleven provider keys are unchanged; wood now honors the existing flame_size preference while keeping the logs fixed. The preview derives from free video library's licensed wood recording, CC BY 3.0, with height adaptation and resize. The tagged NOTICE and complete CC BY 3.0 license are bundled in offline Preview media credits. Modern linear remains the prior composite, not newly filmed gas. Audible crackle quality and thermal durability remain open.
+[Hearth Presence v1.2.0](screensaver-upgrades.md#hearth-presence) includes a wood fire, gas flames, a linear burner and an outdoor campfire. Adjust the surround and frame width separately.
 
 ## Rain on Glass
 
-The [Rain on Glass preview](../art/screenshots/rain-on-glass-firetv-code2-api30.png) shows version 1.1.0 running on Fire TV. Open **Install screensavers** to download the same version.
+[Rain on Glass v1.2.0](screensaver-upgrades.md#rain-on-glass) lets you choose the rain type, glass material, background and Gaussian blur. Try drizzle on smoked glass or a storm on frosted glass.
 
 ## Koi Pond
 
@@ -93,13 +93,13 @@ The sample below shows the original pond. To see all six scenes in motion on you
 
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |
-| [Shark Passage](../art/screenshots/shark-passage-firetv-code1-api30.png) | Watch a whale shark glide past a ray, follow a hammerhead or visit a Bahamian reef. | AFTDEC012E API 30 |
+| [Shark Passage](../art/screenshots/shark-passage-v1.1.0-google-tv-api34-preview.png) | Choose a great white, whale shark, hammerhead or reef scene and adjust the camera framing. | Google TV API 34 |
 
 ## Grand Hearth
 
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |
-| [Grand Hearth](../art/screenshots/grand-hearth-firetv-code1-api30.png) | Set the fire in a carved hearth, a modern room or beside a mountain lake. | AFTDEC012E API 30 |
+| [Grand Hearth](../art/screenshots/grand-hearth-v1.1.0-google-tv-api34-preview.png) | Set the fire in a carved hearth, a modern room or beside a mountain lake. | Google TV API 34 |
 
 ## Pipe Foundry
 
@@ -131,17 +131,17 @@ The sample below shows the original pond. To see all six scenes in motion on you
 
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |
-| [Orbital Console](../art/screenshots/orbital-console-firetv-code1-api30.png) | Watch the stars through a spacecraft cockpit with working instruments. | AFTDEC012E API 30 |
+| [Orbital Console](../art/screenshots/orbital-console-v1.1.0-google-tv-api34-preview.png) | Watch the stars through a spacecraft cockpit with working instruments. | Google TV API 34 |
 | [Night Gallery](../art/screenshots/night-gallery-firetv-code1-api28.png) | Travel through a rotating collection of animated night scenes. | AFTALMO API 28 |
 
 ## Water, metal and fire
 
-Select a name to see the full Fire TV frame.
+Select a name to see the full preview frame.
 
 | Screensaver | Motion | Preview device |
 | --- | --- | --- |
 | [Lagoon Glass](../art/screenshots/lagoon-glass-firetv-code1-api30.png) | Sunlight dances across blue mosaic tiles beneath moving water. | AFTDEC012E API 30 |
-| [Ion Vault](../art/screenshots/ion-vault-firetv-code1-api28.png) | Light travels along a machined tunnel of polished metal. | AFTALMO API 28 |
+| [Ion Vault](../art/screenshots/ion-vault-v1.1.0-google-tv-api34-preview.png) | Travel through a round, square or octagonal tunnel with adjustable metal finishes and reflections. | Google TV API 34 |
 | [Harbor Lights](../art/screenshots/harbor-lights-firetv-code1-api30.png) | Out-of-focus city lights shimmer across the water. | AFTDEC012E API 30 |
 | [Ember Bed](../art/screenshots/ember-bed-firetv-code1-api30.png) | Hot embers glow under dancing flames and drifting sparks. | AFTDEC012E API 30 |
 
@@ -160,9 +160,9 @@ Each thumbnail uses the full frame from the signed 1.0.0 app. Select a name for 
 
 The Alloy Tide thumbnail comes from a [Fire TV capture of Metal mode](../art/screenshots/alloy-tide-metal-code1-api30.png). The TV displayed the 1600x900 render at 1920x1080. The thumbnail keeps the full frame at 384x216.
 
-The [Slot Vision 1.1.0 sample](../art/screenshots/slot-vision-casino-code2-api34.png) shows Classic on the casino floor. The Google TV API 34 display capture is 1920x1080. The cabinet renders at 1280x720.
+[Slot Vision v1.2.1](screensaver-upgrades.md#slot-vision) shows the updated lounge. Choose the cabinet finish, reel speed, lighting, camera and outcome mix.
 
-Rainforest Cascade uses the unretouched October 16, 2026 [physical Fire TV garden capture](../art/screenshots/rainforest-cascade-fire-tv-garden-day-1920.png) from its final signed 1.1.0 release. The AFTDEC012E capture is 1920x1080 on Android 11/API 30. Its independently downloaded APK has SHA-256 88602f840deae1e9a7fa8de5b1dda03601c70d0d70399ab11262e1817e7de31f and is 72,053,957 bytes. The existing package, DreamService and release signer are preserved.
+[Rainforest Cascade v1.2.0](screensaver-upgrades.md#rainforest-cascade) lets you change the waterfall formation, width and whitewater.
 
 `app/previews/index.json` maps each fully qualified dream service to its image. Filenames use SHA-256 of the complete component name so different dream services in the same app have separate samples.
 
@@ -197,11 +197,9 @@ The Cloud Drift Clock preview now comes from its final physical Fire TV API 28 c
 
 The catalog pins the published 2.0.0/code5 APK, 40,297,575 bytes, SHA-256 `abb8fdf3abdd1c94b95106b6bd0cbdf85822ccffd4caec9cdbd6dcb99919fae8`. The package, signer and CloudDreamService remain unchanged. Screensaver settings opens the app's native settings activity, which exposes seven effective controls for playback and the optional clock. The old palette and density values remain stored but are inactive and are not offered as visual effects. Updating the catalog does not change the selected screensaver or its configuration.
 
-## Blue Meridian 1.0.1
+## Blue Meridian
 
-Blue Meridian uses its unretouched [physical Fire TV API 30 Earth capture](../art/screenshots/blue-meridian-earth-fire-tv-api30-1920.png), resized to 384x216 for the picker. There is no NASA word or watermark painted on the scene. Its archival day, cloud and night-light imagery is attributed in the offline preview credits. The globe is not current weather; camera movement is gentle screen drift rather than orbital flight.
-
-The catalog pins the independently downloaded 1.0.1/code 2 APK, 2,569,417 bytes, SHA-256 `7f3b575f45d7afa5ca68ff8510d84f5b42c6ac6c3c21903628898f6a5dff5ec2`. Its existing package, production signer and seven stored settings remain unchanged.
+[Blue Meridian v1.1.0](screensaver-upgrades.md#blue-meridian) uses archival daytime, cloud and night-light imagery. Credits are available offline.
 
 ## Skycast Weather
 
@@ -210,16 +208,13 @@ The bundled image is the published 1.0.0/code 4 [clouds-only physical API 28 Dre
 Skycast Weather offers units, one/three/five/seven days, motion speed and Show weather, plus explicit city setup in its native Settings. Show weather Off removes all scene text and stops scene weather requests. No owner location or forecast is bundled into Fire TV UI. Weather/geocoding provider terms remain separate from the app's code license.
 
 
-## Nibbles HD 1.0
+## Nibbles HD
 
-The Nibbles HD preview is a plain 384x216 resize of the [physical native matte capture](../art/screenshots/nibbles-hd-physical-runtime-equivalent-1080p.png). The public 1.0.0/code 3 APK preserves the physically reviewed code 2 game, renderer, options, provider, Preview and Dream source and compiled classes. Exact code 3 settings, Preview/Back, offline credits, retained values and app-provided thumbnail passed on the API 34 emulator. The source and thumbnail hashes, SDK 23/36, eight-key settings schema and original signer are recorded in `app/previews/sources.json`.
-
-The catalog pins the anonymously downloaded signed APK at 41,727 bytes, SHA-256 `c49bc22e5cbf5067da4bbcb1cd63140d31b0a49a83f6826e111986ee4b7d7971`. Its native settings control speed, snake count, palette, stage, board scale, effects, lighting and randomization. Settings stay app-owned. The original Apache NOTICE and license are bundled in offline Preview media credits. [Tagged native evidence](https://github.com/jeremykenedy/nibbles-hd/blob/v1.0.0/docs/verification.md) preserves physical code 2 normal-idle and mixed pacing limits; neither this image nor a host preview proves physical code 3 Dream activation.
-
+[Nibbles HD v1.1.0](screensaver-upgrades.md#nibbles-hd) has 12 stages. Choose a starting board, campaign, shuffle or a single stage. The original license and notice remain in Preview media credits.
 
 ## Lumen Breaker
 
-The public 1.0.0/code 3 APK is pinned at 74,551 bytes and SHA-256 `fc0513f85fc8563cd8463546108bbf5ea9c459ab72465c669b126fcc6c14269c`. The bundled image is a plain resize of its actual code 3 API 34 native capture. Its nine settings stay app-owned; eight choices support Random, while randomize_all is a strict boolean defaulting false. The complete Apache 2.0 license and original-work notice are bundled in the offline media reader. Runtime-equivalent code 2 has physical API 30 Preview and normal five-minute Dream evidence; the image does not establish physical API 28, 4K or universal performance.
+[Lumen Breaker v1.1.0](screensaver-upgrades.md#lumen-breaker) has 24 stages, power-ups and up to eight starting balls. Set the level time limit or turn it off.
 
 ## Updating the README grid
 

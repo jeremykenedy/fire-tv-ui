@@ -292,15 +292,14 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual(entry['package'], 'com.jeremykenedy.nibbleshd')
         self.assertEqual(entry['dream'], entry['package'] + '/.NibblesDreamService')
         self.assertEqual(entry['preview'], entry['package'] + '/.PreviewActivity')
-        self.assertEqual(entry['tag'], 'v1.0.0')
-        self.assertEqual(entry['bytes'], 41727)
+        self.assertEqual(entry['tag'], 'v1.1.0')
+        self.assertEqual(entry['bytes'], 45823)
         self.assertEqual(entry['sha256'],
-                         'c49bc22e5cbf5067da4bbcb1cd63140d31b0a49a83f6826e111986ee4b7d7971')
-        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/nibbles-hd/'
-                         'releases/download/v1.0.0/nibbles-hd.apk')
+                         '706f36d98cec01114de6cd46489a8a32cf286fd7b42e11a6eff8d9d33ade5d1c')
+        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/nibbles-hd/releases/download/v1.1.0/nibbles-hd.apk')
         source = json.loads((ROOT / 'app/previews/sources.json').read_text())[
             full_component(entry['dream'])]
-        self.assertEqual(source['settings_schema_count'], 8)
+        self.assertEqual(source['settings_schema_count'], 16)
         self.assertEqual(source['min_sdk'], 23)
         self.assertEqual(source['target_sdk'], 36)
         self.assertEqual(source['signer_sha256'],
@@ -319,13 +318,13 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual(entry['package'], 'com.jeremykenedy.lumenbreaker')
         self.assertEqual(entry['dream'], entry['package'] + '/.LumenDreamService')
         self.assertEqual(entry['preview'], entry['package'] + '/.PreviewActivity')
-        self.assertEqual(entry['tag'], 'v1.0.0')
-        self.assertEqual(entry['bytes'], 74551)
+        self.assertEqual(entry['tag'], 'v1.1.0')
+        self.assertEqual(entry['bytes'], 222007)
         self.assertEqual(entry['sha256'],
-                         'fc0513f85fc8563cd8463546108bbf5ea9c459ab72465c669b126fcc6c14269c')
+                         'b67d0ae49f43b75321dc407aab66c22693d94b9295d3c62da2802de6c4e620b6')
         source = json.loads((ROOT / 'app/previews/sources.json').read_text())[
             full_component(entry['dream'])]
-        self.assertEqual(source['settings_schema_count'], 9)
+        self.assertEqual(source['settings_schema_count'], 17)
         self.assertEqual(source['min_sdk'], 23)
         self.assertEqual(source['target_sdk'], 36)
         self.assertEqual(source['signer_sha256'],
@@ -427,21 +426,20 @@ class BuildChecks(unittest.TestCase):
         entry = next(item for item in entries if item['id'] == 'hearth-presence')
         self.assertEqual(entry['package'], 'com.jeremykenedy.hearthpresence')
         self.assertEqual(entry['dream'], 'com.jeremykenedy.hearthpresence/.HearthDreamService')
-        self.assertEqual(entry['tag'], 'v1.1.0')
-        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/hearth-presence/releases/'
-                         'download/v1.1.0/hearth-presence.apk')
+        self.assertEqual(entry['tag'], 'v1.2.0')
+        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/hearth-presence/releases/download/v1.2.0/hearth-presence.apk')
         self.assertEqual(entry['sha256'],
-                         '9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781')
-        self.assertEqual(entry['bytes'], 121223466)
+                         '66efd76697032755bd8c8ea863d21c5e9472d5bcea00198ff5958a9d1beb08c9')
+        self.assertEqual(entry['bytes'], 14768362)
         sources = json.loads((ROOT / 'app/previews/sources.json').read_text())
         source = sources[full_component(entry['dream'])]
-        self.assertIn('physical Fire TV AFTDEC012E', source['capture_note'])
+        self.assertIn('Google TV API 34', source['capture_note'])
         self.assertEqual(hashlib.sha256((ROOT / source['source_file']).read_bytes()).hexdigest(),
                          source['source_sha256'])
         image = ROOT / 'app/previews' / preview_file(entry['dream'])
         self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(), source['preview_sha256'])
 
-        self.assertEqual(source['settings_schema_count'], 11)
+        self.assertEqual(source['settings_schema_count'], 19)
         self.assertEqual(source['license'], 'CC-BY-3.0')
         self.assertIn('free video library', (ROOT / 'app/previews/licenses/hearth-presence-NOTICE.txt').read_text())
 
@@ -451,15 +449,14 @@ class BuildChecks(unittest.TestCase):
         entry = next(item for item in entries if item['id'] == 'rainforest-cascade')
         self.assertEqual(entry['package'], 'com.jeremykenedy.rainforestcascade')
         self.assertEqual(entry['dream'], 'com.jeremykenedy.rainforestcascade/.WaterfallDreamService')
-        self.assertEqual(entry['tag'], 'v1.1.0')
-        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/rainforest-cascade/releases/'
-                         'download/v1.1.0/rainforest-cascade.apk')
+        self.assertEqual(entry['tag'], 'v1.2.0')
+        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/rainforest-cascade/releases/download/v1.2.0/rainforest-cascade.apk')
         self.assertEqual(entry['sha256'],
-                         '88602f840deae1e9a7fa8de5b1dda03601c70d0d70399ab11262e1817e7de31f')
-        self.assertEqual(entry['bytes'], 72053957)
+                         '748860698a156376042615d0580d5e1ffecc0348a44f22f837c1e544962eeabe')
+        self.assertEqual(entry['bytes'], 6419725)
         source = json.loads((ROOT / 'app/previews/sources.json').read_text())[
             full_component(entry['dream'])]
-        self.assertIn('physical Fire TV AFTDEC012E', source['capture_note'])
+        self.assertIn('Google TV API 34', source['capture_note'])
         self.assertEqual(hashlib.sha256((ROOT / source['source_file']).read_bytes()).hexdigest(),
                          source['source_sha256'])
         image = ROOT / 'app/previews' / preview_file(entry['dream'])
@@ -471,11 +468,10 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual(entry['name'], 'Slot Vision')
         self.assertEqual(entry['package'], 'com.jeremykenedy.reelatrium')
         self.assertEqual(entry['dream'], 'com.jeremykenedy.reelatrium/.ReelAtriumDreamService')
-        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/slot-vision/releases/'
-                         'download/v1.1.0/slot-vision.apk')
+        self.assertEqual(entry['url'], 'https://github.com/jeremykenedy/slot-vision/releases/download/v1.2.1/slot-vision.apk')
         self.assertEqual(entry['sha256'],
-                         '5da97bfa2cf928eb287975f88b4fe46ad39628acd78695e086b20f764b3c7b62')
-        self.assertEqual(entry['bytes'], 62076478)
+                         '8b17cf89719325da5df7f3a4d7ac233292f24e72245150f5b4d44e141b613beb')
+        self.assertEqual(entry['bytes'], 64153150)
         source = json.loads((ROOT / 'app/previews/sources.json').read_text())[
             full_component(entry['dream'])]
         self.assertEqual(source['source_project'], 'jeremykenedy/slot-vision')
@@ -493,11 +489,11 @@ class BuildChecks(unittest.TestCase):
             'vortex-spiral': (
                 'Vortex Spiral', 'com.jeremykenedy.vortexspiral',
                 'com.jeremykenedy.vortexspiral/.VortexDreamService', 'jeremykenedy/vortex-spiral',
-                'dc689afed574024d97fc40ae40912cfc2d3d5ad6db3c1008ce2273118c6e72af', 49869),
+                '8b1b9220c3459abf88eca84394d726eeb4783b518d527d47addc5b363d42844f', 45773),
             'signal-rain': (
                 'Signal Rain', 'com.jeremykenedy.signalrain',
                 'com.jeremykenedy.signalrain/.SignalRainDreamService', 'jeremykenedy/signal-rain',
-                '39a05659217658d39d44200d931ace8fb4edfe5034372ee35c945159fe392615', 33485),
+                '738703da1ca229ab7e0b15d7108f0a20287a4054e502306961a1bd29527f95aa', 738124),
             'retro-flight': (
                 'Retro Flight', 'com.jeremykenedy.retroflight',
                 'com.jeremykenedy.retroflight/.RetroFlightDreamService', 'jeremykenedy/retro-flight',
@@ -509,7 +505,7 @@ class BuildChecks(unittest.TestCase):
             'aqua-surface': (
                 'Aqua Surface Drift', 'com.jeremykenedy.aquasurfacedrift',
                 'com.jeremykenedy.aquasurfacedrift/.AquaSurfaceDreamService', 'jeremykenedy/aqua-surface-drift',
-                'b0aa42f82a1561e7c27fba8229c83d00eff93498a4e3e404c580137333021049', 45773),
+                '1f67718f08f8c3e5f7a9e13c6635c71540816101a50a2bf51185639d36dbf24e', 78605),
             'cloud-drift-clock': (
                 'Cloud Drift Clock', 'com.jeremykenedy.clouddriftclock',
                 'com.jeremykenedy.clouddriftclock/.CloudDreamService', 'jeremykenedy/cloud-drift-clock',
@@ -517,12 +513,12 @@ class BuildChecks(unittest.TestCase):
             'blue-meridian': (
                 'Blue Meridian', 'com.jeremykenedy.bluemeridian',
                 'com.jeremykenedy.bluemeridian/.BlueMeridianDreamService', 'jeremykenedy/blue-meridian',
-                '7f3b575f45d7afa5ca68ff8510d84f5b42c6ac6c3c21903628898f6a5dff5ec2', 2569417),
+                '8fe46e0724314e364e8c27c2104d143009d5f744d62a1794ff13359718c7a308', 2593993),
             'earthbound-orbit': (
                 'Earthbound Orbit', 'com.jeremykenedy.earthboundorbit',
                 'com.jeremykenedy.earthboundorbit/.EarthboundOrbitDreamService',
                 'jeremykenedy/earthbound-orbit',
-                'b8ff3f377513360bd246ae569ac0872cfd9ed06d75a90d7f13199ae0715b21b9', 582419),
+                'f80b6e9df5e329dab624b6d788323a0a996747d0203ed909e13804864eb8d5d1', 1401619),
             'perseid-passage': (
                 'Perseid Passage', 'com.jeremykenedy.perseidpassage',
                 'com.jeremykenedy.perseidpassage/.MeteorDreamService',
@@ -537,7 +533,7 @@ class BuildChecks(unittest.TestCase):
                 'Canopy Drift', 'com.jeremykenedy.canopydrift',
                 'com.jeremykenedy.canopydrift/.CanopyDreamService',
                 'jeremykenedy/canopy-drift',
-                '5175918229ce69cc423bfeb35daa0729ecc7be853801fa7e367a5de06ca4e14c', 197325),
+                'a13aafc956aeda2cb8961a96f430eed7eca25b19fc45f552837ddcc64cb7363e', 5772375),
             'contour-flow': (
                 'Contour Flow', 'com.jeremykenedy.contourflow',
                 'com.jeremykenedy.contourflow/.ContourFlowDreamService',
@@ -547,12 +543,12 @@ class BuildChecks(unittest.TestCase):
                 'Skyburst Nocturne', 'com.jeremykenedy.skyburstnocturne',
                 'com.jeremykenedy.skyburstnocturne/.FireworksDreamService',
                 'jeremykenedy/skyburst-nocturne',
-                '2ce571933d6f4a8017ada3c5598d21edc363b51598f4d4c302bafebb0863a57a', 37748),
+                'ec57970dfd721312adf02dfb8bb1efeaf36caead1a4cf17afb6db1ecf2c1ad98', 45940),
             'pulse-circuit': (
                 'Pulse Circuit', 'com.jeremykenedy.pulsecircuit',
                 'com.jeremykenedy.pulsecircuit/.PulseDreamService',
                 'jeremykenedy/pulse-circuit',
-                '5e71095d0b2966d1cf803ad9299ad7a233309848d1aea8e27423cfcf8ff96c95', 33485),
+                '1397aa50fd46c968aafeb6a377e057d4eb8d79e0c556f4fbcb308f4dca2bc370', 2134860),
         }
         entries = {item['id']: item for item in json.loads((ROOT / 'app/screensavers.json').read_text())}
         index = json.loads((ROOT / 'app/previews/index.json').read_text())
@@ -563,7 +559,23 @@ class BuildChecks(unittest.TestCase):
             self.assertEqual(entry['package'], package)
             self.assertEqual(entry['dream'], dream)
             self.assertEqual(entry['repo'], repo)
-            release_tag = 'v1.1.1' if identifier == 'pipeworks-dream' else 'v1.2.0' if identifier == 'contour-flow' else 'v2.0.0' if identifier == 'cloud-drift-clock' else 'v1.0.1' if identifier == 'blue-meridian' else {name: 'v1.1.0' for name in ('cloud-drift-clock', 'pipeworks-dream', 'nebula-drift', 'aqua-surface', 'split-flap-drift', 'canopy-drift')}.get(identifier, 'v1.0.0')
+            release_tag = {
+                'aqua-surface': 'v1.2.0',
+                'blue-meridian': 'v1.1.0',
+                'canopy-drift': 'v1.2.0',
+                'cloud-drift-clock': 'v2.0.0',
+                'contour-flow': 'v1.2.0',
+                'earthbound-orbit': 'v1.1.0',
+                'nebula-drift': 'v1.1.0',
+                'perseid-passage': 'v1.0.0',
+                'pipeworks-dream': 'v1.1.1',
+                'pulse-circuit': 'v1.1.0',
+                'retro-flight': 'v1.0.0',
+                'signal-rain': 'v1.1.0',
+                'skyburst-nocturne': 'v1.1.0',
+                'split-flap-drift': 'v1.1.0',
+                'vortex-spiral': 'v1.1.0',
+            }[identifier]
             self.assertEqual(entry['tag'], release_tag)
             asset = 'aqua-surface-drift.apk' if identifier == 'aqua-surface' else f'{identifier}.apk'
             self.assertEqual(entry['url'],

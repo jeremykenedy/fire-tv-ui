@@ -42,6 +42,16 @@ Open **Settings > Advanced > Recover Home layout**. This screen also opens after
 
 Fire TV UI 1.186.0 on Google TV API 34. Recovery counts uncaught errors on the main thread during Home startup. Normal exits do not count. After eight seconds of stable focus or a version change, the counter resets. Failures before recovery starts, operating system kills and device restarts can bypass it.
 
+## Screensaver choices
+
+Open **Settings > Screensavers** to see the apps installed on the TV. **Install screensavers** opens the catalog. The [scene and settings gallery](screensaver-upgrades.md) shows what changed in 22 screensavers.
+
+| Installed screensavers | Installation catalog |
+| --- | --- |
+| ![Installed screensavers with preview and configuration actions](../art/tour/screensaver-picker-code338-api34.png) | ![Catalog with screensaver installation choices](../art/tour/screensaver-catalog-code338-api34.png) |
+
+Captured on Google TV API 34 with Fire TV UI 1.191.0. Installed apps vary by TV.
+
 ## Remote app choices
 
 In **Settings > Remote controls > Remote buttons**, select a numbered button to choose an installed app. Select an assigned button to change or restore it. Complete [Amazon remote setup](device-controls.md#one-time-setup-for-amazon-remotes) before pressing any printed shortcuts.

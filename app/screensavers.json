@@ -62,10 +62,10 @@
     "package": "com.jeremykenedy.jellyfishdrift",
     "dream": "com.jeremykenedy.jellyfishdrift/.JellyfishDreamService",
     "repo": "jeremykenedy/jellyfish-drift",
-    "tag": "v3.0.0",
-    "url": "https://github.com/jeremykenedy/jellyfish-drift/releases/download/v3.0.0/jellyfish-drift.apk",
-    "bytes": 1242197,
-    "sha256": "2e3a8e5ad912b40bb614568e83c0f752b26e5be3bf9e8f06bb02e917063e3cb2",
+    "tag": "v3.1.0",
+    "url": "https://github.com/jeremykenedy/jellyfish-drift/releases/download/v3.1.0/jellyfish-drift.apk",
+    "bytes": 1291538,
+    "sha256": "dfc2718572f2c148cc368d95fbae0a6d0a4695a5d29d6ccc786544e41e544558",
     "preview": "com.jeremykenedy.jellyfishdrift/.PreviewActivity"
   },
   {
@@ -86,10 +86,10 @@
     "package": "com.jeremykenedy.fireflygrove",
     "dream": "com.jeremykenedy.fireflygrove/.FireflyDreamService",
     "repo": "jeremykenedy/firefly-grove",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/firefly-grove/releases/download/v1.0.0/firefly-grove.apk",
-    "bytes": 74445,
-    "sha256": "737dadedfad696ad03de96821b75c43c33e2e6ca7c2a7dfde812e987256f628a",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/firefly-grove/releases/download/v1.1.0/firefly-grove.apk",
+    "bytes": 2147242,
+    "sha256": "ae587e44d9d4df6c5b9e74b6a96438bcd6a888ce0e9a3c7e9a4409a681f3fd8a",
     "preview": "com.jeremykenedy.fireflygrove/.PreviewActivity"
   },
   {
@@ -110,10 +110,10 @@
     "package": "com.jeremykenedy.starfielddrift",
     "dream": "com.jeremykenedy.starfielddrift/.StarfieldDreamService",
     "repo": "jeremykenedy/starfield-drift",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/starfield-drift/releases/download/v1.1.0/starfield-drift.apk",
-    "sha256": "ecc33ebde27ab9e88edff58a0163f16c09b6d867fb12a919102686e97a012a50",
-    "bytes": 33485,
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/starfield-drift/releases/download/v1.2.0/starfield-drift.apk",
+    "sha256": "7ec763f63effd2fcab5ab0ec02cc3e889ae7829bc5177bfd4b65a8ec10951caf",
+    "bytes": 37581,
     "preview": "com.jeremykenedy.starfielddrift/.PreviewActivity"
   },
   {
@@ -146,10 +146,10 @@
     "package": "com.jeremykenedy.vortexspiral",
     "dream": "com.jeremykenedy.vortexspiral/.VortexDreamService",
     "repo": "jeremykenedy/vortex-spiral",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/vortex-spiral/releases/download/v1.0.0/vortex-spiral.apk",
-    "bytes": 49869,
-    "sha256": "dc689afed574024d97fc40ae40912cfc2d3d5ad6db3c1008ce2273118c6e72af",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/vortex-spiral/releases/download/v1.1.0/vortex-spiral.apk",
+    "bytes": 45773,
+    "sha256": "8b1b9220c3459abf88eca84394d726eeb4783b518d527d47addc5b363d42844f",
     "preview": "com.jeremykenedy.vortexspiral/.PreviewActivity"
   },
   {
@@ -158,10 +158,10 @@
     "package": "com.jeremykenedy.signalrain",
     "dream": "com.jeremykenedy.signalrain/.SignalRainDreamService",
     "repo": "jeremykenedy/signal-rain",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/signal-rain/releases/download/v1.0.0/signal-rain.apk",
-    "bytes": 33485,
-    "sha256": "39a05659217658d39d44200d931ace8fb4edfe5034372ee35c945159fe392615",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/signal-rain/releases/download/v1.1.0/signal-rain.apk",
+    "bytes": 738124,
+    "sha256": "738703da1ca229ab7e0b15d7108f0a20287a4054e502306961a1bd29527f95aa",
     "preview": "com.jeremykenedy.signalrain/.PreviewActivity"
   },
   {
@@ -194,10 +194,10 @@
     "package": "com.jeremykenedy.aquasurfacedrift",
     "dream": "com.jeremykenedy.aquasurfacedrift/.AquaSurfaceDreamService",
     "repo": "jeremykenedy/aqua-surface-drift",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/aqua-surface-drift/releases/download/v1.1.0/aqua-surface-drift.apk",
-    "bytes": 45773,
-    "sha256": "b0aa42f82a1561e7c27fba8229c83d00eff93498a4e3e404c580137333021049",
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/aqua-surface-drift/releases/download/v1.2.0/aqua-surface-drift.apk",
+    "bytes": 78605,
+    "sha256": "1f67718f08f8c3e5f7a9e13c6635c71540816101a50a2bf51185639d36dbf24e",
     "preview": "com.jeremykenedy.aquasurfacedrift/.PreviewActivity"
   },
   {
@@ -219,10 +219,10 @@
     "package": "com.jeremykenedy.earthboundorbit",
     "dream": "com.jeremykenedy.earthboundorbit/.EarthboundOrbitDreamService",
     "repo": "jeremykenedy/earthbound-orbit",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/earthbound-orbit/releases/download/v1.0.0/earthbound-orbit.apk",
-    "bytes": 582419,
-    "sha256": "b8ff3f377513360bd246ae569ac0872cfd9ed06d75a90d7f13199ae0715b21b9",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/earthbound-orbit/releases/download/v1.1.0/earthbound-orbit.apk",
+    "bytes": 1401619,
+    "sha256": "f80b6e9df5e329dab624b6d788323a0a996747d0203ed909e13804864eb8d5d1",
     "preview": "com.jeremykenedy.earthboundorbit/.PreviewActivity"
   },
   {
@@ -255,10 +255,10 @@
     "package": "com.jeremykenedy.canopydrift",
     "dream": "com.jeremykenedy.canopydrift/.CanopyDreamService",
     "repo": "jeremykenedy/canopy-drift",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/canopy-drift/releases/download/v1.1.0/canopy-drift.apk",
-    "bytes": 197325,
-    "sha256": "5175918229ce69cc423bfeb35daa0729ecc7be853801fa7e367a5de06ca4e14c",
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/canopy-drift/releases/download/v1.2.0/canopy-drift.apk",
+    "bytes": 5772375,
+    "sha256": "a13aafc956aeda2cb8961a96f430eed7eca25b19fc45f552837ddcc64cb7363e",
     "preview": "com.jeremykenedy.canopydrift/.PreviewActivity"
   },
   {
@@ -280,10 +280,10 @@
     "package": "com.jeremykenedy.skyburstnocturne",
     "dream": "com.jeremykenedy.skyburstnocturne/.FireworksDreamService",
     "repo": "jeremykenedy/skyburst-nocturne",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/skyburst-nocturne/releases/download/v1.0.0/skyburst-nocturne.apk",
-    "bytes": 37748,
-    "sha256": "2ce571933d6f4a8017ada3c5598d21edc363b51598f4d4c302bafebb0863a57a"
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/skyburst-nocturne/releases/download/v1.1.0/skyburst-nocturne.apk",
+    "bytes": 45940,
+    "sha256": "ec57970dfd721312adf02dfb8bb1efeaf36caead1a4cf17afb6db1ecf2c1ad98"
   },
   {
     "id": "pulse-circuit",
@@ -291,10 +291,10 @@
     "package": "com.jeremykenedy.pulsecircuit",
     "dream": "com.jeremykenedy.pulsecircuit/.PulseDreamService",
     "repo": "jeremykenedy/pulse-circuit",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/pulse-circuit/releases/download/v1.0.0/pulse-circuit.apk",
-    "bytes": 33485,
-    "sha256": "5e71095d0b2966d1cf803ad9299ad7a233309848d1aea8e27423cfcf8ff96c95",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/pulse-circuit/releases/download/v1.1.0/pulse-circuit.apk",
+    "bytes": 2134860,
+    "sha256": "1397aa50fd46c968aafeb6a377e057d4eb8d79e0c556f4fbcb308f4dca2bc370",
     "preview": "com.jeremykenedy.pulsecircuit/.PreviewActivity"
   },
   {
@@ -303,10 +303,10 @@
     "package": "com.jeremykenedy.rainonglass",
     "dream": "com.jeremykenedy.rainonglass/.RainDreamService",
     "repo": "jeremykenedy/rain-on-glass",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/rain-on-glass/releases/download/v1.1.0/rain-on-glass.apk",
-    "bytes": 1942951,
-    "sha256": "ca700f7717ed7d5e5aae1aa26da0615805a55cd8e0e8c066db81e69941aaf730",
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/rain-on-glass/releases/download/v1.2.0/rain-on-glass.apk",
+    "bytes": 2225575,
+    "sha256": "80e33ce6031206477d381283e1a7ae4aa84d26ffbd8feb96021ca6b3d258ea1f",
     "preview": "com.jeremykenedy.rainonglass/.PreviewActivity"
   },
   {
@@ -315,10 +315,10 @@
     "package": "com.jeremykenedy.rainforestcascade",
     "dream": "com.jeremykenedy.rainforestcascade/.WaterfallDreamService",
     "repo": "jeremykenedy/rainforest-cascade",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/rainforest-cascade/releases/download/v1.1.0/rainforest-cascade.apk",
-    "bytes": 72053957,
-    "sha256": "88602f840deae1e9a7fa8de5b1dda03601c70d0d70399ab11262e1817e7de31f",
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/rainforest-cascade/releases/download/v1.2.0/rainforest-cascade.apk",
+    "bytes": 6419725,
+    "sha256": "748860698a156376042615d0580d5e1ffecc0348a44f22f837c1e544962eeabe",
     "preview": "com.jeremykenedy.rainforestcascade/.PreviewActivity"
   },
   {
@@ -327,10 +327,10 @@
     "package": "com.jeremykenedy.bluemeridian",
     "dream": "com.jeremykenedy.bluemeridian/.BlueMeridianDreamService",
     "repo": "jeremykenedy/blue-meridian",
-    "tag": "v1.0.1",
-    "url": "https://github.com/jeremykenedy/blue-meridian/releases/download/v1.0.1/blue-meridian.apk",
-    "bytes": 2569417,
-    "sha256": "7f3b575f45d7afa5ca68ff8510d84f5b42c6ac6c3c21903628898f6a5dff5ec2",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/blue-meridian/releases/download/v1.1.0/blue-meridian.apk",
+    "bytes": 2593993,
+    "sha256": "8fe46e0724314e364e8c27c2104d143009d5f744d62a1794ff13359718c7a308",
     "description": "Earth day and night from archival satellite imagery, with cloud cover, city lights and gentle screen drift.",
     "preview": "com.jeremykenedy.bluemeridian/.PreviewActivity"
   },
@@ -340,10 +340,10 @@
     "package": "com.jeremykenedy.helioslightfield",
     "dream": "com.jeremykenedy.helioslightfield/.HeliosLightfieldDreamService",
     "repo": "jeremykenedy/helios-lightfield",
-    "tag": "v1.0.1",
-    "url": "https://github.com/jeremykenedy/helios-lightfield/releases/download/v1.0.1/helios-lightfield.apk",
-    "bytes": 33485,
-    "sha256": "2716752c678916f947dec465213f23be20af4eb224272a54e9ae500c5bed6eb2",
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/helios-lightfield/releases/download/v1.1.0/helios-lightfield.apk",
+    "bytes": 45773,
+    "sha256": "dcc329900565814ce68db9bb44677e9784a33a9ae7b752ea909914a31e63e619",
     "preview": "com.jeremykenedy.helioslightfield/.PreviewActivity"
   },
   {
@@ -352,10 +352,10 @@
     "package": "com.jeremykenedy.hearthpresence",
     "dream": "com.jeremykenedy.hearthpresence/.HearthDreamService",
     "repo": "jeremykenedy/hearth-presence",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/hearth-presence/releases/download/v1.1.0/hearth-presence.apk",
-    "sha256": "9541eb4fe2f4d7d69ac1f85b38144f5b5926274291ebec796d8150d27e07b781",
-    "bytes": 121223466,
+    "tag": "v1.2.0",
+    "url": "https://github.com/jeremykenedy/hearth-presence/releases/download/v1.2.0/hearth-presence.apk",
+    "sha256": "66efd76697032755bd8c8ea863d21c5e9472d5bcea00198ff5958a9d1beb08c9",
+    "bytes": 14768362,
     "preview": "com.jeremykenedy.hearthpresence/.PreviewActivity"
   },
   {
@@ -364,10 +364,10 @@
     "package": "com.jeremykenedy.reelatrium",
     "dream": "com.jeremykenedy.reelatrium/.ReelAtriumDreamService",
     "repo": "jeremykenedy/slot-vision",
-    "tag": "v1.1.0",
-    "url": "https://github.com/jeremykenedy/slot-vision/releases/download/v1.1.0/slot-vision.apk",
-    "sha256": "5da97bfa2cf928eb287975f88b4fe46ad39628acd78695e086b20f764b3c7b62",
-    "bytes": 62076478,
+    "tag": "v1.2.1",
+    "url": "https://github.com/jeremykenedy/slot-vision/releases/download/v1.2.1/slot-vision.apk",
+    "sha256": "8b17cf89719325da5df7f3a4d7ac233292f24e72245150f5b4d44e141b613beb",
+    "bytes": 64153150,
     "preview": "com.jeremykenedy.reelatrium/.PreviewActivity"
   },
   {
@@ -425,10 +425,10 @@
     "package": "com.jeremykenedy.nibbleshd",
     "dream": "com.jeremykenedy.nibbleshd/.NibblesDreamService",
     "repo": "jeremykenedy/nibbles-hd",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/nibbles-hd/releases/download/v1.0.0/nibbles-hd.apk",
-    "sha256": "c49bc22e5cbf5067da4bbcb1cd63140d31b0a49a83f6826e111986ee4b7d7971",
-    "bytes": 41727,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/nibbles-hd/releases/download/v1.1.0/nibbles-hd.apk",
+    "sha256": "706f36d98cec01114de6cd46489a8a32cf286fd7b42e11a6eff8d9d33ade5d1c",
+    "bytes": 45823,
     "preview": "com.jeremykenedy.nibbleshd/.PreviewActivity"
   },
   {
@@ -438,11 +438,11 @@
     "dream": "com.jeremykenedy.lumenbreaker/.LumenDreamService",
     "preview": "com.jeremykenedy.lumenbreaker/.PreviewActivity",
     "repo": "jeremykenedy/lumen-breaker",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/lumen-breaker/releases/download/v1.0.0/lumen-breaker.apk",
-    "sha256": "fc0513f85fc8563cd8463546108bbf5ea9c459ab72465c669b126fcc6c14269c",
-    "bytes": 74551,
-    "description": "Autonomous brick breaking with varied stages, up to three balls and restrained matte materials."
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/lumen-breaker/releases/download/v1.1.0/lumen-breaker.apk",
+    "sha256": "b67d0ae49f43b75321dc407aab66c22693d94b9295d3c62da2802de6c4e620b6",
+    "bytes": 222007,
+    "description": "Watch 24 brick-breaking stages with power-ups and up to eight starting balls."
   },
   {
     "id": "molten-marble",
@@ -515,12 +515,12 @@
     "package": "com.jeremykenedy.ionvault",
     "dream": "com.jeremykenedy.ionvault/.VaultDreamService",
     "repo": "jeremykenedy/ion-vault",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/ion-vault/releases/download/v1.0.0/ion-vault.apk",
-    "sha256": "b8a9b092b1958438a5ae7aa59d175155aac6eaf3fa98ccc8e92c46fc948e0e8e",
-    "bytes": 91108,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/ion-vault/releases/download/v1.1.0/ion-vault.apk",
+    "sha256": "e07cc82e8366f2ca99c543e6cb9bf24d49e39693e5cbf7d3d5e546d4add87365",
+    "bytes": 123876,
     "preview": "com.jeremykenedy.ionvault/.PreviewActivity",
-    "description": "Light travels along a machined tunnel of polished metal."
+    "description": "Travel through a round, square or octagonal tunnel with adjustable metal finishes and reflections."
   },
   {
     "id": "harbor-lights",
@@ -554,10 +554,10 @@
     "package": "com.jeremykenedy.orbitalconsole",
     "dream": "com.jeremykenedy.orbitalconsole/.ConsoleDreamService",
     "repo": "jeremykenedy/orbital-console",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/orbital-console/releases/download/v1.0.0/orbital-console.apk",
-    "sha256": "bd0681ab876096e62b39657e233ea56f629465e605e137523dc88a813793b0ac",
-    "bytes": 1147880,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/orbital-console/releases/download/v1.1.0/orbital-console.apk",
+    "sha256": "89645facd8350a2ddce1b04224ed6bf3c7cf4f88922ab6944573fc8867ab52fa",
+    "bytes": 3077158,
     "preview": "com.jeremykenedy.orbitalconsole/.PreviewActivity",
     "description": "Watch the stars through a spacecraft cockpit with working instruments."
   },
@@ -658,10 +658,10 @@
     "package": "com.jeremykenedy.grandhearth",
     "dream": "com.jeremykenedy.grandhearth/.GrandDreamService",
     "repo": "jeremykenedy/grand-hearth",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/grand-hearth/releases/download/v1.0.0/grand-hearth.apk",
-    "sha256": "9a9f48b032dee08ee23ad61cb23eab307b3c4a6eb26ba5c8bac921c4324b1823",
-    "bytes": 45442403,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/grand-hearth/releases/download/v1.1.0/grand-hearth.apk",
+    "sha256": "de4f4b4bca5981759bc8687251aff06b18d81cab72820821009c3a56523765d3",
+    "bytes": 11203881,
     "preview": "com.jeremykenedy.grandhearth/.PreviewActivity",
     "description": "Set the fire in a carved hearth, a modern room or beside a mountain lake."
   },
@@ -671,12 +671,12 @@
     "package": "com.jeremykenedy.sharkpassage",
     "dream": "com.jeremykenedy.sharkpassage/.PassageDreamService",
     "repo": "jeremykenedy/shark-passage",
-    "tag": "v1.0.0",
-    "url": "https://github.com/jeremykenedy/shark-passage/releases/download/v1.0.0/shark-passage.apk",
-    "sha256": "a3bbd5785623768041a752f390fa589e711c7ad45abf71e6005e852f34d6491d",
-    "bytes": 42132519,
+    "tag": "v1.1.0",
+    "url": "https://github.com/jeremykenedy/shark-passage/releases/download/v1.1.0/shark-passage.apk",
+    "sha256": "4bc23f9549b746308fea63a9e86bc8fc458c53bc8cf8252b3a8672aebbfcb8a2",
+    "bytes": 74724,
     "preview": "com.jeremykenedy.sharkpassage/.PreviewActivity",
-    "description": "Watch a whale shark glide past a ray, follow a hammerhead or visit a Bahamian reef."
+    "description": "Choose a great white, whale shark, hammerhead or reef scene and adjust the camera framing."
   },
   {
     "id": "jellyfish-tides",
