@@ -23,6 +23,7 @@ public final class SettingsFocusReturn {
     private static boolean pending;
     private static boolean queued;
     private static boolean submenu;
+    private static boolean submenuBack;
     private static boolean movedBeforeTiles;
 
     private SettingsFocusReturn() {}
@@ -75,6 +76,15 @@ public final class SettingsFocusReturn {
 
     public static void submenu(boolean active) {
         submenu = active;
+    }
+
+    // Compose can finish closing its submenu between key down and key up.
+    // Do not let that same Back press also close the parent panel.
+    public static boolean consumeSubmenuBack(int action, int repeat) {
+        if (action == 0 && repeat == 0) submenuBack = submenu;
+        boolean consume = submenuBack && !submenu;
+        if (action == 1) submenuBack = false;
+        return consume;
     }
 
     public static boolean inSubmenu() {
@@ -138,6 +148,7 @@ public final class SettingsFocusReturn {
     public static void reset() {
         movedBeforeTiles = false;
         submenu = false;
+        submenuBack = false;
         clearPending();
         owner.clear();
         target = null;

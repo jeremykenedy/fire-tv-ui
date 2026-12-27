@@ -44,8 +44,20 @@ public final class SettingsFocusReturnTest {
         if (SettingsFocusReturn.keepStartupFocus()) throw new AssertionError("Navigation leaked to another Home");
     }
 
+    private static void backDuringSubmenuTransition() {
+        visit("middle");
+        SettingsFocusReturn.submenu(true);
+        if (SettingsFocusReturn.consumeSubmenuBack(0, 0)) throw new AssertionError("Submenu missed Back");
+        SettingsFocusReturn.submenu(false);
+        if (!SettingsFocusReturn.consumeSubmenuBack(0, 1)) throw new AssertionError("Repeat reached parent");
+        if (!SettingsFocusReturn.consumeSubmenuBack(1, 0)) throw new AssertionError("Release closed parent");
+        if (SettingsFocusReturn.consumeSubmenuBack(0, 0) || SettingsFocusReturn.consumeSubmenuBack(1, 0))
+            throw new AssertionError("Parent missed the next Back press");
+    }
+
     public static void main(String[] args) {
         startupFocus();
+        backDuringSubmenuTransition();
         Home home = visit("middle");
         SettingsFocusReturn.selected(null);
         SettingsFocusReturn.selected("first");
