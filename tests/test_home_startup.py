@@ -38,6 +38,28 @@ class HomeStartupChecks(unittest.TestCase):
         self.assertGreater(len(settled), 100, 'Use a fixture with visible high-contrast app icons')
         self.assertGreater(len(early & settled) / len(settled), 0.6, 'Home was still missing tile detail')
 
+    def test_launcher_and_home_do_not_leave_two_grids_running(self):
+        def home_record():
+            activities = self.adb('shell', 'dumpsys', 'activity', 'activities').decode()
+            records = [line.split('ActivityRecord{')[1].split()[0] for line in activities.splitlines()
+                       if 'Hist #' in ' '.join(line.split()) and 'ActivityRecord{' in line
+                       and PACKAGE + '/.MainActivity ' in line]
+            self.assertEqual(len(records), 1)
+            focus = self.adb('shell', 'dumpsys window | grep mCurrentFocus').decode()
+            self.assertIn(PACKAGE + '.MainActivity', focus)
+            return records[0]
+
+        def home():
+            self.adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.MAIN',
+                     '-c', 'android.intent.category.HOME', '-n', PACKAGE + '/.MainActivity')
+            time.sleep(0.75)
+            return home_record()
+
+        time.sleep(1)
+        home_record()
+        first = home()
+        self.assertEqual(home(), first, 'Repeated Home replaced the active launcher')
+
     def test_quick_focus_reversal_restores_the_original_tiles(self):
         time.sleep(1.5)
         initial = self.tile_edges()

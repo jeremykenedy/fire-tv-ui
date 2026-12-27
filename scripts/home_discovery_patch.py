@@ -49,6 +49,7 @@ def patch_home_discovery(class_paths):
     text = replace_once(text, '    invoke-interface {v15, v11}, Ljava/util/List;->contains(Ljava/lang/Object;)Z',
                         '    invoke-virtual {v12, v11}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z')
     apps.write_text(text)
+    patch_visible_rows(class_paths)
     receiver = class_paths['Lcom/overdevs/at4k/PackageChangedReceiver;']
     text = replace_once(receiver.read_text(),
         '.method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V\n    .locals 2',
@@ -93,3 +94,39 @@ def patch_home_discovery(class_paths):
         '    move-result-object v1',
         '    invoke-virtual {v7, v7, v1}, Ly4/c;->B(Lf4/h;Ljava/lang/Runnable;)V\n'
         '    sget-object v1, Lb4/n;->a:Lb4/n;'))
+
+
+def patch_visible_rows(class_paths):
+    # This filter runs on the UI thread. Read the visibility state once and
+    # append the All Apps shortcut to the fresh result rather than a copy.
+    visible = class_paths['LQ3/U0;']
+    read = '    invoke-virtual {v2}, LQ3/T3;->e()Ljava/util/Map;\n\n    move-result-object v8\n\n'
+    text = replace_once(visible.read_text(), read, '')
+    text = replace_once(text, '    :goto_a\n', read + '    :goto_a\n')
+    visible.write_text(replace_once(text,
+        '    invoke-static {v4}, Lc4/r;->S0(Ljava/util/Collection;)Ljava/util/ArrayList;\n\n'
+        '    move-result-object v3', '    move-object v3, v4'))
+
+    # No folder membership index or per-tile folder iterator is needed for
+    # layouts without folders. Both paths still apply the saved display order.
+    rows = class_paths['LQ3/A2;']
+    text = replace_once(rows.read_text(), '    new-instance v5, Ljava/util/LinkedHashSet;', """
+    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+    move-result v6
+    if-eqz v6, :home_has_folders
+    invoke-virtual {v4, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+    const/16 v7, 0x10
+    goto/16 :cond_11
+
+    :home_has_folders
+    new-instance v5, Ljava/util/LinkedHashSet;""")
+    text = replace_once(text, '    :cond_16\n    new-instance v0, Ljava/util/ArrayList;',
+        '    :cond_16\n    new-instance v6, Ljava/util/HashSet;\n'
+        '    move-object/from16 v5, v30\n'
+        '    invoke-direct {v6, v5}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V\n'
+        '    new-instance v0, Ljava/util/ArrayList;')
+    text = replace_once(text, '    move-object/from16 v6, v30\n\n'
+        '    invoke-interface {v6, v5}, Ljava/util/List;->contains(Ljava/lang/Object;)Z',
+        '    invoke-virtual {v6, v5}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z')
+    rows.write_text(replace_once(text, '    move-object/from16 v30, v6\n\n    goto :goto_13',
+                                 '    goto :goto_13'))

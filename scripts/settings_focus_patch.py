@@ -16,6 +16,27 @@ def patch_settings_focus(paths):
     path.write_text(replace_once(path.read_text(), anchor, anchor.replace(
         '    if-nez', f'    invoke-static {{v2}}, {helper}->submenu(Z)V\n    if-nez')))
 
+    # A D-pad press can land before the next frame. Focus an attached
+    # submenu row now so the deferred request cannot undo that movement.
+    path = paths['LQ3/k7;']
+    text = replace_once(path.read_text(), '    :goto_1\n    new-instance v3, LQ3/A;', """
+    :goto_1
+    iget-object v3, p0, LQ3/k7;->n:Ljava/util/Map;
+    invoke-interface {v3, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v3
+    check-cast v3, Le0/p;
+    if-eqz v3, :wait_for_row
+    iget-object v4, v3, Le0/p;->a:LP/d;
+    iget v4, v4, LP/d;->i:I
+    if-eqz v4, :wait_for_row
+    sget-object v4, Le0/h;->l:Le0/h;
+    invoke-virtual {v3, v4}, Le0/p;->a(Ln4/c;)Z
+    move-result v4
+    if-nez v4, :goto_5
+    :wait_for_row
+    new-instance v3, LQ3/A;""")
+    path.write_text(text)
+
     path = paths['LQ3/Z3;']
     text = path.read_text()
     anchor = '    :goto_0\n    iget-object v2, p0, LQ3/Z3;->h:LQ3/T3;'

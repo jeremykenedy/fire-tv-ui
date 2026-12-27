@@ -839,6 +839,7 @@ def patch(decoded):
         '    invoke-super {p0, p1}, Lc/k;->onCreate(Landroid/os/Bundle;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeRecovery;->redirect(Landroid/app/Activity;)Z\n'
         '    move-result v1\n    if-eqz v1, :home_startup_normal\n    return-void\n    :home_startup_normal\n'
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeTasks;->created(Landroid/app/Activity;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeDiscovery;->start(Landroid/app/Activity;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/DeviceSettings;->initialize(Landroid/content/Context;)V\n'
         '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeContentOrder;->initialize(Landroid/content/Context;)V\n'
@@ -865,8 +866,11 @@ def patch(decoded):
     text += '    invoke-super {p0, p1, p2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;Landroid/os/Bundle;)V\n    return-void\n.end method\n'
     text = replace_once(text,
         '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V',
+        '    invoke-static {p0}, Lcom/jeremykenedy/firetv/ui/HomeTasks;->release(Landroid/app/Activity;)Z\n'
+        '    move-result v0\n    if-eqz v0, :home_destroy\n'
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/SettingsFocusReturn;->reset()V\n'
         '    invoke-static {}, Lcom/jeremykenedy/firetv/ui/MixedHomeBridge;->destroyed()V\n'
+        '    :home_destroy\n'
         '    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V')
     resume_signature = '.method public final onResume()V'
     resume = re.search(r'^' + re.escape(resume_signature) + r'\n.*?^\.end method', text, re.M | re.S).group(0)
