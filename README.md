@@ -36,7 +36,7 @@
 <table>
   <tr>
     <td width="50%"><a href="art/tour/settings-code297.png"><img src="art/tour/settings-code297.png" alt="Settings alongside the app grid"></a><br>Settings alongside the app grid</td>
-    <td width="50%"><a href="art/screenshots/library-ui1922-1920x1080.png"><img src="art/screenshots/library-ui1922-1920x1080.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
+    <td width="50%"><a href="art/tour/library-ui1922-1920x1080.png"><img src="art/tour/library-ui1922-1920x1080.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
   </tr>
 </table>
 

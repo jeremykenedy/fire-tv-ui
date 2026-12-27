@@ -26,9 +26,9 @@ Fire TV UI 1.192.2 on the Google TV API 34 emulator with sample apps. [Choose a 
 
 <table>
   <tr>
-    <td width="33%"><a href="../art/screenshots/home-focus-ui1922-1920x1080.png"><img src="../art/screenshots/home-focus-ui1922-1920x1080.png" alt="Second app focused after one Right press"></a><br>Home after pressing Right</td>
-    <td width="33%"><a href="../art/screenshots/settings-ui1922-1920x1080.png"><img src="../art/screenshots/settings-ui1922-1920x1080.png" alt="Settings open with Screensavers highlighted"></a><br>Settings over Home</td>
-    <td width="33%"><a href="../art/screenshots/library-ui1922-1920x1080.png"><img src="../art/screenshots/library-ui1922-1920x1080.png" alt="Screensaver list with loaded previews and controls"></a><br>Screensaver previews</td>
+    <td width="33%"><a href="../art/tour/home-focus-ui1922-1920x1080.png"><img src="../art/tour/home-focus-ui1922-1920x1080.png" alt="Second app focused after one Right press"></a><br>Home after pressing Right</td>
+    <td width="33%"><a href="../art/tour/settings-ui1922-1920x1080.png"><img src="../art/tour/settings-ui1922-1920x1080.png" alt="Settings open with Screensavers highlighted"></a><br>Settings over Home</td>
+    <td width="33%"><a href="../art/tour/library-ui1922-1920x1080.png"><img src="../art/tour/library-ui1922-1920x1080.png" alt="Screensaver list with loaded previews and controls"></a><br>Screensaver previews</td>
   </tr>
 </table>
 
