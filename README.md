@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.189.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.189.0) | [Upgrade guide](docs/releases/v1.189.0.md)
+[Download Fire TV UI 1.190.0](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.190.0) | [Upgrade guide](docs/releases/v1.190.0.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -63,11 +63,11 @@ Make **Disney+ open Plex** or choose another installed app for each branded shor
 
 [![Four branded app buttons below the playback controls on an example Fire TV remote](art/tour/remote-shortcuts.svg)](docs/device-controls.md#remote-buttons)
 
-Amazon remotes need [one-time setup with ADB](docs/device-controls.md#one-time-setup-for-amazon-remotes). Then open **Settings > Remote controls > Remote buttons**.
+Open **Settings > Remote controls > Remote buttons**.
 
-1. Select **Learn a button** and press the printed shortcut.
-2. Name the button and choose the app to open.
-3. Select **Test a button** and press it again to see the assignment.
+1. Select [App button 1 through 4](docs/screenshots.md#remote-app-choices) and choose an installed app. You can save each choice before setup.
+2. If **Set up app buttons** appears, complete the [one-time ADB setup](docs/device-controls.md#one-time-setup-for-amazon-remotes) before pressing a printed shortcut. Otherwise the factory app may open.
+3. Use **Learn a button** to identify a printed key or **Test a button** to check its assignment.
 
 [See the Disney+ to Plex example](docs/device-controls.md#remote-buttons) | [Find the menu in the navigation tree](docs/navigation.md)
 
@@ -171,7 +171,7 @@ In **Settings > Startup and protection**, choose whether Fire TV UI handles Home
 | Dashboard rotation | Choose feeds per dashboard. Return to your manual layout and resume a daily schedule or interval rotation. | [Dashboard rotation](docs/configuration.md#dashboard-rotation) |
 | Themes and widgets | Choose wallpapers and widgets, with optional shared widget and card order. | [Configuration](docs/configuration.md) |
 | Icon styles | Choose built-in Clean line or Muted solid artwork treatments, or keep an existing pack. | [Icon styles](docs/configuration.md#icon-styles) |
-| Remote app buttons | Choose which app each branded button opens on supported remotes. The [setup check](docs/screenshots.md#remote-setup-check) warns when an Amazon remote could open the factory app. Home stays separate. | [Remote buttons](docs/device-controls.md#remote-buttons) |
+| Remote app buttons | Choose an app for each of the [four numbered buttons](docs/screenshots.md#remote-app-choices) on supported Amazon remotes. The [setup check](docs/screenshots.md#remote-setup-check) warns when an Amazon remote could open the factory app. Home stays separate. | [Remote buttons](docs/device-controls.md#remote-buttons) |
 | Settings motion | Choose Default, None, Fade or Short slide for native settings pages. | [Settings transitions](docs/configuration.md#settings-transitions) |
 | Screensavers | [Preview the koi wakes](docs/screenshots.md#koi-pond-wakes), [feed koi with the D-pad](docs/screenshots.md#feeding-koi), try [six live Koi Pond looks](docs/screenshots.md#koi-pond-live-looks) or [let your forecast control daylight and rain](docs/screenshots.md#koi-pond-weather). | [Screensavers](docs/device-controls.md#screensavers) |
 | Launcher idle | Follow the selected TV screensaver when the launcher is idle. | [Platform limits](docs/device-controls.md#launcher-idle-activation) |

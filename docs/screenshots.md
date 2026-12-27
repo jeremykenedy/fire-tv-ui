@@ -42,6 +42,16 @@ Open **Settings > Advanced > Recover Home layout**. This screen also opens after
 
 Fire TV UI 1.186.0 on Google TV API 34. Recovery counts uncaught errors on the main thread during Home startup. Normal exits do not count. After eight seconds of stable focus or a version change, the counter resets. Failures before recovery starts, operating system kills and device restarts can bypass it.
 
+## Remote app choices
+
+In **Settings > Remote controls > Remote buttons**, select a numbered button to choose an installed app. Select an assigned button to change or restore it. Complete [Amazon remote setup](device-controls.md#one-time-setup-for-amazon-remotes) before pressing any printed shortcuts.
+
+| Four numbered buttons | Choose an app | Saved choices |
+| --- | --- | --- |
+| ![All four buttons available before setup](../art/tour/remote-slots-code337-api34.png) | ![App picker for button 4](../art/tour/remote-picker-code337-api34.png) | ![All four buttons assigned to the same app for testing](../art/tour/remote-assigned-code337-api34.png) |
+
+Captured on Google TV API 34 with a simulated Amazon remote in Fire TV UI 1.190.0. Each button can open a different app. Printed labels and positions vary by remote.
+
 ## Remote setup check
 
 Fire TV UI 1.185.0 checks the four branded app keys before listening. If a supported Amazon remote needs setup, scan the [guide](device-controls.md#remote-buttons) and choose **Check again** after enabling the shortcut layout. The screenshots show a simulated Amazon remote on Google TV API 34.

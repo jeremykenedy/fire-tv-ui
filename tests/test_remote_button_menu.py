@@ -48,13 +48,20 @@ class RemoteButtonMenuChecks(unittest.TestCase):
             driver.stdin.write(json.dumps(remote) + '\n')
             driver.stdin.flush()
             time.sleep(2)
-            self.screen('Set up app buttons', 'factory app')
+            self.screen('App button 1  |  Choose app', 'factory app')
+            self.keys(20, 20, 20)
+            self.screen('App button 4  |  Choose app', 'Set up app buttons')
+            self.keys(23)
+            self.assertIn('Open an app with App button 4',
+                          self.adb('exec-out', 'uiautomator', 'dump', '/dev/tty'))
+            self.keys(4)
+            self.keys(20)
             self.keys(23)
             self.screen('Check again', 'Home stays separate')
             self.keys(4)
             self.keys(20, 23)
-            self.screen('Set up app buttons', 'Check again')
-        self.keys(20, 23)
+            self.screen('App button 1  |  Choose app', 'Check again')
+        time.sleep(1)
         self.screen('Learn a button', 'Test a button')
 
     def test_listening_cancel_and_timeout(self):
