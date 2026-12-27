@@ -20,9 +20,17 @@ The original Home layout above was captured on a physical Fire TV running 1.4.1.
 
 Home starts at full size. You can move through the app row while the launcher loads the rest of the artwork. This works with Classic, Panorama and App wall without switching your layout.
 
-![Panorama on a Google TV API 34 emulator with the second app focused after pressing Right during startup](../art/tour/home-start-code335-api34.png)
+With **Fast** motion, the highlight moves sooner after a direction press. When you open a submenu, you can move immediately. Press Back to return to the parent menu.
 
-Fire TV UI 1.188.0 on Google TV API 34. The emulator received a single Right press 350 ms after Android reported the first window. The second app has focus. [Choose a layout](#home-layouts)
+Fire TV UI 1.192.2 on the Google TV API 34 emulator with sample apps. [Choose a layout](#home-layouts)
+
+<table>
+  <tr>
+    <td width="33%"><a href="../art/screenshots/home-focus-ui1922-1920x1080.png"><img src="../art/screenshots/home-focus-ui1922-1920x1080.png" alt="Second app focused after one Right press"></a><br>Home after pressing Right</td>
+    <td width="33%"><a href="../art/screenshots/settings-ui1922-1920x1080.png"><img src="../art/screenshots/settings-ui1922-1920x1080.png" alt="Settings open with Screensavers highlighted"></a><br>Settings over Home</td>
+    <td width="33%"><a href="../art/screenshots/library-ui1922-1920x1080.png"><img src="../art/screenshots/library-ui1922-1920x1080.png" alt="Screensaver list with loaded previews and controls"></a><br>Screensaver previews</td>
+  </tr>
+</table>
 
 ## Home recovery
 

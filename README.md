@@ -27,7 +27,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&amp;logoColor=white" alt="Sponsor"></a>
 </p>
 
-[Download Fire TV UI 1.192.1](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.192.1) | [Upgrade guide](docs/releases/v1.192.1.md)
+[Download Fire TV UI 1.192.2](https://github.com/jeremykenedy/fire-tv-ui/releases/tag/v1.192.2) | [Upgrade guide](docs/releases/v1.192.2.md)
 
 [![Original Fire TV UI app grid with Plex, Netflix, Tubi and Prime Video](art/screenshots/home-ui-1.4.1-code40-fire-tv-1920.png)](docs/screenshots.md#current-stable-interface)
 
@@ -36,7 +36,7 @@
 <table>
   <tr>
     <td width="50%"><a href="art/tour/settings-code297.png"><img src="art/tour/settings-code297.png" alt="Settings alongside the app grid"></a><br>Settings alongside the app grid</td>
-    <td width="50%"><a href="art/tour/library-code297.png"><img src="art/tour/library-code297.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
+    <td width="50%"><a href="art/screenshots/library-ui1922-1920x1080.png"><img src="art/screenshots/library-ui1922-1920x1080.png" alt="Screensaver previews and activation controls"></a><br>Screensaver previews and activation controls</td>
   </tr>
 </table>
 
@@ -385,7 +385,7 @@ Copy `skills/add-fire-tv-screensaver/` into `~/.codex/skills/` to install it loc
 
 ## Screenshots
 
-[See the launcher on a Fire TV](docs/screenshots.md#home-and-settings) or [browse the navigation tree](docs/navigation.md).
+[See Home and Settings in 1.192.2](docs/screenshots.md#home-startup), [see the launcher on a physical Fire TV](docs/screenshots.md#home-and-settings) or [browse the navigation tree](docs/navigation.md).
 
 ## License
 

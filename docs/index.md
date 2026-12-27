@@ -21,6 +21,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.192.2 Home loading and remote navigation](releases/v1.192.2.md)
 - [Fire TV UI 1.192.1 Remote button selection](releases/v1.192.1.md)
 - [Fire TV UI 1.192.0 Facet Foundry and Prismatic Ascent](releases/v1.192.0.md)
 - [Fire TV UI 1.191.0 Screensaver previews and controls](releases/v1.191.0.md)
