@@ -1,0 +1,4 @@
+Facet Foundry
+Copyright 2026 Jeremy Kenedy
+
+Android lifecycle, OpenGL helpers, settings provider, build and installer infrastructure adapted from Vortex Spiral and Starfield Drift, copyright 2026 Jeremy Kenedy, Apache License 2.0. Earlier lifecycle and installer infrastructure derives from Neon Corridor, copyright 2026 Jeremy Kenedy, Apache License 2.0. Cube geometry, material shading and synchronized installation motion are original to this project. No third-party artwork, recordings or visual assets are included.

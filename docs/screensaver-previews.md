@@ -223,3 +223,5 @@ After changing the catalog or screenshots, run `python3 scripts/screensaver_grid
 Jellyfish Tides previews use [footage by FASTILY](https://github.com/jeremykenedy/jellyfish-tides/blob/v1.0.0/NOTICE), adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Fireworks Bay previews adapt [film by yamayamaworld](https://github.com/jeremykenedy/fireworks-bay/blob/v1.0.0/NOTICE) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+Facet Foundry and Prismatic Ascent previews come from their published 1.0.0 native apps on Google TV API 34. Their [scene variants and settings](screensaver-upgrades.md#facet-foundry) are included in the native gallery. Original captures and signing details are recorded in `app/previews/sources.json`.

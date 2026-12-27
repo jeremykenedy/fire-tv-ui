@@ -265,3 +265,31 @@ These native previews and settings screens were captured on Google TV API 34. Se
     <td><img src="../art/screenshots/vortex-spiral-v1.1.0-google-tv-api34-settings.png" alt="Vortex Spiral settings"><br>Settings</td>
   </tr>
 </table>
+
+## Facet Foundry
+
+Beveled metal cubes move through relief waves with configurable materials and lighting.
+
+[v1.0.0](https://github.com/jeremykenedy/facet-foundry/releases/tag/v1.0.0)
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/facet-foundry-v1.0.0-google-tv-api34-preview.png" alt="Facet Foundry preview"><br>Preview</td>
+    <td><img src="../art/screenshots/facet-foundry-v1.0.0-google-tv-api34-green.png" alt="Facet Foundry neon green"><br>Neon green</td>
+    <td><img src="../art/screenshots/facet-foundry-v1.0.0-google-tv-api34-settings.png" alt="Facet Foundry settings"><br>Settings</td>
+  </tr>
+</table>
+
+## Prismatic Ascent
+
+Soap film bubbles rise and drift independently with configurable colors and lighting.
+
+[v1.0.0](https://github.com/jeremykenedy/prismatic-ascent/releases/tag/v1.0.0)
+
+<table>
+  <tr>
+    <td><img src="../art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-preview.png" alt="Prismatic Ascent preview"><br>Preview</td>
+    <td><img src="../art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-vivid.png" alt="Prismatic Ascent vivid film"><br>Vivid film</td>
+    <td><img src="../art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-settings.png" alt="Prismatic Ascent settings"><br>Settings</td>
+  </tr>
+</table>

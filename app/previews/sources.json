@@ -178,6 +178,21 @@
     "source_sha256": "9b84781b7fd32d3b4cdbbe3460b853357f3f2a3ad10dfe2ccfbacda22fbb8d74",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/enamel-bloom/v1.0.0/art/screenshots/preview-firetv.png"
   },
+  "com.jeremykenedy.facetfoundry/com.jeremykenedy.facetfoundry.FoundryDreamService": {
+    "min_sdk": 23,
+    "target_sdk": 36,
+    "signer_sha256": "7d8be1aa4e74c852fabf0becd6a719b2552a9eaac40829f80cb6d263be92e5c2",
+    "settings_schema_count": 15,
+    "capture_note": "Facet Foundry 1.0.0 native preview on Google TV API 34. Captured runtime code and scene assets match the published release.",
+    "captured_on": "2026-12-26",
+    "source_project": "jeremykenedy/facet-foundry",
+    "source_tag": "v1.0.0",
+    "source_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-preview.png",
+    "source_sha256": "4dbe7d4b5c22dd3dafccfaa93d0ecfc724b9a6da27179c0c031c2d376cb1b644",
+    "preview_sha256": "ad381b040dd94ed27c22610d6110085886f119a8432446af0ca0e6fe9c56278e",
+    "published_apk_sha256": "a3a4a4fc0e8b024985b56cc5bb71c4174550c907b251fe2e07ec51f95937dbd0",
+    "captured_apk_sha256": "a3a4a4fc0e8b024985b56cc5bb71c4174550c907b251fe2e07ec51f95937dbd0"
+  },
   "com.jeremykenedy.fireflygrove/com.jeremykenedy.fireflygrove.FireflyDreamService": {
     "capture_note": "Firefly Grove 1.1.0 running on Google TV API 34. Native preview captures use the published runtime code and scene assets.",
     "captured_on": "2026-12-26",
@@ -495,6 +510,27 @@
     "source_project": "jeremykenedy/pipeworks-dream",
     "source_sha256": "c40f061009d8449e818667673130e8085a05d80cce8aba2fd509125978e4b7ea",
     "source_url": "https://raw.githubusercontent.com/jeremykenedy/pipeworks-dream/v1.1.1/art/screenshots/pipeworks111-preview-grown-google-tv-api34.png"
+  },
+  "com.jeremykenedy.prismaticascent/com.jeremykenedy.prismaticascent.PrismaticDreamService": {
+    "min_sdk": 23,
+    "target_sdk": 36,
+    "signer_sha256": "59636cc2fe15f79b4e8b7edd81b1f86896abe0a8d1bf5723552a5f50846fe823",
+    "settings_schema_count": 13,
+    "clock_visibility": {
+      "key": "show_clock",
+      "type": "boolean",
+      "default": false,
+      "randomAllowed": false
+    },
+    "capture_note": "Prismatic Ascent 1.0.0 native preview on Google TV API 34. Captured runtime code and scene assets match the published release.",
+    "captured_on": "2026-12-26",
+    "source_project": "jeremykenedy/prismatic-ascent",
+    "source_tag": "v1.0.0",
+    "source_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-preview.png",
+    "source_sha256": "63e2f96a29db0a965f981827d120470bdc4d580aa9718e97ba6c4c110b99e04b",
+    "preview_sha256": "1992fe7314abc8925293335061bf978e7fa2b039098b9b861ac84ca3088d2814",
+    "published_apk_sha256": "0c250d730b94af9e90ab1c57831fc29af38059b024bc180ff1de8a4891f27575",
+    "captured_apk_sha256": "0c250d730b94af9e90ab1c57831fc29af38059b024bc180ff1de8a4891f27575"
   },
   "com.jeremykenedy.prismclock/com.jeremykenedy.prismclock.PrismDreamService": {
     "apk_sha256": "6d1a3204ca648033c3c0c1d68adcceb29e90ed1ff61ec24b7f65e1326b7621e8",

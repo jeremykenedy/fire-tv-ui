@@ -21,6 +21,7 @@
 
 ## Release notes
 
+- [Fire TV UI 1.192.0 Facet Foundry and Prismatic Ascent](releases/v1.192.0.md)
 - [Fire TV UI 1.191.0 Screensaver previews and controls](releases/v1.191.0.md)
 - [Fire TV UI 1.190.0 direct app button choices](releases/v1.190.0.md)
 - [Fire TV UI 1.189.0 faster app discovery and optional Home loaders](releases/v1.189.0.md)

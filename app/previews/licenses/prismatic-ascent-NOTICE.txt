@@ -1,0 +1,4 @@
+Prismatic Ascent
+Copyright 2026 Jeremy Kenedy
+
+Original procedural rendering and simulation. No third party artwork or media.

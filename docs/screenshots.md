@@ -44,13 +44,15 @@ Fire TV UI 1.186.0 on Google TV API 34. Recovery counts uncaught errors on the m
 
 ## Screensaver choices
 
+[Facet Foundry and Prismatic Ascent](screensaver-upgrades.md#facet-foundry) show metal and neon green cube installations and rising soap film bubbles, with native settings screens.
+
 Open **Settings > Screensavers** to see the apps installed on the TV. **Install screensavers** opens the catalog. The [scene and settings gallery](screensaver-upgrades.md) shows what changed in 22 screensavers.
 
 | Installed screensavers | Installation catalog |
 | --- | --- |
-| ![Installed screensavers with preview and configuration actions](../art/tour/screensaver-picker-code338-api34.png) | ![Catalog with screensaver installation choices](../art/tour/screensaver-catalog-code338-api34.png) |
+| ![Installed screensavers with preview and configuration actions](../art/tour/screensaver-picker-code339-api34.png) | ![Catalog with screensaver installation choices](../art/tour/screensaver-catalog-code339-api34.png) |
 
-Captured on Google TV API 34 with Fire TV UI 1.191.0. Installed apps vary by TV.
+Captured on Google TV API 34 with Fire TV UI 1.192.0. Installed apps vary by TV.
 
 ## Remote app choices
 

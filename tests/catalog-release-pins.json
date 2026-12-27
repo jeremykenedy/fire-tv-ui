@@ -75,6 +75,27 @@
     "later_file": "art/screenshots/earthbound-orbit-v1.1.0-google-tv-api34-later.png",
     "settings_file": "art/screenshots/earthbound-orbit-v1.1.0-google-tv-api34-settings.png"
   },
+  "facet-foundry": {
+    "id": "facet-foundry",
+    "repo": "jeremykenedy/facet-foundry",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/facet-foundry/releases/download/v1.0.0/facet-foundry.apk",
+    "sha256": "a3a4a4fc0e8b024985b56cc5bb71c4174550c907b251fe2e07ec51f95937dbd0",
+    "bytes": 58061,
+    "version_code": 1,
+    "min_sdk": 23,
+    "target_sdk": 36,
+    "signer_sha256": "7d8be1aa4e74c852fabf0becd6a719b2552a9eaac40829f80cb6d263be92e5c2",
+    "commit": "7a20264dd6e4a4d5f58d91163652880b837327da",
+    "captured_apk_sha256": "a3a4a4fc0e8b024985b56cc5bb71c4174550c907b251fe2e07ec51f95937dbd0",
+    "release_id": 499081327,
+    "settings_schema_count": 15,
+    "preview_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-preview.png",
+    "later_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-later.png",
+    "settings_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-settings.png",
+    "dream_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-dream.png",
+    "variant_file": "art/screenshots/facet-foundry-v1.0.0-google-tv-api34-green.png"
+  },
   "firefly-grove": {
     "id": "firefly-grove",
     "repo": "jeremykenedy/firefly-grove",
@@ -245,6 +266,33 @@
     "preview_file": "art/screenshots/orbital-console-v1.1.0-google-tv-api34-preview.png",
     "later_file": "art/screenshots/orbital-console-v1.1.0-google-tv-api34-later.png",
     "settings_file": "art/screenshots/orbital-console-v1.1.0-google-tv-api34-settings.png"
+  },
+  "prismatic-ascent": {
+    "id": "prismatic-ascent",
+    "repo": "jeremykenedy/prismatic-ascent",
+    "tag": "v1.0.0",
+    "url": "https://github.com/jeremykenedy/prismatic-ascent/releases/download/v1.0.0/prismatic-ascent.apk",
+    "sha256": "0c250d730b94af9e90ab1c57831fc29af38059b024bc180ff1de8a4891f27575",
+    "bytes": 66485,
+    "version_code": 1,
+    "min_sdk": 23,
+    "target_sdk": 36,
+    "signer_sha256": "59636cc2fe15f79b4e8b7edd81b1f86896abe0a8d1bf5723552a5f50846fe823",
+    "commit": "e7339349dd6a0ecaaeb6cc43a74ed3f6dd7bf47d",
+    "captured_apk_sha256": "0c250d730b94af9e90ab1c57831fc29af38059b024bc180ff1de8a4891f27575",
+    "release_id": 499081270,
+    "settings_schema_count": 13,
+    "clock_visibility": {
+      "key": "show_clock",
+      "type": "boolean",
+      "default": false,
+      "randomAllowed": false
+    },
+    "preview_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-preview.png",
+    "later_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-later.png",
+    "settings_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-settings.png",
+    "dream_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-dream.png",
+    "variant_file": "art/screenshots/prismatic-ascent-v1.0.0-google-tv-api34-vivid.png"
   },
   "pulse-circuit": {
     "id": "pulse-circuit",
